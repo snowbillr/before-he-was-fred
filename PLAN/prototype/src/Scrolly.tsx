@@ -30,7 +30,7 @@ export default function Scrolly() {
       )}
 
       <div className="relative z-10">
-        <section className="flex min-h-screen items-center px-6 lg:px-16">
+        <section data-step={-1} className="flex min-h-screen items-center px-6 lg:px-16">
           <div className="max-w-xl rounded-md bg-paper/85 p-8 backdrop-blur-sm lg:p-10">
             <div className="font-ui text-xs uppercase tracking-[0.25em] text-accent">Chapter {chapter.n}</div>
             <h1 className="head mt-3 text-5xl font-bold leading-[1.05] lg:text-6xl">{chapter.title}</h1>
