@@ -109,7 +109,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             <h1>{chapter.title}</h1>
             <p className="intro-date">{chapter.date}</p>
             <p className="intro-dek">{chapter.dek}</p>
-            <a className="scroll-hint" href={chapterHref(chapter.id, chapter.steps[0].id)}>Scroll ↓</a>
+            <a className="scroll-hint" href={chapterHref(chapter.id, chapter.steps[0].id)} onClick={(event) => followLink(event, 0)}>Scroll ↓</a>
           </article>
         </section>
         {chapter.steps.map((item, index) => (
