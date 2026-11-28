@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { geoOrthographic } from 'd3-geo'
 import { chapterHref, parseChapterHash } from '../src/story/model.ts'
-import { sentenceHighlights } from '../src/story/letterGeometry.ts'
+import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { frameMap } from '../src/story/mapGeometry.ts'
 
 const page = (number) => JSON.parse(readFileSync(new URL(`../PLAN/letter/pages/page-${number}.json`, import.meta.url), 'utf8'))
@@ -29,6 +29,20 @@ test('the telephone sentence lands on its three measured lines on page 8', () =>
 test('an uncalibrated page never draws a guessed highlight', () => {
   const uncalibrated = page('09')
   assert.deepEqual(sentenceHighlights(uncalibrated, uncalibrated.sentences[0]), [])
+})
+
+test('the scan crop contains both lines of a sentence that wraps across the page', () => {
+  const calibrated = page('08')
+  const sentence = calibrated.sentences.find(({ id }) => id === 'p08-s38')
+  const highlights = sentenceHighlights(calibrated, sentence)
+  const { width, height } = calibrated.calibration
+  const crop = scanCrop(width, height, highlights)
+  assert.equal(highlights.length, 2)
+  assert.ok(crop.width > width / 2.2 && crop.width < width)
+  for (const { bounds: [left, top, right, bottom] } of highlights) {
+    assert.ok(left >= crop.left && right <= crop.left + crop.width)
+    assert.ok(top >= crop.top && bottom <= crop.top + crop.height)
+  }
 })
 
 test('long legs fit their endpoints and mid-route waypoint on desktop and mobile', () => {

@@ -73,10 +73,33 @@ export function sentenceHighlights(page: LetterPage, sentence: Sentence, calibra
       const y2 = box ? y1 : rowY + (endCol - startOffset) * slope
       const half = box ? (box[3] - box[1]) / 2 : height / 2
       if (x1 >= x2) return []
-      return [{ points: `${x1},${y1 - half} ${x2},${y2 - half} ${x2},${y2 + half} ${x1},${y1 + half}`, focus: [(x1 + x2) / 2, (y1 + y2) / 2] }]
+      return [{
+        points: `${x1},${y1 - half} ${x2},${y2 - half} ${x2},${y2 + half} ${x1},${y1 + half}`,
+        focus: [(x1 + x2) / 2, (y1 + y2) / 2],
+        bounds: [x1, Math.min(y1, y2) - half, x2, Math.max(y1, y2) + half] as const,
+      }]
     }
     if (!broken || box) return polygon(start, end, left, y)
     const [column, breakX, breakY] = broken
     return [...polygon(start, Math.min(end, column), left, y), ...polygon(Math.max(start, column), end, breakX, breakY, column)]
   })
+}
+
+export function scanCrop(width: number, height: number, highlights: ReturnType<typeof sentenceHighlights>) {
+  const left = Math.min(...highlights.map(({ bounds }) => bounds[0]))
+  const top = Math.min(...highlights.map(({ bounds }) => bounds[1]))
+  const right = Math.max(...highlights.map(({ bounds }) => bounds[2]))
+  const bottom = Math.max(...highlights.map(({ bounds }) => bounds[3]))
+  const padding = 24
+  const aspect = 0.55
+  const cropWidth = Math.min(width, Math.max(width / 2.2, right - left + padding, (bottom - top + padding) / aspect))
+  const cropHeight = Math.min(height, Math.max(cropWidth * aspect, bottom - top + padding))
+  const center = (start: number, end: number, span: number, page: number) =>
+    Math.max(0, Math.min((start + end - span) / 2, page - span))
+  return {
+    left: center(left, right, cropWidth, width),
+    top: center(top, bottom, cropHeight, height),
+    width: cropWidth,
+    height: cropHeight,
+  }
 }

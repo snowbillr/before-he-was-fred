@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { getCitation } from './letter'
-import { sentenceHighlights } from './letterGeometry'
+import { scanCrop, sentenceHighlights } from './letterGeometry'
 
 type Citation = NonNullable<ReturnType<typeof getCitation>>
 
@@ -17,16 +17,11 @@ function Scan({ citation, full }: { citation: Citation; full: boolean }) {
     </figure>
   )
   const { width, height } = calibration
-  const [x, y] = highlights[0].focus
-  const zoomWidth = Math.round(width / 2.2)
-  const zoomHeight = Math.round(zoomWidth * 0.55)
-  const clamp = (value: number, max: number) => Math.max(0, Math.min(value, max))
-  const left = full ? 0 : clamp(x - zoomWidth / 2, width - zoomWidth)
-  const top = full ? 0 : clamp(y - zoomHeight / 2, height - zoomHeight)
+  const crop = full ? { left: 0, top: 0, width, height } : scanCrop(width, height, highlights)
   return (
     <div className={`scan ${full ? 'full' : 'zoomed'}`}>
-      <svg viewBox={full ? `0 0 ${width} ${height}` : `0 0 ${zoomWidth} ${zoomHeight}`} role="img" aria-label={imageAlt}>
-        <g key={page.page} className="scan-pan" style={{ transform: `translate(${-left}px, ${-top}px)` }}>
+      <svg viewBox={`0 0 ${crop.width} ${crop.height}`} role="img" aria-label={imageAlt}>
+        <g key={page.page} className="scan-pan" style={{ transform: `translate(${-crop.left}px, ${-crop.top}px)` }}>
           <image href={scan} width={width} height={height} />
           {highlights.map(({ points }) => <polygon key={points} className="scan-highlight" points={points} />)}
         </g>
