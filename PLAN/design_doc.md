@@ -3,7 +3,9 @@
 
 **Project Goal:** An editorial documentary web experience on GitHub Pages that lets family members follow Fritz Riesenfeld's overland and sea journey from Tehran to New York City (Dec 19, 1939 – ~Jan 31, 1940), told through his own letter.
 
-**Design Philosophy:** Desktop-first editorial documentary with a usable single-column layout on phones. Six chapters, each a scrolling sequence of **stops and the travel legs between them**, with clean typography, a vector globe that advances step by step, and curated free-to-use archival media.
+**Design Philosophy:** Map-led scrollytelling. A full-screen vector globe sits behind the story, and each chapter is a scrolling sequence of cards for the **stops and the travel legs between them**. The globe flies to each step as it scrolls into view. Typewriter headings on warm paper, curated free-to-use archival media, and a usable layout on phones.
+
+**Look and feel:** [`visual-design.md`](visual-design.md) is the source of truth for layout, globe behavior, the letter panel, colors, fonts and motion, with screenshots in [`visual-reference/`](visual-reference/) and a runnable reference prototype in [`prototype/`](prototype/).
 
 ---
 
@@ -32,10 +34,10 @@ The chapter files hold the narrative, citations and feature ideas for every step
 ## Technical Stack & Architecture
 
 * **App:** React + TypeScript + Vite (already scaffolded), built to static files and deployed to GitHub Pages via a GitHub Actions workflow. `vite.config.ts` needs `base: '/before-he-was-fred/'`.
-* **Styling:** Tailwind CSS v4 with the parchment theme tokens already defined (`parchment-base`, `ink-primary`, `route-red`, `source-highlight`, …).
+* **Styling:** Tailwind CSS v4. Replace the current `@theme` tokens with the palette and fonts in [`visual-design.md` §8](visual-design.md#8-design-tokens) (Special Elite + Old Standard TT on parchment, route red).
 * **Mapping:** D3 (`d3-geo`) + `topojson-client` + `world-atlas` (110m or 50m), orthographic projection. Route geometry comes from `route.md` coordinates (converted to `src/data/route.json`).
 * **Routing:** Hash routing so deep links work on Pages without a 404 fallback: `#/chapter/3` and `#/chapter/3/turkali` (step-level deep links).
-* **Layout:** Desktop split view (narrative left, media/source panel right). Below `md`, stack to a single column with the globe as a compact strip and the source viewer as a full-screen sheet.
+* **Layout:** Map-led scrollytelling: fixed full-viewport globe, step cards scrolling over it, letter panel sliding in from the right. Below 1024 px the globe takes the top 45vh and the letter panel is a full-screen sheet. Details in [`visual-design.md`](visual-design.md).
 * **Data (static, bundled at build time):**
   * `src/data/chapters.json`: chapters → steps (id, type `stop|leg`, title, coordinates or from/to, dates, transport mode, narrative blocks with citation IDs, media IDs).
   * `src/data/letter/page-NN.json`: generated from `PLAN/letter/pages/page-NN.json` (see below).
@@ -46,22 +48,21 @@ The chapter files hold the narrative, citations and feature ideas for every step
 
 ## Global UX & Site Framework
 
-### 1. Header & Globe Progress
-* A fixed header with the site title, a zoomed vector globe slice, a chapter index dropdown, and Previous/Next.
-* **Step-driven map:** As the reader scrolls a chapter (IntersectionObserver), each step that enters view pans the globe. For a **leg**, the red dashed route line draws from the previous stop to the next, with the transport icon moving along it. Steps without precise coordinates (hamlets marked "approximate") get an "approximate location" note.
+### 1. Globe & Navigation
+* A full-viewport vector globe behind the story, with a thin top bar (site title, chapter position, chapter index dropdown, Previous/Next) and a progress line. See [`visual-design.md` §2–§5](visual-design.md#2-page-anatomy-one-chapter).
+* **Step-driven map:** As the reader scrolls a chapter (IntersectionObserver), each step that reaches the middle of the screen pans the globe. For a **leg**, the red route line draws from the previous stop to the next, with the transport icon moving along it. Steps without precise coordinates (hamlets marked "approximate") get an "approximate location" note.
 * Previous/Next move between chapters. The chapter index also lists steps for direct jumps.
 
-### 2. Editorial Page Structure
-* **Left column (story):** Serif narrative per step, with a small step header (place or "A → B", date, transport icon) and inline citation badges.
-* **Right column (panel):** Two tabs, **[ Archival & Context ]** | **[ Original Letter ]**. The Archival tab shows the media and context cards for the step currently in view.
-* **Footer:** Each chapter ends with **"Continue Journey to [Next Chapter] →"**.
+### 2. Story Cards
+* Each step is a card over the map: a small header (STOP / ON THE ROAD, date, place or "A → B", transport mode), serif narrative with inline citation badges, one media figure with credit line, and an optional context note. Styles in [`visual-design.md` §3](visual-design.md#3-step-cards).
+* **Footer:** Each chapter ends with **"Continue: [Next Chapter] →"**.
 
 ### 3. Primary Source & Citation Viewer
 
 **Citation badges.** Narrative text cites the letter at the sentence level. In the plan docs a citation is written `[Letter p. N — "anchor phrase"](../letter/pages/page-08.json#p08-s14)`: the anchor is a phrase from the English of that sentence, the link opens that page's letter data on GitHub, and the fragment is the sentence ID the site uses to open the citation viewer. Citations to pages whose JSON does not exist yet carry no fragment until the transcription lands. On screen it renders as a small badge, `[p. 8]`.
 
-**Clicking a badge** opens the **Original Letter** tab (or a sheet on mobile) and shows:
-1. The **scan of the letter page**, zoomed and scrolled to the cited sentence, with the sentence's lines highlighted (`source-highlight` #fef3c7, multiply blend).
+**Clicking a badge** slides in the **letter panel** from the right (a full-screen sheet on mobile; see [`visual-design.md` §6](visual-design.md#6-letter-panel-citation-viewer)) and shows:
+1. The **scan of the letter page**, zoomed and scrolled to the cited sentence, with the sentence's lines highlighted (`highlight` #fde68a, multiply blend).
 2. Beside it, the **German transcription** of that sentence and the **English translation**, both highlighted. Neighboring sentences are shown dimmed for context.
 3. Prev/Next sentence controls and "View full page" (scan + full German + full English, with any sentence clickable to highlight it on the scan).
 
