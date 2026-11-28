@@ -4,14 +4,13 @@ import { Globe } from './Globe'
 import { StoryCard } from './StoryCard'
 import { chapterHref } from './model'
 import type { Chapter } from './model'
-import { useReducedMotion } from './preferences'
+import { stackedLayout, useReducedMotion } from './preferences'
 
 const LetterDrawer = lazy(() => import('./LetterDrawer'))
 
 function jumpTo(root: HTMLElement | null, index: number) {
   const section = root?.querySelector(`[data-story-index="${index}"]`)
-  const stacked = window.matchMedia('(width < 1024px)').matches
-  section?.scrollIntoView({ block: index < 0 || stacked ? 'start' : 'center', behavior: 'instant' })
+  section?.scrollIntoView({ block: index < 0 || stackedLayout.matches ? 'start' : 'center', behavior: 'instant' })
 }
 
 export function ChapterShell({ chapter, chapters, target, hash }: {

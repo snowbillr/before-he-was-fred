@@ -7,6 +7,7 @@ import { journey } from './journey'
 import { frameMap, stepPoints } from './mapGeometry'
 import type { MapView } from './mapGeometry'
 import type { Chapter, Coordinate, Transport } from './model'
+import { useStackedLayout } from './preferences'
 
 const graticule = geoGraticule10()
 const symbols: Record<Transport, string> = {
@@ -128,7 +129,7 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
 
   const { width, height } = size
   const step = chapter.steps[active]
-  const stacked = width < 1024
+  const stacked = useStackedLayout()
   const target = useMemo(() => frameMap(
     step ? stepPoints(chapter, step) : Object.values(chapter.waypoints).map(({ coordinates }) => coordinates),
     width, height, !step, stacked,
