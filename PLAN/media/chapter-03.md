@@ -164,12 +164,12 @@ Letter p. 8: the sled journey along the snowbound road to "Alaskirt."
   - Creator / date: Avanakapti / 2008-07-30
   - License: CC0 (per Commons file page)
   - Caption: "Eleşkirt, the former village of Zedikan, where Fritz spent New Year's Eve 1939." (Modern.)
-- **Kösedağ, Eleşkirt (modern)** — feature: landscape on the leg
+- **Kösedağ, Eleşkirt (modern)** — feature: Eleşkirt district landscape (a mountain peak, not the plain)
   - Image: https://upload.wikimedia.org/wikipedia/commons/4/42/K%C3%B6seda%C4%9F%2C_Ele%C5%9Fkirt.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
   - Source: https://commons.wikimedia.org/wiki/File:K%C3%B6seda%C4%9F,_Ele%C5%9Fkirt.JPG
   - Creator / date: Bibliophile / 2011-05-24 12:16:00
   - License: Public domain (per Commons file page)
-  - Caption: "The high plain around Eleşkirt — open, treeless country where the sleds crawled west." (Modern.)
+  - Caption: "Kösedağ, a mountain in the Eleşkirt district, in late May. At the end of December the sleds crossed this country under snow." (Modern.)
 
 ---
 

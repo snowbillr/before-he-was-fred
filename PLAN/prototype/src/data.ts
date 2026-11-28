@@ -118,7 +118,7 @@ export const steps: Step[] = [
       'The horses “did not look particularly trustworthy”. The driver stopped for a chat with everyone they met and then ran behind, so the passengers walked much of the way {p08-s04}.',
     ],
     media: [
-      { src: fp('Kösedağ,_Eleşkirt.JPG'), caption: 'The high plain around Eleşkirt: open, treeless country where the sleds crawled west.', credit: 'Wikimedia Commons · Public domain', modern: true },
+      { src: fp('Kösedağ,_Eleşkirt.JPG'), caption: 'Kösedağ, a mountain in the Eleşkirt district, in late May. At the end of December the sleds crossed this country under snow.', credit: 'Wikimedia Commons · Public domain', modern: true },
     ],
   },
   {
