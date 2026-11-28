@@ -35,10 +35,15 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
     setHasOpenedLetter(true)
     setCitation(id)
   }
-  const repeatLink = (event: MouseEvent<HTMLAnchorElement>, index: number) => {
-    if (event.currentTarget.hash !== hash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    event.preventDefault()
-    jumpTo(story.current, index)
+  const followLink = (event: MouseEvent<HTMLAnchorElement>, index: number, focusCard = false) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (event.currentTarget.hash === hash) {
+      event.preventDefault()
+      jumpTo(story.current, index)
+    }
+    if (focusCard) {
+      story.current?.querySelector<HTMLElement>(`[data-story-index="${index}"] .story-card`)?.focus({ preventScroll: true })
+    }
   }
 
   useLayoutEffect(() => {
@@ -74,7 +79,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
       <Globe chapter={chapter} active={active} reduced={reduced} />
       <header className="topbar">
         <div className="progress"><span style={{ width: `${((active + 1) / chapter.steps.length) * 100}%` }} /></div>
-        <a className="site-name" href={chapterHref(chapter.id)} onClick={(event) => repeatLink(event, -1)}>Before He Was Fred</a>
+        <a className="site-name" href={chapterHref(chapter.id)} onClick={(event) => followLink(event, -1)}>Before He Was Fred</a>
         <nav aria-label="Journey navigation">
           {previous && <a className="chapter-neighbor" href={chapterHref(previous.id)} aria-label={`Previous chapter: ${previous.title}`}>←</a>}
           <details ref={menu}>
@@ -84,9 +89,9 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             }}>
               {chapters.map((entry) => (
                 <div key={entry.id}>
-                  <a href={chapterHref(entry.id)} onClick={(event) => repeatLink(event, -1)}>{entry.id}. {entry.title}</a>
+                  <a href={chapterHref(entry.id)} onClick={(event) => followLink(event, -1)}>{entry.id}. {entry.title}</a>
                   {entry.id === chapter.id && <ol>{entry.steps.map((item, index) => (
-                    <li key={item.id}><a href={chapterHref(entry.id, item.id)} onClick={(event) => repeatLink(event, index)}
+                    <li key={item.id}><a href={chapterHref(entry.id, item.id)} onClick={(event) => followLink(event, index, true)}
                       aria-current={active === index ? 'step' : undefined}>{item.title}</a></li>
                   ))}</ol>}
                 </div>
@@ -115,7 +120,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
         ))}
         <footer className="chapter-end">
           {next ? <a href={chapterHref(next.id)}>Continue: {next.title} →</a> :
-            <a href={chapterHref(chapter.id)} onClick={(event) => repeatLink(event, -1)}>Return to the chapter start ↑</a>}
+            <a href={chapterHref(chapter.id)} onClick={(event) => followLink(event, -1)}>Return to the chapter start ↑</a>}
         </footer>
       </main>
       <div className={`frost ${step?.atmosphere === 'frost' ? 'visible' : ''}`} aria-hidden="true" />
