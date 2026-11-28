@@ -79,7 +79,7 @@ The prototype shows only the first media item per step in its card. Keep cards t
 
 ## 5. Scroll mechanics
 
-* The active step comes from an `IntersectionObserver` on each `[data-step]` section, with `rootMargin: '-40% 0px -40% 0px'` (the middle 20% band of the viewport). Before the first step is active, the index is -1 (chapter overview).
+* The active step comes from an `IntersectionObserver` on each `[data-step]` section, with `rootMargin: '-40% 0px -40% 0px'` (the middle 20% band of the viewport). The chapter intro section is also observed as step -1, so the chapter overview returns when the reader scrolls back up.
 * Everything visual is derived from the active index: globe view, drawn legs, card opacity, progress bar, date ticker, frost.
 * Deep links (`#/chapter/3/turkali`) should scroll that step's section into the middle band on load.
 
