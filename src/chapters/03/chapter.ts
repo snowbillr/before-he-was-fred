@@ -40,7 +40,7 @@ export default {
       id: 'taslicay', kind: 'stop', at: 'taslicay', title: 'Taşlıçay', date: 'Dec 25–27, 1939',
       paragraphs: [
         'They woke to a brilliant winter day and talked with their hands over tea at the village elder’s house. At the inn they learned the night had brought “35 degrees of cold.” They had to wait for gasoline from Karaköse, 35 km away.[[p06-s32]]',
-        'Fritz learned the Turkish numbers, drew up a word list, and began the letter here on Christmas Day.[[p01-s01]][[p01-s02]] To find the town, he told his father to trace the Euphrates north from Baghdad.[[p06-s37]]',
+        'Fritz learned the Turkish numbers, drew up a word list, and began the letter here on Christmas Day.[[p01-s01]][[p01-s02]] To find the town, he told his father to trace the Euphrates north from Baghdad.[[p06-s38]]',
       ],
       context: {
         title: 'Meanwhile · Erzincan, Dec 27',
