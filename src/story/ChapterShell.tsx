@@ -1,0 +1,127 @@
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { MouseEvent } from 'react'
+import { Globe } from './Globe'
+import { StoryCard } from './StoryCard'
+import { chapterHref } from './model'
+import type { Chapter } from './model'
+import { useReducedMotion } from './preferences'
+
+const LetterDrawer = lazy(() => import('./LetterDrawer'))
+
+function jumpTo(root: HTMLElement | null, index: number) {
+  const section = root?.querySelector(`[data-story-index="${index}"]`)
+  const stacked = window.matchMedia('(width < 1024px)').matches
+  section?.scrollIntoView({ block: index < 0 || stacked ? 'start' : 'center', behavior: 'instant' })
+}
+
+export function ChapterShell({ chapter, chapters, target, hash }: {
+  chapter: Chapter
+  chapters: Chapter[]
+  target?: string
+  hash: string
+}) {
+  const [scroll, setScroll] = useState({ hash, index: chapter.steps.findIndex((step) => step.id === target) })
+  const [citation, setCitation] = useState<string | null>(null)
+  const [hasOpenedLetter, setHasOpenedLetter] = useState(false)
+  const story = useRef<HTMLElement>(null)
+  const menu = useRef<HTMLDetailsElement>(null)
+  const reduced = useReducedMotion()
+  const targetIndex = chapter.steps.findIndex((step) => step.id === target)
+  const active = scroll.hash === hash ? scroll.index : targetIndex
+  const step = chapter.steps[active]
+  const previous = chapters.find((entry) => entry.id === chapter.id - 1)
+  const next = chapters.find((entry) => entry.id === chapter.id + 1)
+  const openLetter = (id: string) => {
+    setHasOpenedLetter(true)
+    setCitation(id)
+  }
+  const repeatLink = (event: MouseEvent<HTMLAnchorElement>, index: number) => {
+    if (event.currentTarget.hash !== hash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    jumpTo(story.current, index)
+  }
+
+  useLayoutEffect(() => {
+    jumpTo(story.current, targetIndex)
+  }, [targetIndex, hash])
+
+  useEffect(() => {
+    const sections = story.current?.querySelectorAll<HTMLElement>('[data-story-index]')
+    if (!sections?.length) return
+    let observer: IntersectionObserver
+    const observe = () => {
+      observer?.disconnect()
+      const half = Math.floor(window.innerHeight / 2) - 1
+      observer = new IntersectionObserver(() => {
+        const activeSection = Array.from(sections).find((section) => {
+          const { top, bottom } = section.getBoundingClientRect()
+          return top <= window.innerHeight / 2 && bottom > window.innerHeight / 2
+        })
+        if (activeSection) setScroll({ hash, index: Number(activeSection.dataset.storyIndex) })
+      }, { rootMargin: `-${half}px 0px -${half}px 0px` })
+      sections.forEach((section) => observer.observe(section))
+    }
+    observe()
+    window.addEventListener('resize', observe)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', observe)
+    }
+  }, [chapter, hash])
+
+  return (
+    <>
+      <Globe chapter={chapter} active={active} reduced={reduced} />
+      <header className="topbar">
+        <div className="progress"><span style={{ width: `${((active + 1) / chapter.steps.length) * 100}%` }} /></div>
+        <a className="site-name" href={chapterHref(chapter.id)} onClick={(event) => repeatLink(event, -1)}>Before He Was Fred</a>
+        <nav aria-label="Journey navigation">
+          {previous && <a className="chapter-neighbor" href={chapterHref(previous.id)} aria-label={`Previous chapter: ${previous.title}`}>←</a>}
+          <details ref={menu}>
+            <summary>Chapter {chapter.id} of 6</summary>
+            <div className="chapter-menu" onClick={(event) => {
+              if ((event.target as HTMLElement).closest('a') && menu.current) menu.current.open = false
+            }}>
+              {chapters.map((entry) => (
+                <div key={entry.id}>
+                  <a href={chapterHref(entry.id)} onClick={(event) => repeatLink(event, -1)}>{entry.id}. {entry.title}</a>
+                  {entry.id === chapter.id && <ol>{entry.steps.map((item, index) => (
+                    <li key={item.id}><a href={chapterHref(entry.id, item.id)} onClick={(event) => repeatLink(event, index)}
+                      aria-current={active === index ? 'step' : undefined}>{item.title}</a></li>
+                  ))}</ol>}
+                </div>
+              ))}
+            </div>
+          </details>
+          {next && <a className="chapter-neighbor" href={chapterHref(next.id)} aria-label={`Next chapter: ${next.title}`}>→</a>}
+        </nav>
+      </header>
+      <p className="sr-only" aria-live="polite" aria-atomic="true">{step ? `${step.title}, ${step.date}` : chapter.title}</p>
+      {step && <div className="date-ticker" aria-hidden="true"><strong>{step.date}</strong><span>{step.kind === 'leg' ? step.transport.label : step.title}</span></div>}
+      <main className="story" ref={story}>
+        <section className="intro step-section" data-story-index="-1">
+          <article className="intro-card">
+            <p className="kicker">Chapter {chapter.id}</p>
+            <h1>{chapter.title}</h1>
+            <p className="intro-date">{chapter.date}</p>
+            <p className="intro-dek">{chapter.dek}</p>
+            <a className="scroll-hint" href={chapterHref(chapter.id, chapter.steps[0].id)}>Scroll ↓</a>
+          </article>
+        </section>
+        {chapter.steps.map((item, index) => (
+          <section key={item.id} className="step-section" data-story-index={index} id={item.id}>
+            <StoryCard step={item} chapter={chapter} active={active === index} openLetter={openLetter} />
+          </section>
+        ))}
+        <footer className="chapter-end">
+          {next ? <a href={chapterHref(next.id)}>Continue: {next.title} →</a> :
+            <a href={chapterHref(chapter.id)} onClick={(event) => repeatLink(event, -1)}>Return to the chapter start ↑</a>}
+        </footer>
+      </main>
+      <div className={`frost ${step?.atmosphere === 'frost' ? 'visible' : ''}`} aria-hidden="true" />
+      {hasOpenedLetter && <Suspense fallback={null}>
+        <LetterDrawer id={citation} select={setCitation} close={() => setCitation(null)} />
+      </Suspense>}
+    </>
+  )
+}

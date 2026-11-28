@@ -1,19 +1,27 @@
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useSyncExternalStore } from 'react'
+import { chapters } from './chapters'
+import { ChapterShell } from './story/ChapterShell'
+import { chapterHref, parseChapterHash } from './story/model'
 
-function App() {
-  return (
-    <div className="bg-parchment-base text-ink-primary font-serif min-h-screen p-8 flex flex-col items-center justify-center gap-4">
-      <img src={viteLogo} className="w-16 h-16" alt="Vite logo" />
-      <h1 className="text-3xl font-bold">Before He Was Fred</h1>
-      <p className="text-ink-secondary font-sans text-sm">
-        Tailwind theme test: <span className="bg-source-highlight text-ink-primary font-serif px-1">[Letter 1, p. 8]</span>
-      </p>
-      <button className="bg-route-red hover:bg-route-red-hover text-parchment-base font-sans text-sm px-4 py-2 rounded transition-colors cursor-pointer">
-        Continue Journey &rarr;
-      </button>
-    </div>
-  )
+function subscribe(listener: () => void) {
+  window.addEventListener('hashchange', listener)
+  return () => window.removeEventListener('hashchange', listener)
 }
 
-export default App
+function readHash() {
+  return window.location.hash
+}
+
+export default function App() {
+  const hash = useSyncExternalStore(subscribe, readHash)
+  const route = parseChapterHash(hash)
+  const chapter = route ? chapters.find(({ id }) => id === route.chapter) : chapters[0]
+  if (!chapter || (hash && !route)) return (
+    <main className="missing-chapter">
+      <h1>Chapter unavailable</h1>
+      <p>Choose a chapter to continue the journey.</p>
+      <ul>{chapters.map((entry) => <li key={entry.id}><a href={chapterHref(entry.id)}>{entry.title}</a></li>)}</ul>
+    </main>
+  )
+  return <ChapterShell key={chapter.id} chapter={chapter} chapters={chapters} target={route?.step} hash={hash} />
+}
