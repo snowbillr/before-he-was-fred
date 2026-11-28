@@ -1,0 +1,45 @@
+# Adding a chapter
+
+Chapter 3 is the first consumer of the production story components. Build the other chapters in parallel by touching only your numbered directory and its assets:
+
+| Chapter | Directory | Narrative and media brief |
+| --- | --- | --- |
+| 1 · Departure from Tehran | `src/chapters/01/` | `PLAN/chapters/01-*.md`, `PLAN/media/chapter-01.md` |
+| 2 · The Persian Frontier | `src/chapters/02/` | `PLAN/chapters/02-*.md`, `PLAN/media/chapter-02.md` |
+| 4 · Through Earthquake Ruins | `src/chapters/04/` | `PLAN/chapters/04-*.md`, `PLAN/media/chapter-04.md` |
+| 5 · Across the Aegean | `src/chapters/05/` | `PLAN/chapters/05-*.md`, `PLAN/media/chapter-05.md` |
+| 6 · The Atlantic Crossing | `src/chapters/06/` | `PLAN/chapters/06-*.md`, `PLAN/media/chapter-06.md` |
+
+1. Use [Chapter 3](src/chapters/03/chapter.ts) and the [shared model](src/story/model.ts) as examples. Add `chapter.ts` with a default export ending in `satisfies Chapter`. Use the numeric chapter ID (e.g. `4` in `04`). Discovery is automatic; do not change the registry or app. The chapter menu lists available chapters and automatically adds Previous/Next between consecutive IDs. The root opens the lowest available chapter until there is a dedicated landing page.
+2. Define chapter-local waypoint IDs and `coordinates: [longitude, latitude]` from [the route plan](PLAN/route.md). Set `approximate: true` where the evidence is uncertain. A stop references one waypoint (`at`); a leg lists ordered waypoint IDs (`path`) including endpoints and any meaningful mid-route points. For an out-and-back the last ID can repeat a waypoint, as in Chapter 3's failed crossing. Keep approximate waypoints separate from any exact modern location. Use the same coordinate for a shared boundary stop in two chapters, but keep both chapters' data independent.
+3. Use durable, lowercase, hyphenated step IDs: `#/chapter/4/erzurum` resolves only if the step is named `erzurum`. Leg `transport.label` is the human wording; `transport.modes` is the ordered list of icon types. The icons describe the sequence, not exact vehicle change coordinates. Add `context` below the narrative as needed. Copy is plain text with inline `[[p08-s28]]` citations, using the stable IDs from [the letter data](PLAN/letter/pages/). Cite only IDs tied to the stated claim. The drawer resolves the scan and German/English automatically; no per-chapter letter copies are needed. Pages 18–19 are missing.
+4. Prefer one suitable image per card. Store it with your chapter, import the file as a URL (as in Chapter 3), and supply alt text, caption, creator, source page, license and rights link. Mark modern photos as `modern: true` and distinguish illustrative images from archival evidence. Verify the rights at the original source. Leave the card text-only if no rights-cleared image fits; don't hotlink images or use root-relative asset paths.
+
+Use the repository's Node version (Node 24 here):
+
+```sh
+npm ci
+npm run validate:chapters
+npm test
+npm run lint
+npx tsc -b
+npm run build
+npm run preview
+```
+
+In preview, open `http://localhost:4173/before-he-was-fred/#/chapter/N/step-id` directly, then test a citation and its scan, and check mobile layout. The deployment base is `/before-he-was-fred/`. [Visual design](PLAN/visual-design.md) and [design document](PLAN/design_doc.md) are the references; `PLAN/prototype` stays separate.
+
+## Scan calibration (separate from chapter contributions)
+
+Scans and sentence data come directly from `PLAN/images/pages/` and `PLAN/letter/pages/`. The drawer does not draw highlights without measured scan geometry. Page 8 is calibrated against the original 750 × 1000 JPEG, including manually measured row anchors `[line, left, centerY, charPitch, skewPerColumn]` and a split at the shifted second portion of row 15. All values are in scan pixels, with zero-based line and column indexes. The renderer interpolates between the measured anchors. A simple straight scan can use just `left`, `top`, `linePitch`, `charPitch`, `width` and `height`; optional `lineBoxes` override individual rows. Measure and inspect against the original before adding any calibration.
+
+All sentences on existing pages **1–7, 9–17 and 20** still need scan calibration. For Chapter 3 specifically the affected cited IDs are:
+
+| Page | Uncalibrated sentences cited in Chapter 3 |
+| --- | --- |
+| 1 | `p01-s01`, `p01-s02` |
+| 5 | `p05-s04`, `p05-s09`, `p05-s12`, `p05-s14`, `p05-s16`, `p05-s41` |
+| 6 | `p06-s03`, `p06-s06`, `p06-s16`, `p06-s17`, `p06-s32`, `p06-s38` |
+| 7 | `p07-s04`, `p07-s11`, `p07-s16`, `p07-s22`, `p07-s43` |
+| 9 | `p09-s02`, `p09-s05`, `p09-s11`, `p09-s23`, `p09-s30`, `p09-s34`, `p09-s49`, `p09-s51`, `p09-s52` |
+| 10 | `p10-s07`, `p10-s14`, `p10-s16`, `p10-s24`, `p10-s30` |
