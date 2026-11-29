@@ -40,7 +40,7 @@ export default {
       context: {
         title: 'Reading the route from the letter',
         paragraphs: [
-          'Fritz dated the letter December 25 and put the farewell six days earlier, which places their departure on December 19.[[p01-s01]][[p01-s06]] Tehran had been a refuge for the family; Fritz was leaving his parents there. He and Strauss later described themselves as Jewish emigrants.[[p01-s05]][[p01-s11]][[p02-s21]]',
+          'Fritz dated the letter December 25 and put the farewell six days earlier, which places their departure on December 19.[[p01-s01]][[p01-s06]] Tehran had been a refuge for the family; Fritz was leaving his parents there.[[p01-s05]][[p01-s11]] Strauss later mentioned that both of them were Jewish emigrants.[[p02-s21]]',
           'The map connects known or estimated stops; it does not trace the exact 1939 roads. This chapter is told on pages 1–2. Pages 18–19, from later in the journey, are missing.',
         ],
       },
