@@ -13,7 +13,11 @@ export default {
   finale: true,
   waypoints: {
     naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },
+    'mediterranean-sea': { label: 'Mediterranean Sea', coordinates: [9.5, 38.2], approximate: true },
     gibraltar: { label: 'Gibraltar', coordinates: [-5.3536, 36.1408] },
+    'strait-of-gibraltar': { label: 'Strait of Gibraltar', coordinates: [-5.6, 35.85], approximate: true },
+    'atlantic-ocean': { label: 'Atlantic Ocean', coordinates: [-10.0, 36.2], approximate: true },
+    'new-york-bight': { label: 'New York Bight', coordinates: [-73.8, 40.4], approximate: true },
     'new-york': { label: 'New York City', coordinates: [-74.0060, 40.7128] },
   },
   steps: [
@@ -23,7 +27,7 @@ export default {
       title: 'Naples → Gibraltar',
       date: 'Jan 24–26, 1940',
       detail: 'SS Conte di Savoia',
-      path: ['naples', 'gibraltar'],
+      path: ['naples', 'mediterranean-sea', 'gibraltar'],
       transport: { label: 'SS Conte di Savoia (Italian Line)', modes: ['liner'] },
       paragraphs: [
         'At noon sharp on January 24, the Conte di Savoia sailed out of Naples with Fritz, Strauss, and their belongings.[[p20-s24]] They were assigned an “extremely poor outside cabin,” against which the water slammed with a thunderous crash.[[p20-s25]] Its only advantage was that they had it to themselves.[[p20-s26]]',
@@ -78,7 +82,7 @@ export default {
       title: 'Gibraltar → New York City',
       date: '~Jan 27–31, 1940',
       detail: 'Atlantic Ocean · arrival date approximate',
-      path: ['gibraltar', 'new-york'],
+      path: ['gibraltar', 'strait-of-gibraltar', 'atlantic-ocean', 'new-york-bight', 'new-york'],
       transport: { label: 'SS Conte di Savoia (Italian Line)', modes: ['liner'] },
       paragraphs: [
         'The next day out on the Atlantic, Fritz began to feel queasy.[[p20-s34]] He spent most of the ocean crossing in the cabin, “right on the edge of seasickness.”[[p20-s35]]',
