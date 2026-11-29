@@ -11,9 +11,9 @@ export default {
   id: 5,
   title: 'Across the Aegean',
   date: 'Jan 16–24, 1940',
-  dek: 'A ferry brings Fritz and Strauss into Europe. A deportation order and a series of missed connections might keep them from the liner to New York. Dates are reconstructed from the surviving letter, and map lines are approximate.',
+  dek: 'A ferry brings Fritz and Strauss into Europe. A deportation order and a series of missed connections might keep them from the liner to New York. Fritz wrote this part from notes and memory in Brooklyn. The chronology is reconstructed from the surviving letter; map lines are approximate.',
   waypoints: {
-    haydarpasa: { label: 'Haydarpaşa', coordinates: [29.0192, 40.9969] },
+    haydarpasa: { label: 'Haydarpaşa Terminal', coordinates: [29.0192, 40.9969] },
     galata: { label: 'Galata', coordinates: [28.9744, 41.0225] },
     istanbul: { label: 'Istanbul', coordinates: [28.9784, 41.0082], approximate: true },
     sirkeci: { label: 'Sirkeci station', coordinates: [28.9765, 41.0152] },
@@ -27,11 +27,17 @@ export default {
     thebes: { label: 'Thebes', coordinates: [23.3189, 38.3220] },
     piraeus: { label: 'Piraeus', coordinates: [23.6372, 37.9475] },
     'saronic-gulf': { label: 'Saronic Gulf', coordinates: [23.5500, 37.8400], approximate: true },
-    'corinth-canal': { label: 'Isthmus of Corinth', coordinates: [22.9886, 37.9264] },
-    'gulf-of-corinth': { label: 'Gulf of Corinth', coordinates: [22.1900, 38.2600], approximate: true },
+    'corinth-approach': { label: 'Corinth Canal approach', coordinates: [23.0550, 37.8860], approximate: true },
+    'corinth-east': { label: 'Corinth Canal east mouth', coordinates: [23.00945, 37.91653] },
+    'corinth-canal': { label: 'Corinth Canal', coordinates: [22.98526, 37.93371] },
+    'corinth-west': { label: 'Corinth Canal west mouth', coordinates: [22.95999, 37.95178] },
+    'gulf-of-corinth': { label: 'Gulf of Corinth', coordinates: [22.4800, 38.1900], approximate: true },
+    'rio-approach': { label: 'Rio Strait approach', coordinates: [21.9100, 38.3700], approximate: true },
     'rio-strait': { label: 'Rio Strait', coordinates: [21.7710, 38.3250], approximate: true },
     'gulf-of-patras': { label: 'Gulf of Patras', coordinates: [21.3500, 38.2650], approximate: true },
-    'ionian-sea': { label: 'Ionian Sea', coordinates: [20.4000, 38.5600], approximate: true },
+    'ionian-sea': { label: 'Ionian Sea', coordinates: [20.4400, 38.5800], approximate: true },
+    'adriatic-sea': { label: 'Adriatic Sea', coordinates: [18.4000, 40.6500], approximate: true },
+    'brindisi-harbour': { label: 'Brindisi harbour approach', coordinates: [17.9650, 40.6500], approximate: true },
     brindisi: { label: 'Brindisi', coordinates: [17.9419, 40.6327] },
     foggia: { label: 'Foggia', coordinates: [15.5431, 41.4622] },
     naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },
@@ -41,7 +47,7 @@ export default {
       id: 'haydarpasa-to-galata', kind: 'leg', title: 'Haydarpaşa → Galata', date: 'Jan 16, 1940', detail: 'After 7 a.m.',
       path: ['haydarpasa', 'galata'], transport: { label: 'Ferry across the Bosphorus', modes: ['ferry'] },
       paragraphs: [
-        'The train reached Haydarpaşa at 7 a.m., and it was barely 20 metres from the station to the ferry.[[p15-s17]][[p15-s19]] “Over there, in the rain, lay Europe.”[[p15-s20]] Fritz and Strauss said goodbye to the continent that had given them refuge for nearly three years. Twenty minutes later they landed at Galata, a handwritten correction to the typescript’s “Pera.”[[p15-s21]]',
+        '“Over there, in the rain, lay Europe.”[[p15-s20]] On the ferry, Fritz and Strauss said goodbye to the continent that had given them refuge for nearly three years. Twenty minutes later they landed at Galata, a handwritten correction to the typescript’s “Pera.”[[p15-s21]]',
       ],
       figure: {
         src: galataBridge,
@@ -149,7 +155,7 @@ export default {
     },
     {
       id: 'piraeus-to-brindisi', kind: 'leg', title: 'Piraeus → Corinth Canal → Brindisi', date: 'Jan 22–23, 1940',
-      path: ['piraeus', 'saronic-gulf', 'corinth-canal', 'gulf-of-corinth', 'rio-strait', 'gulf-of-patras', 'ionian-sea', 'brindisi'],
+      path: ['piraeus', 'saronic-gulf', 'corinth-approach', 'corinth-east', 'corinth-canal', 'corinth-west', 'gulf-of-corinth', 'rio-approach', 'rio-strait', 'gulf-of-patras', 'ionian-sea', 'adriatic-sea', 'brindisi-harbour'],
       transport: { label: 'Motor ship Egitto', modes: ['steamer'] },
       paragraphs: [
         'By late afternoon a small tug was pulling the Egitto through the narrow Corinth Canal, which Fritz called “a marvel of engineering.” He estimated it at about 3 km; the canal is about 6.4 km long.[[p20-s10]] Beyond the canal they reached open sea. The ship was due in Brindisi at noon the next day, with a 1 p.m. train to Naples. There was still hope of catching the Conte di Savoia on the 24th.[[p20-s11]][[p20-s12]][[p20-s13]]',
@@ -162,6 +168,10 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:ETH-BIB-Kanal_von_Korinth,_von_Osten,_mit_Schiff_%22Rodi%22-Dia_247-08907.tif',
         license: 'CC BY-SA 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
+      context: {
+        title: 'A cut too narrow for the base map',
+        paragraphs: ['The line follows the actual canal between its two mouths, though the base map does not show the narrow cut. Elsewhere it shows an approximate sea route, not the ship’s recorded course.'],
       },
     },
     {
@@ -186,7 +196,7 @@ export default {
       id: 'naples', kind: 'stop', at: 'naples', title: 'Naples', date: 'Jan 24, 1940, morning',
       paragraphs: [
         'Together again, they walked through the streets of Naples.[[p20-s19]][[p20-s20]] Fritz had looked forward to calling Berlin. Part of that passage is illegible, but he recalls an official at the post office telling him Germany was not accepting calls from abroad.[[p20-s21]][[p20-s22]]',
-        'At nine they went to the shipping company in time to see the Conte di Savoia come in. At noon sharp, the liner sailed with them and their luggage.[[p20-s23]][[p20-s24]]',
+        'At nine they went to the shipping company in time to see the Conte di Savoia come in.[[p20-s23]]',
       ],
       figure: {
         src: naplesVesuvius,
