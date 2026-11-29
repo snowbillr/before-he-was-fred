@@ -1,0 +1,176 @@
+import type { Chapter } from '../../story/model'
+import tehranCaravan from './tehran-caravan.webp'
+import snowyRoad from './snowy-road.webp'
+import qazvinHotel from './qazvin-hotel.webp'
+import winterUplands from './winter-uplands.webp'
+import roadsideTeahouse from './roadside-teahouse.webp'
+import qezelOwzanBridge from './qezel-owzan-bridge.webp'
+import tabrizArch from './tabriz-arch.webp'
+
+const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
+const schwarzenbach = 'Annemarie Schwarzenbach / Swiss National Library'
+
+export default {
+  id: 1,
+  title: 'Departure from Tehran',
+  date: 'Dec 19–20, 1939',
+  dek: 'After a sudden goodbye to his parents, Fritz sets out with Strauss in a hired car. Two days of snowy roads, cold rooms, and hot drinks take them across the Iranian plateau to Tabriz.',
+  waypoints: {
+    tehran: { label: 'Tehran', coordinates: [51.3890, 35.6892] },
+    qazvin: { label: 'Qazvin', coordinates: [49.9981, 36.2688] },
+    zanjan: { label: 'Zanjan', coordinates: [48.4963, 36.6736] },
+    taserkand: { label: 'Taserkand', coordinates: [47.7000, 37.3000], approximate: true },
+    mianeh: { label: 'Mianeh', coordinates: [47.7121, 37.4173] },
+    tabriz: { label: 'Tabriz', coordinates: [46.2738, 38.0962] },
+  },
+  steps: [
+    {
+      id: 'tehran', kind: 'stop', at: 'tehran', title: 'Tehran', date: 'Dec 19, 1939 · 5 p.m.',
+      paragraphs: [
+        'The farewell came so suddenly that everything Fritz still wanted to say “remained stuck in my chest.”[[p01-s06]] He waited nearly two hours in the garage, hoping his parents might come by once more. He thought back over two years of friendships and was grateful he had been able to get them out of “the immediate danger zone.”[[p01-s11]]',
+        'At a quarter to five an Armenian girl arrived with baskets of provisions, heaps of luggage, and a crowd of siblings and friends.[[p01-s12]] A young man traveling with her had been waiting impatiently.[[p01-s13]] After a noisy repacking, the car pulled away at five. She sat beside the chauffeur; Fritz squeezed into the middle of the back seat.[[p01-s14]][[p01-s15]] They left Tehran in the twilight, hardly speaking.[[p01-s17]][[p01-s18]]',
+      ],
+      figure: {
+        src: tehranCaravan, alt: 'A long line of camels and riders on open ground outside Tehran',
+        caption: 'A caravan on the old track from Tehran toward Varamin, 1935. Camels still carried freight as motor travel expanded.',
+        creator: schwarzenbach,
+        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_Teheran-_Kamelkarawane_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-07-018.jpg',
+        license: 'Public domain', licenseUrl: publicDomain,
+      },
+      context: {
+        title: 'Reading the route from the letter',
+        paragraphs: [
+          'Fritz dated the letter December 25 and put the farewell six days earlier, which places their departure on December 19.[[p01-s01]][[p01-s06]] Tehran had been a refuge for the family; Fritz was leaving his parents there.[[p01-s05]][[p01-s11]] Strauss later mentioned that both of them were Jewish emigrants.[[p02-s21]]',
+          'The map connects known or estimated stops; it does not trace the exact 1939 roads. This chapter is told on pages 1–2. Pages 18–19, from later in the journey, are missing.',
+        ],
+      },
+    },
+    {
+      id: 'tehran-to-qazvin', kind: 'leg', title: 'Tehran → Qazvin', date: 'Dec 19, 1939', detail: 'evening · about 150 km',
+      path: ['tehran', 'qazvin'], transport: { label: 'Hired car with chauffeur', modes: ['car'] }, atmosphere: 'frost',
+      paragraphs: [
+        'Light snow began even before Qazvin, enough to make the travelers a little uneasy.[[p01-s19]] A very thin layer had already turned the plain white.[[p01-s20]]',
+      ],
+      figure: {
+        src: snowyRoad, alt: 'A straight road between snow-covered fields, with mountains faintly visible ahead',
+        caption: 'A snowy Iranian road photographed in 1933–34, possibly near Hamadan. It illustrates winter conditions, not the road Fritz took to Qazvin.',
+        creator: schwarzenbach,
+        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_Hamadan-_Landstrasse_(Lokalisierung_unsicher)_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-001.jpg',
+        license: 'Public domain', licenseUrl: publicDomain,
+      },
+    },
+    {
+      id: 'qazvin', kind: 'stop', at: 'qazvin', title: 'Qazvin', date: 'Dec 19, 1939 · 7:30 p.m.',
+      paragraphs: [
+        'They stopped for a short rest at the Grand Hotel.[[p01-s21]] Strauss had spent four days there on his way to Tehran and rushed back to its venerable radio set, “without noteworthy success.”[[p01-s22]]',
+        'Fritz ordered borscht and tea so they could save their bread.[[p01-s23]][[p01-s24]] The hotel charged them 8 kran for the meager snack, which Fritz put down to how prosperous they looked.[[p01-s25]]',
+      ],
+      figure: {
+        src: qazvinHotel, alt: 'A two-story hotel with arched openings and a columned porch, viewed above trees',
+        caption: 'A hotel in Qazvin photographed between 1880 and 1896. The archive does not identify it as the Grand Hotel where Fritz and Strauss stopped.',
+        creator: 'Antoin Sevruguin / Museum Rietberg',
+        source: 'https://commons.wikimedia.org/wiki/File:Museum-Rietberg-Z%C3%BCrich-2023.00010.28.jpg',
+        license: 'Public domain', licenseUrl: publicDomain,
+      },
+      context: {
+        title: 'Tea on the road',
+        paragraphs: ['In Iran, tea is traditionally brewed with hot water from a samovar and served in small glasses. Fritz’s letter marks the road in these pauses: tea at the Grand Hotel, a “tea break” that turned out to be hot milk at Taserkand, and a conversation over tea in Tabriz.[[p01-s23]][[p02-s08]][[p02-s14]]'],
+      },
+    },
+    {
+      id: 'qazvin-to-zanjan', kind: 'leg', title: 'Qazvin → Zanjan', date: 'Night of Dec 19–20, 1939',
+      path: ['qazvin', 'zanjan'], transport: { label: 'Hired car with chauffeur', modes: ['car'] }, atmosphere: 'frost',
+      paragraphs: [
+        'They drove on through the falling snow and reached Zanjan around midnight.[[p01-s26]]',
+      ],
+      figure: {
+        src: winterUplands, alt: 'Snow lies in broad patches on the floor of a valley below bare mountain ridges',
+        caption: 'An Iranian mountain landscape in 1935. The location is unspecified; the photograph illustrates the winter terrain.',
+        creator: schwarzenbach,
+        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Berglandschaft_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-05-138.jpg',
+        license: 'Public domain', licenseUrl: publicDomain,
+      },
+    },
+    {
+      id: 'zanjan', kind: 'stop', at: 'zanjan', title: 'Zanjan', date: 'Dec 19–20, 1939 · around midnight',
+      paragraphs: [
+        'Exhausted, they asked for a room at what Fritz called the town’s only hotel. Most doors were locked, and the key was nowhere to be found.[[p01-s27]][[p01-s28]] Once the other two travelers were settled, a door was forced open for Fritz and Strauss. It revealed just one bed, which suited them in the bitter cold.[[p01-s29]][[p01-s30]]',
+        'The young man came back to complain that his window had no glass. Fritz and Strauss murmured their deepest regrets: they could hardly fit two more people into their bed.[[p01-s31]][[p02-s01]][[p02-s02]] They slept well anyway. In the morning, the suspicious flutter of the “so-called curtains” made Fritz suspect their room was no better.[[p02-s03]]',
+      ],
+    },
+    {
+      id: 'zanjan-to-taserkand', kind: 'leg', title: 'Zanjan → Taserkand', date: 'Dec 20, 1939', detail: 'from 8:30 a.m.',
+      path: ['zanjan', 'taserkand'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
+      paragraphs: [
+        'Past Zanjan the terrain grew hilly. Snow-white stretches gave way abruptly to bare ground and back again.[[p02-s04]][[p02-s05]] The girl became terribly carsick. Fritz was grateful all over again that he was sitting in the back.[[p02-s06]][[p02-s07]]',
+      ],
+    },
+    {
+      id: 'taserkand', kind: 'stop', at: 'taserkand', title: 'Taserkand', date: 'Dec 20, 1939 · 10 a.m.',
+      paragraphs: [
+        'At ten they stopped in a small village Fritz called Taserkand. He describes it as a tea break, though he and Strauss actually drank delicious hot milk.[[p02-s08]]',
+      ],
+      figure: {
+        src: roadsideTeahouse, alt: 'People gathered in the shade of trees at an outdoor teahouse',
+        caption: 'An Iranian teahouse photographed in 1933–34. The location is unspecified and is not known to be Taserkand.',
+        creator: schwarzenbach,
+        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-179.jpg',
+        license: 'Public domain', licenseUrl: publicDomain,
+      },
+      context: {
+        title: 'A village not yet identified',
+        paragraphs: ['The letter gives a name and places the stop between Zanjan and the snowy crossing before Mianeh.[[p02-s08]][[p02-s09]] “Tazeh Kand” is a common village name. The map pin is an estimate, not an identification of the village.'],
+      },
+    },
+    {
+      id: 'taserkand-to-mianeh', kind: 'leg', title: 'Taserkand → Mianeh', date: 'Dec 20, 1939', detail: 'late morning',
+      path: ['taserkand', 'mianeh'], transport: { label: 'Hired car with chauffeur', modes: ['car'] }, atmosphere: 'frost',
+      paragraphs: [
+        'Before lunch the car made it through a high, heavily snow-covered mountain range. Many other cars had become stuck in the snow.[[p02-s09]]',
+      ],
+      figure: {
+        src: qezelOwzanBridge, alt: 'Engraving of a many-arched bridge over a river, with rocky peaks behind it',
+        caption: 'The Maiden’s Bridge over the Qezel Owzan near Mianeh, drawn in 1840. Fritz does not say which route they took through the mountains.',
+        creator: 'Eugène Flandin',
+        source: 'https://commons.wikimedia.org/wiki/File:Kizil_Hauzen_Bridge_by_Eug%C3%A8ne_Flandin.jpg',
+        license: 'Public domain', licenseUrl: publicDomain,
+      },
+      context: {
+        title: 'The crossing before Mianeh',
+        paragraphs: ['The Qaflankuh range near Mianeh is a plausible match, but Fritz did not name the mountains. The route shows the stop sequence, not a known pass or road alignment.[[p02-s09]]'],
+      },
+    },
+    {
+      id: 'mianeh', kind: 'stop', at: 'mianeh', title: 'Mianeh', date: 'Dec 20, 1939 · around noon',
+      paragraphs: [
+        'Once across the mountains they stopped for lunch, at a place read in the letter as Mianeh.[[p02-s09]] The roast chicken and fried potatoes were both good and cheap.[[p02-s10]]',
+      ],
+    },
+    {
+      id: 'mianeh-to-tabriz', kind: 'leg', title: 'Mianeh → Tabriz', date: 'Dec 20, 1939', detail: 'afternoon',
+      path: ['mianeh', 'tabriz'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
+      paragraphs: [
+        'Fritz and Strauss both sprang up when they spotted their luggage bus outside a lone teahouse, 100 km short of Tabriz by Fritz’s account. The bus had already been on the road four days.[[p02-s10]][[p02-s11]] On every rough stretch Strauss had teased Fritz about whether any of his postage stamps would survive. Seeing the bus was a relief.[[p02-s12]]',
+        'The car wound up a high mountain in a seemingly endless series of switchbacks, into the clouds. The chauffeur pointed out where he said two Turkish planes had crashed after the Crown Prince’s wedding.[[p02-s13]]',
+      ],
+      context: {
+        title: 'The chauffeur’s story',
+        paragraphs: ['Crown Prince Mohammad Reza Pahlavi married Princess Fawzia of Egypt in 1939. Fritz later describes seeing wreckage in Bazargan that he refers to as those same aircraft.[[p04-s21]] The letter does not establish the crash site or independently verify the chauffeur’s account.'],
+      },
+    },
+    {
+      id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 20, 1939 · 6:30 p.m.',
+      paragraphs: [
+        'They reached Tabriz at half past six.[[p02-s13]] Over tea, Hamid-Aga, a garage owner recommended by Mr. Fischer, told them a truck was due to leave for Trabzon on Thursday. He would try to get them aboard.[[p02-s14]][[p02-s15]]',
+        'They took what was supposedly the last room at the Grand Hotel, washed up, and went to the cinema. They slept there and carried on sleeping back at the hotel.[[p02-s16]][[p02-s17]] By morning their luggage had arrived.[[p02-s18]]',
+      ],
+      figure: {
+        src: tabrizArch, alt: 'An arched window frames the rooftops and a broad avenue of Tabriz',
+        caption: 'Tabriz seen through a window arch in 1935, four years before Fritz and Strauss reached the city.',
+        creator: schwarzenbach,
+        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_T%C3%A4bris_(T%C3%A4briz)-_Stadtansicht_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-06-043.jpg',
+        license: 'Public domain', licenseUrl: publicDomain,
+      },
+    },
+  ],
+} satisfies Chapter
