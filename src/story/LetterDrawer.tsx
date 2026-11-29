@@ -1,15 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
-import { getCitation } from './letter'
+import { getCitation, letterBook } from './letter'
+import { formatMissingPages } from './letterBook'
+import type { CitationSelection } from './letterBook'
 import { scanCrop, sentenceHighlights } from './letterGeometry'
+import type { LetterPage, Sentence } from './letterGeometry'
 
-type Citation = NonNullable<ReturnType<typeof getCitation>>
+export type LetterView =
+  | { mode: 'citation'; sentenceId: string }
+  | { mode: 'full'; key: string }
 
-function Scan({ citation, full }: { citation: Citation; full: boolean }) {
-  const { page, sentence, scan } = citation
-  const calibration = page.calibration
-  const highlights = sentenceHighlights(page, sentence)
+function Scan({ page, scan, sentence, full }: {
+  page: LetterPage
+  scan: string | undefined
+  sentence?: Sentence
+  full: boolean
+}) {
   const imageAlt = `Original typescript, page ${page.page}`
   if (!scan) return <p>Scan unavailable for this page.</p>
+  if (!sentence) return (
+    <figure className="scan full">
+      <img src={scan} alt={imageAlt} />
+    </figure>
+  )
+  const calibration = page.calibration
+  const highlights = sentenceHighlights(page, sentence)
   if (!calibration || !highlights.length) return (
     <figure className={`scan uncalibrated ${full ? 'full' : ''}`}>
       <img src={scan} alt={imageAlt} />
@@ -30,49 +44,69 @@ function Scan({ citation, full }: { citation: Citation; full: boolean }) {
   )
 }
 
-export default function LetterDrawer({ id, select, close }: {
-  id: string | null
-  select: (id: string) => void
+export default function LetterDrawer({ view, select, close }: {
+  view: LetterView | null
+  select: (view: LetterView) => void
   close: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const [full, setFull] = useState(false)
-  const citation = id ? getCitation(id) : undefined
-  const open = Boolean(citation)
+  const [selectedSentenceId, setSelectedSentenceId] = useState<string | null>(null)
+  const citation = view?.mode === 'citation' ? getCitation(view.sentenceId) : undefined
+  const bookIndex = view?.mode === 'full' ? letterBook.getBookIndex(view.key) : -1
+  const open = Boolean(citation || bookIndex >= 0)
   useEffect(() => {
     const element = dialog.current
     if (!element) return
     if (open && !element.open) {
       setFull(false)
+      setSelectedSentenceId(null)
       element.showModal()
       closeButton.current?.focus()
       if (scroller.current) scroller.current.scrollTop = 0
     } else if (!open && element.open) element.close()
   }, [open])
-  const navigate = (sentenceId: string, showScan = false) => {
-    select(sentenceId)
+  const navigateCitation = (sentenceId: string, showScan = false) => {
+    select({ mode: 'citation', sentenceId })
     if (showScan) scroller.current?.scrollTo({ top: 0 })
+  }
+  const navigateBook = (key: string) => {
+    setSelectedSentenceId(null)
+    select({ mode: 'full', key })
+    scroller.current?.scrollTo({ top: 0 })
+  }
+  const selectReaderSentence = (id: string | null, showScan = false) => {
+    setSelectedSentenceId(id)
+    if (id && showScan) scroller.current?.scrollTo({ top: 0 })
   }
   return (
     <dialog ref={dialog} className="letter" aria-labelledby="letter-title" onCancel={(event) => { event.preventDefault(); close() }}
       onClick={(event) => { if (event.target === event.currentTarget) close() }}>
       <div className="letter-inner" ref={scroller}>
         <button type="button" ref={closeButton} className="close-letter" onClick={close}>× Back to the map</button>
-        {citation && <LetterSelection citation={citation} full={full} toggleFull={() => setFull(!full)} navigate={navigate} />}
+        {citation && <LetterSelection citation={citation} full={full} toggleFull={() => setFull(!full)} navigate={navigateCitation} />}
+        {bookIndex >= 0 && (
+          <FullLetterReader
+            index={bookIndex}
+            selectedSentenceId={selectedSentenceId}
+            selectSentence={selectReaderSentence}
+            navigate={navigateBook}
+          />
+        )}
       </div>
     </dialog>
   )
 }
 
 function LetterSelection({ citation, full, toggleFull, navigate }: {
-  citation: Citation
+  citation: CitationSelection
   full: boolean
   toggleFull: () => void
   navigate: (id: string, showScan?: boolean) => void
 }) {
-  const { page, sentence, previous, next, index } = citation
+  const { page, sentence, scan, previous, next, index, missingGap } = citation
   return (
     <>
       <div className="letter-header">
@@ -83,8 +117,8 @@ function LetterSelection({ citation, full, toggleFull, navigate }: {
           <button type="button" aria-pressed={full} onClick={toggleFull}>Full page</button>
         </div>
       </div>
-      <Scan citation={citation} full={full} />
-      {(previous && previous.page.page < page.page - 1 || next && next.page.page > page.page + 1) && <p>Pages 18–19 of the letter are missing.</p>}
+      <Scan page={page} scan={scan} sentence={sentence} full={full} />
+      {missingGap && <p className="missing-pages-note">{formatMissingPages(missingGap.from, missingGap.to)} of the letter are missing.</p>}
       <div className="translations">
         {(['de', 'en'] as const).map((language) => (
           <section key={language} className={language === 'de' ? 'german' : undefined}>
@@ -95,6 +129,111 @@ function LetterSelection({ citation, full, toggleFull, navigate }: {
           </section>
         ))}
       </div>
+    </>
+  )
+}
+
+function FullLetterReader({ index, selectedSentenceId, selectSentence, navigate }: {
+  index: number
+  selectedSentenceId: string | null
+  selectSentence: (id: string | null, showScan?: boolean) => void
+  navigate: (key: string) => void
+}) {
+  const item = letterBook.items[index]
+  const previous = letterBook.items[index - 1]
+  const next = letterBook.items[index + 1]
+  const selectedSentence = item.kind === 'page' && selectedSentenceId
+    ? item.page.sentences.find((entry) => entry.id === selectedSentenceId)
+    : undefined
+
+  return (
+    <>
+      <div className="letter-header">
+        <h2 id="letter-title" aria-live="polite">
+          {item.kind === 'page'
+            ? `Full Letter · Page ${item.page.page} of ${letterBook.totalPageNumber}`
+            : `Full Letter · ${formatMissingPages(item.from, item.to)} (Missing)`}
+        </h2>
+        <div className="letter-controls">
+          <button type="button" disabled={!previous} onClick={() => previous && navigate(previous.key)}>‹ Prev page</button>
+          <button type="button" disabled={!next} onClick={() => next && navigate(next.key)}>Next page ›</button>
+        </div>
+      </div>
+      <nav className="letter-pages" aria-label="Letter pages">
+        {letterBook.items.map((entry) => {
+          const current = entry.key === item.key
+          if (entry.kind === 'missing') {
+            const label = entry.from === entry.to ? `${entry.from}` : `${entry.from}–${entry.to}`
+            return (
+              <button
+                key={entry.key}
+                type="button"
+                className="letter-page-missing"
+                aria-label={`${formatMissingPages(entry.from, entry.to)}, missing`}
+                aria-current={current ? 'page' : undefined}
+                onClick={() => navigate(entry.key)}
+              >
+                {label}
+              </button>
+            )
+          }
+          return (
+            <button
+              key={entry.key}
+              type="button"
+              aria-label={`Page ${entry.page.page}`}
+              aria-current={current ? 'page' : undefined}
+              onClick={() => navigate(entry.key)}
+            >
+              {entry.page.page}
+            </button>
+          )
+        })}
+      </nav>
+      {item.kind === 'page' ? (
+        <>
+          <Scan page={item.page} scan={item.scan} sentence={selectedSentence} full={true} />
+          <div className="translations full-letter-text">
+            {(['de', 'en'] as const).map((language) => (
+              <section key={language} className={language === 'de' ? 'german' : undefined}>
+                <h3>{language === 'de' ? 'German (Typescript)' : 'English'}</h3>
+                {item.page.sentences.map((entry) => {
+                  const selected = entry.id === selectedSentence?.id
+                  return (
+                    <button
+                      lang={language}
+                      key={entry.id}
+                      type="button"
+                      className={`reader-sentence ${selected ? 'selected' : ''}`}
+                      aria-pressed={selected}
+                      onClick={() => selectSentence(selected ? null : entry.id, Boolean(item.page.calibration))}
+                    >
+                      {selected ? <mark>{entry[language]}</mark> : entry[language]}
+                    </button>
+                  )
+                })}
+              </section>
+            ))}
+          </div>
+        </>
+      ) : (
+        <section className="missing-pages-card" aria-label={`${formatMissingPages(item.from, item.to)} missing`}>
+          <p className="kicker">Missing from archive</p>
+          <h3>{formatMissingPages(item.from, item.to)} are missing</h3>
+          <p>
+            {formatMissingPages(item.from, item.to)} of Fritz Riesenfeld’s original typescript are lost.
+            {next?.kind === 'page' && ` The surviving letter resumes on page ${next.page.page}.`}
+          </p>
+          <div className="missing-pages-nav">
+            {previous?.kind === 'page' && (
+              <button type="button" onClick={() => navigate(previous.key)}>← Back to page {previous.page.page}</button>
+            )}
+            {next?.kind === 'page' && (
+              <button type="button" onClick={() => navigate(next.key)}>Continue to page {next.page.page} →</button>
+            )}
+          </div>
+        </section>
+      )}
     </>
   )
 }
