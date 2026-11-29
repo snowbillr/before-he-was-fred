@@ -37,7 +37,10 @@ export default {
     oinoi: { label: 'Oinoi', coordinates: [23.5860, 38.3180], approximate: true },
     afidnes: { label: 'Afidnes', coordinates: [23.8260, 38.1430], approximate: true },
     'athens-rail': { label: 'Athens railway', coordinates: [23.7210, 37.9930], approximate: true },
-    'piraeus-rail': { label: 'Piraeus rail approach', coordinates: [23.6490, 37.9550], approximate: true },
+    'piraeus-junction': { label: 'Piraeus rail junction', coordinates: [23.6527, 37.95603], approximate: true },
+    'piraeus-rail-bend': { label: 'Piraeus rail bend', coordinates: [23.63742, 37.95312], approximate: true },
+    'piraeus-yard': { label: 'Piraeus harbour tracks', coordinates: [23.63536, 37.95079], approximate: true },
+    'agios-dionysios': { label: 'Agios Dionysios station', coordinates: [23.6358392, 37.9483109] },
     piraeus: { label: 'Piraeus', coordinates: [23.6372, 37.9475] },
     'saronic-gulf': { label: 'Saronic Gulf', coordinates: [23.5500, 37.8400], approximate: true },
     'corinth-approach': { label: 'Corinth Canal approach', coordinates: [23.0550, 37.8860], approximate: true },
@@ -134,11 +137,13 @@ export default {
       id: 'salonika-to-piraeus', kind: 'leg', title: 'Salonika → Thebes → Piraeus', date: 'Jan 21–22, 1940',
       path: [
         'salonika', 'platy', 'katerini', 'litohoro', 'platamon', 'tempi', 'larissa',
-        'paleofarsalos', 'lianokladi', 'bralos', 'tithorea', 'thebes', 'oinoi', 'afidnes', 'athens-rail', 'piraeus-rail',
+        'paleofarsalos', 'lianokladi', 'bralos', 'tithorea', 'thebes', 'oinoi', 'afidnes', 'athens-rail',
+        'piraeus-junction', 'piraeus-rail-bend', 'piraeus-yard', 'agios-dionysios',
       ],
       transport: { label: 'Overnight train', modes: ['train'] },
       paragraphs: [
         'At 10 p.m. in Salonika, now Thessaloniki, the compartment filled up. They spent a cramped night in their seats.[[p17-s33]] Past Thebes the next morning, they looked down towards Athens, with Piraeus and the “truly blue Mediterranean” behind it. They went straight to Piraeus to look for a ship, arriving at 11:30 a.m.[[p17-s35]][[p17-s36]][[p17-s37]]',
+        'The base map’s simplified coastline makes the last stretch to Agios Dionysios station look like it crosses water. The station and tracks were on land.',
       ],
       figure: {
         src: salonikaLane,
