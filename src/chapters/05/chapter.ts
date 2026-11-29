@@ -50,8 +50,11 @@ export default {
     'gulf-of-patras': { label: 'Gulf of Patras', coordinates: [21.3500, 38.2650], approximate: true },
     'ionian-sea': { label: 'Ionian Sea', coordinates: [20.4400, 38.5800], approximate: true },
     'adriatic-sea': { label: 'Adriatic Sea', coordinates: [18.4000, 40.6500], approximate: true },
-    'brindisi-harbour': { label: 'Brindisi harbour approach', coordinates: [17.9650, 40.6500], approximate: true },
-    brindisi: { label: 'Brindisi', coordinates: [17.9419, 40.6327] },
+    'brindisi-approach': { label: 'Brindisi harbour approach', coordinates: [18.0100, 40.6600], approximate: true },
+    'brindisi-entrance': { label: 'Brindisi harbour entrance', coordinates: [17.9945, 40.6550], approximate: true },
+    'brindisi-channel': { label: 'Brindisi harbour channel', coordinates: [17.9885, 40.6530], approximate: true },
+    brindisi: { label: 'Brindisi harbour', coordinates: [17.9600, 40.6500], approximate: true },
+    'brindisi-station': { label: 'Brindisi station', coordinates: [17.9390, 40.6342] },
     foggia: { label: 'Foggia', coordinates: [15.5431, 41.4622] },
     naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },
   },
@@ -172,7 +175,11 @@ export default {
     },
     {
       id: 'piraeus-to-brindisi', kind: 'leg', title: 'Piraeus → Corinth Canal → Brindisi', date: 'Jan 22–23, 1940',
-      path: ['piraeus', 'saronic-gulf', 'corinth-approach', 'corinth-east', 'corinth-canal', 'corinth-west', 'gulf-of-corinth', 'rio-approach', 'rio-strait', 'gulf-of-patras', 'ionian-sea', 'adriatic-sea', 'brindisi-harbour'],
+      path: [
+        'piraeus', 'saronic-gulf', 'corinth-approach', 'corinth-east', 'corinth-canal', 'corinth-west',
+        'gulf-of-corinth', 'rio-approach', 'rio-strait', 'gulf-of-patras', 'ionian-sea', 'adriatic-sea',
+        'brindisi-approach', 'brindisi-entrance', 'brindisi-channel', 'brindisi',
+      ],
       transport: { label: 'Motor ship Egitto', modes: ['steamer'] },
       paragraphs: [
         'By late afternoon a small tug was pulling the Egitto through the narrow Corinth Canal, which Fritz called “a marvel of engineering.” He estimated it at about 3 km; the canal is about 6.4 km long.[[p20-s10]] Beyond the canal they reached open sea. The ship was due in Brindisi at noon the next day, with a 1 p.m. train to Naples. There was still hope of catching the Conte di Savoia on the 24th.[[p20-s11]][[p20-s12]][[p20-s13]]',
@@ -199,7 +206,7 @@ export default {
     },
     {
       id: 'brindisi-to-naples', kind: 'leg', title: 'Brindisi → Foggia → Naples', date: 'Jan 23–24, 1940',
-      path: ['brindisi', 'foggia', 'naples'], transport: { label: 'Afternoon train, then overnight train', modes: ['train', 'train'] },
+      path: ['brindisi-station', 'foggia', 'naples'], transport: { label: 'Afternoon train, then overnight train', modes: ['train', 'train'] },
       paragraphs: [
         'Fritz took the 3 p.m. train to Foggia, hoping a 6 p.m. connection would put him in Naples before Strauss, who was taking the southern route. But the train reached Foggia hours late. The exact arrival time is cut off on the scan.[[p20-s17]][[p20-s18]]',
         'There was still a train after midnight. Fritz arrived in Naples at 6:30 a.m. and found Strauss already waiting.[[p20-s19]]',
