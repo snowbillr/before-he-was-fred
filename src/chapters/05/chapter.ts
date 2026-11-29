@@ -143,7 +143,7 @@ export default {
       transport: { label: 'Overnight train', modes: ['train'] },
       paragraphs: [
         'At 10 p.m. in Salonika, now Thessaloniki, the compartment filled up. They spent a cramped night in their seats.[[p17-s33]] Past Thebes the next morning, they looked down towards Athens, with Piraeus and the “truly blue Mediterranean” behind it. They went straight to Piraeus to look for a ship, arriving at 11:30 a.m.[[p17-s35]][[p17-s36]][[p17-s37]]',
-        'The base map’s simplified coastline makes the last stretch to Agios Dionysios station look like it crosses water. The station and tracks were on land.',
+        'Fritz names Piraeus, not the station. The map reconstructs the arrival at Agios Dionysios, the historical terminus for trains from Salonika. The base map’s simplified coastline makes the last stretch look like it crosses water, but the station and tracks were on land.',
       ],
       figure: {
         src: salonikaLane,
