@@ -54,3 +54,20 @@ export function parseChapterHash(hash: string) {
   const match = /^#\/chapter\/([1-9]\d*)(?:\/([a-z0-9]+(?:-[a-z0-9]+)*))?\/?$/.exec(hash)
   return match ? { chapter: Number(match[1]), step: match[2] } : null
 }
+
+export function stepScrollBlock({
+  index,
+  stacked,
+  viewportHeight,
+  cardHeight,
+  topClearance = 64,
+}: {
+  index: number
+  stacked: boolean
+  viewportHeight: number
+  cardHeight: number
+  topClearance?: number
+}): ScrollLogicalPosition {
+  if (index < 0 || stacked) return 'start'
+  return (viewportHeight - cardHeight) / 2 < topClearance ? 'start' : 'center'
+}

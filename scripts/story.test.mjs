@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { geoOrthographic } from 'd3-geo'
-import { chapterHref, parseChapterHash } from '../src/story/model.ts'
+import { chapterHref, parseChapterHash, stepScrollBlock } from '../src/story/model.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { frameMap } from '../src/story/mapGeometry.ts'
 
@@ -12,6 +12,15 @@ test('chapter and step hashes round trip without a server rewrite', () => {
   assert.deepEqual(parseChapterHash(chapterHref(3)), { chapter: 3, step: undefined })
   assert.deepEqual(parseChapterHash(chapterHref(3, 'failed-crossing')), { chapter: 3, step: 'failed-crossing' })
   assert.equal(parseChapterHash('#/chapter/3/invalid-step!'), null)
+})
+
+test('step jumps align tall cards to the top while centering shorter cards on desktop', () => {
+  assert.equal(stepScrollBlock({ index: -1, stacked: false, viewportHeight: 900, cardHeight: 500 }), 'start')
+  assert.equal(stepScrollBlock({ index: 0, stacked: true, viewportHeight: 844, cardHeight: 500 }), 'start')
+  assert.equal(stepScrollBlock({ index: 0, stacked: false, viewportHeight: 900, cardHeight: 560 }), 'center')
+  assert.equal(stepScrollBlock({ index: 0, stacked: false, viewportHeight: 900, cardHeight: 772 }), 'center')
+  assert.equal(stepScrollBlock({ index: 0, stacked: false, viewportHeight: 900, cardHeight: 774 }), 'start')
+  assert.equal(stepScrollBlock({ index: 0, stacked: false, viewportHeight: 900, cardHeight: 1180 }), 'start')
 })
 
 test('the telephone sentence lands on its three measured lines on page 8', () => {
