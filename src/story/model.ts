@@ -19,6 +19,12 @@ export interface Figure {
 }
 
 export type Transport = 'car' | 'bus' | 'truck' | 'sled' | 'foot' | 'train' | 'ferry' | 'steamer' | 'liner'
+export const ATMOSPHERES = ['frost', 'haze'] as const
+export type Atmosphere = (typeof ATMOSPHERES)[number]
+
+export function isAtmosphere(value: unknown): value is Atmosphere {
+  return typeof value === 'string' && (ATMOSPHERES as readonly string[]).includes(value)
+}
 
 interface BaseStep {
   id: string
@@ -27,7 +33,7 @@ interface BaseStep {
   paragraphs: string[]
   figure?: Figure
   context?: { title: string; paragraphs: string[] }
-  atmosphere?: 'frost'
+  atmosphere?: Atmosphere
 }
 
 export type Step = BaseStep & (
@@ -40,8 +46,21 @@ export interface Chapter {
   title: string
   date: string
   dek: string
+  finale?: boolean
   waypoints: Record<string, Waypoint>
   steps: Step[]
+}
+
+export type ChapterEnd =
+  | { kind: 'next'; chapter: Chapter }
+  | { kind: 'finale'; restartChapter: Chapter }
+  | { kind: 'return'; chapter: Chapter }
+
+export function resolveChapterEnd(chapter: Chapter, chapters: Chapter[]): ChapterEnd {
+  const next = chapters.find((entry) => entry.id === chapter.id + 1)
+  if (next) return { kind: 'next', chapter: next }
+  if (chapter.finale) return { kind: 'finale', restartChapter: chapters[0] ?? chapter }
+  return { kind: 'return', chapter }
 }
 
 export const citationPattern = /\[\[(p\d{2}-s\d{2})\]\]/g

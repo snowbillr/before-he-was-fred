@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Globe } from './Globe'
+import type { LetterView } from './LetterDrawer'
 import { StoryCard } from './StoryCard'
-import { chapterHref } from './model'
+import { chapterHref, resolveChapterEnd } from './model'
 import type { Chapter } from './model'
 import { stackedLayout, useReducedMotion } from './preferences'
 
@@ -20,7 +21,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   hash: string
 }) {
   const [scroll, setScroll] = useState({ hash, index: chapter.steps.findIndex((step) => step.id === target) })
-  const [citation, setCitation] = useState<string | null>(null)
+  const [letterView, setLetterView] = useState<LetterView | null>(null)
   const [hasOpenedLetter, setHasOpenedLetter] = useState(false)
   const story = useRef<HTMLElement>(null)
   const menu = useRef<HTMLDetailsElement>(null)
@@ -30,9 +31,14 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   const step = chapter.steps[active]
   const previous = chapters.find((entry) => entry.id === chapter.id - 1)
   const next = chapters.find((entry) => entry.id === chapter.id + 1)
-  const openLetter = (id: string) => {
+  const chapterEnd = resolveChapterEnd(chapter, chapters)
+  const openLetter = (sentenceId: string) => {
     setHasOpenedLetter(true)
-    setCitation(id)
+    setLetterView({ mode: 'citation', sentenceId })
+  }
+  const openFullLetter = () => {
+    setHasOpenedLetter(true)
+    setLetterView({ mode: 'full', key: 'page-1' })
   }
   const followLink = (event: MouseEvent<HTMLAnchorElement>, index: number, focusCard = false) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -118,13 +124,22 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
           </section>
         ))}
         <footer className="chapter-end">
-          {next ? <a href={chapterHref(next.id)}>Continue: {next.title} →</a> :
-            <a href={chapterHref(chapter.id)} onClick={(event) => followLink(event, -1)}>Return to the chapter start ↑</a>}
+          {chapterEnd.kind === 'next' ? (
+            <a href={chapterHref(chapterEnd.chapter.id)}>Continue: {chapterEnd.chapter.title} →</a>
+          ) : chapterEnd.kind === 'finale' ? (
+            <div className="finale-actions">
+              <a href={chapterHref(chapterEnd.restartChapter.id)} onClick={(event) => followLink(event, -1)}>Restart the Journey ↺</a>
+              <button type="button" className="finale-letter" aria-haspopup="dialog" onClick={openFullLetter}>Read the Full Letter</button>
+            </div>
+          ) : (
+            <a href={chapterHref(chapter.id)} onClick={(event) => followLink(event, -1)}>Return to the chapter start ↑</a>
+          )}
         </footer>
       </main>
       <div className={`frost ${step?.atmosphere === 'frost' ? 'visible' : ''}`} aria-hidden="true" />
+      <div className={`haze ${step?.atmosphere === 'haze' ? 'visible' : ''}`} aria-hidden="true" />
       {hasOpenedLetter && <Suspense fallback={null}>
-        <LetterDrawer id={citation} select={setCitation} close={() => setCitation(null)} />
+        <LetterDrawer view={letterView} select={setLetterView} close={() => setLetterView(null)} />
       </Suspense>}
     </>
   )

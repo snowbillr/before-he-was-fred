@@ -18,7 +18,7 @@ export function StoryCard({ step, chapter, active, openLetter }: { step: Step; c
     .map((id) => chapter.waypoints[id]).filter((waypoint) => waypoint.approximate)
 
   return (
-    <article className={`story-card ${active ? 'active' : ''}`} aria-labelledby={`title-${step.id}`} tabIndex={-1}>
+    <article className={`story-card ${active ? 'active' : ''} ${step.atmosphere ? `atmosphere-${step.atmosphere}` : ''}`.trim()} aria-labelledby={`title-${step.id}`} tabIndex={-1}>
       <p className="kicker">{step.kind === 'stop' ? 'Stop' : 'On the road'} · {step.date}{step.kind === 'leg' && step.detail ? ` · ${step.detail}` : ''}</p>
       <h2 id={`title-${step.id}`}>{step.title}</h2>
       {step.kind === 'leg' && <p className="transport">{step.transport.label}</p>}

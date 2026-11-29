@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { geoOrthographic } from 'd3-geo'
-import { chapterHref, parseChapterHash } from '../src/story/model.ts'
+import { chapterHref, isAtmosphere, parseChapterHash, resolveChapterEnd } from '../src/story/model.ts'
+import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { frameMap } from '../src/story/mapGeometry.ts'
 
 const page = (number) => JSON.parse(readFileSync(new URL(`../PLAN/letter/pages/page-${number}.json`, import.meta.url), 'utf8'))
+const allCanonicalPages = () => readdirSync(new URL('../PLAN/letter/pages/', import.meta.url))
+  .filter((name) => /^page-\d+\.json$/.test(name))
+  .sort()
+  .map((name) => JSON.parse(readFileSync(new URL(`../PLAN/letter/pages/${name}`, import.meta.url), 'utf8')))
 
 test('chapter and step hashes round trip without a server rewrite', () => {
   assert.deepEqual(parseChapterHash(chapterHref(3)), { chapter: 3, step: undefined })
@@ -56,4 +61,70 @@ test('long legs fit their endpoints and mid-route waypoint on desktop and mobile
       assert.ok(y > 58 && y < height - 26)
     }
   }
+})
+
+test('step atmosphere contract supports frost and haze with reduced-motion styling', () => {
+  assert.equal(isAtmosphere('frost'), true)
+  assert.equal(isAtmosphere('haze'), true)
+  assert.equal(isAtmosphere('fog'), false)
+  assert.equal(isAtmosphere(undefined), false)
+
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+  assert.match(css, /\.haze\s*\{/)
+  assert.match(css, /\.haze\.visible\s*\{\s*opacity:\s*1;?\s*\}/)
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.story-card\.atmosphere-haze \.story-figure img\s*\{\s*filter:\s*none;\s*opacity:\s*1;?\s*\}/)
+})
+
+test('resolveChapterEnd handles next chapter, non-finale return, and journey finale restart', () => {
+  const ch1 = { id: 1, title: 'Departure from Tehran', date: 'Dec 19–20, 1939', dek: 'd', waypoints: {}, steps: [] }
+  const ch3 = { id: 3, title: 'The Tahir Pass Blizzard', date: 'Dec 23–Jan 6', dek: 'd', waypoints: {}, steps: [] }
+  const ch4 = { id: 4, title: 'Through Earthquake Ruins', date: 'Jan 7–16', dek: 'd', waypoints: {}, steps: [] }
+  const ch6 = { id: 6, title: 'The Atlantic Crossing', date: 'Jan 24–31', dek: 'd', finale: true, waypoints: {}, steps: [] }
+
+  assert.deepEqual(resolveChapterEnd(ch3, [ch1, ch3, ch4, ch6]), { kind: 'next', chapter: ch4 })
+  assert.deepEqual(resolveChapterEnd(ch3, [ch3]), { kind: 'return', chapter: ch3 })
+  assert.deepEqual(resolveChapterEnd(ch6, [ch1, ch3, ch6]), { kind: 'finale', restartChapter: ch1 })
+  assert.deepEqual(resolveChapterEnd(ch6, [ch3, ch6]), { kind: 'finale', restartChapter: ch3 })
+  assert.deepEqual(resolveChapterEnd(ch6, [ch6]), { kind: 'finale', restartChapter: ch6 })
+  assert.deepEqual(resolveChapterEnd({ ...ch3, finale: true }, [ch3, ch4]), { kind: 'next', chapter: ch4 })
+})
+
+test('full-letter book orders all canonical surviving pages with a missing pp. 18–19 marker', () => {
+  const pages = allCanonicalPages()
+  const book = createLetterBook(pages, (image) => {
+    const fileUrl = new URL(`../${image}`, import.meta.url)
+    return existsSync(fileUrl) ? image : undefined
+  })
+
+  assert.equal(book.pages.length, 18)
+  assert.equal(book.totalPageNumber, 20)
+  assert.equal(book.firstKey, 'page-1')
+  assert.equal(book.items.length, 19)
+
+  const missingItems = book.items.filter((item) => item.kind === 'missing')
+  assert.deepEqual(missingItems, [{ kind: 'missing', key: 'missing-18-19', from: 18, to: 19 }])
+  assert.equal(book.getBookIndex('page-17'), 16)
+  assert.equal(book.getBookIndex('missing-18-19'), 17)
+  assert.equal(book.getBookIndex('page-20'), 18)
+  assert.equal(formatMissingPages(18, 19), 'Pages 18–19')
+  assert.equal(formatMissingPages(18, 18), 'Page 18')
+
+  for (const item of book.items) {
+    if (item.kind !== 'page') continue
+    assert.ok(item.scan, `missing scan for page ${item.page.page}`)
+    assert.ok(item.page.sentences.length > 0, `empty sentences on page ${item.page.page}`)
+    for (const sentence of item.page.sentences) {
+      assert.ok(sentence.de.trim().length > 0, `empty de for ${sentence.id}`)
+      assert.ok(sentence.en.trim().length > 0, `empty en for ${sentence.id}`)
+    }
+  }
+
+  const endOf17 = book.getCitation('p17-s37')
+  const startOf20 = book.getCitation('p20-s01')
+  const mid8 = book.getCitation('p08-s28')
+  assert.deepEqual(endOf17?.missingGap, { from: 18, to: 19 })
+  assert.deepEqual(startOf20?.missingGap, { from: 18, to: 19 })
+  assert.equal(mid8?.missingGap, undefined)
+  assert.ok(sentenceHighlights(mid8.page, mid8.sentence).length > 0)
+  assert.deepEqual(sentenceHighlights(startOf20.page, startOf20.sentence), [])
 })
