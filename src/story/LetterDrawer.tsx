@@ -77,6 +77,10 @@ export default function LetterDrawer({ view, select, close }: {
     select({ mode: 'full', key })
     scroller.current?.scrollTo({ top: 0 })
   }
+  const selectReaderSentence = (id: string | null, showScan = false) => {
+    setSelectedSentenceId(id)
+    if (id && showScan) scroller.current?.scrollTo({ top: 0 })
+  }
   return (
     <dialog ref={dialog} className="letter" aria-labelledby="letter-title" onCancel={(event) => { event.preventDefault(); close() }}
       onClick={(event) => { if (event.target === event.currentTarget) close() }}>
@@ -87,7 +91,7 @@ export default function LetterDrawer({ view, select, close }: {
           <FullLetterReader
             index={bookIndex}
             selectedSentenceId={selectedSentenceId}
-            selectSentence={setSelectedSentenceId}
+            selectSentence={selectReaderSentence}
             navigate={navigateBook}
           />
         )}
@@ -132,7 +136,7 @@ function LetterSelection({ citation, full, toggleFull, navigate }: {
 function FullLetterReader({ index, selectedSentenceId, selectSentence, navigate }: {
   index: number
   selectedSentenceId: string | null
-  selectSentence: (id: string | null) => void
+  selectSentence: (id: string | null, showScan?: boolean) => void
   navigate: (key: string) => void
 }) {
   const item = letterBook.items[index]
@@ -202,7 +206,7 @@ function FullLetterReader({ index, selectedSentenceId, selectSentence, navigate 
                       type="button"
                       className={`reader-sentence ${selected ? 'selected' : ''}`}
                       aria-pressed={selected}
-                      onClick={() => selectSentence(selected ? null : entry.id)}
+                      onClick={() => selectSentence(selected ? null : entry.id, Boolean(item.page.calibration))}
                     >
                       {selected ? <mark>{entry[language]}</mark> : entry[language]}
                     </button>
