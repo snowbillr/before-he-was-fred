@@ -1,0 +1,241 @@
+import type { Chapter } from '../../story/model'
+import alexandroupolisStation from './alexandroupolis-station.jpg'
+import corinthCanal from './corinth-canal.jpg'
+import galataBridge from './galata-bridge.jpg'
+import naplesVesuvius from './naples-vesuvius.jpg'
+import piraeusHarbour from './piraeus-harbour.jpg'
+import salonikaLane from './salonika-lane.jpg'
+import simplonOrientMap from './simplon-orient-map.jpg'
+
+export default {
+  id: 5,
+  title: 'Across the Aegean',
+  date: 'Jan 16–24, 1940',
+  dek: 'A ferry brings Fritz and Strauss into Europe. A deportation order and a series of missed connections might keep them from the liner to New York. Fritz wrote this part from notes and memory in Brooklyn. The chronology is reconstructed from the surviving letter; map lines are approximate.',
+  waypoints: {
+    haydarpasa: { label: 'Haydarpaşa Terminal', coordinates: [29.0192, 40.9969] },
+    galata: { label: 'Galata', coordinates: [28.9744, 41.0225] },
+    istanbul: { label: 'Istanbul', coordinates: [28.9784, 41.0082], approximate: true },
+    sirkeci: { label: 'Sirkeci station', coordinates: [28.9765, 41.0152] },
+    pythion: { label: 'Pythion', coordinates: [26.6119, 41.3783] },
+    alexandroupolis: { label: 'Alexandroupolis', coordinates: [25.8739, 40.8457] },
+    xanthi: { label: 'Xanthi', coordinates: [24.8880, 41.1350] },
+    drama: { label: 'Drama', coordinates: [24.1471, 41.1490] },
+    serres: { label: 'Serres', coordinates: [23.5497, 41.0856] },
+    salonika: { label: 'Salonika', coordinates: [22.9444, 40.6401] },
+    platy: { label: 'Platy', coordinates: [22.5340, 40.6350], approximate: true },
+    katerini: { label: 'Katerini', coordinates: [22.5030, 40.2710], approximate: true },
+    litohoro: { label: 'Litochoro', coordinates: [22.5500, 40.0890], approximate: true },
+    platamon: { label: 'Platamon', coordinates: [22.6000, 39.9950], approximate: true },
+    tempi: { label: 'Tempi Valley', coordinates: [22.5260, 39.8730], approximate: true },
+    larissa: { label: 'Larissa', coordinates: [22.4191, 39.6390] },
+    paleofarsalos: { label: 'Paleofarsalos', coordinates: [22.2420, 39.2780], approximate: true },
+    lianokladi: { label: 'Lianokladi', coordinates: [22.3650, 38.8990], approximate: true },
+    bralos: { label: 'Bralos', coordinates: [22.4590, 38.7410], approximate: true },
+    tithorea: { label: 'Tithorea', coordinates: [22.6720, 38.5700], approximate: true },
+    thebes: { label: 'Thebes', coordinates: [23.3189, 38.3220] },
+    oinoi: { label: 'Oinoi', coordinates: [23.5860, 38.3180], approximate: true },
+    afidnes: { label: 'Afidnes', coordinates: [23.8260, 38.1430], approximate: true },
+    'athens-rail': { label: 'Athens railway', coordinates: [23.7210, 37.9930], approximate: true },
+    'piraeus-junction': { label: 'Piraeus rail junction', coordinates: [23.6527, 37.95603], approximate: true },
+    'piraeus-rail-bend': { label: 'Piraeus rail bend', coordinates: [23.63742, 37.95312], approximate: true },
+    'piraeus-yard': { label: 'Piraeus harbour tracks', coordinates: [23.63536, 37.95079], approximate: true },
+    'agios-dionysios': { label: 'Agios Dionysios station', coordinates: [23.6358392, 37.9483109] },
+    piraeus: { label: 'Piraeus', coordinates: [23.6372, 37.9475] },
+    'saronic-gulf': { label: 'Saronic Gulf', coordinates: [23.5500, 37.8400], approximate: true },
+    'corinth-approach': { label: 'Corinth Canal approach', coordinates: [23.0550, 37.8860], approximate: true },
+    'corinth-east': { label: 'Corinth Canal east mouth', coordinates: [23.00945, 37.91653] },
+    'corinth-canal': { label: 'Corinth Canal', coordinates: [22.98526, 37.93371] },
+    'corinth-west': { label: 'Corinth Canal west mouth', coordinates: [22.95999, 37.95178] },
+    'gulf-of-corinth': { label: 'Gulf of Corinth', coordinates: [22.4800, 38.1900], approximate: true },
+    'rio-approach': { label: 'Rio Strait approach', coordinates: [21.9100, 38.3700], approximate: true },
+    'rio-strait': { label: 'Rio Strait', coordinates: [21.7710, 38.3250], approximate: true },
+    'gulf-of-patras': { label: 'Gulf of Patras', coordinates: [21.3500, 38.2650], approximate: true },
+    'ionian-sea': { label: 'Ionian Sea', coordinates: [20.4400, 38.5800], approximate: true },
+    'adriatic-sea': { label: 'Adriatic Sea', coordinates: [18.4000, 40.6500], approximate: true },
+    'brindisi-approach': { label: 'Brindisi harbour approach', coordinates: [18.0100, 40.6600], approximate: true },
+    'brindisi-entrance': { label: 'Brindisi harbour entrance', coordinates: [17.9945, 40.6550], approximate: true },
+    'brindisi-channel': { label: 'Brindisi harbour channel', coordinates: [17.9885, 40.6530], approximate: true },
+    brindisi: { label: 'Brindisi harbour', coordinates: [17.9600, 40.6500], approximate: true },
+    'brindisi-station': { label: 'Brindisi station', coordinates: [17.9390, 40.6342] },
+    foggia: { label: 'Foggia', coordinates: [15.5431, 41.4622] },
+    naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },
+  },
+  steps: [
+    {
+      id: 'haydarpasa-to-galata', kind: 'leg', title: 'Haydarpaşa → Galata', date: 'Jan 16, 1940', detail: 'After 7 a.m.',
+      path: ['haydarpasa', 'galata'], transport: { label: 'Ferry across the Bosphorus', modes: ['ferry'] },
+      paragraphs: [
+        '“Over there, in the rain, lay Europe.”[[p15-s20]] On the ferry, Fritz and Strauss said goodbye to the continent that had given them refuge for nearly three years. Twenty minutes later they landed at Galata, a handwritten correction to the typescript’s “Pera.”[[p15-s21]]',
+      ],
+      figure: {
+        src: galataBridge,
+        alt: 'Crowds cross the Galata Bridge, with boats on the Golden Horn and the Galata Tower in the distance.',
+        caption: 'Galata Bridge and the Golden Horn, photographed between 1909 and 1919. The ferry brought Fritz and Strauss to this side of the city two decades later.',
+        creator: 'National Photo Company Collection, Library of Congress',
+        source: 'https://commons.wikimedia.org/wiki/File:Galata_Bridge,_Constantinople_LCCN2016820955.jpg',
+        license: 'Public domain',
+        licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+      },
+    },
+    {
+      id: 'istanbul', kind: 'stop', at: 'istanbul', title: 'Istanbul', date: 'Jan 16–19, 1940',
+      paragraphs: [
+        'They took a cheap room and went to a Turkish bath. Every step hurt Fritz, even with a wide rubber galosh over two thick Tabriz socks.[[p15-s24]][[p15-s29]] At the university clinic the next morning, a surgeon opened a deep abscess in his foot.[[p15-s34]][[p15-s35]]',
+        'Mr. Goldenberg, whose sister had recommended them to him, lent a hand with money and arranged tickets on the Città di Bari to Naples, where they could transfer to the Conte di Savoia for New York.[[p15-s31]][[p15-s32]][[p15-s39]][[p16-s20]] But the police said the men had missed Turkey’s 24-hour registration deadline and stayed more than 14 days.[[p16-s01]]',
+        'Trams, taxis, court appearances and lunch breaks ate into the time they had left.[[p16-s05]][[p16-s06]][[p16-s09]][[p16-s33]] The court handed down 14 days in prison and a fine of 25 lira, but waived the penalty because it was a first offence.[[p16-s37]][[p16-s39]] While they waited for exit visas, the Città di Bari sailed without them.[[p17-s02]][[p17-s05]]',
+        'A fingerprint card turned up for another Fritz whose father was also named Wilhelm. The photographs cleared up the mix-up: the other man was bald.[[p17-s06]][[p17-s07]] By 5:30 p.m. on Jan 19 they had their exit visas and an order to leave Turkey that same day.[[p17-s08]]',
+      ],
+      context: {
+        title: 'Fritz’s protest',
+        paragraphs: ['Fritz had someone explain to the police that they were not to blame for the snowstorms and earthquakes. He feared that further delays would cost them their chance to enter America.[[p16-s16]]'],
+      },
+    },
+    {
+      id: 'istanbul-to-pythion', kind: 'leg', title: 'Istanbul → Pythion', date: 'Jan 19–20, 1940', detail: 'From about 10:30 p.m.',
+      path: ['sirkeci', 'pythion'], transport: { label: 'Orient Express under police escort', modes: ['train'] },
+      paragraphs: [
+        'There was still a chance to catch the Città di Bari when it called at Piraeus. They bought night-train tickets, but the railway police held them for four hours and would not let Fritz phone Goldenberg.[[p17-s09]][[p17-s11]][[p17-s12]][[p17-s13]][[p17-s15]][[p17-s17]]',
+        'They rode in a compartment with a policeman. As the Orient Express pulled away, a big, colourful poster read “Istanbul welcomes you!”[[p17-s20]][[p17-s21]] The escort left in the morning, one station before the travellers reached Pythion in Greece.[[p17-s23]]',
+      ],
+      figure: {
+        src: simplonOrientMap,
+        alt: 'A railway brochure map showing the Simplon-Orient and Taurus Express routes across Europe and western Asia.',
+        caption: 'A Simplon-Orient and Taurus Express brochure map from around 1930. Fritz and Strauss were taking the westbound express only as far as the junction for Greece.',
+        creator: 'J. Barreau & Cie., printer',
+        source: 'https://commons.wikimedia.org/wiki/File:Simplon-orient-taurus-express-map-1930.jpg',
+        license: 'Public domain',
+        licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+      },
+    },
+    {
+      id: 'pythion', kind: 'stop', at: 'pythion', title: 'Pythion', date: 'Jan 20, 1940',
+      paragraphs: [
+        'The Orient Express was late: the Athens connection had gone, and the next train was not due for 24 hours. Fritz thought they had lost their chance to reach both the Città di Bari and the liner to New York.[[p17-s24]][[p17-s25]]',
+        'Customs made them pay to seal and check their large trunks and stove. They spent the night in the waiting room.[[p17-s26]][[p17-s27]]',
+      ],
+    },
+    {
+      id: 'pythion-to-salonika', kind: 'leg', title: 'Pythion → Alexandroupolis → Salonika', date: 'Jan 21, 1940',
+      path: ['pythion', 'alexandroupolis', 'xanthi', 'drama', 'serres', 'salonika'],
+      transport: { label: 'Diesel railcar, then express train', modes: ['train', 'train'] },
+      paragraphs: [
+        'A diesel railcar took them through Thrace along the floodplain of a wide river, most likely the Evros. Fritz saw cranes and other birds in the flooded fields.[[p17-s27]]',
+        'This time they made the connection. At Alexandroupolis they got two window seats in a cushioned express compartment.[[p17-s28]][[p17-s29]] Through Macedonia, green hills and small trees framed the snow-covered peaks. There was no tobacco to be seen and no sign of the famous sunshine.[[p17-s30]][[p17-s31]][[p17-s32]]',
+      ],
+      figure: {
+        src: alexandroupolisStation,
+        alt: 'A small station building beside several railway tracks at Dedeağaç.',
+        caption: 'An 1893 postcard of a station at Dedeağaç, now Alexandroupolis. Fritz and Strauss changed trains in the city in 1940, long after the Ottoman-era scene shown here.',
+        creator: 'Unknown photographer, possibly Paul Zepdji',
+        source: 'https://commons.wikimedia.org/wiki/File:Military_train_station_of_Dedeagats_1893.jpg',
+        license: 'Public domain',
+        licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+      },
+    },
+    {
+      id: 'salonika-to-piraeus', kind: 'leg', title: 'Salonika → Thebes → Piraeus', date: 'Jan 21–22, 1940',
+      path: [
+        'salonika', 'platy', 'katerini', 'litohoro', 'platamon', 'tempi', 'larissa',
+        'paleofarsalos', 'lianokladi', 'bralos', 'tithorea', 'thebes', 'oinoi', 'afidnes', 'athens-rail',
+        'piraeus-junction', 'piraeus-rail-bend', 'piraeus-yard', 'agios-dionysios',
+      ],
+      transport: { label: 'Overnight train', modes: ['train'] },
+      paragraphs: [
+        'At 10 p.m. in Salonika, now Thessaloniki, the compartment filled up. They spent a cramped night in their seats.[[p17-s33]] Past Thebes the next morning, they looked down towards Athens, with Piraeus and the “truly blue Mediterranean” behind it. They went straight to Piraeus to look for a ship, arriving at 11:30 a.m.[[p17-s35]][[p17-s36]][[p17-s37]]',
+        'Fritz names Piraeus, not the station. The map reconstructs the arrival at Agios Dionysios, the historical terminus for trains from Salonika. The base map’s simplified coastline makes the last stretch look like it crosses water, but the station and tracks were on land.',
+      ],
+      figure: {
+        src: salonikaLane,
+        alt: 'A cobbled lane in Salonika runs downhill between houses towards the sea.',
+        caption: 'A lane in Salonika in June 1937. Fritz describes the crowded train, not a visit to the city. Image resized.',
+        creator: 'Willy Pragher, Landesarchiv Baden-Württemberg, W 134 Nr. 012715',
+        source: 'https://commons.wikimedia.org/wiki/File:Saloniki-_Gasse_nach_unten,_Hintergrund_Meer_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._012715.jpg',
+        license: 'CC BY 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      },
+      context: {
+        title: 'Two pages are missing',
+        paragraphs: ['Page 17 ends mid-sentence at their arrival in Piraeus.[[p17-s37]] Pages 18–19 have not survived. The account resumes on page 20 with word of the noon ship.[[p20-s01]]'],
+      },
+    },
+    {
+      id: 'piraeus', kind: 'stop', at: 'piraeus', title: 'Piraeus', date: 'Jan 22, 1940, around noon',
+      paragraphs: [
+        'A ship for Brindisi was leaving at noon. They rushed to the harbour, where Strauss exchanged their tickets while Fritz handled the formalities.[[p20-s01]][[p20-s02]][[p20-s03]] Out of Greek money, Fritz paid the porters and the motorboat in dollars. They reached the Egitto “at the last second.”[[p20-s04]][[p20-s05]]',
+      ],
+      figure: {
+        src: piraeusHarbour,
+        alt: 'The low waterfront of Piraeus seen across open water in a hand-coloured slide.',
+        caption: 'Piraeus seen from the water in 1937. Fritz and Strauss took a motorboat out to their ship in this harbour three years later. Digitized slide, rendered as a resized JPEG.',
+        creator: 'Leo Wehrli, colour by Margrit Wehrli-Frey, ETH-Bibliothek Zürich, Dia 247-10912',
+        source: 'https://commons.wikimedia.org/wiki/File:ETH-BIB-Pir%C3%A4us_vom_Meer-Dia_247-10912.tif',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
+      context: {
+        title: 'A different ship from the same line',
+        paragraphs: ['Fritz called the Egitto a “3,500-ton luxury steamer,” though the food did not live up to the description.[[p20-s07]] It was an Adriatica motor ship built in 1928, a sister ship of the Città di Bari they had missed in Istanbul.'],
+      },
+    },
+    {
+      id: 'piraeus-to-brindisi', kind: 'leg', title: 'Piraeus → Corinth Canal → Brindisi', date: 'Jan 22–23, 1940',
+      path: [
+        'piraeus', 'saronic-gulf', 'corinth-approach', 'corinth-east', 'corinth-canal', 'corinth-west',
+        'gulf-of-corinth', 'rio-approach', 'rio-strait', 'gulf-of-patras', 'ionian-sea', 'adriatic-sea',
+        'brindisi-approach', 'brindisi-entrance', 'brindisi-channel', 'brindisi',
+      ],
+      transport: { label: 'Motor ship Egitto', modes: ['steamer'] },
+      paragraphs: [
+        'By late afternoon a small tug was pulling the Egitto through the narrow Corinth Canal, which Fritz called “a marvel of engineering.” He estimated it at about 3 km; the canal is about 6.4 km long.[[p20-s10]] Beyond the canal they reached open sea. The ship was due in Brindisi at noon the next day, with a 1 p.m. train to Naples. There was still hope of catching the Conte di Savoia on the 24th.[[p20-s11]][[p20-s12]][[p20-s13]]',
+      ],
+      figure: {
+        src: corinthCanal,
+        alt: 'A ship’s deck and rigging in front of the steep rock walls of the Corinth Canal.',
+        caption: 'The Corinth Canal from the east in 1935. The archive identifies the ship as the Rodi, a sister ship of the Egitto. This is not Fritz’s crossing. Digitized slide, rendered as a resized JPEG.',
+        creator: 'Leo Wehrli, colour by Margrit Wehrli-Frey, ETH-Bibliothek Zürich, Dia 247-08907',
+        source: 'https://commons.wikimedia.org/wiki/File:ETH-BIB-Kanal_von_Korinth,_von_Osten,_mit_Schiff_%22Rodi%22-Dia_247-08907.tif',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
+      context: {
+        title: 'A cut too narrow for the base map',
+        paragraphs: ['The line follows the actual canal between its two mouths, though the base map does not show the narrow cut. Elsewhere it shows an approximate sea route, not the ship’s recorded course.'],
+      },
+    },
+    {
+      id: 'brindisi', kind: 'stop', at: 'brindisi', title: 'Brindisi', date: 'Jan 23, 1940',
+      paragraphs: [
+        'The Egitto docked an hour early, but passport and baggage checks left just ten minutes to catch the 1 p.m. train.[[p20-s12]][[p20-s14]] Strauss got aboard with the small luggage while Fritz tried to check the two trunks. The clerk was at breakfast and the train left without him.[[p20-s15]][[p20-s16]] “So there I sat alone in Brindisi.”[[p20-s17]]',
+      ],
+    },
+    {
+      id: 'brindisi-to-naples', kind: 'leg', title: 'Brindisi → Foggia → Naples', date: 'Jan 23–24, 1940',
+      path: ['brindisi-station', 'foggia', 'naples'], transport: { label: 'Afternoon train, then overnight train', modes: ['train', 'train'] },
+      paragraphs: [
+        'Fritz took the 3 p.m. train to Foggia, hoping a 6 p.m. connection would put him in Naples before Strauss, who was taking the southern route. But the train reached Foggia hours late. The exact arrival time is cut off on the scan.[[p20-s17]][[p20-s18]]',
+        'There was still a train after midnight. Fritz arrived in Naples at 6:30 a.m. and found Strauss already waiting.[[p20-s19]]',
+      ],
+      context: {
+        title: 'Two routes to Naples',
+        paragraphs: ['The map traces Fritz’s approximate route via Foggia. The letter only calls Strauss’s journey “the southern route” and does not name any stops along it.[[p20-s17]]'],
+      },
+    },
+    {
+      id: 'naples', kind: 'stop', at: 'naples', title: 'Naples', date: 'Jan 24, 1940, morning',
+      paragraphs: [
+        'Together again, they walked through the streets of Naples.[[p20-s19]][[p20-s20]] Fritz had looked forward to calling Berlin. Part of that passage is illegible, but he recalls an official at the post office telling him Germany was not accepting calls from abroad.[[p20-s21]][[p20-s22]]',
+        'At nine they went to the shipping company in time to see the Conte di Savoia come in.[[p20-s23]]',
+      ],
+      figure: {
+        src: naplesVesuvius,
+        alt: 'An ornate monument on the Naples waterfront with Mount Vesuvius in the distance.',
+        caption: 'Naples and Vesuvius in 1938. Fritz reached the city early on the morning he was due to sail for New York.',
+        creator: 'Willem van de Poll, Nationaal Archief, 191-1365',
+        source: 'https://commons.wikimedia.org/wiki/File:Monument_in_Napels_met_zicht_op_de_Vesuvius,_Bestanddeelnr_191-1365.jpg',
+        license: 'CC0 1.0',
+        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+      },
+    },
+  ],
+} satisfies Chapter
