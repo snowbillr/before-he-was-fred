@@ -24,8 +24,8 @@ export default {
     {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 21, 1939',
       paragraphs: [
-        'When the luggage turned up, Fritz finally changed his shoes.[[p02-s18]] Talks with Hamid-Aga were going nowhere, so he took them across the street to a pharmacy, where an older man interpreted in French.[[p02-s19]][[p02-s20]] When Strauss mentioned that they were Jewish emigrants, the pharmacist told them he was a Lithuanian Jew and helped them, Fritz wrote, “in a touching way.” His name was Isaac Rabinowitsch.[[p02-s21]][[p02-s27]]',
-        'With Rabinowitsch’s help, they booked a ride to Trabzon for 130 toman in a 1½-ton Chevrolet with room for three.[[p02-s22]][[p02-s23]] Their luggage went straight onto the truck. The plan was for the two travelers to go by bus as far as Bazargan while the firm’s manager rode in the Chevrolet.[[p02-s24]]',
+        'The next morning Fritz changed out of his pinching shoes at the garage.[[p02-s18]] He and Strauss spoke to Hamid-Aga again, but they could barely understand one another. Hamid-Aga took them to the pharmacy opposite, where an older man interpreted in French.[[p02-s19]][[p02-s20]] When Strauss mentioned that they were Jewish emigrants, the pharmacist told them he was a Lithuanian Jew and helped them, Fritz wrote, “in a touching way.” His name was Isaac Rabinowitsch.[[p02-s21]][[p02-s27]]',
+        'With Rabinowitsch’s help, they made a deal in the bazaar: 130 toman for a ride to Trabzon in a 1½-ton Chevrolet with room for three.[[p02-s22]][[p02-s23]] Their luggage went straight onto the truck. The plan was for the two travelers to go by bus as far as Bazargan while the firm’s manager rode in the Chevrolet.[[p02-s24]]',
       ],
       figure: {
         src: tabrizPhoto,
@@ -126,10 +126,10 @@ export default {
       ],
     },
     {
-      id: 'bazargan', kind: 'stop', at: 'bazargan', title: 'Bazargan', date: 'Dec 23, 1939',
+      id: 'bazargan', kind: 'stop', at: 'bazargan', title: 'Bazargan', date: 'Dec 23, 1939', atmosphere: 'haze',
       paragraphs: [
         'Iranian police and customs occupied two massive buildings near the village.[[p03-s34]][[p04-s01]] The customs director greeted Fritz in French. While an assistant searched their bags, the director asked about his two aching teeth. Fritz and Strauss took a look and offered advice without instruments or medicine.[[p04-s02]][[p04-s06]][[p04-s11]][[p04-s12]] They looked through Strauss’s photo album together; the director called off the search when Fritz’s album came out.[[p04-s13]][[p04-s14]] He sold Fritz an Iraqi banknote for ten toman. The note’s denomination is unclear in the scan.[[p04-s15]]',
-        'The director said the view of Ararat had been beautiful the day before. Now the summit was hidden in a “black, impenetrable wall of fog,” and Fritz joked about looking in vain for Noah’s Ark.[[p04-s19]][[p04-s20]] Fritz says they then walked among the wreckage of Turkish airplanes awaiting collection; the letter does not establish the details of the crash.[[p04-s21]]',
+        'The director said the view of Ararat had been beautiful the day before. Now the summit was hidden in a “black, impenetrable wall of fog,” and Fritz joked about looking in vain for Noah’s Ark.[[p04-s19]][[p04-s20]] They then walked among the wreckage awaiting collection. Fritz identifies it as the remains of the Turkish airplanes their chauffeur had told them about on the road to Tabriz; the letter does not establish the details of the crash.[[p02-s13]][[p04-s21]]',
         'In the village Fritz sent his parents a telegram. Then Abdil, the transport manager, took them to his two-room mud house, where they ate pilaf, roast chicken, potatoes, flatbread, and grapes sitting on a mat.[[p04-s22]][[p04-s23]][[p04-s25]][[p04-s26]]',
       ],
       figure: {
