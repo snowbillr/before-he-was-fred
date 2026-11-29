@@ -3,15 +3,25 @@ import type { MouseEvent } from 'react'
 import { Globe } from './Globe'
 import type { LetterView } from './LetterDrawer'
 import { StoryCard } from './StoryCard'
-import { chapterHref, resolveChapterEnd } from './model'
+import { chapterHref, resolveChapterEnd, stepScrollBlock } from './model'
 import type { Chapter } from './model'
 import { stackedLayout, useReducedMotion } from './preferences'
 
 const LetterDrawer = lazy(() => import('./LetterDrawer'))
 
 function jumpTo(root: HTMLElement | null, index: number) {
-  const section = root?.querySelector(`[data-story-index="${index}"]`)
-  section?.scrollIntoView({ block: index < 0 || stackedLayout.matches ? 'start' : 'center', behavior: 'instant' })
+  const section = root?.querySelector<HTMLElement>(`[data-story-index="${index}"]`)
+  if (!section) return
+  const card = section.querySelector<HTMLElement>('.story-card')
+  const topbarHeight = document.querySelector<HTMLElement>('.topbar')?.getBoundingClientRect().height ?? 44
+  const block = stepScrollBlock({
+    index,
+    stacked: stackedLayout.matches,
+    viewportHeight: window.innerHeight,
+    cardHeight: card?.getBoundingClientRect().height ?? section.getBoundingClientRect().height,
+    topClearance: Math.max(64, topbarHeight + 16),
+  })
+  section.scrollIntoView({ block, behavior: 'instant' })
 }
 
 export function ChapterShell({ chapter, chapters, target, hash }: {
