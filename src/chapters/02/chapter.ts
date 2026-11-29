@@ -16,7 +16,7 @@ export default {
     khoy: { label: 'Khoy', coordinates: [44.9521, 38.5524] },
     maku: { label: 'Maku', coordinates: [44.4533, 39.2931] },
     bazargan: { label: 'Bazargan', coordinates: [44.3855, 39.3891], approximate: true },
-    gurbulak: { label: 'Gürbulak', coordinates: [44.3800, 39.3950], approximate: true },
+    gurbulak: { label: 'Gürbulak', coordinates: [44.3525, 39.4164], approximate: true },
     dogubayazit: { label: 'Doğubayazıt', coordinates: [44.0839, 39.5461] },
     kizildize: { label: 'Kızıldize', coordinates: [43.8300, 39.6300], approximate: true },
   },
