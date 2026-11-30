@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { geoOrthographic } from 'd3-geo'
+import { geoOrthographic, geoPath } from 'd3-geo'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
 import { chapterHref, coverHref, isAtmosphere, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, stepScrollBlock } from '../src/story/model.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
-import { chapterOverviewEndpoints, coverMapProjection, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
+import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
 
 async function loadAllChapters() {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
@@ -56,13 +56,50 @@ test('the cover carousel leaves reduced motion to CSS without gating photo rotat
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\*, \*::before, \*::after\s*\{\s*animation:\s*none\s*!important;\s*transition:\s*none\s*!important;/)
 })
 
+test('inactive cover captions size the shared slot without exposing their credits', () => {
+  const carousel = readFileSync(new URL('../src/story/CoverCarousel.tsx', import.meta.url), 'utf8')
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+
+  assert.match(carousel, /figures\.map\(\(image, slide\) => \(\s*<div className="cover-caption" inert=\{slide !== index\}/)
+  assert.match(css, /\.cover-figure figcaption\s*\{\s*display:\s*grid;/)
+  assert.match(css, /\.cover-caption\s*\{\s*grid-area:\s*1\s*\/\s*1;\s*\}/)
+  assert.match(css, /\.cover-caption\[inert\]\s*\{\s*visibility:\s*hidden;\s*\}/)
+  assert.match(css, /grid-template-rows: minmax\(5rem, 1fr\) auto;/)
+})
+
+test('the wide cover layout reserves vertical room for large text without excluding ultrawide screens', () => {
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+
+  assert.match(css, /@media \(min-width: 1100px\) and \(min-height: 700px\) and \(min-height: 35em\) and \(min-aspect-ratio: 7\/5\)\s*\{\s*\.cover\s*\{/)
+})
+
+test('the stacked tablet cover gives remaining height to the globe and centers the print', () => {
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+  const tablet = css.split('@media (min-width: 43em) and (max-width: 1099px) and (min-height: 40em) {')[1]?.split('@media')[0]
+
+  assert.ok(tablet)
+  assert.match(tablet, /grid-template-rows: minmax\(clamp\([^)]+\), 1fr\) auto auto;/)
+  assert.match(tablet, /justify-items: center;/)
+  assert.match(tablet, /\.cover-map \{ justify-self: stretch; height: auto; \}/)
+})
+
+test('the landscape tablet print uses an intrinsic photo column beside a stable caption column', () => {
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+  const landscape = css.split('@media (orientation: landscape) {')[1]?.split('@media')[0]
+
+  assert.ok(landscape)
+  assert.match(landscape, /grid-template-columns: fit-content\(50%\) min\(47%, 16rem\);/)
+  assert.match(landscape, /\.cover-carousel-image \{[^}]+background: none;/)
+  assert.match(landscape, /\.cover-carousel-image img \{ width: auto; \}/)
+})
+
 test('chapter and step hashes round trip without a server rewrite', () => {
   assert.deepEqual(parseChapterHash(chapterHref(3)), { chapter: 3, step: undefined })
   assert.deepEqual(parseChapterHash(chapterHref(3, 'failed-crossing')), { chapter: 3, step: 'failed-crossing' })
   assert.equal(parseChapterHash('#/chapter/3/invalid-step!'), null)
 })
 
-test('the entire journey is visible within the cover map projection', async () => {
+test('the cover route spans the globe and clears the title and the floating print', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { journey } = await server.ssrLoadModule('/src/story/journey.ts')
@@ -70,13 +107,21 @@ test('the entire journey is visible within the cover map projection', async () =
     const projection = coverMapProjection()
     for (const point of journey) {
       const [x, y] = projection(point)
-      assert.ok(x > 400 && x < 1000 && y > 0 && y < 600)
+      assert.ok(x > 120 && x < 930 && y > 70 && y < 285)
     }
+    const route = { type: 'LineString', coordinates: journey }
+    const [[left, top], [right, bottom]] = geoPath(projection).bounds(route)
+    assert.ok(left > 120 && right < 930 && right - left > 750)
+    assert.ok(top > 70 && bottom < 285)
+    assert.ok(bottom / coverMapSize[1] < .46, 'the route stays above the title and the print')
     const projected = []
     projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey[0])
     projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey.at(-1))
     assert.equal(projected.length, 2)
     assert.ok(projected[0][0] > projected[1][0], 'the route runs from Tehran in the east to New York in the west')
+    const rightSide = coverMapProjection().clipExtent([[coverMapSize[0] * .68, 0], coverMapSize])
+    const [, [, rightSideBottom]] = geoPath(rightSide).bounds(route)
+    assert.ok(Number.isFinite(rightSideBottom) && rightSideBottom < coverMapSize[1] * .57)
   } finally {
     await server.close()
   }
