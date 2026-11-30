@@ -2,10 +2,21 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { geoOrthographic } from 'd3-geo'
-import { chapterHref, isAtmosphere, parseChapterHash, resolveChapterEnd, stepScrollBlock } from '../src/story/model.ts'
+import { createServer } from 'vite'
+import { chapterHref, isAtmosphere, isWaterPalette, parseChapterHash, resolveChapterEnd, stepScrollBlock } from '../src/story/model.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
-import { frameMap } from '../src/story/mapGeometry.ts'
+import { chapterOverviewEndpoints, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
+
+async function loadAllChapters() {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    return chapters
+  } finally {
+    await server.close()
+  }
+}
 
 const page = (number) => JSON.parse(readFileSync(new URL(`../PLAN/letter/pages/page-${number}.json`, import.meta.url), 'utf8'))
 const allCanonicalPages = () => readdirSync(new URL('../PLAN/letter/pages/', import.meta.url))
@@ -136,4 +147,149 @@ test('full-letter book orders all canonical surviving pages with a missing pp. 1
   assert.equal(mid8?.missingGap, undefined)
   assert.ok(sentenceHighlights(mid8.page, mid8.sentence).length > 0)
   assert.deepEqual(sentenceHighlights(startOf20.page, startOf20.sentence), [])
+})
+
+test('overview pins and endpoint labels follow actual first and last story-step waypoints across all six chapters', async () => {
+  const chapters = await loadAllChapters()
+  assert.equal(chapters.length, 6)
+
+  const byId = new Map(chapters.map((chapter) => [chapter.id, chapter]))
+  assert.deepEqual(chapterOverviewEndpoints(byId.get(2)), ['tabriz', 'kizildize'])
+  assert.deepEqual(chapterOverviewEndpoints(byId.get(4)), ['delal', 'haydarpasa'])
+  assert.equal(byId.get(4).waypoints.delal.approximate, true)
+  assert.deepEqual(chapterOverviewEndpoints(byId.get(5)), ['haydarpasa', 'naples'])
+  assert.deepEqual(chapterOverviewEndpoints(byId.get(6)), ['naples', 'new-york'])
+
+  for (const chapter of chapters) {
+    const endpoints = chapterOverviewEndpoints(chapter)
+    const stopIds = new Set(chapter.steps.filter((s) => s.kind === 'stop').map((s) => s.at))
+    const points = Object.values(chapter.waypoints).map(({ coordinates }) => coordinates)
+
+    for (const [width, height, stacked] of [[1440, 900, false], [390, 380, true]]) {
+      const view = frameMap(points, width, height, true, stacked)
+      const places = layoutMapPlaces({ chapter, active: -1, view, width, height, stacked })
+      const ids = places.map((place) => place.id)
+
+      assert.equal(new Set(ids).size, ids.length, `chapter ${chapter.id} has duplicate overview pins`)
+      for (const stopId of stopIds) {
+        assert.ok(ids.includes(stopId), `chapter ${chapter.id} missing stop pin "${stopId}" at ${width}x${height}`)
+      }
+      for (const endpointId of endpoints) {
+        const place = places.find((item) => item.id === endpointId)
+        assert.ok(place, `chapter ${chapter.id} missing overview endpoint pin "${endpointId}" at ${width}x${height}`)
+        assert.ok(place.label, `chapter ${chapter.id} missing overview endpoint label "${endpointId}" at ${width}x${height}`)
+        assert.ok(place.label.x >= 3 && place.label.x + place.label.width <= width - 3)
+        assert.ok(place.label.y > 45 && place.label.y < height - 12)
+      }
+      const labelled = places.filter((place) => place.label)
+      assert.equal(labelled.length, endpoints.length, `chapter ${chapter.id} should only label overview endpoints`)
+      if (labelled.length === 2) {
+        const [a, b] = labelled.map((p) => p.label)
+        const overlaps = Math.abs(a.y - b.y) < 16 && a.x < b.x + b.width + 4 && a.x + a.width + 4 > b.x
+        assert.equal(overlaps, false, `chapter ${chapter.id} overview endpoint labels overlap at ${width}x${height}`)
+      }
+    }
+  }
+})
+
+test('optional step water palette activates Marmara blue on Chapter 4 approach and arrival while clearing frost', async () => {
+  assert.equal(isWaterPalette('marmara'), true)
+  assert.equal(isWaterPalette('ocean'), false)
+  assert.equal(isWaterPalette(undefined), false)
+
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+  assert.match(css, /--color-map-sea-marmara:\s*#[0-9a-f]{6};/i)
+  assert.match(css, /\.map\[data-water="marmara"\]\s*\{/)
+  assert.match(css, /\.map-sea\s*\{[^}]*transition:\s*fill\s+\d+ms/)
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*transition:\s*none\s*!important/)
+
+  const globeSource = readFileSync(new URL('../src/story/Globe.tsx', import.meta.url), 'utf8')
+  assert.match(globeSource, /data-water=\{step\?\.water\}/)
+  assert.doesNotMatch(globeSource, /chapter\.id/)
+
+  const chapters = await loadAllChapters()
+  const ch4 = chapters.find((chapter) => chapter.id === 4)
+  const eskisehir = ch4.steps.find((step) => step.id === 'eskisehir')
+  const marmaraLeg = ch4.steps.find((step) => step.id === 'eskisehir-to-haydarpasa')
+  const haydarpasa = ch4.steps.find((step) => step.id === 'haydarpasa')
+
+  assert.equal(eskisehir.atmosphere, 'frost')
+  assert.equal(eskisehir.water, undefined)
+  assert.equal(marmaraLeg.atmosphere, undefined)
+  assert.equal(marmaraLeg.water, 'marmara')
+  assert.equal(haydarpasa.atmosphere, undefined)
+  assert.equal(haydarpasa.water, 'marmara')
+  for (const step of ch4.steps) {
+    if (step.id !== 'eskisehir-to-haydarpasa' && step.id !== 'haydarpasa') {
+      assert.equal(step.water, undefined, `unexpected water palette on chapter 4 step "${step.id}"`)
+    }
+  }
+})
+
+test('short Bazargan -> Gürbulak leg separates endpoints and labels on 390px mobile and desktop while guarding coincident points', async () => {
+  const chapters = await loadAllChapters()
+  const ch2 = chapters.find((chapter) => chapter.id === 2)
+  const stepIndex = ch2.steps.findIndex((step) => step.id === 'border-crossing')
+  const step = ch2.steps[stepIndex]
+
+  assert.deepEqual(ch2.waypoints.bazargan.coordinates, [44.3855, 39.3891])
+  assert.deepEqual(ch2.waypoints.gurbulak.coordinates, [44.3525, 39.4164])
+
+  for (const [width, height, stacked, minSep] of [[390, 380, true, 60], [1440, 900, false, 100]]) {
+    const view = frameMap(stepPoints(ch2, step), width, height, false, stacked)
+    const places = layoutMapPlaces({ chapter: ch2, active: stepIndex, view, width, height, stacked })
+    const bazargan = places.find((place) => place.id === 'bazargan')
+    const gurbulak = places.find((place) => place.id === 'gurbulak')
+
+    assert.ok(bazargan && gurbulak, `missing leg endpoints at ${width}x${height}`)
+    const distance = Math.hypot(bazargan.x - gurbulak.x, bazargan.y - gurbulak.y)
+    assert.ok(distance >= minSep, `expected >= ${minSep}px separation at ${width}x${height}, got ${distance.toFixed(1)}px`)
+    assert.ok(bazargan.label && gurbulak.label, `expected both endpoint labels at ${width}x${height}`)
+
+    const a = bazargan.label
+    const b = gurbulak.label
+    const overlaps = Math.abs(a.y - b.y) < 16 && a.x < b.x + b.width + 4 && a.x + a.width + 4 > b.x
+    assert.equal(overlaps, false, `short-leg endpoint labels overlap at ${width}x${height}`)
+  }
+
+  // Coincident and near-coincident points stay finite at the normal stop scale limit
+  const singleStop = frameMap([[44.3855, 39.3891]], 390, 380, false, true)
+  const coincident = frameMap([[44.3855, 39.3891], [44.3855, 39.3891]], 390, 380, false, true)
+  const nearCoincident = frameMap([[44.3855, 39.3891], [44.38555, 39.38915]], 390, 380, false, true)
+  assert.equal(coincident.scale, singleStop.scale)
+  assert.equal(nearCoincident.scale, singleStop.scale)
+  assert.ok(Number.isFinite(coincident.scale) && Number.isFinite(coincident.offset[0]) && Number.isFinite(coincident.offset[1]))
+
+  // Normal medium leg is not distorted by the short-leg boost
+  const normalLeg = ch2.steps.find((s) => s.id === 'tabriz-to-khoy')
+  const normalView = frameMap(stepPoints(ch2, normalLeg), 1440, 900, false, false)
+  assert.ok(normalView.scale <= 1440 / (2.4 * Math.PI / 180) + 1e-6)
+})
+
+test('mobile leg labels stay above the 36svh card edge and endpoints paint after mid-route pins', async () => {
+  const chapters = await loadAllChapters()
+  const byId = new Map(chapters.map((chapter) => [chapter.id, chapter]))
+  const mobileCardTop = 380 * 0.8
+
+  for (const [chapterId, stepId, departureId] of [
+    [4, 'eskisehir-to-haydarpasa', 'eskisehir'],
+    [5, 'piraeus-to-brindisi', 'piraeus'],
+  ]) {
+    const chapter = byId.get(chapterId)
+    const index = chapter.steps.findIndex((step) => step.id === stepId)
+    const view = frameMap(stepPoints(chapter, chapter.steps[index]), 390, 380, false, true)
+    const places = layoutMapPlaces({ chapter, active: index, view, width: 390, height: 380, stacked: true })
+    const departure = places.find((place) => place.id === departureId)
+    assert.ok(departure?.label, `expected departure label for ch${chapterId}/${stepId} on mobile`)
+    assert.ok(departure.label.y < mobileCardTop, `expected ${departureId} label above mobile card (${mobileCardTop}px), got ${departure.label.y}px`)
+  }
+
+  const ch6 = byId.get(6)
+  const atlanticIndex = ch6.steps.findIndex((step) => step.id === 'the-atlantic')
+  const view = frameMap(stepPoints(ch6, ch6.steps[atlanticIndex]), 390, 380, false, true)
+  const places = layoutMapPlaces({ chapter: ch6, active: atlanticIndex, view, width: 390, height: 380, stacked: true })
+  const nycIndex = places.findIndex((place) => place.id === 'new-york')
+  const bightIndex = places.findIndex((place) => place.id === 'new-york-bight')
+  assert.ok(nycIndex >= 0 && bightIndex >= 0)
+  assert.ok(nycIndex > bightIndex, 'expected New York City endpoint pin to paint after mid-route New York Bight pin')
 })

@@ -198,14 +198,14 @@ export default {
     },
     {
       id: 'eskisehir-to-haydarpasa', kind: 'leg', title: 'Eskişehir → Haydarpaşa', date: 'Jan 15–16, 1940',
-      path: ['eskisehir', 'izmit-gulf', 'haydarpasa'], transport: { label: 'Overnight train', modes: ['train'] },
+      path: ['eskisehir', 'izmit-gulf', 'haydarpasa'], transport: { label: 'Overnight train', modes: ['train'] }, water: 'marmara',
       paragraphs: [
         'Strauss stretched out on the bench opposite. Fritz planned to read Wandlungen der Liebe because his heel hurt too much to sleep, but exhaustion won for a few hours.[[p15-s06]][[p15-s07]][[p15-s12]]',
         'When he opened the window in the dark, the air was mild. Instead of snowfields he saw the waves of the Sea of Marmara, their little white crests running up against the railway embankment. Sunrise revealed green meadows, boats and scattered islands.[[p15-s14]][[p15-s15]][[p15-s16]]',
       ],
     },
     {
-      id: 'haydarpasa', kind: 'stop', at: 'haydarpasa', title: 'Haydarpaşa Terminal', date: 'Jan 16, 1940',
+      id: 'haydarpasa', kind: 'stop', at: 'haydarpasa', title: 'Haydarpaşa Terminal', date: 'Jan 16, 1940', water: 'marmara',
       paragraphs: [
         'At about seven in the morning the train reached the end of the line on Istanbul’s Asian shore. Fritz and Strauss waited until the others had left before taking their trunks out.[[p15-s17]][[p15-s18]] The ferry to the European shore was only about 20 m from the station.[[p15-s19]][[p15-s20]]',
       ],
