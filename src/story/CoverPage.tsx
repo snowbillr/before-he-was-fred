@@ -19,11 +19,11 @@ export function CoverPage({ chapters }: { chapters: Chapter[] }) {
         <h1>Before He Was Fred</h1>
         <p className="cover-subtitle">From Tehran to Times Square</p>
       </header>
+      <CoverMap />
       <div className="cover-intro">
         <p className="cover-dek">Fritz Riesenfeld’s journey from Iran to America, retraced through his own letter.</p>
         <a className="cover-begin" href={chapterHref(chapters[0].id)}>Begin the journey <span aria-hidden="true">→</span></a>
       </div>
-      <CoverMap />
       {figures.length > 0 && <CoverCarousel figures={figures} />}
     </main>
   )
