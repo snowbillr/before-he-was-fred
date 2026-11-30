@@ -23,7 +23,7 @@ export function CoverCarousel({ figures }: { figures: Figure[] }) {
     if (!advancing) return
     const timer = window.setInterval(() => {
       if (!document.hidden) setIndex((current) => (current + 1) % count)
-    }, 6500)
+    }, 4000)
     return () => window.clearInterval(timer)
   }, [advancing, count])
 

@@ -20,7 +20,7 @@ export interface MapView {
 }
 
 export function coverMapProjection() {
-  return geoOrthographic().rotate([12, -38]).scale(355).translate([680, 290])
+  return geoOrthographic().rotate([12, -38]).scale(570).translate([510, 380])
     .clipExtent([[0, 0], [1000, 600]])
 }
 

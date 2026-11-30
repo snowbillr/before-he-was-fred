@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { geoOrthographic } from 'd3-geo'
+import { geoOrthographic, geoPath } from 'd3-geo'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
 import { chapterHref, coverHref, isAtmosphere, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, stepScrollBlock } from '../src/story/model.ts'
@@ -62,7 +62,7 @@ test('chapter and step hashes round trip without a server rewrite', () => {
   assert.equal(parseChapterHash('#/chapter/3/invalid-step!'), null)
 })
 
-test('the entire journey is visible within the cover map projection', async () => {
+test('the entire journey spans the central band of the cover map projection', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { journey } = await server.ssrLoadModule('/src/story/journey.ts')
@@ -70,8 +70,11 @@ test('the entire journey is visible within the cover map projection', async () =
     const projection = coverMapProjection()
     for (const point of journey) {
       const [x, y] = projection(point)
-      assert.ok(x > 400 && x < 1000 && y > 0 && y < 600)
+      assert.ok(x > 100 && x < 950 && y > 200 && y < 405)
     }
+    const [[left, top], [right, bottom]] = geoPath(projection).bounds({ type: 'LineString', coordinates: journey })
+    assert.ok(left > 100 && right < 950 && right - left > 750)
+    assert.ok(top > 200 && bottom < 405)
     const projected = []
     projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey[0])
     projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey.at(-1))
