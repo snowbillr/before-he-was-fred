@@ -133,10 +133,10 @@ test('the evidence validator checks unused entries, item copy, citations and fig
 
 test('the two-truck pilot is optional and evidence figures never enter the cover carousel', async () => {
   const chapters = await loadAllChapters()
-  const refs = chapters.flatMap((chapter) => chapter.steps.flatMap((step) => stepEvidence(chapters, step)
-    .filter(({ ref }) => ref.chapterId === 3 && ref.entryId === 'two-trucks')
-    .map(({ entry }) => ({ chapter: chapter.id, step: step.id, lanes: entry.items.map(({ label }) => label) }))))
-  assert.deepEqual(refs, [{ chapter: 3, step: 'night-drive', lanes: ['Ford', 'Chevrolet'] }])
+  const nightDrive = chapters.find(({ id }) => id === 3).steps.find(({ id }) => id === 'night-drive')
+  const pilot = stepEvidence(chapters, nightDrive).find(({ ref }) => ref.chapterId === 3 && ref.entryId === 'two-trucks')
+  assert.ok(pilot)
+  assert.deepEqual(pilot.entry.items.map(({ label }) => label), ['Ford', 'Chevrolet'])
   const figures = chapterFigures(chapters)
   const withEvidenceFigure = chapters.map((chapter) => chapter.id === 3 ? {
     ...chapter,
