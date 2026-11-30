@@ -64,6 +64,13 @@ test('inactive cover captions size the shared slot without exposing their credit
   assert.match(css, /\.cover-figure figcaption\s*\{\s*display:\s*grid;/)
   assert.match(css, /\.cover-caption\s*\{\s*grid-area:\s*1\s*\/\s*1;\s*\}/)
   assert.match(css, /\.cover-caption\[inert\]\s*\{\s*visibility:\s*hidden;\s*\}/)
+  assert.match(css, /grid-template-rows: minmax\(5rem, 1fr\) auto;/)
+})
+
+test('the wide cover layout has no upper aspect ratio limit', () => {
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+
+  assert.match(css, /@media \(min-width: 1100px\) and \(min-height: 700px\) and \(min-aspect-ratio: 7\/5\)\s*\{\s*\.cover\s*\{/)
 })
 
 test('chapter and step hashes round trip without a server rewrite', () => {
