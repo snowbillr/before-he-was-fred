@@ -4,10 +4,11 @@ import { test } from 'node:test'
 import { geoOrthographic, geoPath } from 'd3-geo'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
-import { chapterHref, coverHref, isAtmosphere, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, stepScrollBlock } from '../src/story/model.ts'
+import { chapterHref, citationPattern, coverHref, isAtmosphere, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveEvidence, stepEvidence, stepScrollBlock } from '../src/story/model.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
+import { validateEvidence } from './evidence.mjs'
 
 async function loadAllChapters() {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
@@ -45,6 +46,103 @@ test('the cover carousel includes every chapter figure in story order with its a
   }
   assert.ok(index > 1)
   assert.equal(figures.length, index)
+})
+
+const evidenceFigure = {
+  src: './document.jpg', alt: 'An archived document', caption: 'Period document',
+  creator: 'Archive', source: 'https://example.com/source',
+  license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+}
+const evidenceRef = { chapterId: 2, entryId: 'shared-entry' }
+const otherRef = { chapterId: 2, entryId: 'other-entry' }
+const sharedEvidence = {
+  id: 'shared-entry',
+  title: 'Shared evidence',
+  paragraphs: ['From the letter.[[p08-s28]]'],
+  items: [{ label: 'First', paragraphs: ['Details from the letter.[[p08-s28]]'] }],
+  figure: evidenceFigure,
+}
+const otherEvidence = { id: 'other-entry', title: 'Another entry', paragraphs: ['More context.'] }
+const evidenceChapters = (entries, refs) => [
+  { id: 1, steps: [{ id: 'first-stop', evidenceRefs: refs }, { id: 'another-stop', evidenceRefs: refs }] },
+  { id: 2, evidenceEntries: entries, steps: [{ id: 'last-stop', evidenceRefs: refs }] },
+]
+const checkEvidence = (chapters) => validateEvidence(chapters, {
+  citationPattern,
+  getCitation: (id) => id === 'p08-s28' ? { scan: './scan.jpg', sentence: { de: 'Original', en: 'Translation' } } : undefined,
+})
+
+test('evidence resolves in step reference order and validates each definition once across chapters', () => {
+  const chapters = evidenceChapters([sharedEvidence, otherEvidence], [otherRef, evidenceRef])
+  const expected = [{ ref: otherRef, entry: otherEvidence }, { ref: evidenceRef, entry: sharedEvidence }]
+  assert.equal(resolveEvidence(chapters, evidenceRef), sharedEvidence)
+  for (const chapter of chapters) {
+    for (const step of chapter.steps) assert.deepEqual(stepEvidence(chapters, step), expected)
+  }
+  assert.deepEqual(checkEvidence(chapters), { issues: [], totalReferences: 2 })
+})
+
+test('evidence is optional and only resolved refs are rendered', () => {
+  const missing = { chapterId: 2, entryId: 'missing' }
+  const chapters = evidenceChapters([], [missing])
+  assert.equal(resolveEvidence(chapters, missing), undefined)
+  assert.deepEqual(stepEvidence(chapters, chapters[0].steps[0]), [])
+  assert.deepEqual(stepEvidence(chapters, { id: 'no-refs' }), [])
+  assert.deepEqual(checkEvidence(evidenceChapters(undefined, undefined)), { issues: [], totalReferences: 0 })
+  assert.deepEqual(checkEvidence(evidenceChapters([], [])), { issues: [], totalReferences: 0 })
+})
+
+test('the evidence validator rejects invalid or duplicate IDs, invalid or duplicate refs, and missing targets', () => {
+  const { issues } = checkEvidence(evidenceChapters(
+    [sharedEvidence, sharedEvidence, { ...sharedEvidence, id: 'Not/Slug' }, { ...sharedEvidence, id: 42 }],
+    [evidenceRef, evidenceRef, null, { ...evidenceRef, chapterId: 2.5 }, { ...evidenceRef, entryId: 'Not/Slug' },
+      { chapterId: 3, entryId: 'shared-entry' }, { chapterId: 2, entryId: 'missing' }],
+  ))
+  assert.equal(issues.filter((issue) => issue.endsWith('invalid evidence entry id')).length, 2)
+  assert.ok(issues.includes('chapter 2/evidence/shared-entry: duplicate evidence entry id'))
+  assert.deepEqual(issues.filter((issue) => issue.startsWith('chapter 1/first-stop:')), [
+    'chapter 1/first-stop: duplicate evidence ref 2/shared-entry',
+    ...Array(3).fill('chapter 1/first-stop: invalid evidence ref; use { chapterId, entryId }'),
+    'chapter 1/first-stop: unknown evidence chapter 3',
+    'chapter 1/first-stop: unknown evidence entry 2/missing',
+  ])
+})
+
+test('the evidence validator checks unused entries, item copy, citations and figure attribution', () => {
+  const result = checkEvidence(evidenceChapters([{
+    ...sharedEvidence, title: ' ', paragraphs: [],
+    items: [
+      { label: '', paragraphs: [' '] },
+      { label: 'Second', paragraphs: ['Missing.[[p99-s99]] Malformed.[[p8-s28]]'] },
+    ],
+    figure: { ...evidenceFigure, licenseUrl: 'http://example.com' },
+  }], []))
+  assert.deepEqual(result, {
+    issues: [
+      'chapter 2/evidence/shared-entry: evidence title is required',
+      'chapter 2/evidence/shared-entry: paragraphs must not be empty',
+      'chapter 2/evidence/shared-entry: figure needs an image, alt text, caption, creator, source and open license',
+      'chapter 2/evidence/shared-entry/item 1: ordered item label is required',
+      'chapter 2/evidence/shared-entry/item 1: paragraphs must not be empty',
+      'chapter 2/evidence/shared-entry/item 2: unresolved letter citation p99-s99',
+      'chapter 2/evidence/shared-entry/item 2: malformed citation; use [[p08-s28]]',
+    ],
+    totalReferences: 1,
+  })
+})
+
+test('the two-truck pilot is optional and evidence figures never enter the cover carousel', async () => {
+  const chapters = await loadAllChapters()
+  const refs = chapters.flatMap((chapter) => chapter.steps.flatMap((step) => stepEvidence(chapters, step)
+    .filter(({ ref }) => ref.chapterId === 3 && ref.entryId === 'two-trucks')
+    .map(({ entry }) => ({ chapter: chapter.id, step: step.id, lanes: entry.items.map(({ label }) => label) }))))
+  assert.deepEqual(refs, [{ chapter: 3, step: 'night-drive', lanes: ['Ford', 'Chevrolet'] }])
+  const figures = chapterFigures(chapters)
+  const withEvidenceFigure = chapters.map((chapter) => chapter.id === 3 ? {
+    ...chapter,
+    evidenceEntries: chapter.evidenceEntries.map((entry) => ({ ...entry, figure: evidenceFigure })),
+  } : chapter)
+  assert.deepEqual(chapterFigures(withEvidenceFigure), figures)
 })
 
 test('the cover carousel leaves reduced motion to CSS without gating photo rotation', () => {

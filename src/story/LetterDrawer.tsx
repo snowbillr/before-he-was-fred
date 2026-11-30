@@ -1,13 +1,23 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { EvidenceBody } from './EvidenceBody'
 import { getCitation, letterBook } from './letter'
 import { formatMissingPages } from './letterBook'
 import type { CitationSelection } from './letterBook'
 import { scanCrop, sentenceHighlights } from './letterGeometry'
 import type { LetterPage, Sentence } from './letterGeometry'
+import type { EvidenceEntry, EvidenceRef } from './model'
 
-export type LetterView =
-  | { mode: 'citation'; sentenceId: string }
+type EvidenceView = {
+  mode: 'evidence'
+  ref: EvidenceRef
+  entry: EvidenceEntry
+  resume?: { scrollTop: number; citationIndex: number }
+}
+
+export type DrawerView =
+  | { mode: 'citation'; sentenceId: string; returnTo?: EvidenceView }
   | { mode: 'full'; key: string }
+  | EvidenceView
 
 function Scan({ page, scan, sentence, full }: {
   page: LetterPage
@@ -44,32 +54,53 @@ function Scan({ page, scan, sentence, full }: {
   )
 }
 
-export default function LetterDrawer({ view, select, close }: {
-  view: LetterView | null
-  select: (view: LetterView) => void
-  close: () => void
+export default function LetterDrawer({ view, select, restoreStoryFocus }: {
+  view: DrawerView | null
+  select: (view: DrawerView | null) => void
+  restoreStoryFocus: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const [full, setFull] = useState(false)
   const [selectedSentenceId, setSelectedSentenceId] = useState<string | null>(null)
+  const mode = view?.mode
   const citation = view?.mode === 'citation' ? getCitation(view.sentenceId) : undefined
+  const returnTo = view?.mode === 'citation' ? view.returnTo : undefined
   const bookIndex = view?.mode === 'full' ? letterBook.getBookIndex(view.key) : -1
-  const open = Boolean(citation || bookIndex >= 0)
-  useEffect(() => {
+  const evidence = view?.mode === 'evidence' ? view : undefined
+  const resume = evidence?.resume
+  const open = Boolean(citation || bookIndex >= 0 || evidence)
+  useLayoutEffect(() => {
     const element = dialog.current
     if (!element) return
-    if (open && !element.open) {
-      setFull(false)
-      setSelectedSentenceId(null)
-      element.showModal()
-      closeButton.current?.focus()
-      if (scroller.current) scroller.current.scrollTop = 0
-    } else if (!open && element.open) element.close()
-  }, [open])
+    if (!open) {
+      if (element.open) {
+        element.close()
+        restoreStoryFocus()
+      }
+      return
+    }
+    if (!element.open) element.showModal()
+    if (scroller.current) scroller.current.scrollTop = resume?.scrollTop ?? 0
+    const trigger = resume && scroller.current?.querySelectorAll<HTMLButtonElement>('.citation')[resume.citationIndex]
+    const focusTarget = trigger || closeButton.current
+    focusTarget?.focus({ preventScroll: true })
+  }, [mode, open, restoreStoryFocus, resume])
+  const close = () => {
+    setFull(false)
+    setSelectedSentenceId(null)
+    select(null)
+  }
+  const openEvidenceCitation = (sentenceId: string, trigger: HTMLButtonElement) => {
+    if (!evidence || !scroller.current || !getCitation(sentenceId)) return
+    const { scrollTop } = scroller.current
+    const citationIndex = Array.from(scroller.current.querySelectorAll('.citation')).indexOf(trigger)
+    setFull(false)
+    select({ mode: 'citation', sentenceId, returnTo: { ...evidence, resume: { scrollTop, citationIndex } } })
+  }
   const navigateCitation = (sentenceId: string, showScan = false) => {
-    select({ mode: 'citation', sentenceId })
+    select({ mode: 'citation', sentenceId, returnTo })
     if (showScan) scroller.current?.scrollTo({ top: 0 })
   }
   const navigateBook = (key: string) => {
@@ -85,7 +116,11 @@ export default function LetterDrawer({ view, select, close }: {
     <dialog ref={dialog} className="letter" aria-labelledby="letter-title" onCancel={(event) => { event.preventDefault(); close() }}
       onClick={(event) => { if (event.target === event.currentTarget) close() }}>
       <div className="letter-inner" ref={scroller}>
-        <button type="button" ref={closeButton} className="close-letter" onClick={close}>× Back to the map</button>
+        <div className="drawer-actions">
+          <button type="button" ref={closeButton} className="close-letter" onClick={close}>× Back to the map</button>
+          {returnTo && <button type="button" className="close-letter" onClick={() => select(returnTo)}>← Back to {returnTo.entry.title}</button>}
+        </div>
+        {evidence && <EvidenceBody entry={evidence.entry} openLetter={openEvidenceCitation} />}
         {citation && <LetterSelection citation={citation} full={full} toggleFull={() => setFull(!full)} navigate={navigateCitation} />}
         {bookIndex >= 0 && (
           <FullLetterReader

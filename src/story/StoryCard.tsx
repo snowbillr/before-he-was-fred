@@ -1,19 +1,16 @@
-import { Fragment } from 'react'
-import { citationPattern } from './model'
-import type { Chapter, Step } from './model'
+import { FigureView } from './FigureView'
+import { Paragraph } from './Paragraph'
+import type { OpenCitation } from './Paragraph'
+import type { Chapter, EvidenceEntry, EvidenceRef, Step } from './model'
 
-function Paragraph({ text, openLetter }: { text: string; openLetter: (id: string) => void }) {
-  return (
-    <p>{text.split(citationPattern).map((part, index) => index % 2 === 0 ? <Fragment key={index}>{part}</Fragment> : (
-      <sup key={index}>
-        <button className="citation" type="button" aria-haspopup="dialog" aria-label={`Letter page ${Number(part.slice(1, 3))}, sentence ${Number(part.slice(5))}`}
-          onClick={() => openLetter(part)}>p. {Number(part.slice(1, 3))}</button>
-      </sup>
-    ))}</p>
-  )
-}
-
-export function StoryCard({ step, chapter, active, openLetter }: { step: Step; chapter: Chapter; active: boolean; openLetter: (id: string) => void }) {
+export function StoryCard({ step, chapter, active, evidence, openLetter, openEvidence }: {
+  step: Step
+  chapter: Chapter
+  active: boolean
+  evidence: { ref: EvidenceRef; entry: EvidenceEntry }[]
+  openLetter: OpenCitation
+  openEvidence: (ref: EvidenceRef, entry: EvidenceEntry, trigger: HTMLButtonElement) => void
+}) {
   const approximate = (step.kind === 'stop' ? [step.at] : [...new Set(step.path)])
     .map((id) => chapter.waypoints[id]).filter((waypoint) => waypoint.approximate)
 
@@ -25,20 +22,20 @@ export function StoryCard({ step, chapter, active, openLetter }: { step: Step; c
       <div className="narrative">
         {step.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} />)}
       </div>
-      {step.figure && (
-        <figure className="story-figure">
-          <div>{step.figure.modern && <span>Today</span>}<img src={step.figure.src} alt={step.figure.alt} loading="lazy" /></div>
-          <figcaption>
-            {step.figure.caption}
-            <small>{step.figure.creator} · <a href={step.figure.source}>Source</a> · <a href={step.figure.licenseUrl}>{step.figure.license}</a></small>
-          </figcaption>
-        </figure>
-      )}
+      {step.figure && <FigureView figure={step.figure} />}
       {step.context && (
         <aside className="context">
           <h3>{step.context.title}</h3>
           {step.context.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} />)}
         </aside>
+      )}
+      {evidence.length > 0 && (
+        <div className="story-evidence">
+          {evidence.map(({ ref, entry }) => (
+            <button key={`${ref.chapterId}/${ref.entryId}`} type="button" aria-haspopup="dialog"
+              onClick={(event) => openEvidence(ref, entry, event.currentTarget)}>Evidence: {entry.title}</button>
+          ))}
+        </div>
       )}
       {approximate.length > 0 && <p className="approximate">Approximate {approximate.length === 1 ? 'location' : 'locations'}: {approximate.map(({ label }) => label).join(', ')}.</p>}
     </article>
