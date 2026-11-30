@@ -214,14 +214,16 @@ html:has(.cover) { scrollbar-gutter: auto; }
     right: 6%;
     bottom: 5%;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    width: min(24%, 18rem);
-    height: min(36svh, 20.5rem);
+    grid-template-rows: auto 1fr;
+    width: clamp(12rem, 24%, 18rem);
+    min-height: min(36svh, 20.5rem);
     margin: 0;
     rotate: 3deg;
   }
-  .cover-figure { display: grid; height: 100%; grid-template-rows: minmax(0, 1fr) auto; }
+  .cover-carousel > div { display: grid; }
+  .cover-figure { display: grid; grid-template-rows: minmax(5rem, 1fr) auto; }
   .cover-carousel-image { height: auto; min-height: 0; }
+  .cover-carousel-image img { position: absolute; inset: 0; }
   .cover-figure figcaption { font-size: clamp(.8125rem, 1.65vh, .875rem); }
 }
 
