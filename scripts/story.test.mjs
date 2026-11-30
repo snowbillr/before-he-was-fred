@@ -87,13 +87,13 @@ test('the cover route spans the globe and clears the title and the floating prin
     const projection = coverMapProjection()
     for (const point of journey) {
       const [x, y] = projection(point)
-      assert.ok(x > 120 && x < 930 && y > 190 && y < 395)
+      assert.ok(x > 120 && x < 930 && y > 70 && y < 285)
     }
     const route = { type: 'LineString', coordinates: journey }
     const [[left, top], [right, bottom]] = geoPath(projection).bounds(route)
     assert.ok(left > 120 && right < 930 && right - left > 750)
-    assert.ok(top > 190 && bottom < 395)
-    assert.ok(top / coverMapSize[1] * 1.37 > .37, 'the route starts below the header when the globe bleeds into its row')
+    assert.ok(top > 70 && bottom < 285)
+    assert.ok(bottom / coverMapSize[1] < .46, 'the route stays above the title and the print')
     const projected = []
     projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey[0])
     projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey.at(-1))
