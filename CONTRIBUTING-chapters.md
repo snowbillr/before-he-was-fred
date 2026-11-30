@@ -19,6 +19,8 @@ Chapter 3 is the first consumer of the production story components. Build the ot
    - Set `water: 'marmara'` on a step to shift the map sea and graticule to a restrained Marmara blue (with a modest transition that respects `prefers-reduced-motion`; steps without `water` use the default parchment sea).
    - Set `finale: true` on the final chapter object (Chapter 6). When there is no next chapter, the chapter footer renders **“Restart the Journey ↺”** (navigating to the first available chapter) and **“Read the Full Letter”** (opening the shared drawer in page-by-page full-letter mode with surviving scans, German + English text, and the missing pp. 18–19 marker).
 
+For optional evidence, define entries once in the owning chapter's `evidenceEntries` array. Each entry has a lowercase hyphenated `id` unique within the chapter, a `title`, non-empty `paragraphs`, and optionally ordered `items` (each with a `label` and non-empty `paragraphs`) and one `figure`. Use the same plain-text citation syntax and figure attribution and rights fields as for story cards. Evidence figures are not part of the cover gallery. On a step, list `evidenceRefs: [{ chapterId, entryId }]` in reading order; references may point to other chapters, but cannot repeat within a step. Keep the essential story on the card even when the evidence is closed.
+
 Use the repository's Node version (Node 24 here):
 
 ```sh
@@ -42,8 +44,8 @@ All sentences on existing pages **1–7, 9–17 and 20** still need scan calibra
 | Page | Uncalibrated sentences cited in Chapter 3 |
 | --- | --- |
 | 1 | `p01-s01`, `p01-s02` |
-| 5 | `p05-s04`, `p05-s09`, `p05-s12`, `p05-s14`, `p05-s16`, `p05-s41` |
-| 6 | `p06-s03`, `p06-s06`, `p06-s16`, `p06-s17`, `p06-s32`, `p06-s38` |
-| 7 | `p07-s04`, `p07-s11`, `p07-s16`, `p07-s22`, `p07-s43` |
+| 5 | `p05-s04`, `p05-s09`, `p05-s12`, `p05-s14`, `p05-s16`, `p05-s17`, `p05-s18`, `p05-s19`, `p05-s25`, `p05-s33`, `p05-s41`, `p05-s49` |
+| 6 | `p06-s02`, `p06-s03`, `p06-s06`, `p06-s12`, `p06-s16`, `p06-s17`, `p06-s32`, `p06-s38` |
+| 7 | `p07-s04`, `p07-s05`, `p07-s11`, `p07-s13`, `p07-s16`, `p07-s18`, `p07-s22`, `p07-s23`, `p07-s24`, `p07-s25`, `p07-s43` |
 | 9 | `p09-s02`, `p09-s05`, `p09-s11`, `p09-s23`, `p09-s30`, `p09-s34`, `p09-s49`, `p09-s51`, `p09-s52` |
 | 10 | `p10-s07`, `p10-s14`, `p10-s16`, `p10-s24`, `p10-s30` |
