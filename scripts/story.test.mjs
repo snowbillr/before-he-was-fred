@@ -61,7 +61,7 @@ test('the entire journey is visible within the cover map projection', async () =
     const projection = coverMapProjection()
     for (const point of journey) {
       const [x, y] = projection(point)
-      assert.ok(x > 0 && x < 1000 && y > 0 && y < 600)
+      assert.ok(x > 400 && x < 1000 && y > 0 && y < 600)
     }
     const projected = []
     projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey[0])

@@ -9,7 +9,10 @@ const draw = geoPath(projection)
 const sea = draw({ type: 'Sphere' }) ?? ''
 const grid = draw(geoGraticule10()) ?? ''
 const route = draw({ type: 'LineString', coordinates: journey }) ?? ''
-const endpoints = [journey[0], journey.at(-1)].flatMap((point) => point ? [projection(point)!] : [])
+const endpoints = [
+  { point: journey[0], label: 'Tehran' },
+  { point: journey.at(-1), label: 'New York' },
+].flatMap(({ point, label }) => point ? [{ position: projection(point)!, label }] : [])
 
 export function CoverMap() {
   const atlas = useAtlas()
@@ -27,7 +30,12 @@ export function CoverMap() {
         {geography && <path className="map-border" d={geography.borders} />}
         <path className="cover-route-track" d={route} />
         <path className="cover-route" d={route} pathLength={1} />
-        {endpoints.map(([x, y]) => <circle key={x} className="cover-map-pin" cx={x} cy={y} r="3.5" />)}
+        {endpoints.map(({ position: [x, y], label }) => (
+          <g key={label}>
+            <circle className="cover-map-pin" cx={x} cy={y} r="3.5" />
+            <text className="cover-map-label" x={x} y={y - 12} textAnchor="end">{label}</text>
+          </g>
+        ))}
       </svg>
     </div>
   )
