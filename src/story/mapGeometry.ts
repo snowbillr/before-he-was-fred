@@ -75,12 +75,14 @@ export function layoutMapPlaces({
   view,
   width,
   height,
+  stacked = false,
 }: {
   chapter: Chapter
   active: number
   view: MapView
   width: number
   height: number
+  stacked?: boolean
 }): MapPlaceLayout[] {
   const step = chapter.steps[active]
   const projection = geoOrthographic().rotate([-view.center[0], -view.center[1]])
@@ -89,6 +91,8 @@ export function layoutMapPlaces({
   const overviewEndpoints = new Set(chapterOverviewEndpoints(chapter))
   const activeWaypoints = step?.kind === 'leg' ? new Set(step.path) : new Set(step ? [step.at] : [])
   const legEndpoints = step?.kind === 'leg' ? new Set([step.path[0], step.path.at(-1)!]) : new Set<string>()
+  // On stacked/mobile viewports `.map` is 45svh while `.step-section` starts at 36svh (80% of map height).
+  const maxLabelY = stacked ? Math.min(height - 12, height * 0.8 - 6) : height - 12
 
   const projected = Object.entries(chapter.waypoints).flatMap(([id, waypoint]) => {
     const order = stops.find(({ id: stop }) => stop === id)?.index
@@ -108,7 +112,7 @@ export function layoutMapPlaces({
   const byId = new Map(projected.map((item) => [item.id, item]))
   const usedLabels: { x: number; y: number; width: number }[] = []
 
-  return projected.map(({ id, waypoint, x, y, order, focused, overviewEndpoint }) => {
+  const laidOut = projected.map(({ id, waypoint, x, y, order, focused, overviewEndpoint }) => {
     const visited = active === -1 || (order !== undefined && order <= active)
     const current = step?.kind === 'stop' && focused
     const wantsLabel = active === -1 ? overviewEndpoint : visited || focused
@@ -131,7 +135,7 @@ export function layoutMapPlaces({
 
       outer: for (const dy of dyOptions) {
         const labelY = y + dy
-        if (labelY <= 45 || labelY >= height - 12) continue
+        if (labelY <= 45 || labelY >= maxLabelY) continue
         for (const labelX of dxOptions) {
           if (labelX < 3 || labelX + labelWidth > width - 3) continue
           const collides = usedLabels.some(
@@ -148,4 +152,7 @@ export function layoutMapPlaces({
 
     return { id, waypoint, x, y, visited, focused, current, overviewEndpoint, label }
   })
+
+  // Reverse after label reservation so higher-priority endpoints paint on top in SVG order.
+  return laidOut.reverse()
 }

@@ -167,7 +167,7 @@ test('overview pins and endpoint labels follow actual first and last story-step 
 
     for (const [width, height, stacked] of [[1440, 900, false], [390, 380, true]]) {
       const view = frameMap(points, width, height, true, stacked)
-      const places = layoutMapPlaces({ chapter, active: -1, view, width, height })
+      const places = layoutMapPlaces({ chapter, active: -1, view, width, height, stacked })
       const ids = places.map((place) => place.id)
 
       assert.equal(new Set(ids).size, ids.length, `chapter ${chapter.id} has duplicate overview pins`)
@@ -237,7 +237,7 @@ test('short Bazargan -> Gürbulak leg separates endpoints and labels on 390px mo
 
   for (const [width, height, stacked, minSep] of [[390, 380, true, 60], [1440, 900, false, 100]]) {
     const view = frameMap(stepPoints(ch2, step), width, height, false, stacked)
-    const places = layoutMapPlaces({ chapter: ch2, active: stepIndex, view, width, height })
+    const places = layoutMapPlaces({ chapter: ch2, active: stepIndex, view, width, height, stacked })
     const bazargan = places.find((place) => place.id === 'bazargan')
     const gurbulak = places.find((place) => place.id === 'gurbulak')
 
@@ -264,4 +264,32 @@ test('short Bazargan -> Gürbulak leg separates endpoints and labels on 390px mo
   const normalLeg = ch2.steps.find((s) => s.id === 'tabriz-to-khoy')
   const normalView = frameMap(stepPoints(ch2, normalLeg), 1440, 900, false, false)
   assert.ok(normalView.scale <= 1440 / (2.4 * Math.PI / 180) + 1e-6)
+})
+
+test('mobile leg labels stay above the 36svh card edge and endpoints paint after mid-route pins', async () => {
+  const chapters = await loadAllChapters()
+  const byId = new Map(chapters.map((chapter) => [chapter.id, chapter]))
+  const mobileCardTop = 380 * 0.8
+
+  for (const [chapterId, stepId, departureId] of [
+    [4, 'eskisehir-to-haydarpasa', 'eskisehir'],
+    [5, 'piraeus-to-brindisi', 'piraeus'],
+  ]) {
+    const chapter = byId.get(chapterId)
+    const index = chapter.steps.findIndex((step) => step.id === stepId)
+    const view = frameMap(stepPoints(chapter, chapter.steps[index]), 390, 380, false, true)
+    const places = layoutMapPlaces({ chapter, active: index, view, width: 390, height: 380, stacked: true })
+    const departure = places.find((place) => place.id === departureId)
+    assert.ok(departure?.label, `expected departure label for ch${chapterId}/${stepId} on mobile`)
+    assert.ok(departure.label.y < mobileCardTop, `expected ${departureId} label above mobile card (${mobileCardTop}px), got ${departure.label.y}px`)
+  }
+
+  const ch6 = byId.get(6)
+  const atlanticIndex = ch6.steps.findIndex((step) => step.id === 'the-atlantic')
+  const view = frameMap(stepPoints(ch6, ch6.steps[atlanticIndex]), 390, 380, false, true)
+  const places = layoutMapPlaces({ chapter: ch6, active: atlanticIndex, view, width: 390, height: 380, stacked: true })
+  const nycIndex = places.findIndex((place) => place.id === 'new-york')
+  const bightIndex = places.findIndex((place) => place.id === 'new-york-bight')
+  assert.ok(nycIndex >= 0 && bightIndex >= 0)
+  assert.ok(nycIndex > bightIndex, 'expected New York City endpoint pin to paint after mid-route New York Bight pin')
 })
