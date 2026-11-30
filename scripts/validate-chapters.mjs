@@ -7,7 +7,7 @@ let totalSteps = 0
 let totalReferences = 0
 try {
   const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
-  const { citationPattern, isAtmosphere } = await server.ssrLoadModule('/src/story/model.ts')
+  const { citationPattern, isAtmosphere, isWaterPalette } = await server.ssrLoadModule('/src/story/model.ts')
   const { getCitation } = await server.ssrLoadModule('/src/story/letter.ts')
   const dirs = readdirSync(new URL('../src/chapters/', import.meta.url), { withFileTypes: true })
     .filter((entry) => entry.isDirectory()).map((entry) => entry.name)
@@ -46,6 +46,7 @@ try {
       stepIds.add(step.id)
       check(filled(step.title) && filled(step.date), path, 'title and date are required')
       check(step.atmosphere === undefined || isAtmosphere(step.atmosphere), path, 'invalid atmosphere; use "frost" or "haze"')
+      check(step.water === undefined || isWaterPalette(step.water), path, 'invalid water palette; use "marmara"')
       check(step.kind === 'stop' || step.kind === 'leg', path, 'kind must be stop or leg')
       const keys = step.kind === 'stop' ? [step.at] : step.path
       for (const point of keys) {

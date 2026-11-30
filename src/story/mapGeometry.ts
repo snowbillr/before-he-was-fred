@@ -1,8 +1,16 @@
 import { geoCentroid, geoDistance, geoOrthographic } from 'd3-geo'
-import type { Chapter, Coordinate, Step } from './model'
+import type { Chapter, Coordinate, Step, Waypoint } from './model'
 
 export function stepPoints(chapter: Chapter, step: Step) {
   return (step.kind === 'stop' ? [step.at] : step.path).map((id) => chapter.waypoints[id].coordinates)
+}
+
+export function chapterOverviewEndpoints(chapter: Chapter): string[] {
+  const first = chapter.steps[0]
+  const last = chapter.steps.at(-1)
+  const start = first ? (first.kind === 'stop' ? first.at : first.path[0]) : undefined
+  const end = last ? (last.kind === 'stop' ? last.at : last.path.at(-1)) : undefined
+  return [...new Set([start, end].filter((id): id is string => Boolean(id)))]
 }
 
 export interface MapView {
@@ -28,10 +36,116 @@ export function frameMap(points: Coordinate[], width: number, height: number, ov
   const ys = projected.map(([, py]) => py)
   const minX = Math.min(...xs); const maxX = Math.max(...xs)
   const minY = Math.min(...ys); const maxY = Math.max(...ys)
+  const spanX = maxX - minX
+  const spanY = maxY - minY
+  const span = Math.hypot(spanX, spanY)
+  const usableWidth = Math.max(1, right - left - 45)
+  const usableHeight = Math.max(1, bottom - top - 28)
+  let maxScale = scaleLimit
+  if (!overview && span > 1e-5) {
+    const minLegPx = Math.min(stacked ? 96 : 140, usableWidth * 0.45, usableHeight * 0.45)
+    if (span * scaleLimit < minLegPx) {
+      const shortLegCap = width / (0.04 * Math.PI / 180)
+      maxScale = Math.min(shortLegCap, Math.max(scaleLimit, minLegPx / span))
+    }
+  }
   const scale = Math.max(1, Math.min(
-    scaleLimit,
-    Math.max(1, right - left - 45) / (maxX - minX),
-    Math.max(1, bottom - top - 28) / (maxY - minY),
+    maxScale,
+    spanX > 0 ? usableWidth / spanX : Infinity,
+    spanY > 0 ? usableHeight / spanY : Infinity,
   ))
   return { center, scale, offset: [x - scale * (minX + maxX) / 2, y - scale * (minY + maxY) / 2] }
+}
+
+export interface MapPlaceLayout {
+  id: string
+  waypoint: Waypoint
+  x: number
+  y: number
+  visited: boolean
+  focused: boolean
+  current: boolean
+  overviewEndpoint: boolean
+  label?: { text: string; x: number; y: number; width: number }
+}
+
+export function layoutMapPlaces({
+  chapter,
+  active,
+  view,
+  width,
+  height,
+}: {
+  chapter: Chapter
+  active: number
+  view: MapView
+  width: number
+  height: number
+}): MapPlaceLayout[] {
+  const step = chapter.steps[active]
+  const projection = geoOrthographic().rotate([-view.center[0], -view.center[1]])
+    .scale(view.scale).translate(view.offset).clipAngle(90).clipExtent([[-12, -12], [width + 12, height + 12]])
+  const stops = chapter.steps.flatMap((item, index) => item.kind === 'stop' ? [{ id: item.at, index }] : [])
+  const overviewEndpoints = new Set(chapterOverviewEndpoints(chapter))
+  const activeWaypoints = step?.kind === 'leg' ? new Set(step.path) : new Set(step ? [step.at] : [])
+  const legEndpoints = step?.kind === 'leg' ? new Set([step.path[0], step.path.at(-1)!]) : new Set<string>()
+
+  const projected = Object.entries(chapter.waypoints).flatMap(([id, waypoint]) => {
+    const order = stops.find(({ id: stop }) => stop === id)?.index
+    const focused = activeWaypoints.has(id)
+    const overviewEndpoint = overviewEndpoints.has(id)
+    if (order === undefined && !focused && !(active === -1 && overviewEndpoint)) return []
+    const point = projection(waypoint.coordinates)
+    if (!point || geoDistance(view.center, waypoint.coordinates) >= Math.PI / 2) return []
+    const [x, y] = point
+    if (x < -8 || x > width + 8 || y < -8 || y > height + 8) return []
+    const priority = active === -1
+      ? (overviewEndpoint ? 2 : 0)
+      : (focused ? (legEndpoints.has(id) || step?.kind === 'stop' ? 3 : 2) : 0)
+    return [{ id, waypoint, x, y, order, focused, overviewEndpoint, priority }]
+  }).sort((a, b) => b.priority - a.priority)
+
+  const byId = new Map(projected.map((item) => [item.id, item]))
+  const usedLabels: { x: number; y: number; width: number }[] = []
+
+  return projected.map(({ id, waypoint, x, y, order, focused, overviewEndpoint }) => {
+    const visited = active === -1 || (order !== undefined && order <= active)
+    const current = step?.kind === 'stop' && focused
+    const wantsLabel = active === -1 ? overviewEndpoint : visited || focused
+    let label: MapPlaceLayout['label']
+
+    if (wantsLabel) {
+      const text = waypoint.label + (waypoint.approximate && focused ? ' (approx.)' : '')
+      const labelWidth = text.length * (current ? 7.5 : 6.4)
+      let preferAbove = false
+      if (step?.kind === 'leg' && legEndpoints.has(id)) {
+        const otherId = id === step.path[0] ? step.path.at(-1)! : step.path[0]
+        const other = byId.get(otherId)
+        preferAbove = other ? y < other.y : step.path.indexOf(id) === 0
+      }
+      const dyOptions = preferAbove ? [-10, 17] : [17, -10]
+      const rightX = x + 11
+      const leftX = x - labelWidth - 11
+      const clampedX = Math.max(4, Math.min(width - labelWidth - 4, x - labelWidth / 2))
+      const dxOptions = rightX + labelWidth + 3 < width ? [rightX, leftX, clampedX] : [leftX, rightX, clampedX]
+
+      outer: for (const dy of dyOptions) {
+        const labelY = y + dy
+        if (labelY <= 45 || labelY >= height - 12) continue
+        for (const labelX of dxOptions) {
+          if (labelX < 3 || labelX + labelWidth > width - 3) continue
+          const collides = usedLabels.some(
+            (other) => Math.abs(other.y - labelY) < 16 && labelX < other.x + other.width + 4 && labelX + labelWidth + 4 > other.x,
+          )
+          if (!collides) {
+            label = { text, x: labelX, y: labelY, width: labelWidth }
+            usedLabels.push({ x: labelX, y: labelY, width: labelWidth })
+            break outer
+          }
+        }
+      }
+    }
+
+    return { id, waypoint, x, y, visited, focused, current, overviewEndpoint, label }
+  })
 }

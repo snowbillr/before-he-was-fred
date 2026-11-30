@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo'
+import { geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo'
 import { feature, mesh } from 'topojson-client'
 import type { GeometryObject, Topology } from 'topojson-specification'
 import worldUrl from 'world-atlas/countries-50m.json?url'
 import { journey } from './journey'
-import { frameMap, stepPoints } from './mapGeometry'
+import { frameMap, layoutMapPlaces, stepPoints } from './mapGeometry'
 import type { MapView } from './mapGeometry'
 import type { Chapter, Coordinate, Transport } from './model'
 import { useStackedLayout } from './preferences'
@@ -139,22 +139,10 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
     .scale(view.scale).translate(view.offset).clipAngle(90).clipExtent([[-12, -12], [width + 12, height + 12]])
   const draw = geoPath(projection)
   const line = (coordinates: Coordinate[]) => draw({ type: 'LineString', coordinates }) ?? ''
-  const stops = chapter.steps.flatMap((item, index) => item.kind === 'stop' ? [{ id: item.at, index }] : [])
-  const activeWaypoints = step?.kind === 'leg' ? new Set(step.path) : new Set(step ? [step.at] : [])
-  const usedLabels: { x: number; y: number; width: number }[] = []
-  const places = Object.entries(chapter.waypoints).flatMap(([id, waypoint]) => {
-    const order = stops.find(({ id: stop }) => stop === id)?.index
-    const focused = activeWaypoints.has(id)
-    if (order === undefined && !focused) return []
-    const point = projection(waypoint.coordinates)
-    if (!point || geoDistance(view.center, waypoint.coordinates) >= Math.PI / 2) return []
-    const [x, y] = point
-    if (x < -8 || x > width + 8 || y < -8 || y > height + 8) return []
-    return [{ id, waypoint, x, y, order, focused }]
-  }).sort((a, b) => Number(b.focused) - Number(a.focused))
+  const places = layoutMapPlaces({ chapter, active, view, width, height })
 
   return (
-    <div ref={map} className="map" aria-hidden="true">
+    <div ref={map} className="map" data-water={step?.water} aria-hidden="true">
       {width > 0 && <svg width={width} height={height}>
         <path className="map-sea" d={draw({ type: 'Sphere' }) ?? ''} />
         <path className="map-graticule" d={draw(graticule) ?? ''} />
@@ -164,29 +152,14 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
         {chapter.steps.map((item, i) => item.kind === 'leg' && (active === -1 || i < active) &&
           <path key={item.id} className={active === -1 ? 'route-done route-overview' : 'route-done'} d={line(stepPoints(chapter, item))} />)}
         {step?.kind === 'leg' && <TransportMarker key={step.id} path={line(stepPoints(chapter, step))} modes={step.transport.modes} reduced={reduced} />}
-        {places.map(({ id, waypoint, x, y, order, focused }) => {
-          const visited = active === -1 || (order !== undefined && order <= active)
-          const current = step?.kind === 'stop' && focused
-          const label = waypoint.label + (waypoint.approximate && focused ? ' (approx.)' : '')
-          const labelWidth = label.length * (current ? 7.5 : 6.4)
-          const dx = x + labelWidth + 14 < width ? 11 : -labelWidth - 11
-          const dy = step?.kind === 'leg' && step.path.indexOf(id) === 0 ? -10 : 17
-          const labelX = x + dx
-          const labelY = y + dy
-          const overviewEndpoint = order === stops[0]?.index || order === stops.at(-1)?.index
-          const wantsLabel = active === -1 ? overviewEndpoint : visited || focused
-          const free = labelX >= 3 && labelY > 45 && labelY < height - 12 &&
-            !usedLabels.some((other) => Math.abs(other.y - labelY) < 16 && labelX < other.x + other.width + 4 && labelX + labelWidth + 4 > other.x)
-          if (wantsLabel && free) usedLabels.push({ x: labelX, y: labelY, width: labelWidth })
-          return (
-            <g key={id} className={current ? 'map-current' : undefined}>
-              {current && <circle className="map-pulse" cx={x} cy={y} r="6" />}
-              <circle className={visited || focused ? 'map-pin visited' : 'map-pin'} cx={x} cy={y} r={current ? 6 : 4}
-                strokeDasharray={waypoint.approximate ? '2 1.5' : undefined} />
-              {wantsLabel && free && <text className="map-label" x={labelX} y={labelY}>{label}</text>}
-            </g>
-          )
-        })}
+        {places.map(({ id, waypoint, x, y, visited, focused, current, label }) => (
+          <g key={id} className={current ? 'map-current' : undefined}>
+            {current && <circle className="map-pulse" cx={x} cy={y} r="6" />}
+            <circle className={visited || focused ? 'map-pin visited' : 'map-pin'} cx={x} cy={y} r={current ? 6 : 4}
+              strokeDasharray={waypoint.approximate ? '2 1.5' : undefined} />
+            {label && <text className="map-label" x={label.x} y={label.y}>{label.text}</text>}
+          </g>
+        ))}
       </svg>}
     </div>
   )
