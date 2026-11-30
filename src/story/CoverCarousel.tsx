@@ -37,14 +37,18 @@ export function CoverCarousel({ figures }: { figures: Figure[] }) {
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setCaptionFocused(false)
         }}>
-        <figure key={index} className="cover-figure">
-          <div className="cover-carousel-image">
+        <figure className="cover-figure">
+          <div key={index} className="cover-carousel-image">
             <img src={figure.src} alt={figure.alt} loading="lazy" decoding="async" />
             {figure.modern && <span>Today</span>}
           </div>
           <figcaption>
-            {figure.caption}
-            <small>{figure.creator} · <a href={figure.source}>Source</a> · <a href={figure.licenseUrl}>{figure.license}</a></small>
+            {figures.map((image, slide) => (
+              <div className="cover-caption" inert={slide !== index} key={slide}>
+                {image.caption}
+                <small>{image.creator} · <a href={image.source}>Source</a> · <a href={image.licenseUrl}>{image.license}</a></small>
+              </div>
+            ))}
           </figcaption>
         </figure>
       </div>
