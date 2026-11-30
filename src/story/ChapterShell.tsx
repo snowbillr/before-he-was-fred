@@ -1,9 +1,9 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Globe } from './Globe'
-import type { LetterView } from './LetterDrawer'
+import type { DrawerView } from './LetterDrawer'
 import { StoryCard } from './StoryCard'
-import { chapterHref, coverHref, resolveChapterEnd, stepScrollBlock } from './model'
+import { chapterHref, coverHref, resolveChapterEnd, stepEvidence, stepScrollBlock } from './model'
 import type { Chapter } from './model'
 import { stackedLayout, useReducedMotion } from './preferences'
 
@@ -31,8 +31,9 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   hash: string
 }) {
   const [scroll, setScroll] = useState({ hash, index: chapter.steps.findIndex((step) => step.id === target) })
-  const [letterView, setLetterView] = useState<LetterView | null>(null)
-  const [hasOpenedLetter, setHasOpenedLetter] = useState(false)
+  const [drawerView, setDrawerView] = useState<DrawerView | null>(null)
+  const [hasOpenedDrawer, setHasOpenedDrawer] = useState(false)
+  const drawerTrigger = useRef<HTMLButtonElement>(null)
   const story = useRef<HTMLElement>(null)
   const menu = useRef<HTMLDetailsElement>(null)
   const reduced = useReducedMotion()
@@ -42,14 +43,15 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   const previous = chapters.find((entry) => entry.id === chapter.id - 1)
   const next = chapters.find((entry) => entry.id === chapter.id + 1)
   const chapterEnd = resolveChapterEnd(chapter, chapters)
-  const openLetter = (sentenceId: string) => {
-    setHasOpenedLetter(true)
-    setLetterView({ mode: 'citation', sentenceId })
+  const openDrawer = (view: DrawerView, trigger: HTMLButtonElement) => {
+    drawerTrigger.current = trigger
+    setHasOpenedDrawer(true)
+    setDrawerView(view)
   }
-  const openFullLetter = () => {
-    setHasOpenedLetter(true)
-    setLetterView({ mode: 'full', key: 'page-1' })
-  }
+  const restoreStoryFocus = useCallback(() => {
+    drawerTrigger.current?.focus({ preventScroll: true })
+    drawerTrigger.current = null
+  }, [])
   const followLink = (event: MouseEvent<HTMLAnchorElement>, index: number, focusCard = false) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     if (event.currentTarget.hash === hash) {
@@ -130,7 +132,9 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
         </section>
         {chapter.steps.map((item, index) => (
           <section key={item.id} className="step-section" data-story-index={index} id={item.id}>
-            <StoryCard step={item} chapter={chapter} active={active === index} openLetter={openLetter} />
+            <StoryCard step={item} chapter={chapter} active={active === index} evidence={stepEvidence(chapters, item)}
+              openLetter={(sentenceId, trigger) => openDrawer({ mode: 'citation', sentenceId }, trigger)}
+              openEvidence={(ref, entry, trigger) => openDrawer({ mode: 'evidence', ref, entry }, trigger)} />
           </section>
         ))}
         <footer className="chapter-end">
@@ -139,7 +143,8 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
           ) : chapterEnd.kind === 'finale' ? (
             <div className="finale-actions">
               <a href={chapterHref(chapterEnd.restartChapter.id)} onClick={(event) => followLink(event, -1)}>Restart the Journey ↺</a>
-              <button type="button" className="finale-letter" aria-haspopup="dialog" onClick={openFullLetter}>Read the Full Letter</button>
+              <button type="button" className="finale-letter" aria-haspopup="dialog"
+                onClick={(event) => openDrawer({ mode: 'full', key: 'page-1' }, event.currentTarget)}>Read the Full Letter</button>
             </div>
           ) : (
             <a href={chapterHref(chapter.id)} onClick={(event) => followLink(event, -1)}>Return to the chapter start ↑</a>
@@ -148,8 +153,8 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
       </main>
       <div className={`frost ${step?.atmosphere === 'frost' ? 'visible' : ''}`} aria-hidden="true" />
       <div className={`haze ${step?.atmosphere === 'haze' ? 'visible' : ''}`} aria-hidden="true" />
-      {hasOpenedLetter && <Suspense fallback={null}>
-        <LetterDrawer view={letterView} select={setLetterView} close={() => setLetterView(null)} />
+      {hasOpenedDrawer && <Suspense fallback={null}>
+        <LetterDrawer view={drawerView} select={setDrawerView} restoreStoryFocus={restoreStoryFocus} />
       </Suspense>}
     </>
   )
