@@ -81,10 +81,11 @@ export default function LetterDrawer({ view, select, restoreStoryFocus }: {
       }
       return
     }
-    if (!element.open) element.showModal()
+    const switchingView = element.open
+    if (!switchingView) element.showModal()
     if (scroller.current) scroller.current.scrollTop = resume?.scrollTop ?? 0
     const trigger = resume && scroller.current?.querySelectorAll<HTMLButtonElement>('.citation')[resume.citationIndex]
-    const focusTarget = trigger || closeButton.current
+    const focusTarget = trigger || (switchingView ? element.querySelector<HTMLElement>('#letter-title') : closeButton.current)
     focusTarget?.focus({ preventScroll: true })
   }, [mode, open, restoreStoryFocus, resume])
   const close = () => {
@@ -145,7 +146,7 @@ function LetterSelection({ citation, full, toggleFull, navigate }: {
   return (
     <>
       <div className="letter-header">
-        <h2 id="letter-title" aria-live="polite">Letter · Page {page.page} · Sentence {index + 1}/{page.sentences.length}</h2>
+        <h2 id="letter-title" tabIndex={-1} aria-live="polite">Letter · Page {page.page} · Sentence {index + 1}/{page.sentences.length}</h2>
         <div className="letter-controls">
           <button type="button" disabled={!previous} onClick={() => previous && navigate(previous.sentence.id)}>‹ Prev</button>
           <button type="button" disabled={!next} onClick={() => next && navigate(next.sentence.id)}>Next ›</button>
@@ -184,7 +185,7 @@ function FullLetterReader({ index, selectedSentenceId, selectSentence, navigate 
   return (
     <>
       <div className="letter-header">
-        <h2 id="letter-title" aria-live="polite">
+        <h2 id="letter-title" tabIndex={-1} aria-live="polite">
           {item.kind === 'page'
             ? `Full Letter · Page ${item.page.page} of ${letterBook.totalPageNumber}`
             : `Full Letter · ${formatMissingPages(item.from, item.to)} (Missing)`}

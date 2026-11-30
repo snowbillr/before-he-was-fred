@@ -7,16 +7,16 @@ export function EvidenceBody({ entry, openLetter }: { entry: EvidenceEntry; open
   return (
     <div className="evidence-body">
       <p className="kicker">Evidence</p>
-      <h2 id="letter-title">{entry.title}</h2>
+      <h2 id="letter-title" tabIndex={-1}>{entry.title}</h2>
       <div className="evidence-copy">
-        {entry.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} />)}
+        {entry.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} opensDialog={false} />)}
       </div>
       {entry.items && entry.items.length > 0 && (
         <ol className="evidence-items">
           {entry.items.map((item, index) => (
             <li key={index} className="evidence-copy">
               <h3>{item.label}</h3>
-              {item.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} />)}
+              {item.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} opensDialog={false} />)}
             </li>
           ))}
         </ol>
