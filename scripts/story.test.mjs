@@ -72,7 +72,7 @@ test('chapter and step hashes round trip without a server rewrite', () => {
   assert.equal(parseChapterHash('#/chapter/3/invalid-step!'), null)
 })
 
-test('the cover route spans the globe and clears the floating print in the lower right', async () => {
+test('the cover route spans the globe and clears the title and the floating print', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { journey } = await server.ssrLoadModule('/src/story/journey.ts')
@@ -86,6 +86,7 @@ test('the cover route spans the globe and clears the floating print in the lower
     const [[left, top], [right, bottom]] = geoPath(projection).bounds(route)
     assert.ok(left > 120 && right < 930 && right - left > 750)
     assert.ok(top > 190 && bottom < 395)
+    assert.ok(top / coverMapSize[1] * 1.37 > .37, 'the route starts below the header when the globe bleeds into its row')
     const projected = []
     projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey[0])
     projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey.at(-1))
