@@ -68,6 +68,52 @@ button:not(:disabled), summary { cursor: pointer; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 a:hover { text-decoration: underline; }
 
+.cover {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding: clamp(18px, 5vw, 76px);
+  background: radial-gradient(ellipse at top left, var(--color-paper), var(--color-map-sea));
+}
+.cover-spread {
+  display: grid;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  border-block: 3px double var(--color-map-border);
+  padding: clamp(30px, 6vw, 84px) clamp(6px, 3vw, 48px);
+}
+.cover-dateline {
+  color: var(--color-accent);
+  font: 12px/1.5 var(--font-typewriter);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+}
+.cover h1 { margin-top: 18px; font-size: clamp(3rem, 7vw, 7rem); line-height: .96; font-weight: 700; letter-spacing: -.04em; }
+.cover h1 span { display: block; }
+.cover-subtitle { margin-top: 18px; font-size: clamp(1.35rem, 2.8vw, 2rem); line-height: 1.2; font-style: italic; }
+.cover-dek { max-width: 29ch; margin-top: 14px; font-size: 1.125rem; line-height: 1.5; color: var(--color-ink-2); }
+.cover-begin {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  padding: 14px 18px;
+  border-radius: 4px;
+  background: var(--color-accent);
+  color: var(--color-paper);
+  font: 1rem/1.25 var(--font-typewriter);
+}
+.cover-figure { min-width: 0; color: var(--color-ink-2); }
+.cover-figure img { width: 100%; padding: 8px; border: 1px solid var(--color-map-border); background: var(--color-paper); }
+.cover-figure figcaption { margin-top: 10px; font-size: .875rem; }
+.cover-figure small { display: block; margin-top: 6px; font: 11px/1.5 var(--font-typewriter); }
+.cover-figure a { text-decoration: underline; }
+@media (min-width: 800px) {
+  .cover-spread:has(.cover-figure) { grid-template-columns: 1fr 1fr; }
+}
+
 .map { position: fixed; inset: 0; overflow: hidden; background: var(--color-map-sea); transition: background-color 900ms ease; }
 .map svg { display: block; }
 .map-sea { fill: var(--color-map-sea); transition: fill 900ms ease; }

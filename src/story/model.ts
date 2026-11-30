@@ -72,6 +72,12 @@ export function resolveChapterEnd(chapter: Chapter, chapters: Chapter[]): Chapte
 
 export const citationPattern = /\[\[(p\d{2}-s\d{2})\]\]/g
 
+export const coverHref = '#/'
+
+export function isCoverHash(hash: string) {
+  return hash === '' || hash === coverHref
+}
+
 export function chapterHref(chapter: number, step?: string) {
   return `#/chapter/${chapter}${step ? `/${step}` : ''}`
 }

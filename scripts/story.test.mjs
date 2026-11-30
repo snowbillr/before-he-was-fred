@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { geoOrthographic } from 'd3-geo'
 import { createServer } from 'vite'
-import { chapterHref, isAtmosphere, isWaterPalette, parseChapterHash, resolveChapterEnd, stepScrollBlock } from '../src/story/model.ts'
+import { chapterHref, coverHref, isAtmosphere, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, stepScrollBlock } from '../src/story/model.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { chapterOverviewEndpoints, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
@@ -23,6 +23,14 @@ const allCanonicalPages = () => readdirSync(new URL('../PLAN/letter/pages/', imp
   .filter((name) => /^page-\d+\.json$/.test(name))
   .sort()
   .map((name) => JSON.parse(readFileSync(new URL(`../PLAN/letter/pages/${name}`, import.meta.url), 'utf8')))
+
+test('the site root and cover link are distinct from chapter and invalid hashes', () => {
+  assert.equal(isCoverHash(new URL('https://example.com/before-he-was-fred/').hash), true)
+  assert.equal(isCoverHash(coverHref), true)
+  assert.equal(isCoverHash(chapterHref(1)), false)
+  assert.equal(isCoverHash(chapterHref(3, 'failed-crossing')), false)
+  assert.equal(isCoverHash('#/unknown'), false)
+})
 
 test('chapter and step hashes round trip without a server rewrite', () => {
   assert.deepEqual(parseChapterHash(chapterHref(3)), { chapter: 3, step: undefined })
