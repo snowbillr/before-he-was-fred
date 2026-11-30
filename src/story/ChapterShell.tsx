@@ -3,7 +3,7 @@ import type { MouseEvent } from 'react'
 import { Globe } from './Globe'
 import type { LetterView } from './LetterDrawer'
 import { StoryCard } from './StoryCard'
-import { chapterHref, resolveChapterEnd, stepScrollBlock } from './model'
+import { chapterHref, coverHref, resolveChapterEnd, stepScrollBlock } from './model'
 import type { Chapter } from './model'
 import { stackedLayout, useReducedMotion } from './preferences'
 
@@ -94,7 +94,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
       <Globe chapter={chapter} active={active} reduced={reduced} />
       <header className="topbar">
         <div className="progress"><span style={{ width: `${((active + 1) / chapter.steps.length) * 100}%` }} /></div>
-        <a className="site-name" href={chapterHref(chapter.id)} onClick={(event) => followLink(event, -1)}>Before He Was Fred</a>
+        <a className="site-name" href={coverHref} aria-label="Before He Was Fred — cover page">Before He Was Fred</a>
         <nav aria-label="Journey navigation">
           {previous && <a className="chapter-neighbor" href={chapterHref(previous.id)} aria-label={`Previous chapter: ${previous.title}`}>←</a>}
           <details ref={menu}>
