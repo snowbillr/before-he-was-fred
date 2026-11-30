@@ -73,6 +73,16 @@ test('the wide cover layout reserves vertical room for large text without exclud
   assert.match(css, /@media \(min-width: 1100px\) and \(min-height: 700px\) and \(min-height: 35em\) and \(min-aspect-ratio: 7\/5\)\s*\{\s*\.cover\s*\{/)
 })
 
+test('the stacked tablet cover gives remaining height to the globe and centers the print', () => {
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+  const tablet = css.split('@media (min-width: 43em) and (max-width: 1099px) and (min-height: 40em) {')[1]?.split('@media')[0]
+
+  assert.ok(tablet)
+  assert.match(tablet, /grid-template-rows: minmax\(clamp\([^)]+\), 1fr\) auto auto;/)
+  assert.match(tablet, /justify-items: center;/)
+  assert.match(tablet, /\.cover-map \{ justify-self: stretch; height: auto; \}/)
+})
+
 test('chapter and step hashes round trip without a server rewrite', () => {
   assert.deepEqual(parseChapterHash(chapterHref(3)), { chapter: 3, step: undefined })
   assert.deepEqual(parseChapterHash(chapterHref(3, 'failed-crossing')), { chapter: 3, step: 'failed-crossing' })
