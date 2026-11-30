@@ -1,30 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo'
-import { feature, mesh } from 'topojson-client'
-import type { GeometryObject, Topology } from 'topojson-specification'
-import worldUrl from 'world-atlas/countries-50m.json?url'
 import { journey } from './journey'
 import { frameMap, layoutMapPlaces, stepPoints } from './mapGeometry'
 import type { MapView } from './mapGeometry'
 import type { Chapter, Coordinate, Transport } from './model'
 import { useStackedLayout } from './preferences'
+import { useAtlas } from './useAtlas'
 
 const graticule = geoGraticule10()
 const symbols: Record<Transport, string> = {
   car: '🚗', bus: '🚌', truck: '🚚', sled: '🛷', foot: '🚶', train: '🚂', ferry: '⛴', steamer: '🚢', liner: '🚢',
 }
-
-async function loadAtlas() {
-  const response = await fetch(worldUrl)
-  if (!response.ok) throw new Error(`Could not load the map: ${response.status}`)
-  const topology: Topology<{ land: GeometryObject; countries: GeometryObject }> = await response.json()
-  return {
-    land: feature(topology, topology.objects.land),
-    borders: mesh(topology, topology.objects.countries, (a, b) => a !== b),
-  }
-}
-
-let cachedAtlas: ReturnType<typeof loadAtlas> | undefined
 
 function useAnimatedView(target: MapView, reduced: boolean) {
   const [view, setView] = useState(target)
@@ -108,16 +94,7 @@ function positionMarker(path: SVGPathElement, marker: SVGGElement, fraction: num
 export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: number; reduced: boolean }) {
   const map = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
-  const [atlas, setAtlas] = useState<Awaited<ReturnType<typeof loadAtlas>>>()
-  useEffect(() => {
-    let mounted = true
-    cachedAtlas ??= loadAtlas()
-    cachedAtlas.then((value) => { if (mounted) setAtlas(value) }).catch((error: Error) => {
-      cachedAtlas = undefined
-      console.warn(error.message)
-    })
-    return () => { mounted = false }
-  }, [])
+  const atlas = useAtlas()
   useEffect(() => {
     if (!map.current) return
     const observer = new ResizeObserver(([entry]) => {

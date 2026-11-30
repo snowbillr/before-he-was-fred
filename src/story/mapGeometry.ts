@@ -19,6 +19,11 @@ export interface MapView {
   offset: Coordinate
 }
 
+export function coverMapProjection() {
+  return geoOrthographic().rotate([12, -38]).scale(500).translate([500, 260])
+    .clipExtent([[0, 0], [1000, 600]])
+}
+
 export function frameMap(points: Coordinate[], width: number, height: number, overview: boolean, stacked: boolean): MapView {
   const center = geoCentroid({ type: 'MultiPoint', coordinates: points })
   const projection = geoOrthographic().rotate([-center[0], -center[1]]).scale(1).translate([0, 0])

@@ -69,13 +69,29 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 a:hover { text-decoration: underline; }
 
 .cover {
+  position: relative;
   display: grid;
   align-items: center;
   min-height: 100svh;
   padding: clamp(18px, 5vw, 76px);
   background: radial-gradient(ellipse at top left, var(--color-paper), var(--color-map-sea));
 }
+.cover-map { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.cover-map svg { display: block; width: 100%; max-height: 100%; mask-image: linear-gradient(#000 70%, transparent); }
+.cover-map .map-sea { opacity: .35; }
+.cover-map .map-land { opacity: .55; }
+.cover-map .map-border { opacity: .65; }
+.cover-route, .cover-route-track, .cover-map-pin { stroke: var(--color-accent); }
+.cover-route, .cover-route-track { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cover-route-track { stroke-width: 1; opacity: .2; }
+.cover-route { stroke-width: 2.5; opacity: .6; animation: trace-cover-route 4.8s linear both; }
+.cover-map-pin { fill: var(--color-paper); opacity: .75; }
+@keyframes trace-cover-route {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
 .cover-spread {
+  position: relative;
   display: grid;
   align-items: center;
   gap: clamp(32px, 5vw, 72px);
@@ -88,6 +104,7 @@ a:hover { text-decoration: underline; }
   color: var(--color-accent);
   font: 12px/1.5 var(--font-typewriter);
   letter-spacing: .17em;
+  text-shadow: 0 1px 2px var(--color-paper), 0 -1px 2px var(--color-paper);
   text-transform: uppercase;
 }
 .cover h1 { margin-top: 18px; font-size: clamp(3rem, 7vw, 7rem); line-height: .96; font-weight: 700; letter-spacing: -.04em; }
@@ -105,13 +122,54 @@ a:hover { text-decoration: underline; }
   color: var(--color-paper);
   font: 1rem/1.25 var(--font-typewriter);
 }
-.cover-figure { min-width: 0; color: var(--color-ink-2); }
-.cover-figure img { width: 100%; padding: 8px; border: 1px solid var(--color-map-border); background: var(--color-paper); }
-.cover-figure figcaption { margin-top: 10px; font-size: .875rem; }
+.cover-carousel { min-width: 0; }
+.cover-carousel-toolbar, .cover-carousel-controls { display: flex; align-items: center; }
+.cover-carousel-toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 12px;
+  margin-bottom: 6px;
+  font: 12px/1.3 var(--font-typewriter);
+  color: var(--color-ink-2);
+}
+.cover-carousel-toolbar > span { text-transform: uppercase; letter-spacing: .12em; }
+.cover-carousel-controls { gap: 6px; }
+.cover-carousel-controls > span { min-width: 7ch; padding: 3px; border-radius: 3px; background: var(--color-paper); text-align: center; }
+.cover-carousel-controls button {
+  min-width: 40px;
+  min-height: 40px;
+  padding-inline: 8px;
+  border: 1px solid var(--color-line);
+  border-radius: 3px;
+  background: var(--color-paper);
+  color: var(--color-accent);
+}
+.cover-carousel-controls button:hover { border-color: var(--color-accent); }
+.cover-figure { color: var(--color-ink-2); animation: cover-slide-in 350ms ease-out both; }
+@keyframes cover-slide-in { from { opacity: .3; } to { opacity: 1; } }
+.cover-carousel-image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 8px;
+  border: 1px solid var(--color-map-border);
+  background: var(--color-paper);
+}
+.cover-carousel-image img { width: 100%; height: 100%; object-fit: contain; }
+.cover-carousel-image span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 6px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font: 10px var(--font-typewriter);
+  text-transform: uppercase;
+}
+.cover-figure figcaption { min-height: 4.5rem; margin-top: 10px; font-size: .875rem; }
 .cover-figure small { display: block; margin-top: 6px; font: 11px/1.5 var(--font-typewriter); }
 .cover-figure a { text-decoration: underline; }
 @media (min-width: 800px) {
-  .cover-spread:has(.cover-figure) { grid-template-columns: 1fr 1fr; }
+  .cover-spread:has(.cover-carousel) { grid-template-columns: 1fr 1fr; }
 }
 
 .map { position: fixed; inset: 0; overflow: hidden; background: var(--color-map-sea); transition: background-color 900ms ease; }
