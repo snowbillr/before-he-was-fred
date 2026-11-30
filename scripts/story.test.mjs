@@ -83,6 +83,16 @@ test('the stacked tablet cover gives remaining height to the globe and centers t
   assert.match(tablet, /\.cover-map \{ justify-self: stretch; height: auto; \}/)
 })
 
+test('the landscape tablet print uses an intrinsic photo column beside a stable caption column', () => {
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+  const landscape = css.split('@media (orientation: landscape) {')[1]?.split('@media')[0]
+
+  assert.ok(landscape)
+  assert.match(landscape, /grid-template-columns: fit-content\(50%\) min\(47%, 16rem\);/)
+  assert.match(landscape, /\.cover-carousel-image \{[^}]+background: none;/)
+  assert.match(landscape, /\.cover-carousel-image img \{ width: auto; \}/)
+})
+
 test('chapter and step hashes round trip without a server rewrite', () => {
   assert.deepEqual(parseChapterHash(chapterHref(3)), { chapter: 3, step: undefined })
   assert.deepEqual(parseChapterHash(chapterHref(3, 'failed-crossing')), { chapter: 3, step: 'failed-crossing' })
