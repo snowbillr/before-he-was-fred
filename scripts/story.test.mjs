@@ -3,10 +3,11 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { geoOrthographic } from 'd3-geo'
 import { createServer } from 'vite'
+import { chapterFigures } from '../src/story/coverFigures.ts'
 import { chapterHref, coverHref, isAtmosphere, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, stepScrollBlock } from '../src/story/model.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
-import { chapterOverviewEndpoints, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
+import { chapterOverviewEndpoints, coverMapProjection, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
 
 async function loadAllChapters() {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
@@ -32,10 +33,53 @@ test('the site root and cover link are distinct from chapter and invalid hashes'
   assert.equal(isCoverHash('#/unknown'), false)
 })
 
+test('the cover carousel includes every chapter figure in story order with its attribution', async () => {
+  const chapters = await loadAllChapters()
+  const figures = chapterFigures(chapters)
+  let index = 0
+  for (const chapter of chapters) {
+    for (const step of chapter.steps) {
+      if (!step.figure) continue
+      assert.deepEqual(figures[index++], step.figure)
+    }
+  }
+  assert.ok(index > 1)
+  assert.equal(figures.length, index)
+})
+
+test('the cover carousel leaves reduced motion to CSS without gating photo rotation', () => {
+  const carousel = readFileSync(new URL('../src/story/CoverCarousel.tsx', import.meta.url), 'utf8')
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+
+  assert.match(carousel, /const advancing = count > 1 && visible && !hovering && !captionFocused\s*$/m)
+  assert.match(carousel, /const figure = figures\[index\]/)
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\*, \*::before, \*::after\s*\{\s*animation:\s*none\s*!important;\s*transition:\s*none\s*!important;/)
+})
+
 test('chapter and step hashes round trip without a server rewrite', () => {
   assert.deepEqual(parseChapterHash(chapterHref(3)), { chapter: 3, step: undefined })
   assert.deepEqual(parseChapterHash(chapterHref(3, 'failed-crossing')), { chapter: 3, step: 'failed-crossing' })
   assert.equal(parseChapterHash('#/chapter/3/invalid-step!'), null)
+})
+
+test('the entire journey is visible within the cover map projection', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { journey } = await server.ssrLoadModule('/src/story/journey.ts')
+    assert.ok(journey.length > 2)
+    const projection = coverMapProjection()
+    for (const point of journey) {
+      const [x, y] = projection(point)
+      assert.ok(x > 400 && x < 1000 && y > 0 && y < 600)
+    }
+    const projected = []
+    projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey[0])
+    projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey.at(-1))
+    assert.equal(projected.length, 2)
+    assert.ok(projected[0][0] > projected[1][0], 'the route runs from Tehran in the east to New York in the west')
+  } finally {
+    await server.close()
+  }
 })
 
 test('step jumps align tall cards to the top while centering shorter cards on desktop', () => {

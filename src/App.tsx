@@ -15,7 +15,7 @@ function readHash() {
 
 export default function App() {
   const hash = useSyncExternalStore(subscribe, readHash)
-  if (isCoverHash(hash)) return <CoverPage openingChapter={chapters[0]} />
+  if (isCoverHash(hash)) return <CoverPage chapters={chapters} />
 
   const route = parseChapterHash(hash)
   const chapter = route && chapters.find(({ id }) => id === route.chapter)
