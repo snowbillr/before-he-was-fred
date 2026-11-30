@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Figure } from './model'
 
-export function CoverCarousel({ figures, reduced }: { figures: Figure[]; reduced: boolean }) {
+export function CoverCarousel({ figures }: { figures: Figure[] }) {
   const [index, setIndex] = useState(0)
   const [hovering, setHovering] = useState(false)
   const [captionFocused, setCaptionFocused] = useState(false)
   const [visible, setVisible] = useState(false)
   const carousel = useRef<HTMLElement>(null)
   const count = figures.length
-  const displayedIndex = reduced ? 0 : index
-  const figure = figures[displayedIndex]
-  const advancing = count > 1 && !reduced && visible && !hovering && !captionFocused
+  const figure = figures[index]
+  const advancing = count > 1 && visible && !hovering && !captionFocused
 
   useEffect(() => {
     const element = carousel.current
@@ -38,7 +37,7 @@ export function CoverCarousel({ figures, reduced }: { figures: Figure[]; reduced
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setCaptionFocused(false)
         }}>
-        <figure key={displayedIndex} className="cover-figure">
+        <figure key={index} className="cover-figure">
           <div className="cover-carousel-image">
             <img src={figure.src} alt={figure.alt} loading="lazy" decoding="async" />
             {figure.modern && <span>Today</span>}

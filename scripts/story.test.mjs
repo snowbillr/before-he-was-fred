@@ -47,6 +47,15 @@ test('the cover carousel includes every chapter figure in story order with its a
   assert.equal(figures.length, index)
 })
 
+test('the cover carousel leaves reduced motion to CSS without gating photo rotation', () => {
+  const carousel = readFileSync(new URL('../src/story/CoverCarousel.tsx', import.meta.url), 'utf8')
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+
+  assert.match(carousel, /const advancing = count > 1 && visible && !hovering && !captionFocused\s*$/m)
+  assert.match(carousel, /const figure = figures\[index\]/)
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\*, \*::before, \*::after\s*\{\s*animation:\s*none\s*!important;\s*transition:\s*none\s*!important;/)
+})
+
 test('chapter and step hashes round trip without a server rewrite', () => {
   assert.deepEqual(parseChapterHash(chapterHref(3)), { chapter: 3, step: undefined })
   assert.deepEqual(parseChapterHash(chapterHref(3, 'failed-crossing')), { chapter: 3, step: 'failed-crossing' })
