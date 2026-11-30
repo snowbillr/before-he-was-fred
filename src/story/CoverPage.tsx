@@ -1,8 +1,13 @@
+import { useLayoutEffect } from 'react'
 import { chapterHref } from './model'
 import type { Chapter } from './model'
 
 export function CoverPage({ openingChapter }: { openingChapter: Chapter }) {
   const figure = openingChapter.steps[0]?.figure
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [])
 
   return (
     <main className="cover">
