@@ -10,7 +10,7 @@ export default {
   id: 2,
   title: 'The Persian Frontier',
   date: 'Dec 21–23, 1939',
-  dek: 'A pharmacist in Tabriz helps Fritz and Strauss book a truck to Trabzon. Two buses carry them through Iranian Azerbaijan before they cross into Turkey and drive into snow.',
+  dek: 'At Iran’s frontier, Fritz sends his parents a telegram from Bazargan. Across the border in Turkey, the snow keeps falling until there’s doubt the truck can go on.',
   waypoints: {
     tabriz: { label: 'Tabriz', coordinates: [46.2738, 38.0962] },
     khoy: { label: 'Khoy', coordinates: [44.9521, 38.5524] },
@@ -130,7 +130,7 @@ export default {
       paragraphs: [
         'Iranian police and customs occupied two massive buildings near the village.[[p03-s34]][[p04-s01]] The customs director greeted Fritz in French. While an assistant searched their bags, the director asked about his two aching teeth. Fritz and Strauss took a look and offered advice without instruments or medicine.[[p04-s02]][[p04-s06]][[p04-s11]][[p04-s12]] They looked through Strauss’s photo album together; the director called off the search when Fritz’s album came out.[[p04-s13]][[p04-s14]] He sold Fritz an Iraqi banknote for ten toman. The note’s denomination is unclear in the scan.[[p04-s15]]',
         'The director said the view of Ararat had been beautiful the day before. Now the summit was hidden in a “black, impenetrable wall of fog,” and Fritz joked about looking in vain for Noah’s Ark.[[p04-s19]][[p04-s20]] They then walked among the wreckage awaiting collection. Fritz identifies it as the remains of the Turkish airplanes their chauffeur had told them about on the road to Tabriz; the letter does not establish the details of the crash.[[p02-s13]][[p04-s21]]',
-        'In the village Fritz sent his parents a telegram. Then Abdil, the transport manager, took them to his two-room mud house, where they ate pilaf, roast chicken, potatoes, flatbread, and grapes sitting on a mat.[[p04-s22]][[p04-s23]][[p04-s25]][[p04-s26]]',
+        'In the village Fritz sent a telegram to his parents in Tehran.[[p04-s22]] Writing to them at Christmas, he called himself an old fool for forgetting to use it to congratulate them on their 28th wedding anniversary.[[p01-s04]] Then Abdil, the transport manager, took the travelers to his two-room mud house for pilaf, roast chicken, potatoes, flatbread, and grapes, eaten sitting on a mat.[[p04-s23]][[p04-s25]][[p04-s26]]',
       ],
       figure: {
         src: araratPhoto,
@@ -162,7 +162,7 @@ export default {
       path: ['gurbulak', 'dogubayazit', 'kizildize'], transport: { label: 'Chevrolet truck', modes: ['truck'] }, atmosphere: 'frost',
       paragraphs: [
         'They drove on at dark to Bayazit, now Doğubayazıt. The restaurant had menus and white tablecloths, but Fritz and Strauss went into the kitchen, peered into the twenty or so pots on the stove, and pointed to what they wanted.[[p04-s34]][[p04-s35]][[p04-s36]]',
-        'It had begun to snow. The snowfall grew heavier as they drove, and after another 25 kilometers by Fritz’s account they reached a small village deep in snow. He called it “Kizildice.”[[p04-s37]][[p04-s38]]',
+        'The snow thickened after supper. Another 25 kilometers brought them to a small village already deep in snow, which Fritz called “Kizildice.”[[p04-s37]][[p04-s38]] They would have to find out whether the trucks could go any farther.',
       ],
     },
   ],

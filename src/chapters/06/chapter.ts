@@ -8,8 +8,8 @@ const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 export default {
   id: 6,
   title: 'The Atlantic Crossing',
-  date: 'Jan 24 – ~Jan 31, 1940',
-  dek: 'After two months of overland hardship, the last leg aboard the Italian liner SS Conte di Savoia brings an outside cabin battered by waves, Skat with fellow emigrants, a six-hour British stop at Gibraltar, seasickness, and Manhattan rising out of the haze.',
+  date: 'Jan 24 – late Jan 1940 (approx.)',
+  dek: 'About five weeks after leaving his parents in Tehran, Fritz sails from Naples aboard the Conte di Savoia. There are cards with fellow emigrants, days of seasickness, and the sight his letter ends on: Manhattan rising out of the haze.',
   finale: true,
   waypoints: {
     naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },
@@ -18,7 +18,7 @@ export default {
     'strait-of-gibraltar': { label: 'Strait of Gibraltar', coordinates: [-5.6, 35.85], approximate: true },
     'atlantic-ocean': { label: 'Atlantic Ocean', coordinates: [-10.0, 36.2], approximate: true },
     'new-york-bight': { label: 'New York Bight', coordinates: [-73.8, 40.4], approximate: true },
-    'new-york': { label: 'New York City', coordinates: [-74.0060, 40.7128] },
+    'new-york': { label: 'New York Harbor', coordinates: [-74.0280, 40.6750], approximate: true },
   },
   steps: [
     {
@@ -79,8 +79,8 @@ export default {
     {
       id: 'the-atlantic',
       kind: 'leg',
-      title: 'Gibraltar → New York City',
-      date: '~Jan 27–31, 1940',
+      title: 'Gibraltar → New York Harbor',
+      date: 'Jan 27 – late Jan 1940 (approx.)',
       detail: 'Atlantic Ocean · arrival date approximate',
       path: ['gibraltar', 'strait-of-gibraltar', 'atlantic-ocean', 'new-york-bight', 'new-york'],
       transport: { label: 'SS Conte di Savoia (Italian Line)', modes: ['liner'] },
@@ -89,10 +89,10 @@ export default {
         'On the day before arrival he was back on his feet and tried to make up for lost time by eating his way up and down the menus.[[p20-s36]] By the time they neared what he called “the holy land,” the sea was only lightly rippled.[[p20-s37]]',
       ],
       context: {
-        title: '“The ship that doesn’t roll” & an approximate arrival date',
+        title: '“The ship that doesn’t roll”',
         paragraphs: [
           'The Italian Line advertised the Conte di Savoia as “the ship that doesn’t roll” because of her three giant Sperry gyroscopic stabilizers, used mainly on westbound crossings—an ironic promise for a passenger spending days on the edge of seasickness in a wave-pounded outside cabin.',
-          'The letter never names the exact day they landed. On page 15, dated Brooklyn, February 21, 1940, Fritz writes that they had reached their goal safe and sound “3 weeks ago.”[[p15-s10]] With a January 24 sailing from Naples and a January 26 call at Gibraltar, that places arrival around January 31 to February 2, 1940, pending confirmation against the U.S. National Archives (T715) passenger manifest. The plotted Atlantic track is an approximate great-circle line.',
+          'The plotted Atlantic track is an approximate great-circle line.',
         ],
       },
     },
@@ -100,11 +100,11 @@ export default {
       id: 'new-york',
       kind: 'stop',
       at: 'new-york',
-      title: 'New York City',
-      date: '~Jan 31, 1940',
+      title: 'New York Harbor',
+      date: 'Around the end of January 1940',
       atmosphere: 'haze',
       paragraphs: [
-        '“It was far more impressive than in all the cinemas put together,” Fritz wrote, as the skyscrapers of Manhattan rose out of the haze and the ship glided past the huge bridges, new towers appearing as the first ones faded away—“an impressive end to our remarkable journey!”[[p20-s38]]',
+        '“It was far more impressive than in all the cinemas put together,” Fritz wrote. The skyscrapers of Manhattan rose out of the haze. As the ship passed the great bridges, the first towers disappeared and others came into view: “an impressive end to our remarkable journey!”[[p20-s38]]',
       ],
       figure: {
         src: manhattanSkylinePhoto,
@@ -116,10 +116,10 @@ export default {
         licenseUrl: publicDomain,
       },
       context: {
-        title: 'Manhattan piers, the Brooklyn dateline & becoming Fred',
+        title: 'The Brooklyn dateline',
         paragraphs: [
-          'The waypoint marks Manhattan, where westbound Italian Line vessels sailed up New York Harbor past the Lower Manhattan skyline to dock along the West Side “Luxury Liner Row” piers on the Hudson River (Pier 90)—not Brooklyn. The letter does not mention the Statue of Liberty.',
-          'Three weeks after landing, Fritz finished the second half of his account from notes and memory under the dateline “Brooklyn, N.Y. 21.2.40.”[[p15-s09]][[p15-s10]] In the surviving typescript, pages 18–19 (from the Greek crossing in Chapter 5) are missing, and page 20 ends the story here in New York, where Fritz Riesenfeld began his new life as “Fred.”',
+          'The pin marks the approximate approach to Manhattan described on the last page.[[p20-s38]] Fritz dated the second half of his account “Brooklyn, N.Y. 21.2.40.” Writing from notes and memory, he said they had reached their goal safely “3 weeks ago.” That puts the harbor sighting around the end of January.[[p15-s09]][[p15-s10]]',
+          'Pages 18–19 of the surviving typescript are missing. The letter carries the name Fritz. Fred is the name he was later known by.',
         ],
       },
     },

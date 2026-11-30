@@ -14,7 +14,7 @@ export default {
   id: 1,
   title: 'Departure from Tehran',
   date: 'Dec 19–20, 1939',
-  dek: 'After a sudden goodbye to his parents, Fritz sets out with Strauss in a hired car. Two days of snowy roads, cold rooms, and hot drinks take them across the Iranian plateau to Tabriz.',
+  dek: 'At dusk Fritz leaves his parents in Tehran, with much still unsaid. Six days later, a letter to them begins with the story of that goodbye and the snowy drive to Tabriz.',
   waypoints: {
     tehran: { label: 'Tehran', coordinates: [51.3890, 35.6892] },
     qazvin: { label: 'Qazvin', coordinates: [49.9981, 36.2688] },
@@ -27,8 +27,8 @@ export default {
     {
       id: 'tehran', kind: 'stop', at: 'tehran', title: 'Tehran', date: 'Dec 19, 1939 · 5 p.m.',
       paragraphs: [
-        'The farewell came so suddenly that everything Fritz still wanted to say “remained stuck in my chest.”[[p01-s06]] He waited nearly two hours in the garage, hoping his parents might come by once more. He thought back over two years of friendships and was grateful he had been able to get them out of “the immediate danger zone.”[[p01-s11]]',
-        'At a quarter to five an Armenian girl arrived with baskets of provisions, heaps of luggage, and a crowd of siblings and friends.[[p01-s12]] A young man traveling with her had been waiting impatiently.[[p01-s13]] After a noisy repacking, the car pulled away at five. She sat beside the chauffeur; Fritz squeezed into the middle of the back seat.[[p01-s14]][[p01-s15]] They left Tehran in the twilight, hardly speaking.[[p01-s17]][[p01-s18]]',
+        '“My beloved parents!” Fritz would write on Christmas Day.[[p01-s01]][[p01-s03]] Their farewell six days earlier had come so suddenly that everything he still meant to say “remained stuck in my chest.”[[p01-s06]] He waited nearly two hours in the garage, hoping they might come by once more. He thought back over two years of friendships and was grateful he had been able to get them out of “the immediate danger zone.”[[p01-s11]]',
+        'An Armenian girl arrived with heaps of luggage, baskets of provisions, and a crowd of siblings and friends.[[p01-s12]] Her traveling companion had been waiting impatiently.[[p01-s13]] After a noisy repacking, she sat beside the chauffeur and Fritz squeezed into the middle of the back seat.[[p01-s14]][[p01-s15]] They left Tehran at five, in the twilight, hardly speaking.[[p01-s17]][[p01-s18]]',
       ],
       figure: {
         src: tehranCaravan, alt: 'A long line of camels and riders on open ground outside Tehran',

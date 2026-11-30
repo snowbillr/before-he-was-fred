@@ -10,7 +10,7 @@ export default {
   id: 4,
   title: 'Through Earthquake Ruins',
   date: 'Jan 7–16, 1940',
-  dek: 'The sleds finally give way to trains, but snow and an earthquake have cut the way west. From the ruins of Erzincan, Fritz and Strauss cross Anatolia to the Sea of Marmara. The map traces an approximate route.',
+  dek: 'With the pass behind him, Fritz wires home again from Erzurum. The railway west takes him and Strauss through the earthquake ruins of Erzincan and on to the Sea of Marmara.',
   waypoints: {
     delal: { label: 'Delal', coordinates: [42.2500, 39.8500], approximate: true },
     horasan: { label: 'Horasan', coordinates: [42.1733, 40.0450] },
@@ -82,7 +82,7 @@ export default {
       id: 'erzurum', kind: 'stop', at: 'erzurum', title: 'Erzurum', date: 'Jan 8–11, 1940',
       paragraphs: [
         'The “Palast Hotel” gave them an expensive, cold room. A German-speaking officer phoned the station and heard that a train would leave that evening.[[p11-s27]][[p11-s32]][[p11-s33]] That night a French-speaking policeman questioned them for over an hour and asked what they had done in Japan.[[p12-s01]][[p12-s02]][[p12-s05]][[p12-s06]]',
-        'By morning the train was off because of heavy snow. Fritz wired his parents, who he thought would have heard of the earthquake, and turned down an offer of five lira for his mountain boots.[[p12-s08]][[p12-s10]][[p12-s12]][[p12-s13]]',
+        'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again, thinking they might have heard about the earthquake. He hoped the message would reach them quickly and reassure them.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
         'Guests asked for dental treatment. Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s32]][[p12-s35]][[p12-s36]][[p12-s37]] The painful sore on Fritz’s right heel turned into an abscess, which Strauss lanced with a pocketknife sterilized over a match.[[p13-s02]][[p13-s03]]',
       ],
       context: {
@@ -201,7 +201,7 @@ export default {
       path: ['eskisehir', 'izmit-gulf', 'haydarpasa'], transport: { label: 'Overnight train', modes: ['train'] }, water: 'marmara',
       paragraphs: [
         'Strauss stretched out on the bench opposite. Fritz planned to read Wandlungen der Liebe because his heel hurt too much to sleep, but exhaustion won for a few hours.[[p15-s06]][[p15-s07]][[p15-s12]]',
-        'When he opened the window in the dark, the air was mild. Instead of snowfields he saw the waves of the Sea of Marmara, their little white crests running up against the railway embankment. Sunrise revealed green meadows, boats and scattered islands.[[p15-s14]][[p15-s15]][[p15-s16]]',
+        'When he opened the window in the dark, mild air came in. Where he had grown used to seeing snowfields, waves from the Sea of Marmara broke against the railway embankment. At sunrise he could see green meadows, boats, and islands off the shore.[[p15-s14]][[p15-s15]][[p15-s16]]',
       ],
     },
     {
