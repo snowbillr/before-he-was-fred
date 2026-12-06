@@ -16,6 +16,29 @@ export default {
     tahir: { label: 'Tahir', coordinates: [42.4380, 39.8640] },
     delal: { label: 'Delal', coordinates: [42.2500, 39.8500], approximate: true },
   },
+  evidenceEntries: [
+    {
+      id: 'two-trucks',
+      title: 'The two trucks',
+      paragraphs: ['The convoy set out from Kızıldize late in the afternoon, hoping to reach Karaköse, nearly 100 km away.[[p05-s17]][[p05-s19]]'],
+      items: [
+        {
+          label: 'Ford',
+          paragraphs: [
+            'The replacement truck had no side windows, just a makeshift tarpaulin cover. It set out in front with five people aboard, including Fritz and Strauss.[[p05-s16]][[p05-s17]][[p05-s25]]',
+            'Once fuel arrived, it set out again but broke a rear axle trying to get out of the Chevrolet’s ruts. Fritz and Strauss transferred to a sled.[[p07-s05]][[p07-s11]][[p07-s13]]',
+          ],
+        },
+        {
+          label: 'Chevrolet',
+          paragraphs: [
+            'It started behind the Ford with Strauss’s two large cases aboard, then squeezed past the Ford before getting stuck and running out of gasoline.[[p05-s18]][[p07-s13]][[p05-s49]][[p06-s02]][[p06-s03]]',
+            'From the sled they later found it overturned off the road, the cases scattered among sacks of goods. They loaded both cases onto the sled and went on.[[p07-s22]][[p07-s23]][[p07-s24]]',
+          ],
+        },
+      ],
+    },
+  ],
   steps: [
     {
       id: 'kizildize', kind: 'stop', at: 'kizildize', title: 'Kızıldize', date: 'Dec 23–24, 1939',
@@ -32,9 +55,10 @@ export default {
       id: 'night-drive', kind: 'leg', title: 'Kızıldize → Taşlıçay', date: 'Dec 24–25, 1939', detail: 'overnight',
       path: ['kizildize', 'taslicay'], transport: { label: 'Ford truck, with a Chevrolet following', modes: ['truck'] }, atmosphere: 'frost',
       paragraphs: [
-        'The replacement Ford had no side windows, only a loose tarpaulin. A Chevrolet followed with Strauss’s large luggage.[[p05-s16]] After 20 km the Ford stuck. Fritz and the others shoveled and pushed again and again, sinking above their knees. Fritz’s nose froze shut; he “would gladly have given a kingdom for a warm bed.”[[p05-s41]]',
-        'When the Chevrolet ran out of gasoline, the Ford rolled backward down the track.[[p06-s03]] Dogs barked at a lonely house about 30 m from the road. A stranger there gave them the better of his two beds.[[p06-s06]]',
+        'After 20 km the Ford got stuck. Two men shoveled it free again and again. Fritz got out to help push and sank above his knees in snow.[[p05-s33]] His nose froze shut; he “would gladly have given a kingdom for a warm bed.”[[p05-s41]]',
+        'The Chevrolet got past them, then got stuck and ran out of gasoline.[[p06-s03]] The Ford backed down the track and stopped near a lonely house with barking dogs. Inside, they were given the better of two beds.[[p06-s06]][[p06-s12]]',
       ],
+      evidenceRefs: [{ chapterId: 3, entryId: 'two-trucks' }],
     },
     {
       id: 'taslicay', kind: 'stop', at: 'taslicay', title: 'Taşlıçay', date: 'Dec 25–27, 1939',
@@ -51,8 +75,8 @@ export default {
       id: 'broken-axle', kind: 'leg', title: 'Taşlıçay → Karaköse', date: 'Dec 27, 1939',
       path: ['taslicay', 'karakose'], transport: { label: 'Ford truck, then horse sled', modes: ['truck', 'sled'] },
       paragraphs: [
-        'The gasoline came, but the Ford drove into the Chevrolet’s ruts in the haze and broke an axle trying to get free.[[p07-s11]] They rented a sled. Fritz’s feet froze in his mountain boots, and Strauss had his invaluable ski cap but two left gloves.[[p07-s16]]',
-        'A few kilometers on, they found the Chevrolet overturned off the road, with Strauss’s suitcases scattered in the snow.[[p07-s22]] They reached Karaköse at dark.',
+        'The gasoline had arrived, but the Ford got stuck in the Chevrolet’s ruts and broke a rear axle trying to get free.[[p07-s05]][[p07-s11]] They rented a sled. Fritz’s feet were so stiff with cold he couldn’t move them, and Strauss had his invaluable ski cap but two left gloves.[[p07-s18]][[p07-s16]]',
+        'A few kilometers on, they found the Chevrolet overturned off the road. They recovered Strauss’s two scattered cases and loaded them onto the sled.[[p07-s22]][[p07-s24]] They reached Karaköse at dark.[[p07-s25]]',
       ],
     },
     {
