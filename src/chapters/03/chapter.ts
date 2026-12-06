@@ -5,7 +5,7 @@ export default {
   id: 3,
   title: 'The Tahir Pass Blizzard',
   date: 'Dec 23, 1939 – Jan 6, 1940',
-  dek: 'Stranded by snow, Fritz begins his letter to Tehran on Christmas Day. By New Year’s he is raising a cup of tea to family in Shanghai, with the mountain still ahead.',
+  dek: 'Stranded by snow, Fritz begins his letter to Tehran on Christmas Day. On New Year’s Eve he raises a cup of tea to Aunt Lottchen, thinking of his loved ones in Shanghai.',
   waypoints: {
     kizildize: { label: 'Kızıldize', coordinates: [43.8300, 39.6300], approximate: true },
     taslicay: { label: 'Taşlıçay', coordinates: [43.3556, 39.6328] },

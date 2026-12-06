@@ -8,7 +8,7 @@ const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 export default {
   id: 6,
   title: 'The Atlantic Crossing',
-  date: 'Jan 24 – late Jan 1940 (approx.)',
+  date: 'From Jan 24, 1940',
   dek: 'About five weeks after leaving his parents in Tehran, Fritz sails from Naples aboard the Conte di Savoia. There are cards with fellow emigrants, days of seasickness, and the sight his letter ends on: Manhattan rising out of the haze.',
   finale: true,
   waypoints: {
@@ -80,7 +80,7 @@ export default {
       id: 'the-atlantic',
       kind: 'leg',
       title: 'Gibraltar → New York Harbor',
-      date: 'Jan 27 – late Jan 1940 (approx.)',
+      date: 'From Jan 27, 1940',
       detail: 'Atlantic Ocean · arrival date approximate',
       path: ['gibraltar', 'strait-of-gibraltar', 'atlantic-ocean', 'new-york-bight', 'new-york'],
       transport: { label: 'SS Conte di Savoia (Italian Line)', modes: ['liner'] },
