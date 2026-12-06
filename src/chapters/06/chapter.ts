@@ -30,8 +30,8 @@ export default {
       path: ['naples', 'mediterranean-sea', 'gibraltar'],
       transport: { label: 'SS Conte di Savoia (Italian Line)', modes: ['liner'] },
       paragraphs: [
-        'At noon sharp on January 24, the Conte di Savoia sailed out of Naples with Fritz, Strauss, and their belongings.[[p20-s24]] They were assigned an “extremely poor outside cabin,” against which the water slammed with a thunderous crash.[[p20-s25]] Its only advantage was that they had it to themselves.[[p20-s26]]',
-        'By far most of the passengers were emigrants coming out of Germany.[[p20-s27]] At meals they joined three Hungarians—two ladies and a gentleman—and also spent time with several older couples from southern Germany, finally putting together their long-awaited game of Skat.[[p20-s28]][[p20-s29]]',
+        'At noon sharp on January 24, the Conte di Savoia sailed out of Naples with Fritz, Strauss, and their belongings.[[p20-s13]][[p20-s24]] They had made the connection. The water slammed against their “extremely poor outside cabin,” but at least they had it to themselves.[[p20-s25]][[p20-s26]]',
+        'The days settled into meals and cards. Most passengers were emigrants coming out of Germany.[[p20-s27]] Fritz and Strauss shared a table with three Hungarians and spent time with older couples from southern Germany. At last they had enough players for the game of Skat they’d been waiting for.[[p20-s28]][[p20-s29]]',
       ],
       figure: {
         src: conteDiSavoiaPhoto,

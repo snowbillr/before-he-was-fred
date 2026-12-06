@@ -61,6 +61,33 @@ export default {
     foggia: { label: 'Foggia', coordinates: [15.5431, 41.4622] },
     naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },
   },
+  evidenceEntries: [
+    {
+      id: 'istanbul-deadline',
+      title: 'The Istanbul deadline',
+      paragraphs: [
+        'Fritz dated this part of the account February 21, 1940, in Brooklyn. He wrote it after reaching safety, filling in his notes from memory. The times below are from his letter, not an independently checked timetable.[[p15-s09]][[p15-s10]]',
+      ],
+      items: [
+        {
+          label: '9 a.m. · Back to the police',
+          paragraphs: ['They were told to report at nine. Their agent was working on the appeal, but at eleven the judge arrived and papers were still missing.[[p16-s18]][[p16-s25]][[p16-s26]][[p16-s28]]'],
+        },
+        {
+          label: '11:30 a.m. · The hearing',
+          paragraphs: ['Fritz says the agent told them they had been sentenced to 14 days in prison and fined 25 lira, then said the penalty was being waived because it was their first offence.[[p16-s36]][[p16-s37]][[p16-s39]]'],
+        },
+        {
+          label: '2–3 p.m. · The ship cannot wait',
+          paragraphs: ['The Città di Bari was due to sail at two. The agent went to the harbour to try to hold it and came back at three saying it could wait no longer.[[p16-s20]][[p17-s04]][[p17-s05]]'],
+        },
+        {
+          label: '5:30 p.m. · Leave today',
+          paragraphs: ['They finally had their exit visas, along with an expulsion order to leave Turkey that same day.[[p17-s08]]'],
+        },
+      ],
+    },
+  ],
   steps: [
     {
       id: 'haydarpasa-to-galata', kind: 'leg', title: 'Haydarpaşa → Galata', date: 'Jan 16, 1940', detail: 'After 7 a.m.',
@@ -79,24 +106,31 @@ export default {
       },
     },
     {
-      id: 'istanbul', kind: 'stop', at: 'istanbul', title: 'Istanbul', date: 'Jan 16–19, 1940',
+      id: 'istanbul', kind: 'stop', at: 'istanbul', title: 'Istanbul', date: 'Jan 16–17, 1940',
       paragraphs: [
         'They took a cheap room and went to a Turkish bath. Every step hurt Fritz, even with a wide rubber galosh over two thick Tabriz socks.[[p15-s24]][[p15-s29]] At the university clinic the next morning, a surgeon opened a deep abscess in his foot.[[p15-s34]][[p15-s35]]',
-        'Mr. Goldenberg, whose sister had recommended them to him, helped with money and tickets on the Città di Bari.[[p15-s31]][[p15-s32]][[p16-s20]] Their reserved places on the Conte di Savoia would only help if they reached Naples in time to board.[[p15-s39]] The police said they had missed Turkey’s 24-hour registration deadline and stayed more than 14 days.[[p16-s01]]',
-        'Trams, taxis, court appearances and lunch breaks ate into the time they had left.[[p16-s05]][[p16-s06]][[p16-s09]][[p16-s33]] The court handed down 14 days in prison and a fine of 25 lira, but waived the penalty because it was a first offence.[[p16-s37]][[p16-s39]] While they waited for exit visas, the Città di Bari sailed without them.[[p17-s02]][[p17-s05]]',
-        'A fingerprint card turned up for another Fritz whose father was also named Wilhelm. The photographs cleared up the mix-up: the other man was bald.[[p17-s06]][[p17-s07]] By 5:30 p.m. on Jan 19 they had their exit visas and an order to leave Turkey that same day.[[p17-s08]]',
+        'Mr. Goldenberg, whose sister had recommended them to him, helped with money and arranged passage on the Città di Bari.[[p15-s31]][[p15-s32]][[p16-s20]] The plan was to reach Naples on the very day the Conte di Savoia sailed for New York. Goldenberg had already reserved their places on the liner by telegram.[[p15-s38]][[p15-s39]] Then Strauss came back from the police with a long face.[[p15-s37]][[p15-s40]]',
       ],
       context: {
-        title: 'Fritz’s protest',
-        paragraphs: ['Fritz had someone explain to the police that they were not to blame for the snowstorms and earthquakes. He feared that further delays would cost them their chance to enter America.[[p16-s16]]'],
+        title: 'Written later in Brooklyn',
+        paragraphs: ['Fritz wrote this part on February 21, 1940, filling in his notes from memory after they had reached safety.[[p15-s09]][[p15-s10]]'],
       },
+    },
+    {
+      id: 'istanbul-deadline', kind: 'stop', at: 'istanbul', title: 'The ship won’t wait', date: 'Jan 18–19, 1940',
+      paragraphs: [
+        'The police said they had missed the 24-hour registration deadline and stayed more than 14 days.[[p16-s01]] Between hearings and lunch breaks, Fritz had someone explain that the snowstorms and earthquakes were not their fault. Further delays, he feared, could cost them their chance to enter America.[[p16-s06]][[p16-s16]]',
+        'On the day of the sailing, the agent told them the court had sentenced them to 14 days in prison and fined them 25 lira. In Fritz’s account the agent then said the penalty was waived because it was their first offence.[[p16-s37]][[p16-s39]]',
+        'The Città di Bari was due to leave at 2 p.m. At 3 the agent came back from the harbour: the ship couldn’t wait any longer. It sailed without them.[[p16-s20]][[p17-s04]][[p17-s05]] A fingerprint mix-up cost more time. The other Fritz, whose father was also named Wilhelm, turned out to be bald.[[p17-s06]][[p17-s07]] At 5:30 p.m. they finally had exit visas and an expulsion order: leave Turkey that day.[[p17-s08]]',
+      ],
+      evidenceRefs: [{ chapterId: 5, entryId: 'istanbul-deadline' }],
     },
     {
       id: 'istanbul-to-pythion', kind: 'leg', title: 'Istanbul → Pythion', date: 'Jan 19–20, 1940', detail: 'From about 10:30 p.m.',
       path: ['sirkeci', 'pythion'], transport: { label: 'Orient Express under police escort', modes: ['train'] },
       paragraphs: [
         'There was still a chance to catch the Città di Bari when it called at Piraeus. They bought night-train tickets, but the railway police held them for four hours and would not let Fritz phone Goldenberg.[[p17-s09]][[p17-s11]][[p17-s12]][[p17-s13]][[p17-s15]][[p17-s17]]',
-        'They rode in a compartment with a policeman. As the Orient Express pulled away, a big, colourful poster read “Istanbul welcomes you!”[[p17-s20]][[p17-s21]] The escort left in the morning, one station before the travellers reached Pythion in Greece.[[p17-s23]]',
+        'They rode in a compartment with a policeman. As the Orient Express pulled away, a big, colourful poster read “Istanbul welcomes you!” Fritz wrote that they had a different idea of welcome.[[p17-s20]][[p17-s21]][[p17-s22]] The escort left in the morning, one station before they reached Pythion in Greece.[[p17-s23]]',
       ],
       figure: {
         src: simplonOrientMap,
@@ -111,7 +145,7 @@ export default {
     {
       id: 'pythion', kind: 'stop', at: 'pythion', title: 'Pythion', date: 'Jan 20, 1940',
       paragraphs: [
-        'The Orient Express was late: the Athens connection had gone, and the next train was not due for 24 hours. Fritz thought they had lost their chance to reach both the Città di Bari and the liner to New York.[[p17-s24]][[p17-s25]]',
+        'The Orient Express ran late, and the Athens train left without them. With the next connection not due for 24 hours, Fritz thought they had missed the Città di Bari a second time and lost their chance to catch the New York liner.[[p17-s24]][[p17-s25]]',
         'Customs made them pay to seal and check their large trunks and stove. They spent the night in the waiting room.[[p17-s26]][[p17-s27]]',
       ],
     },
@@ -144,6 +178,7 @@ export default {
       paragraphs: [
         'At 10 p.m. in Salonika, now Thessaloniki, the compartment filled up. They spent a cramped night in their seats.[[p17-s33]] Past Thebes the next morning, they looked down towards Athens, with Piraeus and the “truly blue Mediterranean” behind it. They went straight to Piraeus to look for a ship, arriving at 11:30 a.m.[[p17-s35]][[p17-s36]][[p17-s37]]',
         'Fritz names Piraeus, not the station. The map reconstructs the arrival at Agios Dionysios, the historical terminus for trains from Salonika. The base map’s simplified coastline makes the last stretch look like it crosses water, but the station and tracks were on land.',
+        'Page 17 breaks off mid-sentence: “At half past 11 we arrived and…”[[p17-s37]] Pages 18–19 have not survived. The letter picks up on page 20 with word of a noon departure.[[p20-s01]]',
       ],
       figure: {
         src: salonikaLane,
@@ -154,15 +189,11 @@ export default {
         license: 'CC BY 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
       },
-      context: {
-        title: 'Two pages are missing',
-        paragraphs: ['Page 17 ends mid-sentence at their arrival in Piraeus.[[p17-s37]] Pages 18–19 have not survived. The account resumes on page 20 with word of the noon ship.[[p20-s01]]'],
-      },
     },
     {
       id: 'piraeus', kind: 'stop', at: 'piraeus', title: 'Piraeus', date: 'Jan 22, 1940, around noon',
       paragraphs: [
-        'A ship for Brindisi was leaving at noon. They rushed to the harbour, where Strauss exchanged their tickets while Fritz handled the formalities.[[p20-s01]][[p20-s02]][[p20-s03]] Out of Greek money, Fritz paid the porters and the motorboat in dollars. They reached the Egitto “at the last second.”[[p20-s04]][[p20-s05]]',
+        'When the letter resumes, Fritz and Strauss have learned that a ship for Brindisi is due to leave at noon.[[p20-s01]] At the harbour, Strauss exchanged their tickets with the same shipping line while Fritz handled the formalities.[[p20-s02]][[p20-s03]] Out of Greek money, Fritz paid the porters and the motorboat in dollars. They reached the Egitto “at the last second.”[[p20-s04]][[p20-s05]][[p20-s07]]',
       ],
       figure: {
         src: piraeusHarbour,

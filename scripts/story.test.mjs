@@ -197,6 +197,48 @@ test('chapter and step hashes round trip without a server rewrite', () => {
   assert.equal(parseChapterHash('#/chapter/3/invalid-step!'), null)
 })
 
+test('Istanbul opens on treatment and Goldenberg before the deadline at the same waypoint', async () => {
+  const chapters = await loadAllChapters()
+  const route = parseChapterHash(new URL('https://example.com/before-he-was-fred/#/chapter/5/istanbul').hash)
+  const chapter = chapters.find(({ id }) => id === route.chapter)
+  const index = chapter.steps.findIndex(({ id }) => id === route.step)
+  assert.ok(index > 0)
+  const [arrival, deadline, departure] = chapter.steps.slice(index, index + 3)
+  assert.equal(chapter.steps[index - 1].id, 'haydarpasa-to-galata')
+  assert.equal(arrival.kind, 'stop')
+  assert.equal(arrival.at, 'istanbul')
+  assert.match(arrival.paragraphs.join(' '), /university clinic.*Goldenberg/)
+  assert.equal(deadline.id, 'istanbul-deadline')
+  assert.equal(deadline.kind, 'stop')
+  assert.equal(deadline.at, arrival.at)
+  assert.deepEqual(stepPoints(chapter, deadline), stepPoints(chapter, arrival))
+  assert.equal(departure.id, 'istanbul-to-pythion')
+
+  const ref = { chapterId: 5, entryId: 'istanbul-deadline' }
+  const entry = chapter.evidenceEntries.find(({ id }) => id === ref.entryId)
+  assert.ok(entry)
+  assert.deepEqual(stepEvidence(chapters, deadline), [{ ref, entry }])
+  assert.match(entry.paragraphs.join(' '), /notes from memory/)
+  for (const time of ['2 p.m.', 'At 3', '5:30 p.m.']) {
+    assert.ok(deadline.paragraphs.join(' ').includes(time), `main card should show ${time} with evidence closed`)
+  }
+})
+
+test('Piraeus keeps its noon-ship entry point and the story marks the missing pages immediately before it', async () => {
+  const chapters = await loadAllChapters()
+  const route = parseChapterHash(new URL('https://example.com/before-he-was-fred/#/chapter/5/piraeus').hash)
+  const chapter = chapters.find(({ id }) => id === route.chapter)
+  const index = chapter.steps.findIndex(({ id }) => id === route.step)
+  assert.ok(index > 0)
+  const [arrival, piraeus] = chapter.steps.slice(index - 1, index + 1)
+  assert.equal(arrival.id, 'salonika-to-piraeus')
+  assert.equal(piraeus.kind, 'stop')
+  assert.equal(piraeus.at, 'piraeus')
+  const handoff = arrival.paragraphs.at(-1)
+  assert.match(handoff, /\[\[p17-s37\]\].*Pages 18–19 have not survived.*\[\[p20-s01\]\]/)
+  assert.match(piraeus.paragraphs[0], /noon\.\[\[p20-s01\]\].*exchanged their tickets.*Egitto/)
+})
+
 test('the cover route spans the globe and clears the title and the floating print', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
