@@ -5,7 +5,7 @@ export default {
   id: 3,
   title: 'The Tahir Pass Blizzard',
   date: 'Dec 23, 1939 – Jan 6, 1940',
-  dek: 'A night stranded at −35°, a broken axle, New Year’s Eve with only tea, a failed sled crossing in a blizzard, and five days trapped below the pass.',
+  dek: 'Stranded by snow, Fritz begins his letter to Tehran on Christmas Day. On New Year’s Eve he raises a cup of tea to Aunt Lottchen, thinking of his loved ones in Shanghai.',
   waypoints: {
     kizildize: { label: 'Kızıldize', coordinates: [43.8300, 39.6300], approximate: true },
     taslicay: { label: 'Taşlıçay', coordinates: [43.3556, 39.6328] },
@@ -40,7 +40,7 @@ export default {
       id: 'taslicay', kind: 'stop', at: 'taslicay', title: 'Taşlıçay', date: 'Dec 25–27, 1939',
       paragraphs: [
         'They woke to a brilliant winter day and talked with their hands over tea at the village elder’s house. At the inn they learned the night had brought “35 degrees of cold.” They had to wait for gasoline from Karaköse, 35 km away.[[p06-s32]]',
-        'Fritz learned the Turkish numbers, drew up a word list, and began the letter here on Christmas Day.[[p01-s01]][[p01-s02]] To find the town, he told his father to trace the Euphrates north from Baghdad.[[p06-s38]]',
+        'After learning the Turkish numbers and making a word list, Fritz began his account.[[p06-s36]] He dated the first page December 25, 1939, at Taşlıçay in Asia Minor.[[p01-s01]][[p01-s02]] He hoped they could all spend the next Christmas together.[[p01-s05]] To find the town, he told his father to trace the Euphrates north from Baghdad.[[p06-s37]][[p06-s38]]',
       ],
       context: {
         title: 'Meanwhile · Erzincan, Dec 27',
@@ -73,7 +73,7 @@ export default {
     {
       id: 'eleskirt', kind: 'stop', at: 'eleskirt', title: 'Eleşkirt', date: 'Dec 31, 1939 – Jan 1, 1940',
       paragraphs: [
-        'After 35 km they ate roast mutton, “the only edible thing,” and spent New Year’s Eve drinking tea. Fritz thought of family in Shanghai and toasted Aunt Lottchen with what he had.[[p08-s16]]',
+        'After 35 km they ate roast mutton, “the only edible thing.”[[p08-s10]][[p08-s11]] On New Year’s Eve in Eleşkirt, Fritz’s thoughts went to his loved ones in Shanghai. All he had for a toast to Aunt Lottchen was tea.[[p08-s16]]',
         'At 5 a.m. a faint “Prosit Neujahr, Fritz” woke him.[[p08-s19]] Strauss had barely slept: water had been dripping onto his bed all night.[[p08-s20]]',
       ],
       figure: {
@@ -113,7 +113,7 @@ export default {
     {
       id: 'delal', kind: 'stop', at: 'delal', title: 'Delal', date: 'Jan 6, 1940',
       paragraphs: [
-        '“We are saved!” Fritz wrote.[[p09-s51]] “Thanks be to Allah and his colleagues from the other religions!”[[p09-s52]] Delal had only four houses, but one was an inn. The road to Erzurum was clear.',
+        '“We are saved!” Fritz wrote from Delal. “Thanks be to Allah and his colleagues from the other religions!”[[p09-s50]][[p09-s51]][[p09-s52]] One of the village’s four houses was an inn. They were over the mountain and the road ahead to Erzurum was clear.[[p09-s54]]',
       ],
     },
   ],

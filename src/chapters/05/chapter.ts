@@ -11,7 +11,7 @@ export default {
   id: 5,
   title: 'Across the Aegean',
   date: 'Jan 16–24, 1940',
-  dek: 'A ferry brings Fritz and Strauss into Europe. A deportation order and a series of missed connections might keep them from the liner to New York. Fritz wrote this part from notes and memory in Brooklyn. The chronology is reconstructed from the surviving letter; map lines are approximate.',
+  dek: 'Fritz and Strauss reach Istanbul safely and arrange passage to Naples. Then their ship sails while they wait for permission to leave Turkey, putting their berth on the New York liner in doubt.',
   waypoints: {
     haydarpasa: { label: 'Haydarpaşa Terminal', coordinates: [29.0192, 40.9969] },
     galata: { label: 'Galata', coordinates: [28.9744, 41.0225] },
@@ -82,7 +82,7 @@ export default {
       id: 'istanbul', kind: 'stop', at: 'istanbul', title: 'Istanbul', date: 'Jan 16–19, 1940',
       paragraphs: [
         'They took a cheap room and went to a Turkish bath. Every step hurt Fritz, even with a wide rubber galosh over two thick Tabriz socks.[[p15-s24]][[p15-s29]] At the university clinic the next morning, a surgeon opened a deep abscess in his foot.[[p15-s34]][[p15-s35]]',
-        'Mr. Goldenberg, whose sister had recommended them to him, lent a hand with money and arranged tickets on the Città di Bari to Naples, where they could transfer to the Conte di Savoia for New York.[[p15-s31]][[p15-s32]][[p15-s39]][[p16-s20]] But the police said the men had missed Turkey’s 24-hour registration deadline and stayed more than 14 days.[[p16-s01]]',
+        'Mr. Goldenberg, whose sister had recommended them to him, helped with money and tickets on the Città di Bari.[[p15-s31]][[p15-s32]][[p16-s20]] Their reserved places on the Conte di Savoia would only help if they reached Naples in time to board.[[p15-s39]] The police said they had missed Turkey’s 24-hour registration deadline and stayed more than 14 days.[[p16-s01]]',
         'Trams, taxis, court appearances and lunch breaks ate into the time they had left.[[p16-s05]][[p16-s06]][[p16-s09]][[p16-s33]] The court handed down 14 days in prison and a fine of 25 lira, but waived the penalty because it was a first offence.[[p16-s37]][[p16-s39]] While they waited for exit visas, the Città di Bari sailed without them.[[p17-s02]][[p17-s05]]',
         'A fingerprint card turned up for another Fritz whose father was also named Wilhelm. The photographs cleared up the mix-up: the other man was bald.[[p17-s06]][[p17-s07]] By 5:30 p.m. on Jan 19 they had their exit visas and an order to leave Turkey that same day.[[p17-s08]]',
       ],

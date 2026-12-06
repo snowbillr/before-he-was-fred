@@ -104,6 +104,21 @@ test('the cover route spans the globe and clears the title and the floating prin
   try {
     const { journey } = await server.ssrLoadModule('/src/story/journey.ts')
     assert.ok(journey.length > 2)
+    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    const finale = chapters.find(({ id }) => id === 6)
+    const harbor = finale.waypoints[finale.steps.at(-1).at]
+    assert.equal(harbor.label, 'New York Harbor')
+    assert.equal(harbor.approximate, true)
+    assert.deepEqual(journey.at(-1), harbor.coordinates)
+    assert.notDeepEqual(journey.at(-1), [-73.9442, 40.6782], 'the Brooklyn writing location is not the route endpoint')
+    for (let index = 1; index < chapters.length; index++) {
+      const previous = chapters[index - 1]
+      const current = chapters[index]
+      const end = previous.waypoints[chapterOverviewEndpoints(previous).at(-1)].coordinates
+      const start = current.waypoints[chapterOverviewEndpoints(current)[0]].coordinates
+      assert.deepEqual(end, start, `chapters ${previous.id} and ${current.id} share a boundary coordinate`)
+      assert.ok(journey.some(([lon, lat]) => lon === start[0] && lat === start[1]), `the route includes the start of chapter ${current.id}`)
+    }
     const projection = coverMapProjection()
     for (const point of journey) {
       const [x, y] = projection(point)
@@ -118,7 +133,7 @@ test('the cover route spans the globe and clears the title and the floating prin
     projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey[0])
     projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey.at(-1))
     assert.equal(projected.length, 2)
-    assert.ok(projected[0][0] > projected[1][0], 'the route runs from Tehran in the east to New York in the west')
+    assert.ok(projected[0][0] > projected[1][0], 'the route runs from Tehran in the east to New York Harbor in the west')
     const rightSide = coverMapProjection().clipExtent([[coverMapSize[0] * .68, 0], coverMapSize])
     const [, [, rightSideBottom]] = geoPath(rightSide).bounds(route)
     assert.ok(Number.isFinite(rightSideBottom) && rightSideBottom < coverMapSize[1] * .57)
@@ -385,8 +400,8 @@ test('mobile leg labels stay above the 36svh card edge and endpoints paint after
   const atlanticIndex = ch6.steps.findIndex((step) => step.id === 'the-atlantic')
   const view = frameMap(stepPoints(ch6, ch6.steps[atlanticIndex]), 390, 380, false, true)
   const places = layoutMapPlaces({ chapter: ch6, active: atlanticIndex, view, width: 390, height: 380, stacked: true })
-  const nycIndex = places.findIndex((place) => place.id === 'new-york')
+  const harborIndex = places.findIndex((place) => place.id === 'new-york')
   const bightIndex = places.findIndex((place) => place.id === 'new-york-bight')
-  assert.ok(nycIndex >= 0 && bightIndex >= 0)
-  assert.ok(nycIndex > bightIndex, 'expected New York City endpoint pin to paint after mid-route New York Bight pin')
+  assert.ok(harborIndex >= 0 && bightIndex >= 0)
+  assert.ok(harborIndex > bightIndex, 'expected New York Harbor endpoint pin to paint after mid-route New York Bight pin')
 })

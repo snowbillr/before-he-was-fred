@@ -19,7 +19,7 @@ export function CoverPage({ chapters }: { chapters: Chapter[] }) {
         <p className="cover-dateline">Tehran to New York · 1939–1940</p>
         <h1>Before He Was Fred</h1>
         <p className="cover-subtitle">From Tehran to Times Square</p>
-        <p className="cover-dek">Fritz Riesenfeld’s journey from Iran to America, retraced through his own letter.</p>
+        <p className="cover-dek">On Christmas Day, Fritz Riesenfeld began a letter to the parents he’d left in Tehran. Follow his journey from Iran to America in his own words.</p>
         <a className="cover-begin" href={chapterHref(chapters[0].id)}>Begin the journey <span aria-hidden="true">→</span></a>
       </header>
       {figures.length > 0 && <CoverCarousel figures={figures} />}

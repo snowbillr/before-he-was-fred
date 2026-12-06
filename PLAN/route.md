@@ -1,6 +1,6 @@
 # Chronological Travel Route
 
-Below is the step-by-step route of the whole journey from Tehran, Iran to New York City (December 19, 1939 – about January 31, 1940). Each entry lists the stop, then (in *italics*) how they traveled to the next stop. The chapter files in `chapters/` carry the narrative and letter citations for both stops and legs.
+Below is the step-by-step route of the whole journey from Tehran, Iran to New York Harbor (December 19, 1939 to around the end of January 1940). Each entry lists the stop, then (in *italics*) how they traveled to the next stop. The chapter files in `chapters/` carry the narrative and letter citations for both stops and legs.
 
 > **Dates:** The letter's German dateline reads "25. Dezember 1939, Taslicay" (the English translation had "29"), and Fritz writes that the farewell in Tehran was "heute vor 6 Tagen" (6 days ago). So they left Tehran on Dec 19, reached Bazargan on Dec 23 (matching the telegram "vom 23."), and woke in Taşlıçay on Dec 25. The Dec 25 and Dec 27 dates on letter pp. 6–7 are correct.
 
@@ -200,8 +200,8 @@ Arrival: Jan 26, 1940.
 
 Details: Anchored for 6 hours while British authorities inspected the vessel before entering the Atlantic Ocean.
 
-## New York City, USA 40.6782° N, 73.9442° W
+## New York Harbor, USA (approximate skyline sighting) ~40.6750° N, 74.0280° W
 
-Arrival: ~Jan 31, 1940 (the Feb 21 Brooklyn section says they arrived "3 weeks ago"; consistent with a Jan 24 departure; confirm via passenger manifest). The final section of the letter is dated Brooklyn, Feb 21, 1940. Italian Line ships docked at the Manhattan West Side piers; the coordinates mark Brooklyn, where the letter was finished.
+Manhattan’s skyscrapers rose out of the haze as the ship approached. The point represents the approach through the harbor. The exact arrival day and docking location remain unconfirmed.
 
-Details: Seasick for most of the Atlantic crossing. Manhattan's skyscrapers rose out of the haze as they arrived. The letter does not mention the Statue of Liberty.
+Fritz dated the second half of the letter Brooklyn, February 21, 1940. Writing from notes and memory, he said they had reached their goal safely about three weeks earlier.
