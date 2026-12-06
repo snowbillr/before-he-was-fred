@@ -2,7 +2,7 @@
 
 Delal → Horasan → Hasankale → Erzurum → (landslide) → Erzincan → Çetinkaya → Sivas → Ankara → Eskişehir → Haydarpaşa → Istanbul (Jan. 6–16, 1940).
 
-Primary source: `PLAN/translation.md` (Letter p. 10–16). Media metadata below (image URL, source page, creator, date, license) was pulled from each file's Wikimedia Commons page via the Commons API. "No restrictions" = SALT Research (Istanbul) or Turkey's Directorate General of Press and Information (DGPI) photos released on Flickr Commons with "no known copyright restrictions"; re-check before publishing. No binaries committed.
+Primary source: `PLAN/translation.md` (Letter p. 10–16). Media metadata below (image URL, source page, creator, date, license) was pulled from each file's Wikimedia Commons page via the Commons API. "No restrictions" = SALT Research (Istanbul) or Turkey's Directorate General of Press and Information (DGPI) photos released on Flickr Commons with "no known copyright restrictions"; re-check before publishing. Only binaries actually used by the story are committed (see "In use" notes).
 
 **Summary:** much richer than chapter 3. Strong free period media exists for the railway (a 1938 newspaper map of the brand-new Sivas–Erzurum line), the Erzincan earthquake (Dec. 1939 *Vakit* front pages), Ankara's 1937 station (DGPI 1937–1940s photos), Ottoman-Bank-era buildings in Erzurum/Sivas/Eskişehir (SALT, c. 1930), Haydarpaşa, the Bosphorus ferries, the Galata Bridge, and an Istanbul hamam. Gaps: Delal, Horasan's narrow-gauge station, Çetinkaya in the 1930s, freight-car field hospitals, Istanbul police court.
 
@@ -141,6 +141,8 @@ Letter p. 14: the train stops four hours; the town is rubble; injured are kept i
   - Creator / date: Vakit Gazetesi / 1939-12-28 (Commons metadata says 1939-01-28; the file name "birincikanun" means December)
   - License: Public domain (per Commons file page)
   - Caption: "Istanbul's *Vakit*, Dec. 28, 1939, the day after the quake: 'We have lost hundreds of our citizens… Erzincan has become a ruin.' The toll would climb to nearly 33,000."
+  - In use: masthead and headline crop of page 1 (`src/chapters/04/vakit-1939-12-28.jpg`) as the figure of the shared `erzincan-relief` evidence entry. Commons source: İstanbul Üniversitesi Kütüphane ve Dokümantasyon Daire Başkanlığı; license tag `{{PD-Turkey}}`. Masthead verified visually: "Perşembe 28 Birincikânun 1939"; headline "Tabiatın acı bir darbesi: Zelzeleden yüzlerce yurttaşı aramızdan kaybettik!", subhead "Erzincan bir harabe haline geldi."
+  - Dossier timing/toll sources: USGS significant-earthquakes table (1939-12-26 23:57 UTC, Ms 7.8, 32,700 deaths); Notes Rec. R. Soc. (2022), doi:10.1098/rsnr.2020.0054 (Dec. 27, 7.8, nearly 33,000 dead, 100,000 injured, 250,000 homeless; postwar codes and disaster planning).
 - **Vakit, Dec. 29, 1939 — follow-up coverage**
   - Image: https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Vakit_1939_birincikanun_29.pdf/page1-1920px-Vakit_1939_birincikanun_29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
   - Source: https://commons.wikimedia.org/wiki/File:Vakit_1939_birincikanun_29.pdf
