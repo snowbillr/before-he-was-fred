@@ -55,6 +55,7 @@ interface BaseStep {
   evidenceRefs?: EvidenceRef[]
   atmosphere?: Atmosphere
   water?: WaterPalette
+  steady?: boolean
 }
 
 export type Step = BaseStep & (

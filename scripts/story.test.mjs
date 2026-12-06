@@ -545,3 +545,133 @@ test('mobile leg labels stay above the 36svh card edge and endpoints paint after
   assert.ok(harborIndex >= 0 && bightIndex >= 0)
   assert.ok(harborIndex > bightIndex, 'expected New York Harbor endpoint pin to paint after mid-route New York Bight pin')
 })
+
+test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 turnaround from the Jan 6 crest, and shares evidence outside the cover', async () => {
+  const chapters = await loadAllChapters()
+  const ch3 = chapters.find((chapter) => chapter.id === 3)
+  assert.deepEqual(parseChapterHash('#/chapter/3/failed-crossing'), { chapter: 3, step: 'failed-crossing' })
+
+  const setupIndex = ch3.steps.findIndex((step) => step.id === 'failed-crossing')
+  assert.ok(setupIndex >= 0)
+  const [setup, whiteout, retreat, wait, crossing] = ch3.steps.slice(setupIndex, setupIndex + 5)
+
+  assert.equal(setup.id, 'failed-crossing')
+  assert.equal(setup.kind, 'leg')
+  assert.deepEqual(setup.path, ['eleskirt', 'turkali'])
+  assert.equal(setup.steady, undefined)
+
+  assert.equal(whiteout.id, 'tahir-whiteout')
+  assert.equal(whiteout.kind, 'leg')
+  assert.deepEqual(whiteout.path, ['turkali', 'tahir-turnaround', 'turkali'])
+  assert.equal(whiteout.path.includes('tahir-pass'), false, 'Jan 1 whiteout must not visit tahir-pass')
+  assert.equal(ch3.waypoints['tahir-turnaround'].approximate, true)
+  assert.equal(whiteout.steady, true)
+  assert.equal(whiteout.atmosphere, 'frost')
+
+  assert.equal(retreat.id, 'turkali-retreat')
+  assert.equal(retreat.kind, 'stop')
+  assert.equal(retreat.at, 'turkali')
+  assert.equal(retreat.steady, true)
+
+  assert.equal(wait.id, 'turkali')
+  assert.equal(wait.kind, 'stop')
+  assert.equal(wait.at, 'turkali')
+  assert.equal(wait.steady, true)
+  assert.deepEqual(
+    frameMap(stepPoints(ch3, retreat), 1440, 900, false, false),
+    frameMap(stepPoints(ch3, wait), 1440, 900, false, false),
+    'same-location Türkali beats keep identical framing',
+  )
+
+  assert.equal(crossing.id, 'tahir-crossing')
+  assert.equal(crossing.kind, 'leg')
+  assert.deepEqual(crossing.path, ['turkali', 'tahir-pass', 'tahir', 'delal'])
+  assert.equal(crossing.steady, undefined)
+
+  const whiteoutEvidence = stepEvidence(chapters, whiteout)
+  const crossingEvidence = stepEvidence(chapters, crossing)
+  const waitEvidence = stepEvidence(chapters, wait)
+  assert.equal(whiteoutEvidence.length, 1)
+  assert.equal(crossingEvidence.length, 1)
+  assert.equal(whiteoutEvidence[0].entry.id, 'tahir-attempts')
+  assert.equal(whiteoutEvidence[0].entry, crossingEvidence[0].entry)
+  assert.ok(whiteoutEvidence[0].entry.figure, 'tahir-attempts includes the authored schematic')
+  assert.equal(
+    chapterFigures(chapters).some((figure) => figure.src === whiteoutEvidence[0].entry.figure.src),
+    false,
+    'schematic evidence figure must not enter the cover carousel',
+  )
+  assert.equal(waitEvidence.length, 1)
+  assert.equal(waitEvidence[0].entry.id, 'turkali-refuge')
+  assert.deepEqual(
+    waitEvidence[0].entry.items.map(({ label }) => label.slice(0, 5)),
+    ['Jan 1', 'Jan 4', 'Jan 5', 'Jan 6'],
+  )
+})
+
+test('Tahir Pass steps lay out non-overlapping labels on 390px mobile and desktop and isolate attempt pins', async () => {
+  const chapters = await loadAllChapters()
+  const ch3 = chapters.find((chapter) => chapter.id === 3)
+  const mobileCardTop = 380 * 0.8
+
+  const cases = [
+    ['failed-crossing', ['eleskirt', 'turkali'], ['tahir-turnaround', 'tahir-pass']],
+    ['tahir-whiteout', ['turkali', 'tahir-turnaround'], ['tahir-pass', 'tahir']],
+    ['turkali-retreat', ['turkali'], ['tahir-turnaround', 'tahir-pass']],
+    ['turkali', ['turkali'], ['tahir-turnaround', 'tahir-pass']],
+    ['tahir-crossing', ['turkali', 'delal'], ['tahir-turnaround']],
+  ]
+
+  for (const [stepId, requiredLabels, forbiddenPins] of cases) {
+    const index = ch3.steps.findIndex((step) => step.id === stepId)
+    const step = ch3.steps[index]
+    for (const [width, height, stacked] of [[390, 380, true], [1440, 900, false]]) {
+      const view = frameMap(stepPoints(ch3, step), width, height, false, stacked)
+      const places = layoutMapPlaces({ chapter: ch3, active: index, view, width, height, stacked })
+
+      for (const forbidden of forbiddenPins) {
+        assert.equal(places.some((place) => place.id === forbidden), false, `unexpected pin "${forbidden}" on ${stepId}`)
+      }
+      for (const required of requiredLabels) {
+        const place = places.find((item) => item.id === required)
+        assert.ok(place?.label, `missing label for "${required}" on ${stepId} at ${width}x${height}`)
+        assert.ok(place.label.x >= 3 && place.label.x + place.label.width <= width - 3)
+        assert.ok(place.label.y > 45 && place.label.y < (stacked ? mobileCardTop : height - 12))
+      }
+      const labelled = places.filter((place) => place.label)
+      for (let i = 0; i < labelled.length; i++) {
+        for (let j = i + 1; j < labelled.length; j++) {
+          const a = labelled[i].label
+          const b = labelled[j].label
+          const overlaps = Math.abs(a.y - b.y) < 16 && a.x < b.x + b.width + 4 && a.x + a.width + 4 > b.x
+          assert.equal(overlaps, false, `overlapping labels on ${stepId} at ${width}x${height}: "${a.text}" vs "${b.text}"`)
+        }
+      }
+    }
+  }
+})
+
+test('steady map presentation is opt-in and leaves traveling steps and other chapters unchanged', async () => {
+  const globeSource = readFileSync(new URL('../src/story/Globe.tsx', import.meta.url), 'utf8')
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+
+  assert.match(globeSource, /const steady = Boolean\(step\?\.steady\)/)
+  assert.match(globeSource, /useAnimatedView\(target, reduced \|\| steady\)/)
+  assert.match(globeSource, /className="route-active route-steady"/)
+  assert.match(globeSource, /\{current && !steady && <circle className="map-pulse"/)
+  assert.match(globeSource, /data-steady=\{steady \? 'true' : undefined\}/)
+  assert.match(css, /\.route-active\.route-steady\s*\{\s*stroke-dasharray:\s*none;\s*animation:\s*none;\s*\}/)
+
+  const chapters = await loadAllChapters()
+  const steadySteps = chapters.flatMap((chapter) =>
+    chapter.steps.filter((step) => step.steady).map((step) => `${chapter.id}/${step.id}`),
+  )
+  assert.deepEqual(steadySteps, ['3/tahir-whiteout', '3/turkali-retreat', '3/turkali'])
+  for (const chapter of chapters) {
+    for (const step of chapter.steps) {
+      if (!steadySteps.includes(`${chapter.id}/${step.id}`)) {
+        assert.equal(step.steady, undefined, `unexpected steady flag on ${chapter.id}/${step.id}`)
+      }
+    }
+  }
+})

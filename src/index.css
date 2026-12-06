@@ -275,6 +275,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .route-done { stroke-width: 2.5; opacity: .85; }
 .route-overview { opacity: .5; }
 .route-active { stroke-width: 3.5; stroke-dasharray: 1; animation: draw-route 1.6s ease-out both; }
+.route-active.route-steady { stroke-dasharray: none; animation: none; }
 @keyframes draw-route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .map-pin { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.2; }
 .map-pin.visited { fill: var(--color-accent); }

@@ -106,12 +106,13 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
 
   const { width, height } = size
   const step = chapter.steps[active]
+  const steady = Boolean(step?.steady)
   const stacked = useStackedLayout()
   const target = useMemo(() => frameMap(
     step ? stepPoints(chapter, step) : Object.values(chapter.waypoints).map(({ coordinates }) => coordinates),
     width, height, !step, stacked,
   ), [chapter, height, stacked, step, width])
-  const view = useAnimatedView(target, reduced)
+  const view = useAnimatedView(target, reduced || steady)
   const projection = geoOrthographic().rotate([-view.center[0], -view.center[1]])
     .scale(view.scale).translate(view.offset).clipAngle(90).clipExtent([[-12, -12], [width + 12, height + 12]])
   const draw = geoPath(projection)
@@ -119,7 +120,7 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
   const places = layoutMapPlaces({ chapter, active, view, width, height, stacked })
 
   return (
-    <div ref={map} className="map" data-water={step?.water} aria-hidden="true">
+    <div ref={map} className="map" data-water={step?.water} data-steady={steady ? 'true' : undefined} aria-hidden="true">
       {width > 0 && <svg width={width} height={height}>
         <path className="map-sea" d={draw({ type: 'Sphere' }) ?? ''} />
         <path className="map-graticule" d={draw(graticule) ?? ''} />
@@ -128,10 +129,12 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
         <path className="journey-route" d={line(journey)} />
         {chapter.steps.map((item, i) => item.kind === 'leg' && (active === -1 || i < active) &&
           <path key={item.id} className={active === -1 ? 'route-done route-overview' : 'route-done'} d={line(stepPoints(chapter, item))} />)}
-        {step?.kind === 'leg' && <TransportMarker key={step.id} path={line(stepPoints(chapter, step))} modes={step.transport.modes} reduced={reduced} />}
+        {step?.kind === 'leg' && (steady
+          ? <path className="route-active route-steady" d={line(stepPoints(chapter, step))} />
+          : <TransportMarker key={step.id} path={line(stepPoints(chapter, step))} modes={step.transport.modes} reduced={reduced} />)}
         {places.map(({ id, waypoint, x, y, visited, focused, current, label }) => (
           <g key={id} className={current ? 'map-current' : undefined}>
-            {current && <circle className="map-pulse" cx={x} cy={y} r="6" />}
+            {current && !steady && <circle className="map-pulse" cx={x} cy={y} r="6" />}
             <circle className={visited || focused ? 'map-pin visited' : 'map-pin'} cx={x} cy={y} r={current ? 6 : 4}
               strokeDasharray={waypoint.approximate ? '2 1.5' : undefined} />
             {label && <text className="map-label" x={label.x} y={label.y}>{label.text}</text>}

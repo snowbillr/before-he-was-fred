@@ -49,6 +49,7 @@ try {
       check(filled(step.title) && filled(step.date), path, 'title and date are required')
       check(step.atmosphere === undefined || isAtmosphere(step.atmosphere), path, 'invalid atmosphere; use "frost" or "haze"')
       check(step.water === undefined || isWaterPalette(step.water), path, 'invalid water palette; use "marmara"')
+      check(step.steady === undefined || typeof step.steady === 'boolean', path, 'steady must be a boolean')
       check(step.kind === 'stop' || step.kind === 'leg', path, 'kind must be stop or leg')
       const keys = step.kind === 'stop' ? [step.at] : step.path
       for (const point of keys) {
