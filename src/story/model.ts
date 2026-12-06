@@ -18,6 +18,19 @@ export interface Figure {
   modern?: boolean
 }
 
+export interface EvidenceRef {
+  chapterId: number
+  entryId: string
+}
+
+export interface EvidenceEntry {
+  id: string
+  title: string
+  paragraphs: string[]
+  items?: { label: string; paragraphs: string[] }[]
+  figure?: Figure
+}
+
 export type Transport = 'car' | 'bus' | 'truck' | 'sled' | 'foot' | 'train' | 'ferry' | 'steamer' | 'liner'
 export const ATMOSPHERES = ['frost', 'haze'] as const
 export type Atmosphere = (typeof ATMOSPHERES)[number]
@@ -39,6 +52,7 @@ interface BaseStep {
   paragraphs: string[]
   figure?: Figure
   context?: { title: string; paragraphs: string[] }
+  evidenceRefs?: EvidenceRef[]
   atmosphere?: Atmosphere
   water?: WaterPalette
 }
@@ -56,6 +70,18 @@ export interface Chapter {
   finale?: boolean
   waypoints: Record<string, Waypoint>
   steps: Step[]
+  evidenceEntries?: EvidenceEntry[]
+}
+
+export function resolveEvidence(chapters: Chapter[], ref: EvidenceRef) {
+  return chapters.find(({ id }) => id === ref.chapterId)?.evidenceEntries?.find(({ id }) => id === ref.entryId)
+}
+
+export function stepEvidence(chapters: Chapter[], step: Step) {
+  return (step.evidenceRefs ?? []).flatMap((ref) => {
+    const entry = resolveEvidence(chapters, ref)
+    return entry ? [{ ref, entry }] : []
+  })
 }
 
 export type ChapterEnd =
