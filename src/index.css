@@ -364,6 +364,7 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .story-figure { margin-top: 20px; }
 .story-figure > div { position: relative; }
 .story-figure img { width: 100%; aspect-ratio: 4 / 3; max-height: 360px; object-fit: cover; border-radius: 2px; }
+.story-figure.diagram img { aspect-ratio: auto; max-height: none; object-fit: contain; }
 .story-figure span { position: absolute; top: 7px; left: 7px; padding: 4px 6px; background: rgb(0 0 0 / .66); color: white; font: 10px var(--font-typewriter); text-transform: uppercase; }
 .story-figure figcaption { color: var(--color-ink-2); font-size: 14px; margin-top: 7px; }
 .story-figure small { display: block; font: 11px var(--font-typewriter); text-transform: uppercase; margin-top: 5px; }
