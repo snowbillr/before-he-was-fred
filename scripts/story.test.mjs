@@ -42,7 +42,7 @@ test('the cover carousel includes every chapter figure in story order with its a
   let index = 0
   for (const chapter of chapters) {
     for (const step of chapter.steps) {
-      if (!step.figure) continue
+      if (!step.figure || step.figure.diagram) continue
       assert.deepEqual(figures[index++], step.figure)
     }
   }
@@ -133,18 +133,16 @@ test('the evidence validator checks unused entries, item copy, citations and fig
   })
 })
 
-test('the two-truck pilot is optional and evidence figures never enter the cover carousel', async () => {
+test('evidence figures and diagram figures never enter the cover carousel', async () => {
   const chapters = await loadAllChapters()
-  const nightDrive = chapters.find(({ id }) => id === 3).steps.find(({ id }) => id === 'night-drive')
-  const pilot = stepEvidence(chapters, nightDrive).find(({ ref }) => ref.chapterId === 3 && ref.entryId === 'two-trucks')
-  assert.ok(pilot)
-  assert.deepEqual(pilot.entry.items.map(({ label }) => label), ['Ford', 'Chevrolet'])
   const figures = chapterFigures(chapters)
-  const withEvidenceFigure = chapters.map((chapter) => chapter.id === 3 ? {
+  assert.equal(figures.some((figure) => figure.diagram), false)
+  const withExtraFigures = chapters.map((chapter) => chapter.id === 3 ? {
     ...chapter,
-    evidenceEntries: chapter.evidenceEntries.map((entry) => ({ ...entry, figure: evidenceFigure })),
+    evidenceEntries: [{ id: 'extra', title: 'Extra', summary: 'Extra', items: [], figure: evidenceFigure }],
+    steps: [...chapter.steps, { ...chapter.steps[0], id: 'extra-diagram', figure: { ...evidenceFigure, diagram: true } }],
   } : chapter)
-  assert.deepEqual(chapterFigures(withEvidenceFigure), figures)
+  assert.deepEqual(chapterFigures(withExtraFigures), figures)
 })
 
 test('the cover carousel leaves reduced motion to CSS without gating photo rotation', () => {
@@ -569,7 +567,7 @@ test('mobile leg labels stay above the 36svh card edge and endpoints paint after
   assert.ok(harborIndex > bightIndex, 'expected New York Harbor endpoint pin to paint after mid-route New York Bight pin')
 })
 
-test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 turnaround from the Jan 6 crest, and shares evidence outside the cover', async () => {
+test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 turnaround from the Jan 6 crest, and keeps the inline schematic out of the cover', async () => {
   const chapters = await loadAllChapters()
   const ch3 = chapters.find((chapter) => chapter.id === 3)
   assert.deepEqual(parseChapterHash('#/chapter/3/failed-crossing'), { chapter: 3, step: 'failed-crossing' })
@@ -611,25 +609,39 @@ test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 t
   assert.deepEqual(crossing.path, ['turkali', 'tahir-pass', 'tahir', 'delal'])
   assert.equal(crossing.steady, undefined)
 
-  const whiteoutEvidence = stepEvidence(chapters, whiteout)
-  const crossingEvidence = stepEvidence(chapters, crossing)
-  const waitEvidence = stepEvidence(chapters, wait)
-  assert.equal(whiteoutEvidence.length, 1)
-  assert.equal(crossingEvidence.length, 1)
-  assert.equal(whiteoutEvidence[0].entry.id, 'tahir-attempts')
-  assert.equal(whiteoutEvidence[0].entry, crossingEvidence[0].entry)
-  assert.ok(whiteoutEvidence[0].entry.figure, 'tahir-attempts includes the authored schematic')
-  assert.equal(
-    chapterFigures(chapters).some((figure) => figure.src === whiteoutEvidence[0].entry.figure.src),
-    false,
-    'schematic evidence figure must not enter the cover carousel',
-  )
-  assert.equal(waitEvidence.length, 1)
-  assert.equal(waitEvidence[0].entry.id, 'turkali-refuge')
-  assert.deepEqual(
-    waitEvidence[0].entry.items.map(({ label }) => label.slice(0, 5)),
-    ['Jan 1', 'Jan 4', 'Jan 5', 'Jan 6'],
-  )
+  for (const retired of ['two-trucks', 'tahir-attempts', 'turkali-refuge']) {
+    assert.equal(ch3.evidenceEntries?.some(({ id }) => id === retired) ?? false, false, `${retired} is folded into the cards`)
+    assert.equal(ch3.steps.some((step) => step.evidenceRefs?.some(({ chapterId, entryId }) => chapterId === 3 && entryId === retired)), false)
+  }
+  const diagrams = ch3.steps.flatMap(({ figure }) => figure?.diagram ? [figure] : [])
+  assert.ok(diagrams.length > 0, 'Tahir schematic is inline on a story card')
+  const cover = chapterFigures(chapters)
+  assert.equal(diagrams.some((figure) => cover.includes(figure)), false, 'inline schematic must not enter the cover carousel')
+})
+
+test('Chapter 3 cards carry the truck, sled, storm and cold-feet story without evidence drawers', async () => {
+  const ch3 = (await loadAllChapters()).find((chapter) => chapter.id === 3)
+  const text = (id) => ch3.steps.find((step) => step.id === id).paragraphs.join(' ')
+  const ids = ch3.steps.map(({ id }) => id)
+  const fordIntroduced = ids.indexOf('kizildize')
+  assert.ok(ch3.steps.slice(0, fordIntroduced).every((step) => !/Ford/.test(step.paragraphs.join(' '))), 'Ford is introduced at Kızıldize')
+  assert.match(text('kizildize'), /Ford/)
+  assert.match(text('kizildize'), /like wolves/)
+  assert.match(text('night-drive'), /feet went numb/)
+  assert.match(text('taslicay'), /On a map/)
+  assert.match(text('broken-axle'), /rear axle/)
+  assert.match(text('broken-axle'), /horse sled/)
+  assert.match(text('broken-axle'), /overturned/)
+  assert.match(text('broken-axle'), /Strauss’s cases/)
+  assert.match(text('karakose'), /feet, which were frozen stiff/)
+  assert.match(text('failed-crossing'), /Tahir Mountains/)
+  assert.match(text('tahir-whiteout'), /5 m ahead/)
+  assert.match(text('tahir-whiteout'), /Over an hour/)
+  assert.match(text('tahir-whiteout'), /up to his neck/)
+  assert.match(text('turkali-retreat'), /rolled 3 m down the slope/)
+  assert.match(text('turkali-retreat'), /left the two luggage sleds/)
+  assert.match(text('turkali-retreat'), /froze stiff/)
+  assert.match(text('tahir-crossing'), /tipped Fritz into the snow/)
 })
 
 test('Tahir Pass steps lay out non-overlapping labels on 390px mobile and desktop and isolate attempt pins', async () => {

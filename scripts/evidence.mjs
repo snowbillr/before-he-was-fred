@@ -9,6 +9,7 @@ export function validateFigure(figure, path, check) {
   const { src, alt, caption, creator, source, license: rights, licenseUrl } = figure ?? {}
   check([src, alt, caption, creator].every(filled) && https.test(source) &&
     https.test(licenseUrl) && license.test(rights), path, 'figure needs an image, alt text, caption, creator, source and open license')
+  check(figure?.diagram === undefined || typeof figure.diagram === 'boolean', path, 'figure.diagram must be a boolean')
 }
 
 export function validateCitations(paragraph, path, { citationPattern, getCitation }, check) {
