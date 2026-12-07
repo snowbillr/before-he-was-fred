@@ -666,7 +666,7 @@ test('steady map presentation is opt-in and leaves traveling steps and other cha
   const steadySteps = chapters.flatMap((chapter) =>
     chapter.steps.filter((step) => step.steady).map((step) => `${chapter.id}/${step.id}`),
   )
-  assert.deepEqual(steadySteps, ['3/tahir-whiteout', '3/turkali-retreat', '3/turkali'])
+  assert.deepEqual(steadySteps, ['3/tahir-whiteout', '3/turkali-retreat', '3/turkali', '4/erzincan-tents'])
   for (const chapter of chapters) {
     for (const step of chapter.steps) {
       if (!steadySteps.includes(`${chapter.id}/${step.id}`)) {
@@ -674,4 +674,65 @@ test('steady map presentation is opt-in and leaves traveling steps and other cha
       }
     }
   }
+})
+
+test('Erzincan opens on arrival, holds the same frame for the tents, and shares one relief dossier with Taşlıçay and Sivas', async () => {
+  const chapters = await loadAllChapters()
+  const ch3 = chapters.find((chapter) => chapter.id === 3)
+  const ch4 = chapters.find((chapter) => chapter.id === 4)
+  for (const step of ['erzincan', 'sivas']) assert.deepEqual(parseChapterHash(`#/chapter/4/${step}`), { chapter: 4, step })
+
+  const ids = ch4.steps.map((step) => step.id)
+  const arrivalIndex = ids.indexOf('erzincan')
+  assert.deepEqual(ids.slice(arrivalIndex - 1, arrivalIndex + 3), ['landslide-to-erzincan', 'erzincan', 'erzincan-tents', 'erzincan-to-cetinkaya'])
+  const [transfer, arrival, tents] = ch4.steps.slice(arrivalIndex - 1, arrivalIndex + 2)
+  assert.deepEqual(transfer.path, ['landslide', 'erzincan'])
+  assert.equal(arrival.title, 'Four hours in Erzincan')
+  assert.equal(arrival.kind, 'stop')
+  assert.equal(arrival.steady, undefined)
+  assert.equal(tents.kind, 'stop')
+  assert.equal(tents.at, arrival.at)
+  assert.equal(tents.steady, true)
+  assert.equal(ch4.waypoints.erzincan.approximate, true, 'the modern city point is an approximate location for the visit')
+  for (const [width, height, stacked] of [[390, 380, true], [1440, 900, false]]) {
+    assert.deepEqual(
+      frameMap(stepPoints(ch4, tents), width, height, false, stacked),
+      frameMap(stepPoints(ch4, arrival), width, height, false, stacked),
+      'the tents keep the arrival frame',
+    )
+  }
+  const legsBefore = (index) => ch4.steps.slice(0, index).filter((step) => step.kind === 'leg').length
+  assert.equal(legsBefore(arrivalIndex + 1), legsBefore(arrivalIndex), 'no new traveled segment between arrival and tents')
+
+  const arrivalText = arrival.paragraphs.join(' ')
+  assert.match(arrivalText, /more than 13,000/)
+  assert.match(arrivalText, /about 33,000/)
+  assert.match(tents.paragraphs.join(' '), /tents/)
+
+  const sivas = ch4.steps.find((step) => step.id === 'sivas')
+  assert.match(sivas.paragraphs[0], /−28 °C/)
+  assert.match(sivas.paragraphs[1], /14-year-old boy/)
+  assert.match(sivas.figure.caption, /not a photograph of the relief trains/)
+
+  const definitions = chapters.flatMap((chapter) => (chapter.evidenceEntries ?? [])
+    .filter((entry) => entry.id === 'erzincan-relief').map((entry) => ({ chapter: chapter.id, entry })))
+  assert.equal(definitions.length, 1)
+  assert.equal(definitions[0].chapter, 4)
+  const referrers = chapters.flatMap((chapter) => chapter.steps
+    .filter((step) => step.evidenceRefs?.some((ref) => ref.entryId === 'erzincan-relief'))
+    .map((step) => `${chapter.id}/${step.id}`))
+  assert.deepEqual(referrers, ['3/taslicay', '4/erzincan', '4/sivas'])
+  for (const step of [ch3.steps.find(({ id }) => id === 'taslicay'), arrival, sivas]) {
+    const resolved = stepEvidence(chapters, step).find(({ ref }) => ref.entryId === 'erzincan-relief')
+    assert.equal(resolved.entry, definitions[0].entry)
+  }
+
+  const dossier = definitions[0].entry
+  const dossierText = [...dossier.paragraphs, ...dossier.items.flatMap((item) => item.paragraphs)].join(' ')
+  for (const fact of ['1:57 a.m.', '23:57 UTC', '32,700', '33,000', 'more than 13,000', 'tents', 'freight trains']) {
+    assert.ok(dossierText.includes(fact), `dossier should mention ${fact}`)
+  }
+  assert.ok(dossier.figure, 'the cleared Vakit clipping supports the dossier')
+  assert.equal(chapterFigures(chapters).some((figure) => figure.src === dossier.figure.src), false, 'evidence clipping stays out of the cover')
+  assert.match(ch3.steps.find(({ id }) => id === 'taslicay').context.title, /^That same night, to the west/)
 })

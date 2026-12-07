@@ -135,9 +135,10 @@ export default {
         'After learning the Turkish numbers and making a word list, Fritz began his account.[[p06-s36]] He dated the first page December 25, 1939, at Taşlıçay in Asia Minor.[[p01-s01]][[p01-s02]] He hoped they could all spend the next Christmas together.[[p01-s05]] To find the town, he told his father to trace the Euphrates north from Baghdad.[[p06-s37]][[p06-s38]]',
       ],
       context: {
-        title: 'Meanwhile · Erzincan, Dec 27',
-        paragraphs: ['Around 2 a.m. on the day they left Taşlıçay, an earthquake struck about 300 km to the west. In hindsight, Fritz thought that without the delay they would have landed “right in the middle of the earthquake.”[[p07-s04]]'],
+        title: 'That same night, to the west · Dec 27, 1939',
+        paragraphs: ['At 1:57 a.m., hours before the travelers left Taşlıçay, an earthquake destroyed Erzincan, more than 300 km to the west. Fritz only learned of it later. Looking back, he wrote that the delay he had cursed may have saved their health, perhaps their lives: without it they would have landed “right in the middle of the earthquake.”[[p07-s03]][[p07-s04]]'],
       },
+      evidenceRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }],
     },
     {
       id: 'broken-axle', kind: 'leg', title: 'Taşlıçay → Karaköse', date: 'Dec 27, 1939',

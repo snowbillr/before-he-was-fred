@@ -5,6 +5,7 @@ import cobandedePhoto from './cobandede-bridge.jpg'
 import hasankalePhoto from './hasankale-castle.jpg'
 import haydarpasaPhoto from './haydarpasa-station.jpg'
 import sivasPhoto from './sivas-station.jpg'
+import vakitFrontPage from './vakit-1939-12-28.jpg'
 
 export default {
   id: 4,
@@ -17,7 +18,7 @@ export default {
     hasankale: { label: 'Hasankale', coordinates: [41.6708, 39.9806] },
     erzurum: { label: 'Erzurum', coordinates: [41.2679, 39.9043] },
     landslide: { label: 'Railway landslide', coordinates: [39.9900, 39.5660], approximate: true },
-    erzincan: { label: 'Erzincan', coordinates: [39.5000, 39.7500] },
+    erzincan: { label: 'Erzincan', coordinates: [39.5000, 39.7500], approximate: true },
     cetinkaya: { label: 'Çetinkaya', coordinates: [37.6167, 39.2500] },
     sivas: { label: 'Sivas', coordinates: [37.0179, 39.7477] },
     ankara: { label: 'Ankara', coordinates: [32.8597, 39.9334] },
@@ -25,6 +26,59 @@ export default {
     'izmit-gulf': { label: 'Gulf of İzmit rail corridor', coordinates: [29.8000, 40.7650], approximate: true },
     haydarpasa: { label: 'Haydarpaşa Terminal', coordinates: [29.0192, 40.9969] },
   },
+  evidenceEntries: [
+    {
+      id: 'erzincan-relief',
+      title: 'Erzincan: the earthquake and the relief',
+      paragraphs: [
+        'The earthquake struck at 1:57 a.m. local time on December 27, 1939. International catalogs such as the USGS list it as 23:57 UTC on December 26; that is the same moment, not a disagreement about the date.',
+        'Fritz was not there. He passed through the city about sixteen days later, and only in hindsight did he write that without their delays they would have landed “right in the middle of the earthquake.”[[p07-s03]][[p07-s04]]',
+      ],
+      items: [
+        {
+          label: 'Dec 27, 1939 · The regional toll',
+          paragraphs: [
+            'The USGS lists a magnitude of 7.8 (surface-wave scale) and 32,700 deaths. A 2022 study in the Royal Society’s Notes and Records gives close to 33,000 dead, 100,000 injured and 250,000 left homeless across the region.',
+          ],
+        },
+        {
+          label: 'Dec 28 · First reports',
+          paragraphs: [
+            'Istanbul’s Vakit led its front page with: “A bitter blow of nature: We have lost hundreds of our compatriots to the earthquake! Erzincan has become a ruin. The loss of life there could not be determined with certainty.” Those first figures were far below the final count.',
+          ],
+        },
+        {
+          label: 'About Jan 12, 1940 · What Fritz saw in Erzincan',
+          paragraphs: [
+            'During a four-hour stop he walked through the ruins of a city he called completely destroyed. Nothing had been cleared because of the bitter cold, and the few relief workers were caring for the injured in tents the cold got into.[[p14-s12]][[p14-s13]][[p14-s15]][[p14-s16]]',
+            'He reported more than 13,000 dead out of 18,000 inhabitants.[[p14-s14]] That is the figure he gives for the city, not an official count, and it should not be compared directly with the regional totals above.',
+          ],
+        },
+        {
+          label: 'Jan 13 · What Fritz saw in Sivas',
+          paragraphs: [
+            'In the station police office he met a 14-year-old boy from Erzincan who had lost his parents and three brothers. The tracks were full of freight trains fitted out as makeshift hospitals for the injured from the earthquake zone.[[p14-s35]][[p14-s36]]',
+          ],
+        },
+        {
+          label: 'Afterward · Rebuilding',
+          paragraphs: [
+            'The Royal Society study describes how the disaster led Turkey to ask the United States for information on earthquake-resistant concrete construction and to develop a national disaster-management program, a seismic zone map and earthquake building codes.',
+            'Erzincan was rebuilt after the earthquake. The map pin marks today’s city as an approximate location for Fritz’s visit, not the footprint of the 1939 town or its station.',
+          ],
+        },
+      ],
+      figure: {
+        src: vakitFrontPage,
+        alt: 'Masthead and banner headline from the front page of the Istanbul newspaper Vakit, dated Thursday, 28 Birincikânun 1939.',
+        caption: 'Vakit (Istanbul), Thursday, December 28, 1939, the day after the earthquake: masthead and headline only, translated above. The masthead’s “Birincikânun” is the old Turkish name for December, although Commons catalogs the scan as January. The page reports early figures, not the final toll, and shows nothing Fritz saw.',
+        creator: 'Vakit Gazetesi; scan from İstanbul Üniversitesi Kütüphane ve Dokümantasyon Daire Başkanlığı',
+        source: 'https://commons.wikimedia.org/wiki/File:Vakit_1939_birincikanun_28.pdf',
+        license: 'Public domain',
+        licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Turkey',
+      },
+    },
+  ],
   steps: [
     {
       id: 'delal-to-horasan', kind: 'leg', title: 'Delal → Horasan', date: 'Jan 7, 1940', detail: '6 a.m. departure',
@@ -82,7 +136,7 @@ export default {
       id: 'erzurum', kind: 'stop', at: 'erzurum', title: 'Erzurum', date: 'Jan 8–11, 1940',
       paragraphs: [
         'The “Palast Hotel” gave them an expensive, cold room. A German-speaking officer phoned the station and heard that a train would leave that evening.[[p11-s27]][[p11-s32]][[p11-s33]] That night a French-speaking policeman questioned them for over an hour and asked what they had done in Japan.[[p12-s01]][[p12-s02]][[p12-s05]][[p12-s06]]',
-        'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again, thinking they might have heard about the earthquake. He hoped the message would reach them quickly and reassure them.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
+        'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again: they knew he was in this region, he wrote, and had surely heard of the earthquake. He hoped the cable would reach them quickly and reassure them; the letter does not say whether it did.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
         'Guests asked for dental treatment. Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s32]][[p12-s35]][[p12-s36]][[p12-s37]] The painful sore on Fritz’s right heel turned into an abscess, which Strauss lanced with a pocketknife sterilized over a match.[[p13-s02]][[p13-s03]]',
       ],
       context: {
@@ -95,7 +149,8 @@ export default {
       path: ['erzurum', 'landslide'], transport: { label: 'Third-class train', modes: ['train'] }, atmosphere: 'frost',
       paragraphs: [
         'The train pulled out at nine. It stuck in snow after 20 km and again barely 10 km later. At a small station they went to sleep without food or water.[[p13-s24]][[p13-s27]][[p13-s29]][[p13-s30]][[p13-s32]][[p13-s33]] At dawn Fritz found bread, hard sausages that seemed to be made of felt, and a hot red drink that tasted of cinnamon.[[p13-s35]][[p13-s36]]',
-        'At 1:15 p.m. on Jan 12, Fritz wrote that they had spent 30 hours on the train and were still stopped at a landslide a little over 150 km from Erzurum. About 30 workers were blasting rock from a buried stretch of track some 50 m long.[[p12-s18]][[p12-s19]][[p12-s21]][[p12-s23]][[p12-s24]]',
+        'At 1:15 p.m. on Jan 12, Fritz wrote that they had spent 30 hours on the train and had been standing for two hours at a landslide a little over 150 km from Erzurum. About 30 workers were blasting the last rock from a buried stretch of track some 50 m long.[[p12-s18]][[p12-s19]][[p12-s21]][[p12-s23]][[p12-s24]]',
+        'He expected the line to be passable in two or three hours. Later he added that it was supposed to be clear in ten minutes; they had just been down to the river to drink, using his shaving-water heater as a cup.[[p12-s25]][[p14-s02]][[p14-s03]]',
       ],
       context: {
         title: 'An unnamed landslide',
@@ -106,23 +161,31 @@ export default {
       id: 'landslide-to-erzincan', kind: 'leg', title: 'Landslide → Erzincan', date: 'About Jan 12, 1940',
       path: ['landslide', 'erzincan'], transport: { label: 'On foot, then by train', modes: ['foot', 'train'] },
       paragraphs: [
-        'A second train came out of the tunnel beyond the slide. They dragged five smaller bags 200 m through the frost. An officer they had played 66 with lent them two soldiers to carry the heavy trunks.[[p14-s05]][[p14-s06]][[p14-s08]]',
-        'The remaining 50 km to Erzincan took four hours.[[p14-s11]]',
+        'A second train came out of the tunnel beyond the slide, and they had to change. They dragged five smaller bags 200 m through the frost. An officer they had played 66 with lent them two soldiers to carry the heavy trunks.[[p14-s05]][[p14-s06]][[p14-s08]]',
+        'The new train was less comfortable: they had the last half compartment of an old carriage. To Erzincan, “the center of the catastrophe,” it was still 50 km, and that took four hours.[[p14-s09]][[p14-s10]][[p14-s11]]',
       ],
     },
     {
-      id: 'erzincan', kind: 'stop', at: 'erzincan', title: 'Erzincan', date: 'About Jan 12, 1940',
+      id: 'erzincan', kind: 'stop', at: 'erzincan', title: 'Four hours in Erzincan', date: 'About Jan 12, 1940',
       paragraphs: [
-        'During a four-hour stop they walked through a city Fritz described as completely destroyed. He reported more than 13,000 dead out of 18,000 inhabitants. The bitter cold hampered the clearing of rubble, and the wounded waited in tents that did not keep it out.[[p14-s12]][[p14-s13]][[p14-s14]][[p14-s15]][[p14-s16]]',
-        '“It couldn’t look any worse on a battlefield,” he wrote.[[p14-s18]]',
+        'Their train stopped in Erzincan for four hours. Fritz and Strauss walked through the ruins of what he called a completely destroyed city. It would fill pages, he wrote, to describe what he saw.[[p14-s12]][[p14-s13]]',
+        'What he saw: everything still lay as the earthquake had left it, because the bitter cold made clearing the rubble hard. What he was told: of 18,000 inhabitants, more than 13,000 were dead.[[p14-s15]][[p14-s14]] That is his figure for the city; regional estimates put the toll at about 33,000.',
       ],
       context: {
-        title: 'The earthquake of Dec 27, 1939',
+        title: 'Where and when',
         paragraphs: [
-          'The magnitude 7.8 earthquake killed about 33,000 people across the region. Fritz’s figure is his report for the city itself, not a verified count.',
-          'Fritz resumed the account of the transfer and the ruins under a Jan 15 heading. The travel sequence places the visit around the evening of Jan 12; Jan 15 is likely when he picked up the letter again.[[p14-s04]][[p14-s48]]',
+          'The pin marks today’s Erzincan as an approximate location for the visit, not the footprint of the 1939 city.',
+          'Fritz wrote up the transfer and the ruins under a Jan 15 heading. The travel sequence places the visit around the evening of Jan 12; he gives no time of arrival.[[p14-s04]][[p14-s11]]',
         ],
       },
+      evidenceRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }],
+    },
+    {
+      id: 'erzincan-tents', kind: 'stop', at: 'erzincan', title: 'The tents', date: 'About Jan 12, 1940', steady: true,
+      paragraphs: [
+        'The few relief workers available were caring for the injured, who were housed in tents until they could be taken away. The cold got into the tents.[[p14-s16]]',
+        '“The horror was written on our faces when we got back to the train,” Fritz wrote. “It couldn’t look any worse on a battlefield.”[[p14-s17]][[p14-s18]]',
+      ],
     },
     {
       id: 'erzincan-to-cetinkaya', kind: 'leg', title: 'Erzincan → Çetinkaya', date: 'Jan 12–13, 1940',
@@ -154,15 +217,17 @@ export default {
     {
       id: 'sivas', kind: 'stop', at: 'sivas', title: 'Sivas', date: 'Jan 13–14, 1940',
       paragraphs: [
-        'It was −28 °C outside. The station police invited them to stay in their warm office. There they met a 14-year-old boy from Erzincan who had lost his parents and three brothers. On the tracks stood freight cars fitted out as makeshift hospital wards.[[p14-s32]][[p14-s33]][[p14-s34]][[p14-s35]][[p14-s36]]',
-        'When the connection failed to arrive, the police found them room to sleep in their old carriage. In the morning Fritz woke to find it standing alone on a siding, but the Ankara train hadn’t come yet.[[p14-s38]][[p14-s39]][[p14-s42]][[p14-s43]][[p14-s44]][[p14-s45]][[p14-s46]]',
+        'The thermometer outside the station read −28 °C. The station police invited them to stay in their warm office.[[p14-s32]][[p14-s33]][[p14-s34]]',
+        'A 14-year-old boy from Erzincan was there too. He had lost his parents and three brothers in the earthquake; he alone had survived. On the tracks stood freight trains fitted out as makeshift hospitals for the injured from the earthquake zone.[[p14-s35]][[p14-s36]]',
+        'The 2 a.m. connection never came. The police found them room to sleep in their old carriage. In the morning Fritz woke to find it standing alone on a siding, but the Ankara train hadn’t come yet.[[p14-s38]][[p14-s39]][[p14-s42]][[p14-s43]][[p14-s44]][[p14-s45]][[p14-s46]]',
       ],
       figure: {
         src: sivasPhoto, alt: 'An illuminated station building with a preserved steam locomotive out front',
-        caption: 'Sivas station in 2012. The locomotive on display is not one of the relief trains Fritz describes.',
+        caption: 'Sivas station in 2012. This is not a photograph of the relief trains Fritz describes, and the locomotive on display is not one of them.',
         creator: 'Quintucket', source: 'https://commons.wikimedia.org/wiki/File:Sivas_Gar.jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
       },
+      evidenceRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }],
     },
     {
       id: 'sivas-to-ankara', kind: 'leg', title: 'Sivas → Ankara', date: 'Jan 14–15, 1940',
