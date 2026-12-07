@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { geoOrthographic, geoPath } from 'd3-geo'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
 import { chapterHref, citationPattern, coverHref, isAtmosphere, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveEvidence, stepEvidence, stepScrollBlock } from '../src/story/model.ts'
@@ -239,11 +241,32 @@ test('Piraeus keeps its noon-ship entry point and the story marks the missing pa
   assert.match(piraeus.paragraphs[0], /noon\.\[\[p20-s01\]\].*exchanged their tickets.*Egitto/)
 })
 
+test('the early story cards set up the people, luggage, and events they reference', async () => {
+  const [departure, frontier] = await loadAllChapters()
+  const prose = (chapter, id) => chapter.steps.find((step) => step.id === id).paragraphs.join(' ')
+  const tehran = prose(departure, 'tehran')
+  assert.match(tehran, /friends he had made there\. He was also grateful .* parents out of .*Nazi Germany/)
+  assert.match(tehran, /Strauss, a fellow dentist.*luggage .* earlier bus/)
+  assert.match(prose(departure, 'qazvin'), /^Fritz and Strauss/)
+  const tabriz = prose(frontier, 'tabriz')
+  assert.match(tabriz, /shoes that had been hurting his feet/)
+  assert.match(tabriz, /Isaac Rabinowitsch.*Abdil, the manager of a transport firm Fritz does not name/)
+  const bazargan = prose(frontier, 'bazargan')
+  assert.match(bazargan, /Ismael, their driver, had warned .* two teeth .*director spoke .* the two dentists for help/)
+  assert.match(bazargan, /he said two Turkish planes had crashed .* walked among the wreckage/)
+})
+
 test('the cover route spans the globe and clears the title and the floating print', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { journey } = await server.ssrLoadModule('/src/story/journey.ts')
     assert.ok(journey.length > 2)
+    const { CoverMap } = await server.ssrLoadModule('/src/story/CoverMap.tsx')
+    const coverMarkup = renderToStaticMarkup(createElement(CoverMap))
+    assert.deepEqual(
+      Array.from(coverMarkup.matchAll(/<text class="cover-map-label"[^>]*>([^<]+)<\/text>/g), ([, label]) => label),
+      ['Tehran', 'New York City'],
+    )
     const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
     const finale = chapters.find(({ id }) => id === 6)
     const harbor = finale.waypoints[finale.steps.at(-1).at]

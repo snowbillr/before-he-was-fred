@@ -11,7 +11,7 @@ const grid = draw(geoGraticule10()) ?? ''
 const route = draw({ type: 'LineString', coordinates: journey }) ?? ''
 const endpoints = ([
   { point: journey[0], label: 'Tehran', labelOffset: -12, anchor: 'end' },
-  { point: journey.at(-1), label: 'New York Harbor', labelOffset: 25, anchor: 'start' },
+  { point: journey.at(-1), label: 'New York City', labelOffset: 25, anchor: 'start' },
 ] as const).flatMap(({ point, ...label }) => point ? [{ position: projection(point)!, ...label }] : [])
 
 export function CoverMap() {

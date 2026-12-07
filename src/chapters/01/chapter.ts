@@ -27,8 +27,8 @@ export default {
     {
       id: 'tehran', kind: 'stop', at: 'tehran', title: 'Tehran', date: 'Dec 19, 1939 · 5 p.m.',
       paragraphs: [
-        '“My beloved parents!” Fritz would write on Christmas Day.[[p01-s01]][[p01-s03]] Their farewell six days earlier had come so suddenly that everything he still meant to say “remained stuck in my chest.”[[p01-s06]] He waited nearly two hours in the garage, hoping they might come by once more. He thought back over two years of friendships and was grateful he had been able to get them out of “the immediate danger zone.”[[p01-s11]]',
-        'An Armenian girl arrived with heaps of luggage, baskets of provisions, and a crowd of siblings and friends.[[p01-s12]] Her traveling companion had been waiting impatiently.[[p01-s13]] After a noisy repacking, she sat beside the chauffeur and Fritz squeezed into the middle of the back seat.[[p01-s14]][[p01-s15]] They left Tehran at five, in the twilight, hardly speaking.[[p01-s17]][[p01-s18]]',
+        '“My beloved parents!” Fritz would write on Christmas Day.[[p01-s01]][[p01-s03]] Their farewell six days earlier had come so suddenly that everything he still meant to say “remained stuck in my chest.”[[p01-s06]] He waited nearly two hours in the garage, hoping they might come by once more. He thought back over his two years in Tehran and the loyal friends he had made there. He was also grateful he had been able to get his parents out of what he called “the immediate danger zone” in Nazi Germany.[[p01-s11]]',
+        'Fritz was traveling with Strauss, a fellow dentist.[[p01-s22]][[p04-s11]][[p04-s12]] Some of their luggage was already on its way to Tabriz on an earlier bus.[[p02-s11]][[p02-s18]] When an Armenian girl arrived with heaps of luggage, baskets of provisions, and a crowd of siblings and friends, her own traveling companion was already waiting impatiently.[[p01-s12]][[p01-s13]] After a noisy repacking, she sat beside the chauffeur and Fritz squeezed into the middle of the back seat.[[p01-s14]][[p01-s15]] They left Tehran at five, in the twilight, hardly speaking.[[p01-s17]][[p01-s18]]',
       ],
       figure: {
         src: tehranCaravan, alt: 'A long line of camels and riders on open ground outside Tehran',
@@ -62,7 +62,7 @@ export default {
     {
       id: 'qazvin', kind: 'stop', at: 'qazvin', title: 'Qazvin', date: 'Dec 19, 1939 · 7:30 p.m.',
       paragraphs: [
-        'They stopped for a short rest at the Grand Hotel.[[p01-s21]] Strauss had spent four days there on his way to Tehran and rushed back to its venerable radio set, “without noteworthy success.”[[p01-s22]]',
+        'Fritz and Strauss stopped for a short rest at the Grand Hotel.[[p01-s21]] Strauss had spent four days there on his way to Tehran and rushed back to its venerable radio set, “without noteworthy success.”[[p01-s22]]',
         'Fritz ordered borscht and tea so they could save their bread.[[p01-s23]][[p01-s24]] The hotel charged them 8 kran for the meager snack, which Fritz put down to how prosperous they looked.[[p01-s25]]',
       ],
       figure: {
