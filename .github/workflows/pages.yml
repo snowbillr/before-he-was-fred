@@ -30,6 +30,8 @@ jobs:
       - run: npm ci
       - run: npm run validate:chapters
       - run: npm test
+      - run: npm run lint
+      - run: npx tsc -b
       - run: npm run build
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main'
