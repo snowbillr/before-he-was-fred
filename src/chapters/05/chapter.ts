@@ -1,6 +1,9 @@
 import type { Chapter } from '../../story/model'
 import alexandroupolisStation from './alexandroupolis-station.jpg'
+import cittaDiBari from './citta-di-bari.png'
+import cittaDiBariTripoli from './citta-di-bari-tripoli.png'
 import corinthCanal from './corinth-canal.jpg'
+import egitto from './egitto.jpg'
 import galataBridge from './galata-bridge.jpg'
 import naplesVesuvius from './naples-vesuvius.jpg'
 import piraeusHarbour from './piraeus-harbour.jpg'
@@ -61,6 +64,54 @@ export default {
     foggia: { label: 'Foggia', coordinates: [15.5431, 41.4622] },
     naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },
   },
+  fieldNoteEntries: [
+    {
+      id: 'citta-di-bari',
+      title: 'Città di Bari',
+      paragraphs: [
+        'The Città di Bari was an Adriatica passenger motorship built in Trieste in 1928. An Adriatica timetable from May 1938 lists it on a route linking Brindisi, Piraeus, Rhodes and Alexandria. That brochure does not establish its January 1940 schedule.',
+        'Fritz and Strauss had booked the ship from Istanbul to Naples, but it sailed while they waited for their exit papers. They hoped to catch it at Piraeus, where their travel office expected it to call. Instead, they exchanged their tickets and boarded the Egitto there.[[p16-s20]][[p17-s05]][[p17-s11]][[p20-s03]][[p20-s07]]',
+        'The Città di Bari was lost in a dockside fire and explosion at Tripoli on May 3, 1941. It was not the earlier ship of the same name torpedoed off Paxos in 1917.',
+      ],
+      figure: {
+        src: cittaDiBari,
+        alt: 'Broadside portrait of the passenger ship Città di Bari.',
+        caption: 'Città di Bari on a retouched postcard, dated between 1928 and 1940 by the file record. This does not show the sailing Fritz and Strauss missed.',
+        creator: 'Unknown photographer; Navi e Armatori, image 10399',
+        source: 'https://commons.wikimedia.org/wiki/File:MN_Citt%C3%A0_di_Bari1.PNG',
+        license: 'PD-Italy, PD-1996', licenseUrl: 'https://commons.wikimedia.org/wiki/File:MN_Citt%C3%A0_di_Bari1.PNG#Licensing',
+        diagram: true,
+      },
+      additionalFigures: [
+        {
+          src: cittaDiBariTripoli,
+          alt: 'A cloud of smoke billowing above the port of Tripoli.',
+          caption: 'The Città di Bari explosion in Tripoli on May 3, 1941, more than a year after the ship sailed from Istanbul without Fritz and Strauss.',
+          creator: 'Luigi Dionisi; Cronologia, Luigi Dionisi biography',
+          source: 'https://commons.wikimedia.org/wiki/File:Esplosione_CdBari.PNG',
+          license: 'PD-Italy, PD-1996', licenseUrl: 'https://commons.wikimedia.org/wiki/File:Esplosione_CdBari.PNG#Licensing',
+          diagram: true,
+        },
+      ],
+    },
+    {
+      id: 'egitto',
+      title: 'Egitto',
+      paragraphs: [
+        'The Egitto was an Adriatica motorship built in 1928 and a sister ship of the Città di Bari. Fritz called it a “3,500-ton luxury steamer,” though the food did not live up to the description. That was his estimate, not an official measurement.[[p20-s07]]',
+        'From Fritz’s account, the Egitto sailed from Piraeus around noon on January 22, 1940, and a tug pulled it through the Corinth Canal. It was due in Brindisi at noon on January 23 and arrived an hour early. Those dates and times come from the letter, not a confirmed Adriatica timetable.[[p20-s01]][[p20-s10]][[p20-s12]][[p20-s14]]',
+      ],
+      figure: {
+        src: egitto,
+        alt: 'Side view of the passenger ship Egitto.',
+        caption: 'Egitto on a postcard, dated between 1928 and 1940 by the file record. This is not a view of Fritz and Strauss’s crossing.',
+        creator: 'Unknown photographer; Navi e Armatori, image 10401',
+        source: 'https://it.wikipedia.org/wiki/File:MN_Egitto1.jpg',
+        license: 'PD-Italia', licenseUrl: 'https://it.wikipedia.org/wiki/Template:PD-Italia',
+        diagram: true,
+      },
+    },
+  ],
   steps: [
     {
       id: 'haydarpasa-to-galata', kind: 'leg', title: 'Haydarpaşa → Galata', date: 'Jan 16, 1940', detail: 'After 7 a.m.',
@@ -96,6 +147,7 @@ export default {
         'Ordered back at 9 a.m. on sailing day, they raced to get an appeal heard before the Città di Bari was due to sail at 2 p.m.[[p16-s18]][[p16-s20]][[p16-s25]][[p16-s26]] At 11 a.m. the judge arrived only for papers to be missing; at 11:30 a.m. the brief hearing ended with the agent reporting a sentence of 14 days in prison and a 25-lira fine—then adding that the penalty was waived because it was their first offence.[[p16-s28]][[p16-s36]][[p16-s37]][[p16-s39]]',
         'The agent went to the harbour to try to hold the Città di Bari, but at 3 p.m. he came back saying the ship could wait no longer. It sailed without them.[[p17-s04]][[p17-s05]] A fingerprint mix-up with another Fritz whose father was also named Wilhelm cost more time until photos proved the other man was bald.[[p17-s06]][[p17-s07]] At 5:30 p.m. they finally had their exit visas—together with an expulsion order to leave Turkey that same day.[[p17-s08]]',
       ],
+      fieldNoteRefs: [{ chapterId: 5, entryId: 'citta-di-bari' }],
     },
     {
       id: 'istanbul-to-pythion', kind: 'leg', title: 'Istanbul → Pythion', date: 'Jan 19–20, 1940', detail: 'From about 10:30 p.m.',
@@ -176,10 +228,7 @@ export default {
         license: 'CC BY-SA 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       },
-      context: {
-        title: 'A different ship from the same line',
-        paragraphs: ['Fritz called the Egitto a “3,500-ton luxury steamer,” though the food did not live up to the description.[[p20-s07]] It was an Adriatica motor ship built in 1928, a sister ship of the Città di Bari they had missed in Istanbul.'],
-      },
+      fieldNoteRefs: [{ chapterId: 5, entryId: 'egitto' }],
     },
     {
       id: 'piraeus-to-brindisi', kind: 'leg', title: 'Piraeus → Corinth Canal → Brindisi', date: 'Jan 22–23, 1940',
@@ -205,6 +254,7 @@ export default {
         title: 'A cut too narrow for the base map',
         paragraphs: ['The line follows the actual canal between its two mouths, though the base map does not show the narrow cut. Elsewhere it shows an approximate sea route, not the ship’s recorded course.'],
       },
+      fieldNoteRefs: [{ chapterId: 5, entryId: 'egitto' }],
     },
     {
       id: 'brindisi', kind: 'stop', at: 'brindisi', title: 'Brindisi', date: 'Jan 23, 1940',
@@ -239,6 +289,7 @@ export default {
         license: 'CC0 1.0',
         licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
       },
+      fieldNoteRefs: [{ chapterId: 6, entryId: 'conte-di-savoia' }],
     },
   ],
 } satisfies Chapter

@@ -22,6 +22,7 @@ export function FieldNoteBody({ entry, openLetter }: { entry: FieldNoteEntry; op
         </ol>
       )}
       {entry.figure && <FigureView figure={entry.figure} />}
+      {entry.additionalFigures?.map((figure) => <FigureView key={figure.src} figure={figure} />)}
     </div>
   )
 }

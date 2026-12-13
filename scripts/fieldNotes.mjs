@@ -1,5 +1,5 @@
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-const license = /^(Public domain|CC0 1\.0|CC BY(?:-SA)? (?:2\.0|3\.0|4\.0)|CC BY-SA 2\.5)$/
+const license = /^(Public domain|PD-Turkey|PD-Italy, PD-1996|PD-Italia|CC0 1\.0|CC BY(?:-SA)? (?:2\.0|3\.0|4\.0)|CC BY-SA 2\.5)$/
 const https = /^https:\/\//
 
 export const isSlug = (value) => typeof value === 'string' && slug.test(value)
@@ -56,6 +56,13 @@ export function validateFieldNotes(chapters, citations) {
       check(filled(entry?.title), path, 'field note title is required')
       checkParagraphs(entry?.paragraphs, path)
       if (entry?.figure !== undefined) validateFigure(entry.figure, path, check)
+      if (entry?.additionalFigures !== undefined) {
+        const figures = entry.additionalFigures
+        check(Array.isArray(figures), path, 'additionalFigures must be an array')
+        if (Array.isArray(figures)) {
+          for (const [figureIndex, figure] of figures.entries()) validateFigure(figure, `${path}/additional figure ${figureIndex + 1}`, check)
+        }
+      }
       if (entry?.items === undefined) continue
       if (!Array.isArray(entry.items)) {
         check(false, path, 'field note items must be an array')

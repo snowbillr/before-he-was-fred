@@ -1,4 +1,6 @@
 import type { Chapter } from '../../story/model'
+import germanJack from '../german-jack.png'
+import contePassengerManifest from './conte-di-savoia-manifest.jpg'
 import conteDiSavoiaPhoto from './conte-di-savoia.jpg'
 import gibraltarPhoto from './gibraltar.jpg'
 import manhattanSkylinePhoto from './manhattan-skyline.jpg'
@@ -8,7 +10,7 @@ const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 export default {
   id: 6,
   title: 'The Atlantic Crossing',
-  date: 'From Jan 24, 1940',
+  date: 'Jan 24–Feb 1, 1940',
   dek: 'About five weeks after leaving his parents in Tehran, Fritz sails from Naples aboard the Conte di Savoia. There are cards with fellow emigrants, days of seasickness, and the sight his letter ends on: Manhattan rising out of the haze.',
   finale: true,
   waypoints: {
@@ -20,6 +22,43 @@ export default {
     'new-york-bight': { label: 'New York Bight', coordinates: [-73.8, 40.4], approximate: true },
     'new-york': { label: 'New York Harbor', coordinates: [-74.0280, 40.6750], approximate: true },
   },
+  fieldNoteEntries: [
+    {
+      id: 'conte-di-savoia',
+      title: 'Conte di Savoia',
+      paragraphs: [
+        'On the passenger manifest for the Conte di Savoia, Justin Strauss is on row 11 and Fritz Riesenfeld on row 12. List 18 records them sailing third class from Naples on January 24 and arriving in New York on February 1, 1940. Both men are listed as dentists whose last permanent residence was Teheran, Iran. Strauss’s final destination is recorded as New York, N.Y., and Fritz’s as Brooklyn, N.Y.',
+        'The Conte di Savoia and its running mate Rex served the Italian Line’s express route between Genoa and New York. After war broke out in September 1939, the Conte di Savoia kept sailing with neutrality markings on its sides. Fritz recalled that most of their fellow passengers were emigrants coming from Germany.[[p20-s27]]',
+        'The Italian Line promoted the liner’s three Sperry gyroscopic stabilizers with the claim that it was “the ship that doesn’t roll.” Fritz remembered waves hammering their outside cabin, and he spent much of the Atlantic crossing on the edge of seasickness.[[p20-s25]][[p20-s35]]',
+      ],
+      figure: {
+        src: contePassengerManifest,
+        alt: 'Passenger manifest detail. Row 11 lists Strauss, Justin, age 28, dentist; row 12 lists Riesenfeld, Fritz, age 27, dentist.',
+        caption: 'List 18, departure sheet (cropped to show rows 11 and 12). The next scan in the reel gives the New York arrival date and reads “Third-Class Passengers Only.”',
+        creator: 'U.S. Immigration and Naturalization Service, National Archives (NARA T715, reel 6439)',
+        source: 'https://archive.org/details/passengercrewlis6439unit/page/n133/mode/1up',
+        license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov',
+        diagram: true,
+      },
+    },
+    {
+      id: 'skat',
+      title: 'Skat',
+      paragraphs: [
+        'Skat is a German trick-taking game for three, played with 32 cards. Players bid to decide who will play alone against the other two. That is a different setup from the two-player Sixty-Six Fritz and Strauss had played on land.',
+        'On the liner the travelers finally had enough company for the “long-awaited game of Skat.” Fritz mentions older couples from southern Germany but doesn’t tell us exactly who sat in or which variant they played.[[p20-s29]]',
+      ],
+      figure: {
+        src: germanJack,
+        alt: 'German-suited playing card with a mirrored green-and-red figure.',
+        caption: 'A modern drawing of an Unter, the equivalent of a jack in a German-suited deck. This is not a card from Fritz’s deck. Rendered from the original SVG.',
+        creator: 'Gunter Gerhardt',
+        source: 'https://commons.wikimedia.org/wiki/File:Playing_card-german-blatt-11_jack.svg',
+        license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        diagram: true,
+      },
+    },
+  ],
   steps: [
     {
       id: 'naples-to-gibraltar',
@@ -43,12 +82,10 @@ export default {
         licenseUrl: publicDomain,
       },
       context: {
-        title: 'A neutral liner carrying emigrants',
-        paragraphs: [
-          'When war broke out in September 1939, Italy remained non-belligerent, and the Italian Line kept the Conte di Savoia and her running mate Rex sailing to New York with neutrality markings on their hulls. For German and Austrian Jews holding U.S. visas, the Italian liners out of Genoa and Naples were among the last regular passages across the Atlantic until Italy entered the war in June 1940.',
-          'After weeks of playing two-player Sixty-six on snowbound roads and trains, the crowded liner finally gave Fritz and Strauss enough partners for Skat, Germany’s classic three-player trick-taking game. The map draws an approximate direct sea line between ports rather than the ship’s logged course.',
-        ],
+        title: 'An approximate sea route',
+        paragraphs: ['The map draws an approximate direct sea line between ports rather than the ship’s logged course.'],
       },
+      fieldNoteRefs: [{ chapterId: 6, entryId: 'conte-di-savoia' }, { chapterId: 6, entryId: 'skat' }],
     },
     {
       id: 'gibraltar',
@@ -80,8 +117,8 @@ export default {
       id: 'the-atlantic',
       kind: 'leg',
       title: 'Gibraltar → New York Harbor',
-      date: 'From Jan 27, 1940',
-      detail: 'Atlantic Ocean · arrival date approximate',
+      date: 'Jan 27–Feb 1, 1940',
+      detail: 'Atlantic Ocean',
       path: ['gibraltar', 'strait-of-gibraltar', 'atlantic-ocean', 'new-york-bight', 'new-york'],
       transport: { label: 'SS Conte di Savoia (Italian Line)', modes: ['liner'] },
       paragraphs: [
@@ -89,19 +126,17 @@ export default {
         'On the day before arrival he was back on his feet and tried to make up for lost time by eating his way up and down the menus.[[p20-s36]] By the time they neared what he called “the holy land,” the sea was only lightly rippled.[[p20-s37]]',
       ],
       context: {
-        title: '“The ship that doesn’t roll”',
-        paragraphs: [
-          'The Italian Line advertised the Conte di Savoia as “the ship that doesn’t roll” because of her three giant Sperry gyroscopic stabilizers, used mainly on westbound crossings—an ironic promise for a passenger spending days on the edge of seasickness in a wave-pounded outside cabin.',
-          'The plotted Atlantic track is an approximate great-circle line.',
-        ],
+        title: 'An approximate Atlantic track',
+        paragraphs: ['The plotted Atlantic track is an approximate great-circle line.'],
       },
+      fieldNoteRefs: [{ chapterId: 6, entryId: 'conte-di-savoia' }],
     },
     {
       id: 'new-york',
       kind: 'stop',
       at: 'new-york',
       title: 'New York Harbor',
-      date: 'Around the end of January 1940',
+      date: 'Feb 1, 1940',
       atmosphere: 'haze',
       paragraphs: [
         '“It was far more impressive than in all the cinemas put together,” Fritz wrote. The skyscrapers of Manhattan rose out of the haze. As the ship passed the great bridges, the first towers disappeared and others came into view: “an impressive end to our remarkable journey!”[[p20-s38]]',
@@ -118,10 +153,11 @@ export default {
       context: {
         title: 'The Brooklyn dateline',
         paragraphs: [
-          'The pin marks the approximate approach to Manhattan described on the last page.[[p20-s38]] Fritz dated the second half of his account “Brooklyn, N.Y. 21.2.40.” Writing from notes and memory, he said they had reached their goal safely “3 weeks ago.” That puts the harbor sighting around the end of January.[[p15-s09]][[p15-s10]]',
+          'The pin marks the approximate approach to Manhattan described on the last page.[[p20-s38]] Fritz dated the second half of his account “Brooklyn, N.Y. 21.2.40.” Writing from notes and memory, he said they had reached their goal safely “3 weeks ago.” The passenger manifest records their arrival on February 1.[[p15-s09]][[p15-s10]]',
           'Pages 18–19 of the surviving typescript are missing. The letter carries the name Fritz. Fred is the name he was later known by.',
         ],
       },
+      fieldNoteRefs: [{ chapterId: 6, entryId: 'conte-di-savoia' }],
     },
   ],
 } satisfies Chapter

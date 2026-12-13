@@ -1,4 +1,5 @@
 import type { Chapter } from '../../story/model'
+import germanJack from '../german-jack.png'
 import agriTopography from './agri-topography.png'
 import eleskirtPhoto from './eleskirt.jpg'
 import lakeCildirSled from './lake-cildir-sled.jpg'
@@ -22,6 +23,32 @@ export default {
     delal: { label: 'Delal', coordinates: [42.2500, 39.8500], approximate: true },
   },
   fieldNoteEntries: [
+    {
+      id: 'sixty-six',
+      title: 'Sixty-Six (66)',
+      paragraphs: [
+        'Sixty-Six, or Sechsundsechzig, is a Central European trick-taking game for two. Fritz and Strauss played in the freezing inn at Kızıldize, “up to a hundred thousand,” Fritz joked. Later, Fritz played 66 with officers on the overnight train out of Erzincan.[[p05-s09]][[p14-s22]]',
+      ],
+      items: [
+        {
+          label: 'The deck',
+          paragraphs: ['In the 24-card version documented by Pagat, each suit has six cards: ace, ten, king, queen, jack and nine.'],
+        },
+        {
+          label: 'The goal',
+          paragraphs: ['Win tricks and declare a marriage (a king and queen of the same suit) to earn card points. A player who reaches at least 66 card points can claim the hand. The exact variant Fritz played is not recorded.'],
+        },
+      ],
+      figure: {
+        src: germanJack,
+        alt: 'German-suited playing card with a mirrored green-and-red figure.',
+        caption: 'A modern drawing of an Unter, the equivalent of a jack in a German-suited deck. This is not a card from Fritz’s deck. Rendered from the original SVG.',
+        creator: 'Gunter Gerhardt',
+        source: 'https://commons.wikimedia.org/wiki/File:Playing_card-german-blatt-11_jack.svg',
+        license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        diagram: true,
+      },
+    },
     {
       id: 'winter-horse-sleds',
       title: 'Winter Horse Sleds of Eastern Anatolia (Atlı Kızak)',
@@ -66,10 +93,7 @@ export default {
         'By afternoon they could no longer stand the hunger. They were brought a tin bowl of “unappetizing chunks of meat with even more unappetizing egg over it.” Fritz wrote: “We pounced on it like wolves, even though the sight alone would normally have made us retch.” It tasted only of salt, and they left it after the first bites.[[p05-s10]][[p05-s11]][[p05-s12]][[p05-s13]]',
         'Then Ismael, their chauffeur, told them he had to go back to Gürbulak about the confiscated tires. He had arranged another truck for them: a Ford with no side windows left, covered only by a makeshift tarpaulin.[[p05-s14]][[p05-s15]][[p05-s16]] Late that afternoon five people set out in the Ford, followed by a second truck, a Chevrolet, carrying Strauss’s large luggage. They hoped to cover the nearly 100 km to Karaköse.[[p05-s17]][[p05-s18]][[p05-s19]]',
       ],
-      context: {
-        title: 'What is 66?',
-        paragraphs: ['A Central European trick-taking game, also called Sechsundsechzig. Players use a 24-card deck; winning tricks and declaring a king–queen pair earns points. The first to 66 card points wins the hand.'],
-      },
+      fieldNoteRefs: [{ chapterId: 3, entryId: 'sixty-six' }],
     },
     {
       id: 'night-drive', kind: 'leg', title: 'Kızıldize → Taşlıçay', date: 'Dec 24–25, 1939', detail: 'overnight',
