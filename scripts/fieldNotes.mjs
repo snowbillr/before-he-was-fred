@@ -1,5 +1,5 @@
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-const license = /^(Public domain|CC0 1\.0|CC BY(?:-SA)? (?:2\.0|3\.0|4\.0))$/
+const license = /^(Public domain|CC0 1\.0|CC BY(?:-SA)? (?:2\.0|3\.0|4\.0)|CC BY-SA 2\.5)$/
 const https = /^https:\/\//
 
 export const isSlug = (value) => typeof value === 'string' && slug.test(value)

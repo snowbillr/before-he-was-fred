@@ -152,6 +152,16 @@ test('the field note validator checks unused entries, item copy, citations and f
   })
 })
 
+test('the field note validator accepts the CC BY-SA 2.5 figure license', () => {
+  const noteWithLicense = (license) => ({
+    ...otherFieldNote, figure: { ...fieldNoteFigure, license, licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/' },
+  })
+  assert.deepEqual(checkFieldNote(fieldNoteChapters([noteWithLicense('CC BY-SA 2.5')], [])), { issues: [], totalReferences: 0 })
+  assert.deepEqual(checkFieldNote(fieldNoteChapters([noteWithLicense('CC BY 2.5')], [])).issues, [
+    'chapter 2/field-note/other-entry: figure needs an image, alt text, caption, creator, source and open license',
+  ])
+})
+
 test('field note figures and diagram figures never enter the cover carousel', async () => {
   const chapters = await loadAllChapters()
   const figures = chapterFigures(chapters)

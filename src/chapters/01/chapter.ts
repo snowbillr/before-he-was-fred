@@ -6,6 +6,8 @@ import winterUplands from './winter-uplands.webp'
 import roadsideTeahouse from './roadside-teahouse.webp'
 import qezelOwzanBridge from './qezel-owzan-bridge.webp'
 import tabrizArch from './tabriz-arch.webp'
+import tehranMap from './tehran-map.jpg'
+import vulteeV11 from './vultee-v11.png'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 const schwarzenbach = 'Annemarie Schwarzenbach / Swiss National Library'
@@ -23,6 +25,45 @@ export default {
     mianeh: { label: 'Mianeh', coordinates: [47.7121, 37.4173] },
     tabriz: { label: 'Tabriz', coordinates: [46.2738, 38.0962] },
   },
+  fieldNoteEntries: [
+    {
+      id: 'german-jewish-refuge',
+      title: 'German-Jewish Refuge in 1930s Iran',
+      paragraphs: [
+        'After the Nazis took power in Germany, persecuted German-Jewish scholars and scientists began asking about asylum in Iran, according to Encyclopaedia Iranica’s “Germans in Persia.” A documentary study from the University of Tabriz notes that a number of German-Jewish physicians found work there, even as the Iranian state remained ambivalent about admitting refugees.',
+        'In an interview with The Zekelman Holocaust Center, historian Atina Grossmann describes a separate family case; a photograph accompanying the interview shows her parents in the Iranian desert in 1939. This was before the arrival of Polish refugees in Iran later in the war.',
+        'Fritz’s letter gives one family’s account. He was grateful to have gotten his parents out of the “immediate danger zone,” and he hoped they would be comfortable in Tehran until they could make their own crossing.[[p01-s11]][[p01-s05]] On the road, Strauss described himself and Fritz as Jewish emigrants.[[p02-s21]] Iran provided refuge for some people, but that does not mean admission was open or that Fritz held any particular asylum status.',
+      ],
+      figure: {
+        src: tehranMap,
+        alt: 'A map of Tehran and the surrounding terrain, with roads and contour lines.',
+        caption: 'A U.S. Department of Defense map showing Tehran and its surroundings. It illustrates the city’s geography, not the locations of refugee households.',
+        creator: 'U.S. Department of Defense',
+        source: 'https://commons.wikimedia.org/wiki/File:Txu-oclc-58750648-ni39-3.jpg',
+        license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov',
+        modern: true,
+      },
+    },
+    {
+      id: 'april-1939-plane-crashes',
+      title: 'The April 1939 Turkish Plane Crashes',
+      paragraphs: [
+        'The two Turkish planes came down on Saturday, April 29, 1939, on the return flight from the wedding celebrations of Iranian Crown Prince Mohammad Reza Pahlavi and Princess Fawzia of Egypt. Yeni Asır (May 2, 1939, p. 3) reported that heavy fog enveloped the planes over Tabriz around 10:30 a.m., forcing landings at Tabriz and near a village rendered as Miskin. İkdam (May 7, 1939, p. 3) reported that two airmen died on Iranian territory. May 2 and 7 were the publication dates; the exact impact sites remain unverified.',
+        'The two men killed were mechanics: Ali Fethi Sülker (Makinist Astsubay Çavuş, 28th Squadron, 2nd Air Regiment) and Sıddık Uyar (a civilian mechanic in the 44th Squadron). The Ağrı Governor’s statement gives Sülker’s surname as Solker; the family aviation archive calls him Fethi Sülker. The governor’s statement says both pilots parachuted to safety.',
+        'İkdam reported that the men’s remains arrived in Ağrı (Karaköse) on May 5 at 7 p.m. and that the military funeral began there on May 6 at 9 a.m. Ağrı was the site of the funeral, not an established crash location.',
+        'In December, Fritz’s chauffeur pointed out a mountainside on the approach to Tabriz where he said the planes had crashed.[[p02-s13]] Fritz identified the wreckage he and Strauss walked among at Bazargan as those same planes; it was awaiting collection by the Turks.[[p04-s21]] Neither the chauffeur’s account nor the presence of wreckage at the border establishes where the planes came down.',
+      ],
+      figure: {
+        src: vulteeV11,
+        alt: 'Technical line drawing of an aircraft from above, from the side, and from the front.',
+        caption: 'U.S. naval intelligence drawing from 1943 showing the Vultee V-11 family, not either crashed aircraft. A later aviation account identifies the aircraft as the V-11GBT variant; the contemporary newspaper reports do not.',
+        creator: 'U.S. Office of Naval Intelligence',
+        source: 'https://commons.wikimedia.org/wiki/File:Vultee_V-11_3-view_line_drawing.png',
+        license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov-Military',
+        diagram: true,
+      },
+    },
+  ],
   steps: [
     {
       id: 'tehran', kind: 'stop', at: 'tehran', title: 'Tehran', date: 'Dec 19, 1939 · 5 p.m.',
@@ -40,10 +81,11 @@ export default {
       context: {
         title: 'Reading the route from the letter',
         paragraphs: [
-          'Fritz dated the letter December 25 and put the farewell six days earlier, which places their departure on December 19.[[p01-s01]][[p01-s06]] Tehran had been a refuge for the family; Fritz was leaving his parents there.[[p01-s05]][[p01-s11]] Strauss later mentioned that both of them were Jewish emigrants.[[p02-s21]]',
+          'Fritz dated the letter December 25 and put the farewell six days earlier, which places their departure on December 19.[[p01-s01]][[p01-s06]]',
           'The map connects known or estimated stops; it does not trace the exact 1939 roads. This chapter is told on pages 1–2. Pages 18–19, from later in the journey, are missing.',
         ],
       },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'german-jewish-refuge' }],
     },
     {
       id: 'tehran-to-qazvin', kind: 'leg', title: 'Tehran → Qazvin', date: 'Dec 19, 1939', detail: 'evening · about 150 km',
@@ -153,10 +195,7 @@ export default {
         'Fritz and Strauss both sprang up when they spotted their luggage bus outside a lone teahouse, 100 km short of Tabriz by Fritz’s account. The bus had already been on the road four days.[[p02-s10]][[p02-s11]] On every rough stretch Strauss had teased Fritz about whether any of his postage stamps would survive. Seeing the bus was a relief.[[p02-s12]]',
         'The car wound up a high mountain in a seemingly endless series of switchbacks, into the clouds. The chauffeur pointed out where he said two Turkish planes had crashed after the Crown Prince’s wedding.[[p02-s13]]',
       ],
-      context: {
-        title: 'The chauffeur’s story',
-        paragraphs: ['Crown Prince Mohammad Reza Pahlavi married Princess Fawzia of Egypt in 1939. Fritz later describes seeing wreckage in Bazargan that he refers to as those same aircraft.[[p04-s21]] The letter does not establish the crash site or independently verify the chauffeur’s account.'],
-      },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'april-1939-plane-crashes' }],
     },
     {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 20, 1939 · 6:30 p.m.',
