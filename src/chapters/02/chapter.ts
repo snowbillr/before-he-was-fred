@@ -6,6 +6,7 @@ import khoyBazaar from './khoy-bazaar.jpg'
 import makuEngraving from './maku.jpg'
 import tabrizPhoto from './tabriz.jpg'
 import teahousePhoto from './teahouse.jpg'
+import turkishAlphabet from './turkish-alphabet.webp'
 
 export default {
   id: 2,
@@ -22,6 +23,24 @@ export default {
     kizildize: { label: 'Kızıldize', coordinates: [43.8300, 39.6300], approximate: true },
   },
   fieldNoteEntries: [
+    {
+      id: 'languages-of-the-journey',
+      title: 'Languages of the Journey',
+      paragraphs: [
+        'The letter is in German, but on the road the travelers needed whatever language worked. In Tabriz, Isaac Rabinowitsch interpreted in French when they struggled to understand Hamid-Aga. Fritz also sought out an English-speaking man there; much later, he quoted the English “Istanbul welcomes you!” sign as their train left the city under guard.[[p02-s19]][[p02-s20]][[p02-s26]][[p02-s27]][[p17-s20]][[p17-s21]][[p17-s22]]',
+        'At Iranian customs, Fritz greeted the director with “Salam aleikum,” an Arabic-origin greeting meaning “peace be upon you.” The director replied with a question in French. On the Turkish side, nobody at customs spoke Persian or another language the travelers knew, so their driver Ismael interpreted.[[p04-s05]][[p04-s06]][[p04-s29]][[p04-s30]]',
+        'At Taşlıçay they conversed with their hands over tea. Later a villager who knew some Persian became their interpreter. Fritz and Strauss learned Turkish numbers, and Fritz started a list of words they kept needing. He doesn’t give the list or say how far they learned to count.[[p06-s28]][[p06-s29]][[p06-s30]][[p06-s33]][[p06-s34]][[p06-s36]]',
+        'Turkish numbers, 1–10: 1 bir, 2 iki, 3 üç, 4 dört, 5 beş. Then 6 altı, 7 yedi, 8 sekiz, 9 dokuz, 10 on.',
+        'Pointing to pots got them dinner in Bayazit; in Erzurum they used gestures to explain that they couldn’t treat the people asking for dental help. German also proved useful: in Istanbul a German-speaking railway official heard Fritz out, and the travelers were allowed to put their cases in the corridor.[[p04-s34]][[p04-s35]][[p04-s36]][[p12-s32]][[p12-s34]][[p17-s18]][[p17-s19]]',
+      ],
+      figure: {
+        src: turkishAlphabet, alt: 'Mustafa Kemal Atatürk beside an outdoor chalkboard, with spectators watching',
+        caption: 'Mustafa Kemal Atatürk presenting the new Turkish alphabet in Kayseri, September 20, 1928. Resized.',
+        creator: 'Presidency of the Republic of Turkey',
+        source: 'https://commons.wikimedia.org/wiki/File:Ataturk-September_20,_1928.jpg',
+        license: 'PD-Turkey', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Turkey',
+      },
+    },
     {
       id: 'patterned-wool-socks',
       title: 'Patterned Wool Socks of Iranian Azerbaijan',
@@ -45,7 +64,7 @@ export default {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 21, 1939',
       paragraphs: [
         'At the garage in Tabriz, Fritz changed out of the shoes that had been hurting his feet.[[p02-s18]] He and Strauss spoke again with the garage owner, Hamid-Aga, but they could barely understand one another. Hamid-Aga took them to the pharmacy opposite, where an older man interpreted in French.[[p02-s14]][[p02-s19]][[p02-s20]] When Strauss mentioned that they were Jewish emigrants, the pharmacist told them he was a Lithuanian Jew and helped them, Fritz wrote, “in a touching way.” His name was Isaac Rabinowitsch.[[p02-s21]][[p02-s27]]',
-        'With Rabinowitsch’s help, Fritz and Strauss made a deal in the bazaar with Abdil, the manager of a transport firm Fritz does not name.[[p02-s22]][[p03-s04]] They agreed on 130 toman for a ride to Trabzon in a 1½-ton Chevrolet with room for three.[[p02-s22]][[p02-s23]] Their luggage went straight onto the truck. Fritz and Strauss would take the bus as far as Bazargan while Abdil rode in the Chevrolet.[[p02-s24]]',
+        'With Rabinowitsch’s help, Fritz and Strauss made a deal in the bazaar with Abdil, the manager of a transport firm Fritz does not name.[[p02-s22]][[p03-s04]] They agreed on 130 toman for a ride to Trabzon in a 1½-ton Chevrolet with room for three.[[p02-s22]][[p02-s23]] Their luggage went straight onto the truck. Fritz and Strauss would take the bus as far as Bazargan while Abdil rode in the Chevrolet.[[p02-s24]] They shared a serving of partridge at the hotel and later asked for an English-speaking man at the bazaar.[[p02-s25]][[p02-s26]]',
       ],
       figure: {
         src: tabrizPhoto,
@@ -62,6 +81,7 @@ export default {
           'Fritz began his letter on December 25, six days after leaving Tehran, and dated his telegram from Bazargan to the 23rd. The dates between those events are reconstructed from his account.[[p01-s01]][[p01-s04]][[p01-s06]] The lines on the map connect waypoints rather than tracing the exact 1939 roads. Pages 18 and 19 of the letter are missing; this stretch is recorded on pages 2–4.',
         ],
       },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }],
     },
     {
       id: 'tabriz-to-khoy', kind: 'leg', title: 'Tabriz → Khoy', date: 'Dec 21–22, 1939', detail: 'evening to about 1 a.m.',
@@ -79,10 +99,7 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      context: {
-        title: 'Bread in sheets',
-        paragraphs: ['Lavash, a thin flatbread, is one possibility for what Fritz called “hand towels.” He describes the bread but does not name it.[[p02-s37]][[p03-s17]]'],
-      },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
     },
     {
       id: 'khoy', kind: 'stop', at: 'khoy', title: 'Khoy', date: 'Dec 22, 1939',
@@ -99,13 +116,13 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      fieldNoteRefs: [{ chapterId: 2, entryId: 'patterned-wool-socks' }],
+      fieldNoteRefs: [{ chapterId: 2, entryId: 'patterned-wool-socks' }, { chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'khoy-to-maku', kind: 'leg', title: 'Khoy → Maku', date: 'Dec 22, 1939', detail: '3–11 p.m.',
       path: ['khoy', 'maku'], transport: { label: 'Mountain bus', modes: ['bus'] },
       paragraphs: [
-        'At three they left in an ancient bus loaded mostly with junk. There were only seven people. On the mountain climbs it wheezed along in first gear “slower than a pedestrian,” stopping every two kilometers, Fritz recalled, to top up the boiling radiator.[[p03-s10]][[p03-s11]][[p03-s12]] At dusk they drank tea in what he called a “picturesque opium den,” then set out into the dark mountains again.[[p03-s13]][[p03-s14]]',
+        'At three they left in an ancient bus loaded mostly with junk. There were only seven people. On the mountain climbs it wheezed along in first gear “slower than a pedestrian,” stopping every two kilometers, Fritz recalled, to top up the boiling radiator.[[p03-s10]][[p03-s11]][[p03-s12]] At dusk they stopped in a small village, where they drank tea in what Fritz called a “picturesque opium den” and dug a few pistachios out of their bag.[[p03-s13]][[p03-s14]]',
         'About ten kilometers before Maku, they found the Chevrolet waiting. The two men took them to supper, but Fritz and Strauss did not ride in the truck until the next morning.[[p03-s15]][[p03-s16]][[p03-s31]] Fritz thought the roads were worse than German dirt tracks, but the mountains stood out so sharply in the moonlight that he found the ride delightful all the same.[[p03-s21]][[p03-s22]][[p03-s23]]',
       ],
       figure: {
@@ -117,10 +134,7 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      context: {
-        title: 'How they ate a “hand towel”',
-        paragraphs: ['Tear off a piece of flatbread, put some cheese, yogurt, or porridge on it with your fingers, and roll it up “like a giant cigarette.” The porridge those travelers ate was made of flour, sugar, and mutton fat.[[p03-s16]][[p03-s17]]'],
-      },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
     },
     {
       id: 'maku', kind: 'stop', at: 'maku', title: 'Maku', date: 'Dec 22–23, 1939',
@@ -137,6 +151,7 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'roadside-villages' }],
     },
     {
       id: 'maku-to-bazargan', kind: 'leg', title: 'Maku → Bazargan', date: 'Dec 23, 1939', detail: 'about 9 a.m.',
@@ -145,13 +160,14 @@ export default {
         'After tea, bread, and cheese, they left at nine on their first ride in the Chevrolet.[[p03-s31]] With room for only three, the driver Ismael rode on the mudguard.[[p03-s32]][[p03-s04]]',
         'Fritz remembered a level road and put the distance at four kilometers. The mapped endpoints are farther apart even in a straight line, so that mileage cannot be taken as the full Maku–Bazargan distance.[[p03-s33]]',
       ],
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'bazargan', kind: 'stop', at: 'bazargan', title: 'Bazargan', date: 'Dec 23, 1939', atmosphere: 'haze',
       paragraphs: [
-        'Before they reached Iranian customs, Ismael, their driver, had warned Fritz and Strauss that the customs director had two teeth that were causing him terrible pain. Fritz worried what kind of mood he would be in.[[p03-s04]][[p04-s02]][[p04-s03]] The director spoke to Fritz in French, and while an assistant searched their bags, he asked the two dentists for help. Fritz and Strauss examined him and suggested what he could do at home; they had no instruments or medicine with them.[[p04-s06]][[p04-s11]][[p04-s12]] They looked through Strauss’s photo album together. When Fritz’s album came out, the director told his assistant to close the bags.[[p04-s13]][[p04-s14]] He sold Fritz an Iraqi banknote for ten toman. The note’s denomination is unclear in the scan.[[p04-s15]]',
+        'Before they reached Iranian customs, Ismael, their driver, had warned Fritz and Strauss that the customs director had two teeth that were causing him terrible pain. Fritz worried what kind of mood he would be in.[[p03-s04]][[p04-s02]][[p04-s03]] Fritz greeted the director with “Salam aleikum.”[[p04-s05]] The director spoke to him in French, and while an assistant searched their bags, he asked the two dentists for help. Fritz and Strauss examined him and suggested what he could do at home; they had no instruments or medicine with them.[[p04-s06]][[p04-s11]][[p04-s12]] They looked through Strauss’s photo album together. When Fritz’s album came out, the director told his assistant to close the bags.[[p04-s13]][[p04-s14]] He sold Fritz an Iraqi banknote for ten toman. The note’s denomination is unclear in the scan.[[p04-s15]]',
         'The director said the view of Ararat had been beautiful the day before. Now the summit was hidden in a “black, impenetrable wall of fog,” and Fritz joked about looking in vain for Noah’s Ark.[[p04-s19]][[p04-s20]] On the road to Tabriz, their chauffeur had pointed out a mountain where he said two Turkish planes had crashed after the crown prince’s wedding.[[p02-s13]] Fritz identified the wreckage at Bazargan as the remains of those planes. After saying goodbye to the director, Fritz and Strauss walked among the wreckage, which was awaiting collection by the Turks.[[p04-s21]]',
-        'In the village Fritz sent a telegram to his parents in Tehran.[[p04-s22]] Writing to them at Christmas, he called himself an old fool for forgetting to use it to congratulate them on their 28th wedding anniversary.[[p01-s04]] Then Abdil, the transport manager, took the travelers to his two-room mud house for pilaf, roast chicken, potatoes, flatbread, and grapes, eaten sitting on a mat.[[p04-s23]][[p04-s25]][[p04-s26]]',
+        'In the village Fritz sent a telegram to his parents in Tehran.[[p04-s22]] Writing to them at Christmas, he called himself an old fool for forgetting to use it to congratulate them on their 28th wedding anniversary.[[p01-s04]] Then Abdil, the transport manager, took them to his two-room mud house. Among its few furnishings was a samovar. They ate pilaf, roast chicken, potatoes, flatbread, and grapes sitting on a mat.[[p04-s23]][[p04-s25]][[p04-s26]]',
       ],
       figure: {
         src: araratPhoto,
@@ -163,7 +179,7 @@ export default {
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
         modern: true,
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'april-1939-plane-crashes' }],
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'april-1939-plane-crashes' }, { chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'roadside-villages' }],
     },
     {
       id: 'border-crossing', kind: 'leg', title: 'Bazargan → Gürbulak', date: 'Dec 23, 1939', detail: 'afternoon',
@@ -171,6 +187,7 @@ export default {
       paragraphs: [
         'After lunch they drove between the hills to the Turkish border village of Gürbulak, which Fritz put about four kilometers from Bazargan.[[p04-s26]][[p04-s28]] The exact 1939 crossing route is not known.',
       ],
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
     },
     {
       id: 'gurbulak', kind: 'stop', at: 'gurbulak', title: 'Gürbulak', date: 'Dec 23, 1939',
@@ -178,6 +195,7 @@ export default {
         'Nobody at Turkish customs spoke Persian or any other language the travelers knew, so Ismael interpreted. Customs listed their money, silver, and collection in their passports because there were no seals.[[p04-s29]][[p04-s30]][[p04-s31]]',
         'The officers took two brand-new tires from Ismael and searched the truck down to the smallest detail. While they waited, Fritz and Strauss walked on the hills and wrote rude words in the fresh snow.[[p04-s32]][[p04-s33]]',
       ],
+      fieldNoteRefs: [{ chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'roadside-villages' }],
     },
     {
       id: 'into-the-snow', kind: 'leg', title: 'Gürbulak → Doğubayazıt → Kızıldize', date: 'Dec 23, 1939', detail: 'after dark',
@@ -186,6 +204,7 @@ export default {
         'They drove on at dark to Bayazit, now Doğubayazıt. The restaurant had menus and white tablecloths, but Fritz and Strauss went into the kitchen, peered into the twenty or so pots on the stove, and pointed to what they wanted.[[p04-s34]][[p04-s35]][[p04-s36]]',
         'The snow thickened after supper. Another 25 kilometers brought them to a small village already deep in snow, which Fritz called “Kizildice.”[[p04-s37]][[p04-s38]] They would have to find out whether the trucks could go any farther.',
       ],
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'roadside-villages' }],
     },
   ],
 } satisfies Chapter

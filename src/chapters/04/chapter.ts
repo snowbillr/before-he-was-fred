@@ -156,6 +156,7 @@ export default {
         creator: 'Mehmet Yıldırım', source: 'https://commons.wikimedia.org/wiki/File:Çobandede_Köprüsü.jpg',
         license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
       },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
     },
     {
       id: 'hasankale', kind: 'stop', at: 'hasankale', title: 'Hasankale (Pasinler)', date: 'Jan 7–8, 1940',
@@ -169,6 +170,7 @@ export default {
         creator: 'D3moll3k', source: 'https://commons.wikimedia.org/wiki/File:HasanKale.jpg',
         license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
       },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'hasankale-to-erzurum', kind: 'leg', title: 'Hasankale → Erzurum', date: 'Jan 8, 1940', detail: 'about 35 km',
@@ -177,15 +179,16 @@ export default {
         'In Hasankale the police held back their passports to push them onto a train to Erzurum, even though they had already paid for the sled and had no money to spare.[[p11-s17]][[p11-s18]][[p11-s19]] After a long argument, an official rode along to Erzurum carrying their documents.[[p11-s20]]',
         'Fritz rode with five men. One kept asking the same question in what sounded like French, then decided Fritz could not speak French either. At times the road had been shoveled out between three-meter walls of snow.[[p11-s21]][[p11-s22]][[p11-s23]][[p11-s25]]',
       ],
+      fieldNoteRefs: [{ chapterId: 2, entryId: 'languages-of-the-journey' }],
     },
     {
       id: 'erzurum', kind: 'stop', at: 'erzurum', title: 'Erzurum', date: 'Jan 8–11, 1940',
       paragraphs: [
-        'The “Palast Hotel” gave them an expensive, cold room. A German-speaking officer phoned the station and heard that a train would leave that evening.[[p11-s27]][[p11-s32]][[p11-s33]] That night a French-speaking policeman questioned them for over an hour and asked what they had done in Japan.[[p12-s01]][[p12-s02]][[p12-s05]][[p12-s06]]',
+        'The “Palast Hotel” gave them an expensive, cold room. A German-speaking officer phoned the station and heard that a train would leave that evening.[[p11-s27]][[p11-s32]][[p11-s33]] They had cocoa and cake that evening.[[p11-s38]] That night a French-speaking policeman questioned them for over an hour and asked what they had done in Japan.[[p12-s01]][[p12-s02]][[p12-s05]][[p12-s06]]',
         'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again: they knew he was in this region, he wrote, and had surely heard of the earthquake. He hoped the cable would reach them quickly and reassure them; the letter does not say whether it did.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
-        'Guests asked for dental treatment. Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s32]][[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
+        'Guests asked for dental treatment. Fritz and Strauss gestured that they couldn’t help.[[p12-s32]][[p12-s34]] Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
       ],
-      fieldNoteRefs: [{ chapterId: 4, entryId: 'dental-impression-trays' }],
+      fieldNoteRefs: [{ chapterId: 4, entryId: 'dental-impression-trays' }, { chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }],
     },
     {
       id: 'erzurum-to-landslide', kind: 'leg', title: 'Erzurum → Landslide', date: 'Jan 11–12, 1940', detail: '30 hours in third class',
@@ -199,6 +202,7 @@ export default {
         title: 'An unnamed landslide',
         paragraphs: ['The map places the break roughly 50 km east of Erzincan along the railway, using the distance Fritz gives for the next train ride. He does not name the site.[[p14-s11]]'],
       },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
     },
     {
       id: 'landslide-to-erzincan', kind: 'leg', title: 'Landslide → Erzincan', date: 'About Jan 12, 1940',
@@ -251,6 +255,7 @@ export default {
         creator: 'Hüseyin Öcal', source: 'https://commons.wikimedia.org/wiki/File:Çetinkaya_1_-_panoramio.jpg',
         license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', modern: true,
       },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'cetinkaya-to-sivas', kind: 'leg', title: 'Çetinkaya → Sivas', date: 'Jan 13, 1940',
@@ -292,6 +297,7 @@ export default {
         creator: 'Abu aamir', source: 'https://commons.wikimedia.org/wiki/File:Ankara_Gari.jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
       },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'ankara-to-eskisehir', kind: 'leg', title: 'Ankara → Eskişehir', date: 'Jan 15, 1940',
@@ -305,15 +311,16 @@ export default {
       paragraphs: [
         'They went to a teahouse and stocked up on fruit for the last overnight stretch to Istanbul.[[p15-s04]][[p15-s05]]',
       ],
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'eskisehir-to-haydarpasa', kind: 'leg', title: 'Eskişehir → Haydarpaşa', date: 'Jan 15–16, 1940',
       path: ['eskisehir', 'izmit-gulf', 'haydarpasa'], transport: { label: 'Overnight train', modes: ['train'] }, water: 'marmara',
       paragraphs: [
         'Strauss stretched out asleep on the bench opposite. Fritz planned to keep reading Wandlungen der Liebe because severe pain in his foot would keep him from sleeping—hoping he could finally recover in Istanbul—though exhaustion won for a few hours.[[p15-s06]][[p15-s07]][[p15-s08]][[p15-s12]]',
-        'When he opened the window in the dark, mild air came in. Where he had grown used to seeing snowfields, waves from the Sea of Marmara broke against the railway embankment. At sunrise he could see green meadows, boats, and islands off the shore.[[p15-s14]][[p15-s15]][[p15-s16]]',
+        'When he opened the window in the dark, mild air came in. Where he had grown used to seeing snowfields, waves from the Sea of Marmara broke against the railway embankment. At sunrise he could see green meadows, boats, and islands dotted with villages.[[p15-s14]][[p15-s15]][[p15-s16]]',
       ],
-      fieldNoteRefs: [{ chapterId: 4, entryId: 'wandlungen-der-liebe' }],
+      fieldNoteRefs: [{ chapterId: 4, entryId: 'wandlungen-der-liebe' }, { chapterId: 1, entryId: 'roadside-villages' }],
     },
     {
       id: 'haydarpasa', kind: 'stop', at: 'haydarpasa', title: 'Haydarpaşa Terminal', date: 'Jan 16, 1940', water: 'marmara',
