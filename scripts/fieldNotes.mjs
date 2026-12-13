@@ -24,7 +24,7 @@ export function validateCitations(paragraph, path, { citationPattern, getCitatio
   return count
 }
 
-export function validateEvidence(chapters, citations) {
+export function validateFieldNotes(chapters, citations) {
   const issues = []
   let totalReferences = 0
   const check = (condition, path, message) => { if (!condition) issues.push(`${path}: ${message}`) }
@@ -35,30 +35,30 @@ export function validateEvidence(chapters, citations) {
     }
     for (const paragraph of paragraphs) totalReferences += validateCitations(paragraph, path, citations, check)
   }
-  const evidenceByChapter = new Map()
+  const fieldNoteByChapter = new Map()
   for (const chapter of chapters) {
     const label = `chapter ${chapter.id}`
     const entries = new Set()
-    evidenceByChapter.set(chapter.id, entries)
-    if (chapter.evidenceEntries === undefined) continue
-    if (!Array.isArray(chapter.evidenceEntries)) {
-      check(false, label, 'evidenceEntries must be an array')
+    fieldNoteByChapter.set(chapter.id, entries)
+    if (chapter.fieldNoteEntries === undefined) continue
+    if (!Array.isArray(chapter.fieldNoteEntries)) {
+      check(false, label, 'fieldNoteEntries must be an array')
       continue
     }
-    for (const [index, entry] of chapter.evidenceEntries.entries()) {
+    for (const [index, entry] of chapter.fieldNoteEntries.entries()) {
       const id = entry?.id
-      const path = `${label}/evidence/${isSlug(id) ? id : index + 1}`
-      check(isSlug(id), path, 'invalid evidence entry id')
+      const path = `${label}/field-note/${isSlug(id) ? id : index + 1}`
+      check(isSlug(id), path, 'invalid field note entry id')
       if (isSlug(id)) {
-        check(!entries.has(id), path, 'duplicate evidence entry id')
+        check(!entries.has(id), path, 'duplicate field note entry id')
         entries.add(id)
       }
-      check(filled(entry?.title), path, 'evidence title is required')
+      check(filled(entry?.title), path, 'field note title is required')
       checkParagraphs(entry?.paragraphs, path)
       if (entry?.figure !== undefined) validateFigure(entry.figure, path, check)
       if (entry?.items === undefined) continue
       if (!Array.isArray(entry.items)) {
-        check(false, path, 'evidence items must be an array')
+        check(false, path, 'field note items must be an array')
         continue
       }
       for (const [itemIndex, item] of entry.items.entries()) {
@@ -71,23 +71,23 @@ export function validateEvidence(chapters, citations) {
   for (const { id, steps } of chapters) {
     for (const step of steps) {
       const path = `chapter ${id}/${step.id}`
-      if (step.evidenceRefs === undefined) continue
-      if (!Array.isArray(step.evidenceRefs)) {
-        check(false, path, 'evidenceRefs must be an array')
+      if (step.fieldNoteRefs === undefined) continue
+      if (!Array.isArray(step.fieldNoteRefs)) {
+        check(false, path, 'fieldNoteRefs must be an array')
         continue
       }
       const seen = new Set()
-      for (const ref of step.evidenceRefs) {
+      for (const ref of step.fieldNoteRefs) {
         if (!Number.isInteger(ref?.chapterId) || !isSlug(ref?.entryId)) {
-          check(false, path, 'invalid evidence ref; use { chapterId, entryId }')
+          check(false, path, 'invalid field note ref; use { chapterId, entryId }')
           continue
         }
         const key = `${ref.chapterId}/${ref.entryId}`
-        check(!seen.has(key), path, `duplicate evidence ref ${key}`)
+        check(!seen.has(key), path, `duplicate field note ref ${key}`)
         seen.add(key)
-        const entries = evidenceByChapter.get(ref.chapterId)
-        if (!entries) check(false, path, `unknown evidence chapter ${ref.chapterId}`)
-        else check(entries.has(ref.entryId), path, `unknown evidence entry ${key}`)
+        const entries = fieldNoteByChapter.get(ref.chapterId)
+        if (!entries) check(false, path, `unknown field note chapter ${ref.chapterId}`)
+        else check(entries.has(ref.entryId), path, `unknown field note entry ${key}`)
       }
     }
   }

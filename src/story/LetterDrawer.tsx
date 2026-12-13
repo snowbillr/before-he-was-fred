@@ -1,23 +1,23 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { EvidenceBody } from './EvidenceBody'
+import { FieldNoteBody } from './FieldNoteBody'
 import { getCitation, letterBook } from './letter'
 import { formatMissingPages } from './letterBook'
 import type { CitationSelection } from './letterBook'
 import { scanCrop, sentenceHighlights } from './letterGeometry'
 import type { LetterPage, Sentence } from './letterGeometry'
-import type { EvidenceEntry, EvidenceRef } from './model'
+import type { FieldNoteEntry, FieldNoteRef } from './model'
 
-type EvidenceView = {
-  mode: 'evidence'
-  ref: EvidenceRef
-  entry: EvidenceEntry
+type FieldNoteView = {
+  mode: 'field-note'
+  ref: FieldNoteRef
+  entry: FieldNoteEntry
   resume?: { scrollTop: number; citationIndex: number }
 }
 
 export type DrawerView =
-  | { mode: 'citation'; sentenceId: string; returnTo?: EvidenceView }
+  | { mode: 'citation'; sentenceId: string; returnTo?: FieldNoteView }
   | { mode: 'full'; key: string }
-  | EvidenceView
+  | FieldNoteView
 
 function Scan({ page, scan, sentence, full }: {
   page: LetterPage
@@ -68,9 +68,9 @@ export default function LetterDrawer({ view, select, restoreStoryFocus }: {
   const citation = view?.mode === 'citation' ? getCitation(view.sentenceId) : undefined
   const returnTo = view?.mode === 'citation' ? view.returnTo : undefined
   const bookIndex = view?.mode === 'full' ? letterBook.getBookIndex(view.key) : -1
-  const evidence = view?.mode === 'evidence' ? view : undefined
-  const resume = evidence?.resume
-  const open = Boolean(citation || bookIndex >= 0 || evidence)
+  const fieldNote = view?.mode === 'field-note' ? view : undefined
+  const resume = fieldNote?.resume
+  const open = Boolean(citation || bookIndex >= 0 || fieldNote)
   useLayoutEffect(() => {
     const element = dialog.current
     if (!element) return
@@ -93,12 +93,12 @@ export default function LetterDrawer({ view, select, restoreStoryFocus }: {
     setSelectedSentenceId(null)
     select(null)
   }
-  const openEvidenceCitation = (sentenceId: string, trigger: HTMLButtonElement) => {
-    if (!evidence || !scroller.current || !getCitation(sentenceId)) return
+  const openFieldNoteCitation = (sentenceId: string, trigger: HTMLButtonElement) => {
+    if (!fieldNote || !scroller.current || !getCitation(sentenceId)) return
     const { scrollTop } = scroller.current
     const citationIndex = Array.from(scroller.current.querySelectorAll('.citation')).indexOf(trigger)
     setFull(false)
-    select({ mode: 'citation', sentenceId, returnTo: { ...evidence, resume: { scrollTop, citationIndex } } })
+    select({ mode: 'citation', sentenceId, returnTo: { ...fieldNote, resume: { scrollTop, citationIndex } } })
   }
   const navigateCitation = (sentenceId: string, showScan = false) => {
     select({ mode: 'citation', sentenceId, returnTo })
@@ -121,7 +121,7 @@ export default function LetterDrawer({ view, select, restoreStoryFocus }: {
           <button type="button" ref={closeButton} className="close-letter" onClick={close}>× Back to the map</button>
           {returnTo && <button type="button" className="close-letter" onClick={() => select(returnTo)}>← Back to {returnTo.entry.title}</button>}
         </div>
-        {evidence && <EvidenceBody entry={evidence.entry} openLetter={openEvidenceCitation} />}
+        {fieldNote && <FieldNoteBody entry={fieldNote.entry} openLetter={openFieldNoteCitation} />}
         {citation && <LetterSelection citation={citation} full={full} toggleFull={() => setFull(!full)} navigate={navigateCitation} />}
         {bookIndex >= 0 && (
           <FullLetterReader

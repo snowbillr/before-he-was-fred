@@ -52,7 +52,7 @@ export default {
         title: 'That same night, to the west · Dec 27, 1939',
         paragraphs: ['At 1:57 a.m., hours before the travelers left Taşlıçay, an earthquake destroyed Erzincan, more than 300 km to the west. Fritz only learned of it later. Looking back, he wrote that the delay he had cursed may have saved their health, perhaps their lives: without it they would have landed “right in the middle of the earthquake.”[[p07-s03]][[p07-s04]]'],
       },
-      evidenceRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }],
+      fieldNoteRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }],
     },
     {
       id: 'broken-axle', kind: 'leg', title: 'Taşlıçay → Karaköse', date: 'Dec 27, 1939',

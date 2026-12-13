@@ -19,12 +19,12 @@ export interface Figure {
   diagram?: boolean
 }
 
-export interface EvidenceRef {
+export interface FieldNoteRef {
   chapterId: number
   entryId: string
 }
 
-export interface EvidenceEntry {
+export interface FieldNoteEntry {
   id: string
   title: string
   paragraphs: string[]
@@ -53,7 +53,7 @@ interface BaseStep {
   paragraphs: string[]
   figure?: Figure
   context?: { title: string; paragraphs: string[] }
-  evidenceRefs?: EvidenceRef[]
+  fieldNoteRefs?: FieldNoteRef[]
   atmosphere?: Atmosphere
   water?: WaterPalette
   steady?: boolean
@@ -72,16 +72,16 @@ export interface Chapter {
   finale?: boolean
   waypoints: Record<string, Waypoint>
   steps: Step[]
-  evidenceEntries?: EvidenceEntry[]
+  fieldNoteEntries?: FieldNoteEntry[]
 }
 
-export function resolveEvidence(chapters: Chapter[], ref: EvidenceRef) {
-  return chapters.find(({ id }) => id === ref.chapterId)?.evidenceEntries?.find(({ id }) => id === ref.entryId)
+export function resolveFieldNote(chapters: Chapter[], ref: FieldNoteRef) {
+  return chapters.find(({ id }) => id === ref.chapterId)?.fieldNoteEntries?.find(({ id }) => id === ref.entryId)
 }
 
-export function stepEvidence(chapters: Chapter[], step: Step) {
-  return (step.evidenceRefs ?? []).flatMap((ref) => {
-    const entry = resolveEvidence(chapters, ref)
+export function stepFieldNotes(chapters: Chapter[], step: Step) {
+  return (step.fieldNoteRefs ?? []).flatMap((ref) => {
+    const entry = resolveFieldNote(chapters, ref)
     return entry ? [{ ref, entry }] : []
   })
 }

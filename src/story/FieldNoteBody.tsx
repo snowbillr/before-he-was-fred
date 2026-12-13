@@ -1,20 +1,20 @@
 import { FigureView } from './FigureView'
 import { Paragraph } from './Paragraph'
 import type { OpenCitation } from './Paragraph'
-import type { EvidenceEntry } from './model'
+import type { FieldNoteEntry } from './model'
 
-export function EvidenceBody({ entry, openLetter }: { entry: EvidenceEntry; openLetter: OpenCitation }) {
+export function FieldNoteBody({ entry, openLetter }: { entry: FieldNoteEntry; openLetter: OpenCitation }) {
   return (
-    <div className="evidence-body">
-      <p className="kicker">Evidence</p>
+    <div className="field-note-body">
+      <p className="kicker">Field Notes</p>
       <h2 id="letter-title" tabIndex={-1}>{entry.title}</h2>
-      <div className="evidence-copy">
+      <div className="field-note-copy">
         {entry.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} opensDialog={false} />)}
       </div>
       {entry.items && entry.items.length > 0 && (
-        <ol className="evidence-items">
+        <ol className="field-note-items">
           {entry.items.map((item, index) => (
-            <li key={index} className="evidence-copy">
+            <li key={index} className="field-note-copy">
               <h3>{item.label}</h3>
               {item.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} opensDialog={false} />)}
             </li>

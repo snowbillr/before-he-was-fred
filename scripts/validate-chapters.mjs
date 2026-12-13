@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { createServer } from 'vite'
-import { filled, isSlug, validateCitations, validateEvidence, validateFigure } from './evidence.mjs'
+import { filled, isSlug, validateCitations, validateFieldNotes, validateFigure } from './fieldNotes.mjs'
 
 const server = await createServer({ server: { middlewareMode: true, watch: null, ws: false } })
 const issues = []
@@ -11,9 +11,9 @@ try {
   const { citationPattern, isAtmosphere, isWaterPalette } = await server.ssrLoadModule('/src/story/model.ts')
   const { getCitation } = await server.ssrLoadModule('/src/story/letter.ts')
   const citations = { citationPattern, getCitation }
-  const evidence = validateEvidence(chapters, citations)
-  issues.push(...evidence.issues)
-  totalReferences += evidence.totalReferences
+  const fieldNotes = validateFieldNotes(chapters, citations)
+  issues.push(...fieldNotes.issues)
+  totalReferences += fieldNotes.totalReferences
   const dirs = readdirSync(new URL('../src/chapters/', import.meta.url), { withFileTypes: true })
     .filter((entry) => entry.isDirectory()).map((entry) => entry.name)
   const byId = new Set()
