@@ -837,6 +837,11 @@ test('the new cultural and ship cards resolve to the owning chapter’s Field No
     assert.deepEqual(notes.map(({ ref, entry }) => [ref.chapterId, entry.id]), refs, stepId)
   }
 
+  const maurois = resolveFieldNote(chapters, { chapterId: 4, entryId: 'wandlungen-der-liebe' })
+  assert.ok(maurois.paragraphs[1].includes('[[p15-s07]]'), 'cites Fritz naming the book, not Strauss sleeping')
+  const citta = resolveFieldNote(chapters, { chapterId: 5, entryId: 'citta-di-bari' })
+  assert.ok(citta.paragraphs[1].includes('[[p20-s03]]'), 'cites the ticket exchange, not the luggage transfer')
+
   const conte = resolveFieldNote(chapters, { chapterId: 6, entryId: 'conte-di-savoia' })
   assert.match(conte.paragraphs[0], /Justin Strauss is on row 11 and Fritz Riesenfeld on row 12/)
   assert.match(conte.paragraphs[0], /third class from Naples on January 24 and arriving in New York on February 1, 1940/)

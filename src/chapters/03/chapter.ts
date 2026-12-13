@@ -27,7 +27,7 @@ export default {
       id: 'sixty-six',
       title: 'Sixty-Six (66)',
       paragraphs: [
-        'Sixty-Six, or Sechsundsechzig, is a Central European trick-taking game for two. Fritz and Strauss played in the freezing inn at Kızıldize, “up to a hundred thousand,” Fritz joked. Later, Fritz played 66 with officers on the overnight train out of Erzincan.[[p05-s09]][[p14-s21]][[p14-s22]]',
+        'Sixty-Six, or Sechsundsechzig, is a Central European trick-taking game for two. Fritz and Strauss played in the freezing inn at Kızıldize, “up to a hundred thousand,” Fritz joked. Later, Fritz played 66 with officers on the overnight train out of Erzincan.[[p05-s09]][[p14-s22]]',
       ],
       items: [
         {

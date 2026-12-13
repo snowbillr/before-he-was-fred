@@ -46,7 +46,7 @@ export default {
       title: 'Skat',
       paragraphs: [
         'Skat is a German trick-taking game for three, played with 32 cards. Players bid to decide who will play alone against the other two. That is a different setup from the two-player Sixty-Six Fritz and Strauss had played on land.',
-        'On the liner the travelers finally had enough company for the “long-awaited game of Skat.” Fritz mentions older couples from southern Germany but doesn’t tell us exactly who sat in or which variant they played.[[p20-s28]][[p20-s29]]',
+        'On the liner the travelers finally had enough company for the “long-awaited game of Skat.” Fritz mentions older couples from southern Germany but doesn’t tell us exactly who sat in or which variant they played.[[p20-s29]]',
       ],
       figure: {
         src: germanJack,

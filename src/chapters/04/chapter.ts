@@ -101,7 +101,7 @@ export default {
       title: 'Wandlungen der Liebe (André Maurois)',
       paragraphs: [
         'Wandlungen der Liebe is the German title of André Maurois’s novel Climats, published in French by Bernard Grasset in 1928. The bibliography Verbrannte und Verbannte records a 1929 German edition from R. Piper & Co. in Munich. Kate Sturge’s bibliography identifies Karl Stransky as the translator of a later printing.',
-        'On the overnight train from Eskişehir, Fritz wrote that he would pick up his reading where he left off. The letter names the book but doesn’t say which printing he carried.[[p15-s06]]',
+        'On the overnight train from Eskişehir, Fritz wrote that he would pick up his reading where he left off. The letter names the book but doesn’t say which printing he carried.[[p15-s07]]',
       ],
       figure: {
         src: mauroisPortrait,
