@@ -60,6 +60,7 @@ export default {
         creator: 'U.S. Office of Naval Intelligence',
         source: 'https://commons.wikimedia.org/wiki/File:Vultee_V-11_3-view_line_drawing.png',
         license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov-Military',
+        diagram: true,
       },
     },
   ],
