@@ -357,6 +357,31 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .scroll-hint { font: 11px var(--font-typewriter); color: var(--color-ink-2); letter-spacing: .2em; text-transform: uppercase; }
 .story-card h2 { font-size: clamp(25px, 3vw, 30px); line-height: 1.13; font-weight: 700; }
 .transport { color: var(--color-ink-2); font-size: 14px; margin-top: 6px; }
+.border-event {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 3px double #ac6559;
+  border-radius: 2px;
+  background: #f8eee6;
+  text-align: center;
+}
+.border-event-label {
+  margin-bottom: 5px;
+  color: var(--color-accent);
+  font: 11px/1.35 var(--font-typewriter);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.border-event-label::before, .border-event-label::after {
+  content: "";
+  display: inline-block;
+  width: 17px;
+  margin-inline: 7px;
+  border-top: 1px solid #ac6559;
+  vertical-align: .28em;
+}
+.border-event strong { display: block; font: bold 19px/1.2 var(--font-typewriter); }
+.border-event-detail { margin-top: 4px; font-size: 16px; line-height: 1.35; }
 .narrative { margin-top: 18px; font-size: 17px; line-height: 1.75; }
 .narrative p + p, .context p + p { margin-top: 16px; }
 .citation { display: inline-block; padding: 3px 4px; font: bold 11px/1 var(--font-typewriter); color: var(--color-accent); white-space: nowrap; }

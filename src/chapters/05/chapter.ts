@@ -171,11 +171,12 @@ export default {
     },
     {
       id: 'pythion', kind: 'stop', at: 'pythion', title: 'Pythion', date: 'Jan 20, 1940',
+      borderEvent: { kind: 'crossing', title: 'Turkey → Greece', detail: 'First documented stop in Greece' },
       paragraphs: [
         'The Orient Express ran late, and the Athens train left without them. With the next connection not due for 24 hours, Fritz thought they had missed the Città di Bari a second time and lost their chance to catch the New York liner.[[p17-s24]][[p17-s25]]',
         'Customs made them pay to seal and check their large trunks and stove. They spent the night in the waiting room.[[p17-s26]][[p17-s27]]',
       ],
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ chapterId: 2, entryId: 'borders-and-route' }, { chapterId: 1, entryId: 'roadside-villages' }],
     },
     {
       id: 'pythion-to-salonika', kind: 'leg', title: 'Pythion → Alexandroupolis → Salonika', date: 'Jan 21, 1940',
@@ -236,6 +237,7 @@ export default {
     },
     {
       id: 'piraeus-to-brindisi', kind: 'leg', title: 'Piraeus → Corinth Canal → Brindisi', date: 'Jan 22–23, 1940',
+      borderEvent: { kind: 'crossing', title: 'Greece → Italy', detail: 'Passport and baggage checks at Brindisi' },
       path: [
         'piraeus', 'saronic-gulf', 'corinth-approach', 'corinth-east', 'corinth-canal', 'corinth-west',
         'gulf-of-corinth', 'rio-approach', 'rio-strait', 'gulf-of-patras', 'ionian-sea', 'adriatic-sea',
@@ -258,7 +260,7 @@ export default {
         title: 'A cut too narrow for the base map',
         paragraphs: ['The line follows the actual canal between its two mouths, though the base map does not show the narrow cut. Elsewhere it shows an approximate sea route, not the ship’s recorded course.'],
       },
-      fieldNoteRefs: [{ chapterId: 5, entryId: 'egitto' }, { chapterId: 1, entryId: 'food-and-drink' }],
+      fieldNoteRefs: [{ chapterId: 2, entryId: 'borders-and-route' }, { chapterId: 5, entryId: 'egitto' }, { chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'brindisi', kind: 'stop', at: 'brindisi', title: 'Brindisi', date: 'Jan 23, 1940',

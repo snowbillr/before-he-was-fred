@@ -56,6 +56,7 @@ interface BaseStep {
   figure?: Figure
   context?: { title: string; paragraphs: string[] }
   fieldNoteRefs?: FieldNoteRef[]
+  borderEvent?: { kind: 'crossing' | 'control-stop' | 'arrival'; title: string; detail: string }
   atmosphere?: Atmosphere
   water?: WaterPalette
   steady?: boolean

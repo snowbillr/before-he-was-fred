@@ -11,6 +11,7 @@ import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
 import { validateFieldNotes } from './fieldNotes.mjs'
+import { summarizeRouteDistances } from './routeDistances.mjs'
 
 async function loadAllChapters() {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
@@ -111,6 +112,80 @@ test('a Field Note uses its own title as the story button and drawer heading', a
     assert.match(body, /vakit-1939-12-28\.jpg[\s\S]+PD-Turkey[\s\S]+earthquakes-in-turkey\.webp/)
   } finally {
     await server.close()
+  }
+})
+
+test('only the five border event cards render a stamp and link to the shared itinerary', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    const { StoryCard } = await server.ssrLoadModule('/src/story/StoryCard.tsx')
+    const borderRef = { chapterId: 2, entryId: 'borders-and-route' }
+    const borderNote = resolveFieldNote(chapters, borderRef)
+    assert.equal(borderNote.items.length, 5)
+    const renderedEvents = []
+    for (const chapter of chapters) {
+      for (const step of chapter.steps) {
+        const fieldNotes = stepFieldNotes(chapters, step)
+        const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, fieldNotes }))
+        const stamp = card.match(/<aside class="border-event"><p class="border-event-label">([^<]+)/)
+        if (stamp) {
+          assert.equal(fieldNotes.find(({ entry }) => entry === borderNote)?.entry, borderNote)
+          assert.match(card, /aria-haspopup="dialog">Borders &amp; Route<\/button>/)
+          renderedEvents.push([chapter.id, step.id, stamp[1]])
+        } else {
+          assert.ok(!fieldNotes.some(({ entry }) => entry === borderNote))
+        }
+      }
+    }
+    assert.deepEqual(renderedEvents, [
+      [2, 'border-crossing', 'Border crossing'],
+      [5, 'pythion', 'Border crossing'],
+      [5, 'piraeus-to-brindisi', 'Border crossing'],
+      [6, 'gibraltar', 'Wartime control stop'],
+      [6, 'new-york', 'International arrival'],
+    ])
+  } finally {
+    await server.close()
+  }
+})
+
+test('route measurement keeps backtracking and mixed modes but does not bridge gaps', () => {
+  const chapters = [{
+    id: 1,
+    title: 'Example',
+    waypoints: {
+      a: { coordinates: [0, 0] },
+      b: { coordinates: [1, 0] },
+      c: { coordinates: [5, 0] },
+      d: { coordinates: [6, 0] },
+    },
+    steps: [
+      { kind: 'leg', path: ['a', 'b', 'a'], transport: { modes: ['train', 'train'] } },
+      { kind: 'stop', at: 'b' },
+      { kind: 'leg', path: ['c', 'd'], transport: { modes: ['foot', 'sled'] } },
+    ],
+  }]
+  assert.deepEqual(summarizeRouteDistances(chapters), {
+    km: 334,
+    chapters: [{ id: 1, title: 'Example', km: 334, modes: [{ mode: 'train', km: 222 }, { mode: 'foot/sled', km: 111 }] }],
+  })
+})
+
+test('the Distance Field Note uses the current measured chapter and mode breakdown', async () => {
+  const chapters = await loadAllChapters()
+  const generated = JSON.parse(readFileSync(new URL('../src/chapters/06/route-distances.json', import.meta.url), 'utf8'))
+  assert.deepEqual(generated, summarizeRouteDistances(chapters), 'Regenerate with node scripts/routeDistances.mjs')
+  const arrival = chapters.find(({ id }) => id === 6).steps.find(({ id }) => id === 'new-york')
+  const { entry } = stepFieldNotes(chapters, arrival).find(({ ref }) => ref.entryId === 'distance')
+  assert.match(entry.paragraphs[0], /Distances in the letter:.*100 km.*22 km.*18 km/)
+  assert.ok(entry.paragraphs[1].includes(`approximately ${generated.km.toLocaleString('en-US')} km`))
+  assert.equal(entry.items.length, generated.chapters.length)
+  for (const [index, { title, km, modes }] of generated.chapters.entries()) {
+    assert.ok(entry.items[index].label.includes(`${title} · ${km.toLocaleString('en-US')} km`))
+    for (const { mode, km: modeKm } of modes) {
+      assert.ok(entry.items[index].paragraphs[0].includes(`${mode}: ${modeKm.toLocaleString('en-US')} km`))
+    }
   }
 })
 
@@ -840,11 +915,11 @@ test('the new cultural and ship cards resolve to the owning chapter’s Field No
     [4, 'eskisehir-to-haydarpasa', [[4, 'wandlungen-der-liebe'], [1, 'roadside-villages']]],
     [5, 'istanbul-deadline', [[5, 'citta-di-bari'], [1, 'food-and-drink'], [2, 'languages-of-the-journey']]],
     [5, 'piraeus', [[5, 'egitto']]],
-    [5, 'piraeus-to-brindisi', [[5, 'egitto'], [1, 'food-and-drink']]],
+    [5, 'piraeus-to-brindisi', [[2, 'borders-and-route'], [5, 'egitto'], [1, 'food-and-drink']]],
     [5, 'naples', [[6, 'conte-di-savoia']]],
     [6, 'naples-to-gibraltar', [[6, 'conte-di-savoia'], [6, 'skat'], [1, 'food-and-drink']]],
     [6, 'the-atlantic', [[6, 'conte-di-savoia'], [1, 'food-and-drink']]],
-    [6, 'new-york', [[6, 'conte-di-savoia']]],
+    [6, 'new-york', [[2, 'borders-and-route'], [6, 'distance'], [6, 'conte-di-savoia']]],
   ]
   for (const [chapterId, stepId, refs] of expectations) {
     const chapter = chapters.find(({ id }) => id === chapterId)
