@@ -8,6 +8,7 @@ import earthquakeMap from './earthquakes-in-turkey.webp'
 import hasankalePhoto from './hasankale-castle.jpg'
 import haydarpasaPhoto from './haydarpasa-station.jpg'
 import sivasPhoto from './sivas-station.jpg'
+import vakitFrontPage from './vakit-1939-12-28.jpg'
 
 export default {
   id: 4,
@@ -71,14 +72,25 @@ export default {
         },
       ],
       figure: {
-        src: earthquakeMap,
-        alt: 'Map of Turkey and neighboring areas showing earthquake locations, magnitudes and depths from 1900 to 2020.',
-        caption: 'Earthquakes in Turkey, 1900–2020. This modern map shows the wider seismic setting, not the damage or Fritz’s route in 1939. Rendered from the original SVG.',
-        creator: 'Phoenix7777',
-        source: 'https://commons.wikimedia.org/wiki/File:Map_of_earthquakes_in_Turkey_1900-2020.svg',
-        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        modern: true, diagram: true,
+        src: vakitFrontPage,
+        alt: 'Masthead and banner headline from the front page of the Istanbul newspaper Vakit, dated Thursday, 28 Birincikânun 1939.',
+        caption: 'Vakit (Istanbul), Thursday, December 28, 1939, the day after the earthquake: masthead and headline only, translated above. The masthead’s “Birincikânun” is the old Turkish name for December, although Commons catalogs the scan as January. The page reports early figures, not the final toll, and shows nothing Fritz saw.',
+        creator: 'Vakit Gazetesi; scan from İstanbul Üniversitesi Kütüphane ve Dokümantasyon Daire Başkanlığı',
+        source: 'https://commons.wikimedia.org/wiki/File:Vakit_1939_birincikanun_28.pdf',
+        license: 'PD-Turkey', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Turkey',
+        diagram: true,
       },
+      additionalFigures: [
+        {
+          src: earthquakeMap,
+          alt: 'Map of Turkey and neighboring areas showing earthquake locations, magnitudes and depths from 1900 to 2020.',
+          caption: 'Earthquakes in Turkey, 1900–2020. This modern map shows the wider seismic setting, not the damage or Fritz’s route in 1939. Rendered from the original SVG.',
+          creator: 'Phoenix7777',
+          source: 'https://commons.wikimedia.org/wiki/File:Map_of_earthquakes_in_Turkey_1900-2020.svg',
+          license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+          modern: true, diagram: true,
+        },
+      ],
     },
     {
       id: 'dental-impression-trays',

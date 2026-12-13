@@ -108,6 +108,7 @@ test('a Field Note uses its own title as the story button and drawer heading', a
     const body = renderToStaticMarkup(createElement(FieldNoteBody, { entry }))
     assert.ok(card.includes(`aria-haspopup="dialog">${entry.title}</button>`))
     assert.ok(body.includes(`<h2 id="letter-title" tabindex="-1">${entry.title}</h2>`))
+    assert.match(body, /vakit-1939-12-28\.jpg[\s\S]+PD-Turkey[\s\S]+earthquakes-in-turkey\.webp/)
   } finally {
     await server.close()
   }
@@ -159,6 +160,17 @@ test('the field note validator accepts the CC BY-SA 2.5 figure license', () => {
   assert.deepEqual(checkFieldNote(fieldNoteChapters([noteWithLicense('CC BY-SA 2.5')], [])), { issues: [], totalReferences: 0 })
   assert.deepEqual(checkFieldNote(fieldNoteChapters([noteWithLicense('CC BY 2.5')], [])).issues, [
     'chapter 2/field-note/other-entry: figure needs an image, alt text, caption, creator, source and open license',
+  ])
+})
+
+test('the field note validator checks supplemental figure attribution', () => {
+  const note = { ...sharedFieldNote, additionalFigures: [{ ...fieldNoteFigure, license: 'PD-Italy, PD-1996' }] }
+  assert.deepEqual(checkFieldNote(fieldNoteChapters([note], [])).issues, [])
+  assert.deepEqual(checkFieldNote(fieldNoteChapters([{ ...note, additionalFigures: [{ ...note.additionalFigures[0], creator: '' }] }], [])).issues, [
+    'chapter 2/field-note/shared-entry/additional figure 1: figure needs an image, alt text, caption, creator, source and open license',
+  ])
+  assert.deepEqual(checkFieldNote(fieldNoteChapters([{ ...note, additionalFigures: {} }], [])).issues, [
+    'chapter 2/field-note/shared-entry: additionalFigures must be an array',
   ])
 })
 
@@ -810,8 +822,9 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   for (const fact of ['1:57 a.m.', '23:57 UTC', '32,700', '33,000', 'more than 13,000', 'tents', 'freight trains']) {
     assert.ok(dossierText.includes(fact), `dossier should mention ${fact}`)
   }
-  assert.equal(dossier.figure.diagram, true, 'the cleared seismic map is displayed uncropped')
-  assert.equal(chapterFigures(chapters).some((figure) => figure.src === dossier.figure.src), false, 'field note map stays out of the cover')
+  const [seismicMap] = dossier.additionalFigures
+  assert.equal(seismicMap.diagram, true, 'the cleared seismic map is displayed uncropped')
+  assert.equal(chapterFigures(chapters).some((figure) => figure.src === seismicMap.src), false, 'field note map stays out of the cover')
   assert.match(ch3.steps.find(({ id }) => id === 'taslicay').context.title, /^That same night, to the west/)
 })
 
@@ -841,6 +854,10 @@ test('the new cultural and ship cards resolve to the owning chapter’s Field No
   assert.ok(maurois.paragraphs[1].includes('[[p15-s07]]'), 'cites Fritz naming the book, not Strauss sleeping')
   const citta = resolveFieldNote(chapters, { chapterId: 5, entryId: 'citta-di-bari' })
   assert.ok(citta.paragraphs[1].includes('[[p20-s03]]'), 'cites the ticket exchange, not the luggage transfer')
+  assert.match(citta.figure.source, /MN_Citt%C3%A0_di_Bari1\.PNG$/)
+  assert.match(citta.additionalFigures[0].source, /Esplosione_CdBari\.PNG$/)
+  const egitto = resolveFieldNote(chapters, { chapterId: 5, entryId: 'egitto' })
+  assert.equal(egitto.figure.source, 'https://it.wikipedia.org/wiki/File:MN_Egitto1.jpg')
 
   const conte = resolveFieldNote(chapters, { chapterId: 6, entryId: 'conte-di-savoia' })
   assert.match(conte.paragraphs[0], /Justin Strauss is on row 11 and Fritz Riesenfeld on row 12/)

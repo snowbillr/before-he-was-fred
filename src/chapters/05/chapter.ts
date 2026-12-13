@@ -1,6 +1,9 @@
 import type { Chapter } from '../../story/model'
 import alexandroupolisStation from './alexandroupolis-station.jpg'
+import cittaDiBari from './citta-di-bari.png'
+import cittaDiBariTripoli from './citta-di-bari-tripoli.png'
 import corinthCanal from './corinth-canal.jpg'
+import egitto from './egitto.jpg'
 import galataBridge from './galata-bridge.jpg'
 import naplesVesuvius from './naples-vesuvius.jpg'
 import piraeusHarbour from './piraeus-harbour.jpg'
@@ -70,6 +73,26 @@ export default {
         'Fritz and Strauss had booked the ship from Istanbul to Naples, but it sailed while they waited for their exit papers. They hoped to catch it at Piraeus, where their travel office expected it to call. Instead, they exchanged their tickets and boarded the Egitto there.[[p16-s20]][[p17-s05]][[p17-s11]][[p20-s03]][[p20-s07]]',
         'The Città di Bari was lost in a dockside fire and explosion at Tripoli on May 3, 1941. It was not the earlier ship of the same name torpedoed off Paxos in 1917.',
       ],
+      figure: {
+        src: cittaDiBari,
+        alt: 'Broadside portrait of the passenger ship Città di Bari.',
+        caption: 'Città di Bari on a retouched postcard, dated between 1928 and 1940 by the file record. This does not show the sailing Fritz and Strauss missed.',
+        creator: 'Unknown photographer; Navi e Armatori, image 10399',
+        source: 'https://commons.wikimedia.org/wiki/File:MN_Citt%C3%A0_di_Bari1.PNG',
+        license: 'PD-Italy, PD-1996', licenseUrl: 'https://commons.wikimedia.org/wiki/File:MN_Citt%C3%A0_di_Bari1.PNG#Licensing',
+        diagram: true,
+      },
+      additionalFigures: [
+        {
+          src: cittaDiBariTripoli,
+          alt: 'A cloud of smoke billowing above the port of Tripoli.',
+          caption: 'The Città di Bari explosion in Tripoli on May 3, 1941, more than a year after the ship sailed from Istanbul without Fritz and Strauss.',
+          creator: 'Luigi Dionisi; Cronologia, Luigi Dionisi biography',
+          source: 'https://commons.wikimedia.org/wiki/File:Esplosione_CdBari.PNG',
+          license: 'PD-Italy, PD-1996', licenseUrl: 'https://commons.wikimedia.org/wiki/File:Esplosione_CdBari.PNG#Licensing',
+          diagram: true,
+        },
+      ],
     },
     {
       id: 'egitto',
@@ -78,6 +101,15 @@ export default {
         'The Egitto was an Adriatica motorship built in 1928 and a sister ship of the Città di Bari. Fritz called it a “3,500-ton luxury steamer,” though the food did not live up to the description. That was his estimate, not an official measurement.[[p20-s07]]',
         'From Fritz’s account, the Egitto sailed from Piraeus around noon on January 22, 1940, and a tug pulled it through the Corinth Canal. It was due in Brindisi at noon on January 23 and arrived an hour early. Those dates and times come from the letter, not a confirmed Adriatica timetable.[[p20-s01]][[p20-s10]][[p20-s12]][[p20-s14]]',
       ],
+      figure: {
+        src: egitto,
+        alt: 'Side view of the passenger ship Egitto.',
+        caption: 'Egitto on a postcard, dated between 1928 and 1940 by the file record. This is not a view of Fritz and Strauss’s crossing.',
+        creator: 'Unknown photographer; Navi e Armatori, image 10401',
+        source: 'https://it.wikipedia.org/wiki/File:MN_Egitto1.jpg',
+        license: 'PD-Italia', licenseUrl: 'https://it.wikipedia.org/wiki/Template:PD-Italia',
+        diagram: true,
+      },
     },
   ],
   steps: [

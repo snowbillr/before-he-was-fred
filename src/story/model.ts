@@ -13,7 +13,8 @@ export interface Figure {
   caption: string
   creator: string
   source: string
-  license: 'Public domain' | 'CC0 1.0' | 'CC BY 2.0' | 'CC BY 3.0' | 'CC BY 4.0' | 'CC BY-SA 2.0' | 'CC BY-SA 2.5' | 'CC BY-SA 3.0' | 'CC BY-SA 4.0'
+  license: 'Public domain' | 'PD-Turkey' | 'PD-Italy, PD-1996' | 'PD-Italia'
+    | 'CC0 1.0' | 'CC BY 2.0' | 'CC BY 3.0' | 'CC BY 4.0' | 'CC BY-SA 2.0' | 'CC BY-SA 2.5' | 'CC BY-SA 3.0' | 'CC BY-SA 4.0'
   licenseUrl: string
   modern?: boolean
   diagram?: boolean
@@ -30,6 +31,7 @@ export interface FieldNoteEntry {
   paragraphs: string[]
   items?: { label: string; paragraphs: string[] }[]
   figure?: Figure
+  additionalFigures?: Figure[]
 }
 
 export type Transport = 'car' | 'bus' | 'truck' | 'sled' | 'foot' | 'train' | 'ferry' | 'steamer' | 'liner'
