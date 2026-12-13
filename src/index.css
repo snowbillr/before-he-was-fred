@@ -564,10 +564,13 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 
 @media (width < 1024px) {
   /* Keep the map pinned above the story so cards scroll beneath it instead of covering it. */
-  .map { z-index: 15; bottom: auto; height: 32svh; width: 100%; border-bottom: 1px solid var(--color-line); box-shadow: 0 6px 18px rgb(28 25 23 / .14); }
+  :root { --map-height: 32svh; }
+  .map { z-index: 15; bottom: auto; height: var(--map-height); width: 100%; border-bottom: 1px solid var(--color-line); box-shadow: 0 6px 18px rgb(28 25 23 / .14); }
   .date-ticker { display: none; }
-  .step-section { min-height: 105svh; padding: calc(32svh + 16px) 16px 8svh; align-items: flex-start; justify-content: center; }
-  .intro { min-height: 100svh; }
+  /* Cards follow one another closely; the scroll margin lands a jumped-to card just below the map. */
+  .story { padding-top: var(--map-height); }
+  .step-section { min-height: 0; padding: 12px 16px; scroll-margin-top: var(--map-height); align-items: flex-start; justify-content: center; }
+  .intro { min-height: calc(100svh - var(--map-height)); padding-top: 16px; }
   .story-card { opacity: 1; }
   .letter { width: 100%; border-left: 0; }
   .chapter-end { min-height: 62svh; align-items: end; padding-bottom: 14svh; }
