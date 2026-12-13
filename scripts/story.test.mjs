@@ -256,7 +256,7 @@ test('Istanbul opens on treatment and Goldenberg before the deadline at the same
   assert.equal(departure.id, 'istanbul-to-pythion')
 
   assert.equal(chapter.fieldNoteEntries?.some(({ id }) => id === 'istanbul-deadline') ?? false, false, 'istanbul-deadline is folded into the card')
-  assert.deepEqual(stepFieldNotes(chapters, deadline).map(({ entry }) => entry.id), ['citta-di-bari'])
+  assert.deepEqual(stepFieldNotes(chapters, deadline).map(({ entry }) => entry.id), ['citta-di-bari', 'food-and-drink', 'languages-of-the-journey'])
   assert.match(arrival.context.paragraphs.join(' '), /notes from memory/)
   const deadlineText = deadline.paragraphs.join(' ')
   assert.match(deadlineText, /24-hour registration deadline.*more than 14 days/)
@@ -831,16 +831,19 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
 test('the new cultural and ship cards resolve to the owning chapter’s Field Notes', async () => {
   const chapters = await loadAllChapters()
   const expectations = [
-    [3, 'kizildize', [[3, 'sixty-six']]],
+    [1, 'taserkand', [[1, 'food-and-drink'], [1, 'roadside-villages']]],
+    [2, 'tabriz', [[1, 'food-and-drink'], [2, 'languages-of-the-journey']]],
+    [3, 'taslicay', [[4, 'erzincan-relief'], [1, 'food-and-drink'], [2, 'languages-of-the-journey'], [1, 'roadside-villages']]],
+    [3, 'kizildize', [[3, 'sixty-six'], [1, 'food-and-drink'], [1, 'roadside-villages']]],
     [4, 'erzincan-to-cetinkaya', [[3, 'sixty-six']]],
-    [4, 'erzurum', [[4, 'dental-impression-trays']]],
-    [4, 'eskisehir-to-haydarpasa', [[4, 'wandlungen-der-liebe']]],
-    [5, 'istanbul-deadline', [[5, 'citta-di-bari']]],
+    [4, 'erzurum', [[4, 'dental-impression-trays'], [1, 'food-and-drink'], [2, 'languages-of-the-journey']]],
+    [4, 'eskisehir-to-haydarpasa', [[4, 'wandlungen-der-liebe'], [1, 'roadside-villages']]],
+    [5, 'istanbul-deadline', [[5, 'citta-di-bari'], [1, 'food-and-drink'], [2, 'languages-of-the-journey']]],
     [5, 'piraeus', [[5, 'egitto']]],
-    [5, 'piraeus-to-brindisi', [[5, 'egitto']]],
+    [5, 'piraeus-to-brindisi', [[5, 'egitto'], [1, 'food-and-drink']]],
     [5, 'naples', [[6, 'conte-di-savoia']]],
-    [6, 'naples-to-gibraltar', [[6, 'conte-di-savoia'], [6, 'skat']]],
-    [6, 'the-atlantic', [[6, 'conte-di-savoia']]],
+    [6, 'naples-to-gibraltar', [[6, 'conte-di-savoia'], [6, 'skat'], [1, 'food-and-drink']]],
+    [6, 'the-atlantic', [[6, 'conte-di-savoia'], [1, 'food-and-drink']]],
     [6, 'new-york', [[6, 'conte-di-savoia']]],
   ]
   for (const [chapterId, stepId, refs] of expectations) {

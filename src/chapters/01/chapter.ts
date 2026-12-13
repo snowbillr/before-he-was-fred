@@ -8,6 +8,10 @@ import qezelOwzanBridge from './qezel-owzan-bridge.webp'
 import tabrizArch from './tabriz-arch.webp'
 import tehranMap from './tehran-map.jpg'
 import vulteeV11 from './vultee-v11.png'
+import samovar from './samovar.webp'
+import lavash from './lavash.webp'
+import doogh from './doogh.webp'
+import qazvinPlateau from './qazvin-plateau.webp'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 const schwarzenbach = 'Annemarie Schwarzenbach / Swiss National Library'
@@ -26,6 +30,55 @@ export default {
     tabriz: { label: 'Tabriz', coordinates: [46.2738, 38.0962] },
   },
   fieldNoteEntries: [
+    {
+      id: 'food-and-drink',
+      title: 'Food & Drink Along the Road',
+      paragraphs: [
+        'At the Grand Hotel in Qazvin, borscht and tea let Fritz and Strauss save their bread for later. At Taserkand a “tea break” meant hot milk instead. Over tea in Tabriz, Hamid-Aga told them about a truck bound for Trabzon.[[p01-s23]][[p01-s24]][[p02-s08]][[p02-s14]]',
+        'In Iran, the samovar supplies hot water for brewing and diluting strong tea, often served in small glasses. Fritz noticed a samovar in Abdil’s two-room mud house in Bazargan; he describes pilaf, roast chicken, potatoes, flatbread and grapes at lunch, but doesn’t say tea was served there.[[p04-s23]][[p04-s25]][[p04-s26]]',
+        'The “hand towels” Fritz ate with sheep’s cheese between Tabriz and Khoy may have been lavash, a thin flatbread. He doesn’t give the bread’s name. Near Maku they tore off pieces, added cheese, yogurt or porridge with their fingers, and rolled the bread up “like a giant cigarette.” Their porridge was made with flour, sugar and mutton fat.[[p02-s36]][[p02-s37]][[p03-s16]][[p03-s17]] At Khoy he had kabab and “Dukh”: doogh is a yogurt-and-water drink often served with kebabs.[[p03-s10]]',
+        'In snowbound Türkali, their host cut meat from a lightly roasted calf’s head with a pocketknife and served it with flatbread and cheese. When nobody went down to the river in the storm, they melted snow to drink.[[p09-s20]][[p09-s21]][[p09-s22]][[p09-s25]][[p09-s26]][[p09-s27]][[p09-s28]]',
+        'In January 1940, after snow stopped their train in Turkey, Fritz found bread, spicy sausages and a hot red drink he called Dar-tschy. It tasted of cinnamon. The name sounds like Persian dārčīn (cinnamon), and hot cinnamon tea—a cinnamon infusion—is the most likely match. The letter doesn’t establish how his cup was made, what made it red, or whether it contained tea leaves.[[p06-s14]][[p13-s32]][[p13-s35]][[p13-s36]][[p14-s03]]',
+        'Later, a railway junction offered bread, smoked meat, biscuits, peanuts, figs and tea. In Ankara they had their first hot meal in four days, with a bottle of Ankara beer. Aboard the Egitto they ordered coffee and rolls; on the Atlantic Fritz finally felt well enough to eat his way through the liner’s menus.[[p14-s25]][[p14-s26]][[p15-s01]][[p15-s02]][[p20-s07]][[p20-s08]][[p20-s36]]',
+      ],
+      figure: {
+        src: samovar, alt: 'A large copper-colored samovar with a painted teapot on top',
+        caption: 'A samovar in Borujerd, Iran. Modern example, not Abdil’s samovar. Resized.',
+        creator: 'Asadi s',
+        source: 'https://commons.wikimedia.org/wiki/File:Samovar_in_Borujerd_Iran.jpg',
+        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
+      },
+      additionalFigures: [
+        {
+          src: lavash, alt: 'Large sheets of thin flatbread stacked together',
+          caption: 'Armenian lavash. Its thin sheets illustrate the kind of bread Fritz might have meant. Modern photograph, resized.',
+          creator: 'Combrian', source: 'https://commons.wikimedia.org/wiki/File:Lavash_arm%C3%A9nien.jpg',
+          license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
+        },
+        {
+          src: doogh, alt: 'A serving of the yogurt drink doogh',
+          caption: 'Doogh served at an Iranian Azeri restaurant in Ankara. Modern photograph, resized.',
+          creator: 'E4024', source: 'https://commons.wikimedia.org/wiki/File:Doogh_in_Ankara.jpg',
+          license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
+        },
+      ],
+    },
+    {
+      id: 'roadside-villages',
+      title: 'Vanishing Roadside Villages',
+      paragraphs: [
+        'Some of Fritz’s stops are easier to place in the story than on a map. He puts his hot-milk stop at “Taserkand,” after Zanjan and before the snowy crossing on the way to Mianeh. “Tazeh Kand” is a possible reading, but several villages share that name. The map pin is an estimate, not an identification, and we don’t know whether the village disappeared, changed names, or still exists.[[p02-s04]][[p02-s08]][[p02-s09]]',
+        'Other places appear without a name: a village where they stopped for supper between Tabriz and Khoy, a small village after the bus followed a riverbed on its way to Maku, and the village on the way to Hasankale where Fritz hobbled into a teahouse.[[p02-s34]][[p03-s13]][[p03-s14]][[p11-s01]][[p11-s02]] When snow halted the train beyond Erzurum, he had to try three huts in a nearby village before anyone could serve him something hot.[[p13-s32]][[p13-s35]][[p13-s36]]',
+        'Other villages come with both names and details. Fritz calls the snowbound village beyond Bayazit “Kizildice.” At Delal he counted just four houses, one an inn. Details like these help establish the sequence of stops without giving us an exact route or telling us what happened to the settlements later.[[p04-s34]][[p04-s38]][[p09-s50]][[p09-s54]]',
+      ],
+      figure: {
+        src: qazvinPlateau, alt: 'Historic aerial photograph of the edge of the Qazvin plateau and its rugged terrain',
+        caption: 'The edge of the Qazvin plateau near Manjil, photographed in 1924–25 and published in Persienflug (1926). This view is not Taserkand or a confirmed part of Fritz’s route.',
+        creator: 'Walter Mittelholzer / ETH-Bibliothek Zürich',
+        source: 'https://commons.wikimedia.org/wiki/File:ETH-BIB-Abfall_der_Qasviner_Hochebene_beim_Manjil-Pass_zum_Kaspischen_Meer_aus_4000_m_H%C3%B6he-Persienflug_1924-1925-LBS_MH02-02-0116-AL-FL.tif',
+        license: 'Public domain', licenseUrl: publicDomain,
+      },
+    },
     {
       id: 'german-jewish-refuge',
       title: 'German-Jewish Refuge in 1930s Iran',
@@ -114,10 +167,7 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:Museum-Rietberg-Z%C3%BCrich-2023.00010.28.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
-      context: {
-        title: 'Tea on the road',
-        paragraphs: ['In Iran, tea is traditionally brewed with hot water from a samovar and served in small glasses. Fritz’s letter marks the road in these pauses: tea at the Grand Hotel, a “tea break” that turned out to be hot milk at Taserkand, and a conversation over tea in Tabriz.[[p01-s23]][[p02-s08]][[p02-s14]]'],
-      },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'qazvin-to-zanjan', kind: 'leg', title: 'Qazvin → Zanjan', date: 'Night of Dec 19–20, 1939',
@@ -144,8 +194,9 @@ export default {
       id: 'zanjan-to-taserkand', kind: 'leg', title: 'Zanjan → Taserkand', date: 'Dec 20, 1939', detail: 'from 8:30 a.m.',
       path: ['zanjan', 'taserkand'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
       paragraphs: [
-        'Past Zanjan the terrain grew hilly. Snow-white stretches gave way abruptly to bare ground and back again.[[p02-s04]][[p02-s05]] The girl became terribly carsick. Fritz was grateful all over again that he was sitting in the back.[[p02-s06]][[p02-s07]]',
+        'Past Zanjan the terrain grew hilly. Snow-white stretches gave way abruptly to bare ground and back again.[[p02-s04]][[p02-s05]] The girl, who Fritz thought had eaten a big breakfast, became terribly carsick. Fritz was grateful all over again that he was sitting in the back.[[p02-s06]][[p02-s07]]',
       ],
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'taserkand', kind: 'stop', at: 'taserkand', title: 'Taserkand', date: 'Dec 20, 1939 · 10 a.m.',
@@ -159,10 +210,7 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-179.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
-      context: {
-        title: 'A village not yet identified',
-        paragraphs: ['The letter gives a name and places the stop between Zanjan and the snowy crossing before Mianeh.[[p02-s08]][[p02-s09]] “Tazeh Kand” is a common village name. The map pin is an estimate, not an identification of the village.'],
-      },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
     },
     {
       id: 'taserkand-to-mianeh', kind: 'leg', title: 'Taserkand → Mianeh', date: 'Dec 20, 1939', detail: 'late morning',
@@ -181,12 +229,14 @@ export default {
         title: 'The crossing before Mianeh',
         paragraphs: ['The Qaflankuh range near Mianeh is a plausible match, but Fritz did not name the mountains. The route shows the stop sequence, not a known pass or road alignment.[[p02-s09]]'],
       },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'mianeh', kind: 'stop', at: 'mianeh', title: 'Mianeh', date: 'Dec 20, 1939 · around noon',
       paragraphs: [
         'Once across the mountains they stopped for lunch, at a place read in the letter as Mianeh.[[p02-s09]] The roast chicken and fried potatoes were both good and cheap.[[p02-s10]]',
       ],
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'mianeh-to-tabriz', kind: 'leg', title: 'Mianeh → Tabriz', date: 'Dec 20, 1939', detail: 'afternoon',
@@ -195,7 +245,7 @@ export default {
         'Fritz and Strauss both sprang up when they spotted their luggage bus outside a lone teahouse, 100 km short of Tabriz by Fritz’s account. The bus had already been on the road four days.[[p02-s10]][[p02-s11]] On every rough stretch Strauss had teased Fritz about whether any of his postage stamps would survive. Seeing the bus was a relief.[[p02-s12]]',
         'The car wound up a high mountain in a seemingly endless series of switchbacks, into the clouds. The chauffeur pointed out where he said two Turkish planes had crashed after the Crown Prince’s wedding.[[p02-s13]]',
       ],
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'april-1939-plane-crashes' }],
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'april-1939-plane-crashes' }, { chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 20, 1939 · 6:30 p.m.',
@@ -210,6 +260,7 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_T%C3%A4bris_(T%C3%A4briz)-_Stadtansicht_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-06-043.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
     },
   ],
 } satisfies Chapter

@@ -85,7 +85,7 @@ export default {
         title: 'An approximate sea route',
         paragraphs: ['The map draws an approximate direct sea line between ports rather than the ship’s logged course.'],
       },
-      fieldNoteRefs: [{ chapterId: 6, entryId: 'conte-di-savoia' }, { chapterId: 6, entryId: 'skat' }],
+      fieldNoteRefs: [{ chapterId: 6, entryId: 'conte-di-savoia' }, { chapterId: 6, entryId: 'skat' }, { chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'gibraltar',
@@ -129,7 +129,7 @@ export default {
         title: 'An approximate Atlantic track',
         paragraphs: ['The plotted Atlantic track is an approximate great-circle line.'],
       },
-      fieldNoteRefs: [{ chapterId: 6, entryId: 'conte-di-savoia' }],
+      fieldNoteRefs: [{ chapterId: 6, entryId: 'conte-di-savoia' }, { chapterId: 1, entryId: 'food-and-drink' }],
     },
     {
       id: 'new-york',
