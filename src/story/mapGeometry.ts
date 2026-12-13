@@ -98,7 +98,7 @@ export function layoutMapPlaces({
   const overviewEndpoints = new Set(chapterOverviewEndpoints(chapter))
   const activeWaypoints = step?.kind === 'leg' ? new Set(step.path) : new Set(step ? [step.at] : [])
   const legEndpoints = step?.kind === 'leg' ? new Set([step.path[0], step.path.at(-1)!]) : new Set<string>()
-  // On stacked/mobile viewports `.map` is 45svh while `.step-section` starts at 36svh (80% of map height).
+  // On stacked/mobile viewports keep labels clear of the map's lower edge, where cards slide beneath it.
   const maxLabelY = stacked ? Math.min(height - 12, height * 0.8 - 6) : height - 12
 
   const projected = Object.entries(chapter.waypoints).flatMap(([id, waypoint]) => {
