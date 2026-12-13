@@ -26,7 +26,7 @@ export default {
     'izmit-gulf': { label: 'Gulf of İzmit rail corridor', coordinates: [29.8000, 40.7650], approximate: true },
     haydarpasa: { label: 'Haydarpaşa Terminal', coordinates: [29.0192, 40.9969] },
   },
-  evidenceEntries: [
+  fieldNoteEntries: [
     {
       id: 'erzincan-relief',
       title: 'Erzincan: the earthquake and the relief',
@@ -178,7 +178,7 @@ export default {
           'Fritz wrote up the transfer and the ruins under a Jan 15 heading. The travel sequence places the visit around the evening of Jan 12; he gives no time of arrival.[[p14-s04]][[p14-s11]]',
         ],
       },
-      evidenceRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }],
+      fieldNoteRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }],
     },
     {
       id: 'erzincan-tents', kind: 'stop', at: 'erzincan', title: 'The tents', date: 'About Jan 12, 1940', steady: true,
@@ -227,7 +227,7 @@ export default {
         creator: 'Quintucket', source: 'https://commons.wikimedia.org/wiki/File:Sivas_Gar.jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
       },
-      evidenceRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }],
+      fieldNoteRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }],
     },
     {
       id: 'sivas-to-ankara', kind: 'leg', title: 'Sivas → Ankara', date: 'Jan 14–15, 1940',

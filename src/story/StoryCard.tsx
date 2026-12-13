@@ -1,15 +1,15 @@
 import { FigureView } from './FigureView'
 import { Paragraph } from './Paragraph'
 import type { OpenCitation } from './Paragraph'
-import type { Chapter, EvidenceEntry, EvidenceRef, Step } from './model'
+import type { Chapter, FieldNoteEntry, FieldNoteRef, Step } from './model'
 
-export function StoryCard({ step, chapter, active, evidence, openLetter, openEvidence }: {
+export function StoryCard({ step, chapter, active, fieldNotes, openLetter, openFieldNote }: {
   step: Step
   chapter: Chapter
   active: boolean
-  evidence: { ref: EvidenceRef; entry: EvidenceEntry }[]
+  fieldNotes: { ref: FieldNoteRef; entry: FieldNoteEntry }[]
   openLetter: OpenCitation
-  openEvidence: (ref: EvidenceRef, entry: EvidenceEntry, trigger: HTMLButtonElement) => void
+  openFieldNote: (ref: FieldNoteRef, entry: FieldNoteEntry, trigger: HTMLButtonElement) => void
 }) {
   const approximate = (step.kind === 'stop' ? [step.at] : [...new Set(step.path)])
     .map((id) => chapter.waypoints[id]).filter((waypoint) => waypoint.approximate)
@@ -29,11 +29,11 @@ export function StoryCard({ step, chapter, active, evidence, openLetter, openEvi
           {step.context.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} />)}
         </aside>
       )}
-      {evidence.length > 0 && (
-        <div className="story-evidence">
-          {evidence.map(({ ref, entry }) => (
+      {fieldNotes.length > 0 && (
+        <div className="story-field-notes">
+          {fieldNotes.map(({ ref, entry }) => (
             <button key={`${ref.chapterId}/${ref.entryId}`} type="button" aria-haspopup="dialog"
-              onClick={(event) => openEvidence(ref, entry, event.currentTarget)}>Evidence: {entry.title}</button>
+              onClick={(event) => openFieldNote(ref, entry, event.currentTarget)}>{entry.title}</button>
           ))}
         </div>
       )}

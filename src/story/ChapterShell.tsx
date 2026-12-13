@@ -3,7 +3,7 @@ import type { MouseEvent } from 'react'
 import { Globe } from './Globe'
 import type { DrawerView } from './LetterDrawer'
 import { StoryCard } from './StoryCard'
-import { chapterHref, coverHref, resolveChapterEnd, stepEvidence, stepScrollBlock } from './model'
+import { chapterHref, coverHref, resolveChapterEnd, stepFieldNotes, stepScrollBlock } from './model'
 import type { Chapter } from './model'
 import { stackedLayout, useReducedMotion } from './preferences'
 
@@ -132,9 +132,9 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
         </section>
         {chapter.steps.map((item, index) => (
           <section key={item.id} className="step-section" data-story-index={index} id={item.id}>
-            <StoryCard step={item} chapter={chapter} active={active === index} evidence={stepEvidence(chapters, item)}
+            <StoryCard step={item} chapter={chapter} active={active === index} fieldNotes={stepFieldNotes(chapters, item)}
               openLetter={(sentenceId, trigger) => openDrawer({ mode: 'citation', sentenceId }, trigger)}
-              openEvidence={(ref, entry, trigger) => openDrawer({ mode: 'evidence', ref, entry }, trigger)} />
+              openFieldNote={(ref, entry, trigger) => openDrawer({ mode: 'field-note', ref, entry }, trigger)} />
           </section>
         ))}
         <footer className="chapter-end">

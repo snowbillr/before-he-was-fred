@@ -6,11 +6,11 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
-import { chapterHref, citationPattern, coverHref, isAtmosphere, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveEvidence, stepEvidence, stepScrollBlock } from '../src/story/model.ts'
+import { chapterHref, citationPattern, coverHref, isAtmosphere, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveFieldNote, stepFieldNotes, stepScrollBlock } from '../src/story/model.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
-import { validateEvidence } from './evidence.mjs'
+import { validateFieldNotes } from './fieldNotes.mjs'
 
 async function loadAllChapters() {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
@@ -50,97 +50,116 @@ test('the cover carousel includes every chapter figure in story order with its a
   assert.equal(figures.length, index)
 })
 
-const evidenceFigure = {
+const fieldNoteFigure = {
   src: './document.jpg', alt: 'An archived document', caption: 'Period document',
   creator: 'Archive', source: 'https://example.com/source',
   license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
 }
-const evidenceRef = { chapterId: 2, entryId: 'shared-entry' }
+const fieldNoteRef = { chapterId: 2, entryId: 'shared-entry' }
 const otherRef = { chapterId: 2, entryId: 'other-entry' }
-const sharedEvidence = {
+const sharedFieldNote = {
   id: 'shared-entry',
-  title: 'Shared evidence',
+  title: 'Shared field note',
   paragraphs: ['From the letter.[[p08-s28]]'],
   items: [{ label: 'First', paragraphs: ['Details from the letter.[[p08-s28]]'] }],
-  figure: evidenceFigure,
+  figure: fieldNoteFigure,
 }
-const otherEvidence = { id: 'other-entry', title: 'Another entry', paragraphs: ['More context.'] }
-const evidenceChapters = (entries, refs) => [
-  { id: 1, steps: [{ id: 'first-stop', evidenceRefs: refs }, { id: 'another-stop', evidenceRefs: refs }] },
-  { id: 2, evidenceEntries: entries, steps: [{ id: 'last-stop', evidenceRefs: refs }] },
+const otherFieldNote = { id: 'other-entry', title: 'Another entry', paragraphs: ['More context.'] }
+const fieldNoteChapters = (entries, refs) => [
+  { id: 1, steps: [{ id: 'first-stop', fieldNoteRefs: refs }, { id: 'another-stop', fieldNoteRefs: refs }] },
+  { id: 2, fieldNoteEntries: entries, steps: [{ id: 'last-stop', fieldNoteRefs: refs }] },
 ]
-const checkEvidence = (chapters) => validateEvidence(chapters, {
+const checkFieldNote = (chapters) => validateFieldNotes(chapters, {
   citationPattern,
   getCitation: (id) => id === 'p08-s28' ? { scan: './scan.jpg', sentence: { de: 'Original', en: 'Translation' } } : undefined,
 })
 
-test('evidence resolves in step reference order and validates each definition once across chapters', () => {
-  const chapters = evidenceChapters([sharedEvidence, otherEvidence], [otherRef, evidenceRef])
-  const expected = [{ ref: otherRef, entry: otherEvidence }, { ref: evidenceRef, entry: sharedEvidence }]
-  assert.equal(resolveEvidence(chapters, evidenceRef), sharedEvidence)
+test('field note resolves in step reference order and validates each definition once across chapters', () => {
+  const chapters = fieldNoteChapters([sharedFieldNote, otherFieldNote], [otherRef, fieldNoteRef])
+  const expected = [{ ref: otherRef, entry: otherFieldNote }, { ref: fieldNoteRef, entry: sharedFieldNote }]
+  assert.equal(resolveFieldNote(chapters, fieldNoteRef), sharedFieldNote)
   for (const chapter of chapters) {
-    for (const step of chapter.steps) assert.deepEqual(stepEvidence(chapters, step), expected)
+    for (const step of chapter.steps) assert.deepEqual(stepFieldNotes(chapters, step), expected)
   }
-  assert.deepEqual(checkEvidence(chapters), { issues: [], totalReferences: 2 })
+  assert.deepEqual(checkFieldNote(chapters), { issues: [], totalReferences: 2 })
 })
 
-test('evidence is optional and only resolved refs are rendered', () => {
+test('field note is optional and only resolved refs are rendered', () => {
   const missing = { chapterId: 2, entryId: 'missing' }
-  const chapters = evidenceChapters([], [missing])
-  assert.equal(resolveEvidence(chapters, missing), undefined)
-  assert.deepEqual(stepEvidence(chapters, chapters[0].steps[0]), [])
-  assert.deepEqual(stepEvidence(chapters, { id: 'no-refs' }), [])
-  assert.deepEqual(checkEvidence(evidenceChapters(undefined, undefined)), { issues: [], totalReferences: 0 })
-  assert.deepEqual(checkEvidence(evidenceChapters([], [])), { issues: [], totalReferences: 0 })
+  const chapters = fieldNoteChapters([], [missing])
+  assert.equal(resolveFieldNote(chapters, missing), undefined)
+  assert.deepEqual(stepFieldNotes(chapters, chapters[0].steps[0]), [])
+  assert.deepEqual(stepFieldNotes(chapters, { id: 'no-refs' }), [])
+  assert.deepEqual(checkFieldNote(fieldNoteChapters(undefined, undefined)), { issues: [], totalReferences: 0 })
+  assert.deepEqual(checkFieldNote(fieldNoteChapters([], [])), { issues: [], totalReferences: 0 })
 })
 
-test('the evidence validator rejects invalid or duplicate IDs, invalid or duplicate refs, and missing targets', () => {
-  const { issues } = checkEvidence(evidenceChapters(
-    [sharedEvidence, sharedEvidence, { ...sharedEvidence, id: 'Not/Slug' }, { ...sharedEvidence, id: 42 }],
-    [evidenceRef, evidenceRef, null, { ...evidenceRef, chapterId: 2.5 }, { ...evidenceRef, entryId: 'Not/Slug' },
+test('a Field Note uses its own title as the story button and drawer heading', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    const { StoryCard } = await server.ssrLoadModule('/src/story/StoryCard.tsx')
+    const { FieldNoteBody } = await server.ssrLoadModule('/src/story/FieldNoteBody.tsx')
+    const chapter = chapters.find(({ id }) => id === 3)
+    const step = chapter.steps.find(({ id }) => id === 'taslicay')
+    const fieldNotes = stepFieldNotes(chapters, step)
+    const [{ entry }] = fieldNotes
+    const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, fieldNotes }))
+    const body = renderToStaticMarkup(createElement(FieldNoteBody, { entry }))
+    assert.ok(card.includes(`aria-haspopup="dialog">${entry.title}</button>`))
+    assert.ok(body.includes(`<h2 id="letter-title" tabindex="-1">${entry.title}</h2>`))
+  } finally {
+    await server.close()
+  }
+})
+
+test('the field note validator rejects invalid or duplicate IDs, invalid or duplicate refs, and missing targets', () => {
+  const { issues } = checkFieldNote(fieldNoteChapters(
+    [sharedFieldNote, sharedFieldNote, { ...sharedFieldNote, id: 'Not/Slug' }, { ...sharedFieldNote, id: 42 }],
+    [fieldNoteRef, fieldNoteRef, null, { ...fieldNoteRef, chapterId: 2.5 }, { ...fieldNoteRef, entryId: 'Not/Slug' },
       { chapterId: 3, entryId: 'shared-entry' }, { chapterId: 2, entryId: 'missing' }],
   ))
-  assert.equal(issues.filter((issue) => issue.endsWith('invalid evidence entry id')).length, 2)
-  assert.ok(issues.includes('chapter 2/evidence/shared-entry: duplicate evidence entry id'))
+  assert.equal(issues.filter((issue) => issue.endsWith('invalid field note entry id')).length, 2)
+  assert.ok(issues.includes('chapter 2/field-note/shared-entry: duplicate field note entry id'))
   assert.deepEqual(issues.filter((issue) => issue.startsWith('chapter 1/first-stop:')), [
-    'chapter 1/first-stop: duplicate evidence ref 2/shared-entry',
-    ...Array(3).fill('chapter 1/first-stop: invalid evidence ref; use { chapterId, entryId }'),
-    'chapter 1/first-stop: unknown evidence chapter 3',
-    'chapter 1/first-stop: unknown evidence entry 2/missing',
+    'chapter 1/first-stop: duplicate field note ref 2/shared-entry',
+    ...Array(3).fill('chapter 1/first-stop: invalid field note ref; use { chapterId, entryId }'),
+    'chapter 1/first-stop: unknown field note chapter 3',
+    'chapter 1/first-stop: unknown field note entry 2/missing',
   ])
 })
 
-test('the evidence validator checks unused entries, item copy, citations and figure attribution', () => {
-  const result = checkEvidence(evidenceChapters([{
-    ...sharedEvidence, title: ' ', paragraphs: [],
+test('the field note validator checks unused entries, item copy, citations and figure attribution', () => {
+  const result = checkFieldNote(fieldNoteChapters([{
+    ...sharedFieldNote, title: ' ', paragraphs: [],
     items: [
       { label: '', paragraphs: [' '] },
       { label: 'Second', paragraphs: ['Missing.[[p99-s99]] Malformed.[[p8-s28]]'] },
     ],
-    figure: { ...evidenceFigure, licenseUrl: 'http://example.com' },
+    figure: { ...fieldNoteFigure, licenseUrl: 'http://example.com' },
   }], []))
   assert.deepEqual(result, {
     issues: [
-      'chapter 2/evidence/shared-entry: evidence title is required',
-      'chapter 2/evidence/shared-entry: paragraphs must not be empty',
-      'chapter 2/evidence/shared-entry: figure needs an image, alt text, caption, creator, source and open license',
-      'chapter 2/evidence/shared-entry/item 1: ordered item label is required',
-      'chapter 2/evidence/shared-entry/item 1: paragraphs must not be empty',
-      'chapter 2/evidence/shared-entry/item 2: unresolved letter citation p99-s99',
-      'chapter 2/evidence/shared-entry/item 2: malformed citation; use [[p08-s28]]',
+      'chapter 2/field-note/shared-entry: field note title is required',
+      'chapter 2/field-note/shared-entry: paragraphs must not be empty',
+      'chapter 2/field-note/shared-entry: figure needs an image, alt text, caption, creator, source and open license',
+      'chapter 2/field-note/shared-entry/item 1: ordered item label is required',
+      'chapter 2/field-note/shared-entry/item 1: paragraphs must not be empty',
+      'chapter 2/field-note/shared-entry/item 2: unresolved letter citation p99-s99',
+      'chapter 2/field-note/shared-entry/item 2: malformed citation; use [[p08-s28]]',
     ],
     totalReferences: 1,
   })
 })
 
-test('evidence figures and diagram figures never enter the cover carousel', async () => {
+test('field note figures and diagram figures never enter the cover carousel', async () => {
   const chapters = await loadAllChapters()
   const figures = chapterFigures(chapters)
   assert.equal(figures.some((figure) => figure.diagram), false)
   const withExtraFigures = chapters.map((chapter) => chapter.id === 3 ? {
     ...chapter,
-    evidenceEntries: [{ id: 'extra', title: 'Extra', summary: 'Extra', items: [], figure: evidenceFigure }],
-    steps: [...chapter.steps, { ...chapter.steps[0], id: 'extra-diagram', figure: { ...evidenceFigure, diagram: true } }],
+    fieldNoteEntries: [{ id: 'extra', title: 'Extra', summary: 'Extra', items: [], figure: fieldNoteFigure }],
+    steps: [...chapter.steps, { ...chapter.steps[0], id: 'extra-diagram', figure: { ...fieldNoteFigure, diagram: true } }],
   } : chapter)
   assert.deepEqual(chapterFigures(withExtraFigures), figures)
 })
@@ -214,8 +233,8 @@ test('Istanbul opens on treatment and Goldenberg before the deadline at the same
   assert.deepEqual(stepPoints(chapter, deadline), stepPoints(chapter, arrival))
   assert.equal(departure.id, 'istanbul-to-pythion')
 
-  assert.equal(chapter.evidenceEntries?.some(({ id }) => id === 'istanbul-deadline') ?? false, false, 'istanbul-deadline is folded into the card')
-  assert.deepEqual(stepEvidence(chapters, deadline), [])
+  assert.equal(chapter.fieldNoteEntries?.some(({ id }) => id === 'istanbul-deadline') ?? false, false, 'istanbul-deadline is folded into the card')
+  assert.deepEqual(stepFieldNotes(chapters, deadline), [])
   assert.match(arrival.context.paragraphs.join(' '), /notes from memory/)
   const deadlineText = deadline.paragraphs.join(' ')
   assert.match(deadlineText, /24-hour registration deadline.*more than 14 days/)
@@ -624,8 +643,8 @@ test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 t
   assert.equal(crossing.steady, undefined)
 
   for (const retired of ['two-trucks', 'tahir-attempts', 'turkali-refuge']) {
-    assert.equal(ch3.evidenceEntries?.some(({ id }) => id === retired) ?? false, false, `${retired} is folded into the cards`)
-    assert.equal(ch3.steps.some((step) => step.evidenceRefs?.some(({ chapterId, entryId }) => chapterId === 3 && entryId === retired)), false)
+    assert.equal(ch3.fieldNoteEntries?.some(({ id }) => id === retired) ?? false, false, `${retired} is folded into the cards`)
+    assert.equal(ch3.steps.some((step) => step.fieldNoteRefs?.some(({ chapterId, entryId }) => chapterId === 3 && entryId === retired)), false)
   }
   const diagrams = ch3.steps.flatMap(({ figure }) => figure?.diagram ? [figure] : [])
   assert.ok(diagrams.length > 0, 'Tahir schematic is inline on a story card')
@@ -633,7 +652,7 @@ test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 t
   assert.equal(diagrams.some((figure) => cover.includes(figure)), false, 'inline schematic must not enter the cover carousel')
 })
 
-test('Chapter 3 cards carry the truck, sled, storm and cold-feet story without evidence drawers', async () => {
+test('Chapter 3 cards carry the truck, sled, storm and cold-feet story without field note drawers', async () => {
   const ch3 = (await loadAllChapters()).find((chapter) => chapter.id === 3)
   const text = (id) => ch3.steps.find((step) => step.id === id).paragraphs.join(' ')
   const ids = ch3.steps.map(({ id }) => id)
@@ -763,16 +782,16 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   assert.match(sivas.paragraphs[1], /14-year-old boy/)
   assert.match(sivas.figure.caption, /not a photograph of the relief trains/)
 
-  const definitions = chapters.flatMap((chapter) => (chapter.evidenceEntries ?? [])
+  const definitions = chapters.flatMap((chapter) => (chapter.fieldNoteEntries ?? [])
     .filter((entry) => entry.id === 'erzincan-relief').map((entry) => ({ chapter: chapter.id, entry })))
   assert.equal(definitions.length, 1)
   assert.equal(definitions[0].chapter, 4)
   const referrers = chapters.flatMap((chapter) => chapter.steps
-    .filter((step) => step.evidenceRefs?.some((ref) => ref.entryId === 'erzincan-relief'))
+    .filter((step) => step.fieldNoteRefs?.some((ref) => ref.entryId === 'erzincan-relief'))
     .map((step) => `${chapter.id}/${step.id}`))
   assert.deepEqual(referrers, ['3/taslicay', '4/erzincan', '4/sivas'])
   for (const step of [ch3.steps.find(({ id }) => id === 'taslicay'), arrival, sivas]) {
-    const resolved = stepEvidence(chapters, step).find(({ ref }) => ref.entryId === 'erzincan-relief')
+    const resolved = stepFieldNotes(chapters, step).find(({ ref }) => ref.entryId === 'erzincan-relief')
     assert.equal(resolved.entry, definitions[0].entry)
   }
 
@@ -782,6 +801,6 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
     assert.ok(dossierText.includes(fact), `dossier should mention ${fact}`)
   }
   assert.ok(dossier.figure, 'the cleared Vakit clipping supports the dossier')
-  assert.equal(chapterFigures(chapters).some((figure) => figure.src === dossier.figure.src), false, 'evidence clipping stays out of the cover')
+  assert.equal(chapterFigures(chapters).some((figure) => figure.src === dossier.figure.src), false, 'field note clipping stays out of the cover')
   assert.match(ch3.steps.find(({ id }) => id === 'taslicay').context.title, /^That same night, to the west/)
 })
