@@ -214,14 +214,28 @@ test('Istanbul opens on treatment and Goldenberg before the deadline at the same
   assert.deepEqual(stepPoints(chapter, deadline), stepPoints(chapter, arrival))
   assert.equal(departure.id, 'istanbul-to-pythion')
 
-  const ref = { chapterId: 5, entryId: 'istanbul-deadline' }
-  const entry = chapter.evidenceEntries.find(({ id }) => id === ref.entryId)
-  assert.ok(entry)
-  assert.deepEqual(stepEvidence(chapters, deadline), [{ ref, entry }])
-  assert.match(entry.paragraphs.join(' '), /notes from memory/)
-  for (const time of ['2 p.m.', 'At 3', '5:30 p.m.']) {
-    assert.ok(deadline.paragraphs.join(' ').includes(time), `main card should show ${time} with evidence closed`)
+  assert.equal(chapter.evidenceEntries?.some(({ id }) => id === 'istanbul-deadline') ?? false, false, 'istanbul-deadline is folded into the card')
+  assert.deepEqual(stepEvidence(chapters, deadline), [])
+  assert.match(arrival.context.paragraphs.join(' '), /notes from memory/)
+  const deadlineText = deadline.paragraphs.join(' ')
+  assert.match(deadlineText, /24-hour registration deadline.*more than 14 days/)
+  assert.match(deadlineText, /one shoe and one galosh/)
+  for (const time of ['9 a.m.', '11 a.m.', '11:30 a.m.', '2 p.m.', '3 p.m.', '5:30 p.m.']) {
+    assert.ok(deadlineText.includes(time), `main card should show ${time}`)
   }
+  assert.match(departure.paragraphs.join(' '), /four hours.*10:30 p\.m\..*Orient Express/)
+})
+
+test('Chapter 4–5 cards carry the passport escort, foot-injury thread, and Egitto sequence without retired recaps', async () => {
+  const chapters = await loadAllChapters()
+  const prose = (chapterId, stepId) => chapters.find(({ id }) => id === chapterId).steps.find(({ id }) => id === stepId).paragraphs.join(' ')
+  assert.match(prose(4, 'horasan-to-hasankale'), /feet threatened to freeze stiff.*mountain boots.*\[\[p11-s02\]\]/)
+  assert.match(prose(4, 'hasankale-to-erzurum'), /held back their passports.*official rode along to Erzurum/)
+  assert.match(prose(4, 'erzurum'), /right heel developed into an abscess.*pocketknife/)
+  assert.match(prose(4, 'erzurum-to-landslide'), /galoshes.*Dar-tschy/)
+  assert.match(prose(4, 'eskisehir-to-haydarpasa'), /severe pain in his foot.*keep him from sleeping/)
+  assert.match(prose(5, 'istanbul'), /rubber galosh.*university clinic.*deep abscess/)
+  assert.match(prose(5, 'piraeus'), /same shipping line as the Città di Bari.*Egitto—a sister ship/)
 })
 
 test('Piraeus keeps its noon-ship entry point and the story marks the missing pages immediately before it', async () => {

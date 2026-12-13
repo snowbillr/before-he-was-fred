@@ -101,7 +101,7 @@ export default {
       id: 'horasan-to-hasankale', kind: 'leg', title: 'Horasan → Hasankale', date: 'Jan 7, 1940',
       path: ['horasan', 'hasankale'], transport: { label: 'Horse sled', modes: ['sled'] }, atmosphere: 'frost',
       paragraphs: [
-        'The headwind cut through blankets and clothes. At a teahouse Fritz found warmth, tea and dry flatbread, but the warmth made their vermin “extremely lively” again.[[p10-s46]][[p11-s02]][[p11-s03]][[p11-s04]]',
+        'The headwind cut through blankets and clothes.[[p10-s46]] When Fritz’s feet threatened to freeze stiff again, he pulled off his mountain boots and could no longer get them back on, hobbling on top of them into a village teahouse.[[p11-s02]] Inside there was warmth, tea and dry flatbread, though the warmth made their vermin “extremely lively” again.[[p11-s03]][[p11-s04]]',
         'They lost sight of the caravan. The last 16 km felt like 60. They reached Hasankale around six that evening, after eleven and a half hours of actual travel from Delal.[[p11-s05]][[p11-s06]][[p11-s09]]',
       ],
       figure: {
@@ -128,7 +128,7 @@ export default {
       id: 'hasankale-to-erzurum', kind: 'leg', title: 'Hasankale → Erzurum', date: 'Jan 8, 1940', detail: 'about 35 km',
       path: ['hasankale', 'erzurum'], transport: { label: 'Horse sled', modes: ['sled'] }, atmosphere: 'frost',
       paragraphs: [
-        'The police wanted them to wait for a train, although they had already paid for the sled ride. After a long argument an official came along with their passports.[[p11-s17]][[p11-s18]][[p11-s19]][[p11-s20]]',
+        'In Hasankale the police held back their passports to push them onto a train to Erzurum, even though they had already paid for the sled and had no money to spare.[[p11-s17]][[p11-s18]][[p11-s19]] After a long argument, an official rode along to Erzurum carrying their documents.[[p11-s20]]',
         'Fritz rode with five men. One kept asking the same question in what sounded like French, then decided Fritz could not speak French either. At times the road had been shoveled out between three-meter walls of snow.[[p11-s21]][[p11-s22]][[p11-s23]][[p11-s25]]',
       ],
     },
@@ -137,7 +137,7 @@ export default {
       paragraphs: [
         'The “Palast Hotel” gave them an expensive, cold room. A German-speaking officer phoned the station and heard that a train would leave that evening.[[p11-s27]][[p11-s32]][[p11-s33]] That night a French-speaking policeman questioned them for over an hour and asked what they had done in Japan.[[p12-s01]][[p12-s02]][[p12-s05]][[p12-s06]]',
         'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again: they knew he was in this region, he wrote, and had surely heard of the earthquake. He hoped the cable would reach them quickly and reassure them; the letter does not say whether it did.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
-        'Guests asked for dental treatment. Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s32]][[p12-s35]][[p12-s36]][[p12-s37]] The painful sore on Fritz’s right heel turned into an abscess, which Strauss lanced with a pocketknife sterilized over a match.[[p13-s02]][[p13-s03]]',
+        'Guests asked for dental treatment. Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s32]][[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
       ],
       context: {
         title: 'Dental tools, not cookie molds',
@@ -148,7 +148,7 @@ export default {
       id: 'erzurum-to-landslide', kind: 'leg', title: 'Erzurum → Landslide', date: 'Jan 11–12, 1940', detail: '30 hours in third class',
       path: ['erzurum', 'landslide'], transport: { label: 'Third-class train', modes: ['train'] }, atmosphere: 'frost',
       paragraphs: [
-        'The train pulled out at nine. It stuck in snow after 20 km and again barely 10 km later. At a small station they went to sleep without food or water.[[p13-s24]][[p13-s27]][[p13-s29]][[p13-s30]][[p13-s32]][[p13-s33]] At dawn Fritz found bread, hard sausages that seemed to be made of felt, and a hot red drink that tasted of cinnamon.[[p13-s35]][[p13-s36]]',
+        'The train pulled out at nine. It stuck in snow after 20 km and again barely 10 km later. At a small station they went to sleep without food or water.[[p13-s24]][[p13-s27]][[p13-s29]][[p13-s30]][[p13-s32]][[p13-s33]] At dawn Fritz hobbled to the village in his galoshes and found bread, spicy hard sausages that seemed to be made of felt, and a hot red cinnamon-tasting drink he called Dar-tschy.[[p13-s35]][[p13-s36]]',
         'At 1:15 p.m. on Jan 12, Fritz wrote that they had spent 30 hours on the train and had been standing for two hours at a landslide a little over 150 km from Erzurum. About 30 workers were blasting the last rock from a buried stretch of track some 50 m long.[[p12-s18]][[p12-s19]][[p12-s21]][[p12-s23]][[p12-s24]]',
         'He expected the line to be passable in two or three hours. Later he added that it was supposed to be clear in ten minutes; they had just been down to the river to drink, using his shaving-water heater as a cup.[[p12-s25]][[p14-s02]][[p14-s03]]',
       ],
@@ -183,7 +183,7 @@ export default {
     {
       id: 'erzincan-tents', kind: 'stop', at: 'erzincan', title: 'The tents', date: 'About Jan 12, 1940', steady: true,
       paragraphs: [
-        'The few relief workers available were caring for the injured, who were housed in tents until they could be taken away. The cold got into the tents.[[p14-s16]]',
+        'The few relief workers available were caring for the injured, who were housed in tents until they could be moved—tents the bitter cold cut straight through.[[p14-s16]]',
         '“The horror was written on our faces when we got back to the train,” Fritz wrote. “It couldn’t look any worse on a battlefield.”[[p14-s17]][[p14-s18]]',
       ],
     },
@@ -265,7 +265,7 @@ export default {
       id: 'eskisehir-to-haydarpasa', kind: 'leg', title: 'Eskişehir → Haydarpaşa', date: 'Jan 15–16, 1940',
       path: ['eskisehir', 'izmit-gulf', 'haydarpasa'], transport: { label: 'Overnight train', modes: ['train'] }, water: 'marmara',
       paragraphs: [
-        'Strauss stretched out on the bench opposite. Fritz planned to read Wandlungen der Liebe because his heel hurt too much to sleep, but exhaustion won for a few hours.[[p15-s06]][[p15-s07]][[p15-s12]]',
+        'Strauss stretched out asleep on the bench opposite. Fritz planned to keep reading Wandlungen der Liebe because severe pain in his foot would keep him from sleeping—hoping he could finally recover in Istanbul—though exhaustion won for a few hours.[[p15-s06]][[p15-s07]][[p15-s08]][[p15-s12]]',
         'When he opened the window in the dark, mild air came in. Where he had grown used to seeing snowfields, waves from the Sea of Marmara broke against the railway embankment. At sunrise he could see green meadows, boats, and islands off the shore.[[p15-s14]][[p15-s15]][[p15-s16]]',
       ],
     },
