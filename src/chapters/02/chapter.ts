@@ -2,6 +2,7 @@ import type { Chapter } from '../../story/model'
 import araratPhoto from './ararat.jpg'
 import julfaRoadPhoto from './julfa-road.jpg'
 import kebabPhoto from './kebab-cook.jpg'
+import khoyBazaar from './khoy-bazaar.jpg'
 import makuEngraving from './maku.jpg'
 import tabrizPhoto from './tabriz.jpg'
 import teahousePhoto from './teahouse.jpg'
@@ -20,6 +21,25 @@ export default {
     dogubayazit: { label: 'Doğubayazıt', coordinates: [44.0839, 39.5461] },
     kizildize: { label: 'Kızıldize', coordinates: [43.8300, 39.6300], approximate: true },
   },
+  fieldNoteEntries: [
+    {
+      id: 'patterned-wool-socks',
+      title: 'Patterned Wool Socks of Iranian Azerbaijan',
+      paragraphs: [
+        'In Khoy’s bazaar, Fritz and Strauss each paid three kran for a pair of thick, colorful wool socks. To Fritz they looked more like slippers.[[p03-s09]]',
+        'The Khinalig State Cultural Reserve in the Republic of Azerbaijan documents thick, brightly patterned slipper socks called jorab in mountain villages there. They offer a regional comparison across the border, not evidence of the pattern, local name, or manufacture of the socks bought in Khoy.',
+      ],
+      figure: {
+        src: khoyBazaar,
+        alt: 'A covered passage inside Khoy Bazaar.',
+        caption: 'Khoy Bazaar in 2008. The photograph shows the market, not the socks Fritz bought.',
+        creator: 'Fabienkhan',
+        source: 'https://commons.wikimedia.org/wiki/File:Iran_bazar_khoy.jpg',
+        license: 'CC BY-SA 2.5', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/',
+        modern: true,
+      },
+    },
+  ],
   steps: [
     {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 21, 1939',
@@ -79,6 +99,7 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
+      fieldNoteRefs: [{ chapterId: 2, entryId: 'patterned-wool-socks' }],
     },
     {
       id: 'khoy-to-maku', kind: 'leg', title: 'Khoy → Maku', date: 'Dec 22, 1939', detail: '3–11 p.m.',
@@ -142,6 +163,7 @@ export default {
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
         modern: true,
       },
+      fieldNoteRefs: [{ chapterId: 1, entryId: 'april-1939-plane-crashes' }],
     },
     {
       id: 'border-crossing', kind: 'leg', title: 'Bazargan → Gürbulak', date: 'Dec 23, 1939', detail: 'afternoon',

@@ -1,5 +1,7 @@
 import type { Chapter } from '../../story/model'
+import agriTopography from './agri-topography.png'
 import eleskirtPhoto from './eleskirt.jpg'
+import lakeCildirSled from './lake-cildir-sled.jpg'
 import tahirJan1Schematic from './tahir-jan1-schematic.svg'
 import tahirJan6Schematic from './tahir-jan6-schematic.svg'
 
@@ -19,6 +21,43 @@ export default {
     tahir: { label: 'Tahir', coordinates: [42.4380, 39.8640] },
     delal: { label: 'Delal', coordinates: [42.2500, 39.8500], approximate: true },
   },
+  fieldNoteEntries: [
+    {
+      id: 'winter-horse-sleds',
+      title: 'Winter Horse Sleds of Eastern Anatolia (Atlı Kızak)',
+      paragraphs: [
+        'When the Ford broke down, Fritz and Strauss hired a horse sled in Taşlıçay and transferred luggage from the truck.[[p07-s12]][[p07-s13]] Fritz wrote that the horses gave their best on the way to Eleşkirt.[[p08-s04]] On the January 1 attempt to cross the Tahir Mountains, the horses sank past their knees in the snow.[[p08-s39]] Strauss went ahead in the whiteout, and more than an hour passed before Fritz saw him again.[[p08-s45]][[p08-s48]][[p08-s50]]',
+        'On January 6 the sled carried them downhill toward Delal.[[p10-s35]] The next morning they traveled in a group of four sleds, including one carrying the post.[[p10-s38]][[p10-s39]][[p10-s40]]',
+        'Anadolu Agency uses the Turkish name atlı kızak for horse-drawn sled rides on frozen Lake Çıldır in eastern Anatolia. Those rides offer a modern comparison, not a record of how people traveled the mountain roads in the winter of 1939–40.',
+      ],
+      figure: {
+        src: lakeCildirSled,
+        alt: 'A horse pulling a sled across frozen Lake Çıldır.',
+        caption: 'A horse-drawn sled on frozen Lake Çıldır in 2020, not on Fritz’s January 1940 route.',
+        creator: 'Ringofener',
+        source: 'https://commons.wikimedia.org/wiki/File:Atl%C4%B1_K%C4%B1zak_in_%C3%87%C4%B1ld%C4%B1r_Lake.jpg',
+        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        modern: true,
+      },
+    },
+    {
+      id: 'tahir-mountains',
+      title: 'The Tahir Mountains',
+      paragraphs: [
+        'On New Year’s Day Fritz described the climb from Eleşkirt and the high mountains still ahead of them at Türkali.[[p08-s25]][[p08-s27]] On the second attempt, on January 6, he wrote that they reached the “Passhöhe des Tahir Gebirges,” the pass summit of the Tahir Mountains.[[p10-s14]]',
+        'The regional development agency SERKA’s Ağrı Discovery Guide lists Tahir among the northern mountain ranges. The Türkiye Culture Portal’s inventory places Tahir Gediği on Saç Dağı along the Erzurum–Eleşkirt road. These sources locate the regional feature, not the exact 1940 track, crest, or point where the travelers turned back in the whiteout.',
+      ],
+      figure: {
+        src: agriTopography,
+        alt: 'A relief map of Ağrı province showing mountains and valleys.',
+        caption: 'A modern relief map of Ağrı province (2022). It shows the regional terrain, not the precise alignment of Fritz’s route.',
+        creator: 'Tschubby and GrandEscogriffe',
+        source: 'https://commons.wikimedia.org/wiki/File:A%C4%9Fr%C4%B1_topographic_location_map.png',
+        license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        modern: true,
+      },
+    },
+  ],
   steps: [
     {
       id: 'kizildize', kind: 'stop', at: 'kizildize', title: 'Kızıldize', date: 'Dec 23–24, 1939',
@@ -62,6 +101,7 @@ export default {
         'They trudged back to Taşlıçay and, through the Persian-speaking villager, rented a horse sled. Their luggage went from the Ford onto it, all but Strauss’s two large cases, which were on the Chevrolet.[[p07-s12]][[p07-s13]] Fritz wrapped his wool shawl around his head and ears. Strauss had his invaluable ski cap but two left gloves; he had lost the right ones. Fritz’s feet soon froze in his mountain boots until he could no longer move them.[[p07-s15]][[p07-s16]][[p07-s18]]',
         'A few kilometers on, the Chevrolet’s chauffeur came toward them, gesturing wildly. His truck had slid off the road and overturned. Its sacks of goods lay scattered across the snow with Strauss’s cases.[[p07-s19]][[p07-s20]][[p07-s22]][[p07-s23]] They loaded both cases onto the sled and drove on, reaching Karaköse at nightfall.[[p07-s24]][[p07-s25]]',
       ],
+      fieldNoteRefs: [{ chapterId: 3, entryId: 'winter-horse-sleds' }],
     },
     {
       id: 'karakose', kind: 'stop', at: 'karakose', title: 'Karaköse', date: 'Dec 27–31, 1939',
@@ -99,6 +139,7 @@ export default {
         'Three sleds set out at dawn in fine drizzling rain: Fritz and Strauss on one, joined the night before by a young Turk, his wife, four children, and luggage on two others.[[p08-s22]][[p08-s23]][[p08-s24]]',
         'They climbed steadily into the dreaded mountains at a walk until around 10 a.m., after 22 km, when they halted before the gendarmerie in Türkali. Ahead rose the high mountains they had to cross, which Fritz calls the Tahir Mountains.[[p08-s25]][[p08-s27]][[p10-s14]] The driver telephoned Tahir, 18 km away, and was told the road was clear. They drove on.[[p08-s28]][[p08-s29]]',
       ],
+      fieldNoteRefs: [{ chapterId: 3, entryId: 'tahir-mountains' }],
     },
     {
       id: 'tahir-whiteout', kind: 'leg', title: 'Below the Tahir Crest', date: 'Jan 1, 1940', detail: 'turned back',
