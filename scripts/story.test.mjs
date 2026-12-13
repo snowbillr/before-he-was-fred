@@ -6,7 +6,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
-import { chapterHref, citationPattern, coverHref, isAtmosphere, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveFieldNote, stepFieldNotes, stepScrollBlock } from '../src/story/model.ts'
+import { chapterHref, citationPattern, coverHref, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveFieldNote, stepFieldNotes, stepScrollBlock } from '../src/story/model.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
@@ -486,18 +486,6 @@ test('long legs fit their endpoints and mid-route waypoint on desktop and mobile
   }
 })
 
-test('step atmosphere contract supports frost and haze with reduced-motion styling', () => {
-  assert.equal(isAtmosphere('frost'), true)
-  assert.equal(isAtmosphere('haze'), true)
-  assert.equal(isAtmosphere('fog'), false)
-  assert.equal(isAtmosphere(undefined), false)
-
-  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
-  assert.match(css, /\.haze\s*\{/)
-  assert.match(css, /\.haze\.visible\s*\{\s*opacity:\s*1;?\s*\}/)
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.story-card\.atmosphere-haze \.story-figure img\s*\{\s*filter:\s*none;\s*opacity:\s*1;?\s*\}/)
-})
-
 test('resolveChapterEnd handles next chapter, non-finale return, and journey finale restart', () => {
   const ch1 = { id: 1, title: 'Departure from Tehran', date: 'Dec 19–20, 1939', dek: 'd', waypoints: {}, steps: [] }
   const ch3 = { id: 3, title: 'The Tahir Pass Blizzard', date: 'Dec 23–Jan 6', dek: 'd', waypoints: {}, steps: [] }
@@ -616,11 +604,8 @@ test('optional step water palette activates Marmara blue on Chapter 4 approach a
   const marmaraLeg = ch4.steps.find((step) => step.id === 'eskisehir-to-haydarpasa')
   const haydarpasa = ch4.steps.find((step) => step.id === 'haydarpasa')
 
-  assert.equal(eskisehir.atmosphere, 'frost')
   assert.equal(eskisehir.water, undefined)
-  assert.equal(marmaraLeg.atmosphere, undefined)
   assert.equal(marmaraLeg.water, 'marmara')
-  assert.equal(haydarpasa.atmosphere, undefined)
   assert.equal(haydarpasa.water, 'marmara')
   for (const step of ch4.steps) {
     if (step.id !== 'eskisehir-to-haydarpasa' && step.id !== 'haydarpasa') {
@@ -717,7 +702,6 @@ test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 t
   assert.equal(whiteout.path.includes('tahir-pass'), false, 'Jan 1 whiteout must not visit tahir-pass')
   assert.equal(ch3.waypoints['tahir-turnaround'].approximate, true)
   assert.equal(whiteout.steady, true)
-  assert.equal(whiteout.atmosphere, 'frost')
 
   assert.equal(retreat.id, 'turkali-retreat')
   assert.equal(retreat.kind, 'stop')

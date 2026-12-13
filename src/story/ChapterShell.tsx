@@ -151,8 +151,6 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
           )}
         </footer>
       </main>
-      <div className={`frost ${step?.atmosphere === 'frost' ? 'visible' : ''}`} aria-hidden="true" />
-      <div className={`haze ${step?.atmosphere === 'haze' ? 'visible' : ''}`} aria-hidden="true" />
       {hasOpenedDrawer && <Suspense fallback={null}>
         <LetterDrawer view={drawerView} select={setDrawerView} restoreStoryFocus={restoreStoryFocus} />
       </Suspense>}
