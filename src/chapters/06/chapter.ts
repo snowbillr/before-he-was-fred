@@ -156,7 +156,6 @@ export default {
       title: 'New York Harbor',
       date: 'Feb 1, 1940',
       borderEvent: { kind: 'arrival', title: 'Arrival in the United States', detail: 'New York Harbor aboard the Conte di Savoia' },
-      atmosphere: 'haze',
       paragraphs: [
         '“It was far more impressive than in all the cinemas put together,” Fritz wrote. The skyscrapers of Manhattan rose out of the haze. As the ship passed the great bridges, the first towers disappeared and others came into view: “an impressive end to our remarkable journey!”[[p20-s38]]',
       ],

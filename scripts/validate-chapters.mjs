@@ -8,7 +8,7 @@ let totalSteps = 0
 let totalReferences = 0
 try {
   const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
-  const { citationPattern, isAtmosphere, isWaterPalette } = await server.ssrLoadModule('/src/story/model.ts')
+  const { citationPattern, isWaterPalette } = await server.ssrLoadModule('/src/story/model.ts')
   const { getCitation } = await server.ssrLoadModule('/src/story/letter.ts')
   const citations = { citationPattern, getCitation }
   const fieldNotes = validateFieldNotes(chapters, citations)
@@ -47,7 +47,6 @@ try {
       check(isSlug(step.id) && !stepIds.has(step.id), path, 'invalid or duplicate step id')
       stepIds.add(step.id)
       check(filled(step.title) && filled(step.date), path, 'title and date are required')
-      check(step.atmosphere === undefined || isAtmosphere(step.atmosphere), path, 'invalid atmosphere; use "frost" or "haze"')
       check(step.water === undefined || isWaterPalette(step.water), path, 'invalid water palette; use "marmara"')
       check(step.steady === undefined || typeof step.steady === 'boolean', path, 'steady must be a boolean')
       check(step.kind === 'stop' || step.kind === 'leg', path, 'kind must be stop or leg')

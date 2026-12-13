@@ -97,7 +97,7 @@ export default {
     },
     {
       id: 'night-drive', kind: 'leg', title: 'Kızıldize → Taşlıçay', date: 'Dec 24–25, 1939', detail: 'overnight',
-      path: ['kizildize', 'taslicay'], transport: { label: 'Ford truck, with a Chevrolet following', modes: ['truck'] }, atmosphere: 'frost',
+      path: ['kizildize', 'taslicay'], transport: { label: 'Ford truck, with a Chevrolet following', modes: ['truck'] },
       paragraphs: [
         'No road showed in the deep snow, only two drifted ruts, and the heavy trucks crawled in first gear.[[p05-s20]][[p05-s21]][[p05-s23]] After 20 km the Ford, in front, got stuck. Two men shoveled it free again and again. Fritz got out to help push and sank above his knees in snow.[[p05-s24]][[p05-s25]][[p05-s29]][[p05-s31]][[p05-s33]]',
         'Within seconds his nose froze shut. His feet went numb even in mountain boots over thick socks, and the stockings he had pulled over his gloves could not keep out the cold.[[p05-s36]][[p05-s39]][[p05-s40]] He “would gladly have given a kingdom for a warm bed.”[[p05-s41]]',
@@ -171,7 +171,7 @@ export default {
     {
       id: 'tahir-whiteout', kind: 'leg', title: 'Below the Tahir Crest', date: 'Jan 1, 1940', detail: 'turned back',
       path: ['turkali', 'tahir-turnaround', 'turkali'], transport: { label: 'Three horse sleds, then on foot', modes: ['sled', 'foot'] },
-      atmosphere: 'frost', steady: true,
+      steady: true,
       figure: {
         src: tahirJan1Schematic,
         alt: 'Not-to-scale schematic of January 1: the sleds left Türkali, turned back short of the Tahir crest in a whiteout, and retreated 6 km; Tahir and Delal beyond the crest were not reached.',
@@ -190,7 +190,7 @@ export default {
     },
     {
       id: 'turkali-retreat', kind: 'stop', at: 'turkali', title: 'Retreat to Türkali', date: 'Jan 1, 1940',
-      atmosphere: 'frost', steady: true,
+      steady: true,
       paragraphs: [
         'Trying to lead the horses back past the sleds, one fell and rolled 3 m down the slope; the father fired twice into the air and the shots died in the storm.[[p08-s53]][[p09-s02]][[p09-s03]] They dug a side path to pull the horse back up.[[p09-s04]]',
         'With their last strength they turned the children’s sled around and left the two luggage sleds on the mountain after more than two hours in the storm.[[p09-s05]][[p09-s06]] Their outward track had long blown over, and the 6 km back to Türkali stretched endlessly. When they rode the horses for a while, they soon froze stiff from sitting still.[[p09-s07]][[p09-s08]][[p09-s09]]',
