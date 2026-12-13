@@ -570,7 +570,7 @@ test('overview pins and endpoint labels follow actual first and last story-step 
 
     for (const [width, height, stacked] of [[1440, 900, false], [390, 380, true]]) {
       const view = frameMap(points, width, height, true, stacked)
-      const places = layoutMapPlaces({ chapter, active: -1, view, width, height, stacked })
+      const places = layoutMapPlaces({ chapter, active: -1, view, width, height })
       const ids = places.map((place) => place.id)
 
       assert.equal(new Set(ids).size, ids.length, `chapter ${chapter.id} has duplicate overview pins`)
@@ -640,7 +640,7 @@ test('short Bazargan -> Gürbulak leg separates endpoints and labels on 390px mo
 
   for (const [width, height, stacked, minSep] of [[390, 380, true, 60], [1440, 900, false, 100]]) {
     const view = frameMap(stepPoints(ch2, step), width, height, false, stacked)
-    const places = layoutMapPlaces({ chapter: ch2, active: stepIndex, view, width, height, stacked })
+    const places = layoutMapPlaces({ chapter: ch2, active: stepIndex, view, width, height })
     const bazargan = places.find((place) => place.id === 'bazargan')
     const gurbulak = places.find((place) => place.id === 'gurbulak')
 
@@ -669,10 +669,10 @@ test('short Bazargan -> Gürbulak leg separates endpoints and labels on 390px mo
   assert.ok(normalView.scale <= 1440 / (2.4 * Math.PI / 180) + 1e-6)
 })
 
-test('mobile leg labels stay above the 36svh card edge and endpoints paint after mid-route pins', async () => {
+test('mobile leg labels stay inside the pinned map and endpoints paint after mid-route pins', async () => {
   const chapters = await loadAllChapters()
   const byId = new Map(chapters.map((chapter) => [chapter.id, chapter]))
-  const mobileCardTop = 380 * 0.8
+  const mobileMapBottom = 380 - 12
 
   for (const [chapterId, stepId, departureId] of [
     [4, 'eskisehir-to-haydarpasa', 'eskisehir'],
@@ -681,16 +681,16 @@ test('mobile leg labels stay above the 36svh card edge and endpoints paint after
     const chapter = byId.get(chapterId)
     const index = chapter.steps.findIndex((step) => step.id === stepId)
     const view = frameMap(stepPoints(chapter, chapter.steps[index]), 390, 380, false, true)
-    const places = layoutMapPlaces({ chapter, active: index, view, width: 390, height: 380, stacked: true })
+    const places = layoutMapPlaces({ chapter, active: index, view, width: 390, height: 380 })
     const departure = places.find((place) => place.id === departureId)
     assert.ok(departure?.label, `expected departure label for ch${chapterId}/${stepId} on mobile`)
-    assert.ok(departure.label.y < mobileCardTop, `expected ${departureId} label above mobile card (${mobileCardTop}px), got ${departure.label.y}px`)
+    assert.ok(departure.label.y <= mobileMapBottom, `expected ${departureId} label inside the mobile map (${mobileMapBottom}px), got ${departure.label.y}px`)
   }
 
   const ch6 = byId.get(6)
   const atlanticIndex = ch6.steps.findIndex((step) => step.id === 'the-atlantic')
   const view = frameMap(stepPoints(ch6, ch6.steps[atlanticIndex]), 390, 380, false, true)
-  const places = layoutMapPlaces({ chapter: ch6, active: atlanticIndex, view, width: 390, height: 380, stacked: true })
+  const places = layoutMapPlaces({ chapter: ch6, active: atlanticIndex, view, width: 390, height: 380 })
   const harborIndex = places.findIndex((place) => place.id === 'new-york')
   const bightIndex = places.findIndex((place) => place.id === 'new-york-bight')
   assert.ok(harborIndex >= 0 && bightIndex >= 0)
@@ -777,8 +777,6 @@ test('Chapter 3 cards carry the truck, sled, storm and cold-feet story without f
 test('Tahir Pass steps lay out non-overlapping labels on 390px mobile and desktop and isolate attempt pins', async () => {
   const chapters = await loadAllChapters()
   const ch3 = chapters.find((chapter) => chapter.id === 3)
-  const mobileCardTop = 380 * 0.8
-
   const cases = [
     ['failed-crossing', ['eleskirt', 'turkali'], ['tahir-turnaround', 'tahir-pass']],
     ['tahir-whiteout', ['turkali', 'tahir-turnaround'], ['tahir-pass', 'tahir']],
@@ -792,7 +790,7 @@ test('Tahir Pass steps lay out non-overlapping labels on 390px mobile and deskto
     const step = ch3.steps[index]
     for (const [width, height, stacked] of [[390, 380, true], [1440, 900, false]]) {
       const view = frameMap(stepPoints(ch3, step), width, height, false, stacked)
-      const places = layoutMapPlaces({ chapter: ch3, active: index, view, width, height, stacked })
+      const places = layoutMapPlaces({ chapter: ch3, active: index, view, width, height })
 
       for (const forbidden of forbiddenPins) {
         assert.equal(places.some((place) => place.id === forbidden), false, `unexpected pin "${forbidden}" on ${stepId}`)
@@ -801,7 +799,7 @@ test('Tahir Pass steps lay out non-overlapping labels on 390px mobile and deskto
         const place = places.find((item) => item.id === required)
         assert.ok(place?.label, `missing label for "${required}" on ${stepId} at ${width}x${height}`)
         assert.ok(place.label.x >= 3 && place.label.x + place.label.width <= width - 3)
-        assert.ok(place.label.y > 45 && place.label.y < (stacked ? mobileCardTop : height - 12))
+        assert.ok(place.label.y > 45 && place.label.y <= height - 12)
       }
       const labelled = places.filter((place) => place.label)
       for (let i = 0; i < labelled.length; i++) {

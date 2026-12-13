@@ -82,14 +82,12 @@ export function layoutMapPlaces({
   view,
   width,
   height,
-  stacked = false,
 }: {
   chapter: Chapter
   active: number
   view: MapView
   width: number
   height: number
-  stacked?: boolean
 }): MapPlaceLayout[] {
   const step = chapter.steps[active]
   const projection = geoOrthographic().rotate([-view.center[0], -view.center[1]])
@@ -98,8 +96,8 @@ export function layoutMapPlaces({
   const overviewEndpoints = new Set(chapterOverviewEndpoints(chapter))
   const activeWaypoints = step?.kind === 'leg' ? new Set(step.path) : new Set(step ? [step.at] : [])
   const legEndpoints = step?.kind === 'leg' ? new Set([step.path[0], step.path.at(-1)!]) : new Set<string>()
-  // On stacked/mobile viewports keep labels clear of the map's lower edge, where cards slide beneath it.
-  const maxLabelY = stacked ? Math.min(height - 12, height * 0.8 - 6) : height - 12
+  // Story cards scroll beneath the map on every layout, so labels may use its full height.
+  const maxLabelY = height - 12
 
   const projected = Object.entries(chapter.waypoints).flatMap(([id, waypoint]) => {
     const order = stops.find(({ id: stop }) => stop === id)?.index

@@ -564,9 +564,9 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 
 @media (width < 1024px) {
   /* Keep the map pinned above the story so cards scroll beneath it instead of covering it. */
-  .map { z-index: 15; bottom: auto; height: 45svh; width: 100%; border-bottom: 1px solid var(--color-line); box-shadow: 0 6px 18px rgb(28 25 23 / .14); }
+  .map { z-index: 15; bottom: auto; height: 32svh; width: 100%; border-bottom: 1px solid var(--color-line); box-shadow: 0 6px 18px rgb(28 25 23 / .14); }
   .date-ticker { display: none; }
-  .step-section { min-height: 105svh; padding: calc(45svh + 16px) 16px 8svh; align-items: flex-start; justify-content: center; }
+  .step-section { min-height: 105svh; padding: calc(32svh + 16px) 16px 8svh; align-items: flex-start; justify-content: center; }
   .intro { min-height: 100svh; }
   .story-card { opacity: 1; }
   .letter { width: 100%; border-left: 0; }
