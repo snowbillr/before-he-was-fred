@@ -6,7 +6,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
-import { chapterHref, citationPattern, coverHref, isAtmosphere, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveFieldNote, stepFieldNotes, stepScrollBlock } from '../src/story/model.ts'
+import { chapterHref, citationPattern, coverHref, isAtmosphere, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveFieldNote, stepActivationLine, stepFieldNotes, stepScrollBlock } from '../src/story/model.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
@@ -941,4 +941,10 @@ test('the new cultural and ship cards resolve to the owning chapter’s Field No
   assert.equal(conte.figure.diagram, true)
   assert.match(conte.figure.source, /passengercrewlis6439unit\/page\/n133/)
   assert.equal(chapters.find(({ id }) => id === 6).steps.find(({ id }) => id === 'new-york').date, 'Feb 1, 1940')
+})
+
+test('stacked layouts switch steps just below the pinned map; desktop keeps the screen middle', () => {
+  assert.equal(stepActivationLine({ stacked: false, viewportHeight: 900, mapBottom: 900 }), 450)
+  const line = stepActivationLine({ stacked: true, viewportHeight: 844, mapBottom: 270 })
+  assert.ok(line > 270 && line < 844 / 2, `expected the mobile line just below the map, got ${line}`)
 })

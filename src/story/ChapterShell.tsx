@@ -3,7 +3,7 @@ import type { MouseEvent } from 'react'
 import { Globe } from './Globe'
 import type { DrawerView } from './LetterDrawer'
 import { StoryCard } from './StoryCard'
-import { chapterHref, coverHref, resolveChapterEnd, stepFieldNotes, stepScrollBlock } from './model'
+import { chapterHref, coverHref, resolveChapterEnd, stepActivationLine, stepFieldNotes, stepScrollBlock } from './model'
 import type { Chapter } from './model'
 import { stackedLayout, useReducedMotion } from './preferences'
 
@@ -73,14 +73,20 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
     let observer: IntersectionObserver
     const observe = () => {
       observer?.disconnect()
-      const half = Math.floor(window.innerHeight / 2) - 1
+      const line = stepActivationLine({
+        stacked: stackedLayout.matches,
+        viewportHeight: window.innerHeight,
+        mapBottom: document.querySelector('.map')?.getBoundingClientRect().bottom ?? 0,
+      })
+      const above = Math.max(0, Math.floor(line) - 1)
+      const below = Math.max(0, window.innerHeight - Math.ceil(line) - 1)
       observer = new IntersectionObserver(() => {
         const activeSection = Array.from(sections).find((section) => {
           const { top, bottom } = section.getBoundingClientRect()
-          return top <= window.innerHeight / 2 && bottom > window.innerHeight / 2
+          return top <= line && bottom > line
         })
         if (activeSection) setScroll({ hash, index: Number(activeSection.dataset.storyIndex) })
-      }, { rootMargin: `-${half}px 0px -${half}px 0px` })
+      }, { rootMargin: `-${above}px 0px -${below}px 0px` })
       sections.forEach((section) => observer.observe(section))
     }
     observe()
