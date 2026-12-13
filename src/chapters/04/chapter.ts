@@ -107,7 +107,6 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:ZM_historische_Instrumente_(7).jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
     },
     {
       id: 'wandlungen-der-liebe',
@@ -124,7 +123,6 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:FM-2019-1-5-9-71--Niggl-Radloff-B-Andre-Maurois-ONLINE.jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
     },
   ],
   steps: [
