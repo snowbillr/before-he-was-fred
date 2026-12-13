@@ -77,6 +77,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
         stacked: stackedLayout.matches,
         viewportHeight: window.innerHeight,
         mapBottom: document.querySelector('.map')?.getBoundingClientRect().bottom ?? 0,
+        cardInset: parseFloat(getComputedStyle(sections[sections.length - 1]).paddingTop) || 0,
       })
       const above = Math.max(0, Math.floor(line) - 1)
       const below = Math.max(0, window.innerHeight - Math.ceil(line) - 1)

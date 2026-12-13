@@ -943,8 +943,7 @@ test('the new cultural and ship cards resolve to the owning chapter’s Field No
   assert.equal(chapters.find(({ id }) => id === 6).steps.find(({ id }) => id === 'new-york').date, 'Feb 1, 1940')
 })
 
-test('stacked layouts switch steps just below the pinned map; desktop keeps the screen middle', () => {
-  assert.equal(stepActivationLine({ stacked: false, viewportHeight: 900, mapBottom: 900 }), 450)
-  const line = stepActivationLine({ stacked: true, viewportHeight: 844, mapBottom: 270 })
-  assert.ok(line > 270 && line < 844 / 2, `expected the mobile line just below the map, got ${line}`)
+test('stacked layouts switch steps when the card touches the pinned map; desktop keeps the screen middle', () => {
+  assert.equal(stepActivationLine({ stacked: false, viewportHeight: 900, mapBottom: 900, cardInset: 12 }), 450)
+  assert.equal(stepActivationLine({ stacked: true, viewportHeight: 844, mapBottom: 270, cardInset: 12 }), 258)
 })
