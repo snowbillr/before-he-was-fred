@@ -1,13 +1,10 @@
 import type { Chapter } from '../../story/model'
-import germanJack from '../german-jack.png'
-import contePassengerManifest from './conte-di-savoia-manifest.jpg'
+import germanJack from './german-jack.png'
 import conteDiSavoiaPhoto from './conte-di-savoia.jpg'
 import gibraltarPhoto from './gibraltar.jpg'
 import manhattanSkylinePhoto from './manhattan-skyline.jpg'
-import routeDistances from './route-distances.json'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
-const formatKm = (km: number) => `${km.toLocaleString('en-US')} km`
 
 export default {
   id: 6,
@@ -25,38 +22,6 @@ export default {
     'new-york': { label: 'New York Harbor', coordinates: [-74.0280, 40.6750], approximate: true },
   },
   fieldNoteEntries: [
-    {
-      id: 'distance',
-      title: 'Distance',
-      paragraphs: [
-        'Distances in the letter: Fritz put the roadside teahouse where they found the luggage bus 100 km short of Tabriz and described Gürbulak as 4 km from Bazargan. He wrote that they covered 22 km before reaching Türkali on New Year’s Day and 18 km to Tahir on January 6. These are his figures for particular places and legs, not a tally of the whole trip.[[p02-s11]][[p04-s28]][[p08-s27]][[p10-s20]]',
-        `Distance measured on the map: approximately ${formatKm(routeDistances.km)} from Tehran to New York. This is a measurement of the drawn route, not a travel record.`,
-        'The estimate adds the shortest arcs between consecutive waypoints within each mapped leg, using a spherical Earth with a radius of 6,371 km. It counts backtracking where drawn, adds no distance between separate legs, and excludes Strauss’s separate route to Naples. Where a leg uses more than one mode and has no marked changeover, its distance stays in a combined category.',
-        'Approximate waypoints, straight joins that omit road or rail bends, and reconstructed sea tracks all limit the estimate. Stops add no distance; movement not drawn on the map is not counted. Totals and mode figures are rounded separately to the nearest kilometer, so the displayed figures may not add up exactly.',
-      ],
-      items: routeDistances.chapters.map(({ title, km, modes }) => ({
-        label: `${title} · ${formatKm(km)}`,
-        paragraphs: [`${modes.map(({ mode, km: modeKm }) => `${mode}: ${formatKm(modeKm)}`).join('; ')}.`],
-      })),
-    },
-    {
-      id: 'conte-di-savoia',
-      title: 'Conte di Savoia',
-      paragraphs: [
-        'On the passenger manifest for the Conte di Savoia, Justin Strauss is on row 11 and Fritz Riesenfeld on row 12. List 18 records them sailing third class from Naples on January 24 and arriving in New York on February 1, 1940. Both men are listed as dentists whose last permanent residence was Teheran, Iran. Strauss’s final destination is recorded as New York, N.Y., and Fritz’s as Brooklyn, N.Y.',
-        'The Conte di Savoia and its running mate Rex served the Italian Line’s express route between Genoa and New York. After war broke out in September 1939, the Conte di Savoia kept sailing with neutrality markings on its sides. Fritz recalled that most of their fellow passengers were emigrants coming from Germany.[[p20-s27]]',
-        'The Italian Line promoted the liner’s three Sperry gyroscopic stabilizers with the claim that it was “the ship that doesn’t roll.” Fritz remembered waves hammering their outside cabin, and he spent much of the Atlantic crossing on the edge of seasickness.[[p20-s25]][[p20-s35]]',
-      ],
-      figure: {
-        src: contePassengerManifest,
-        alt: 'Passenger manifest detail. Row 11 lists Strauss, Justin, age 28, dentist; row 12 lists Riesenfeld, Fritz, age 27, dentist.',
-        caption: 'List 18, departure sheet (cropped to show rows 11 and 12). The next scan in the reel gives the New York arrival date and reads “Third-Class Passengers Only.”',
-        creator: 'U.S. Immigration and Naturalization Service, National Archives (NARA T715, reel 6439)',
-        source: 'https://archive.org/details/passengercrewlis6439unit/page/n133/mode/1up',
-        license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov',
-        diagram: true,
-      },
-    },
     {
       id: 'skat',
       title: 'Skat',
@@ -101,7 +66,7 @@ export default {
         title: 'An approximate sea route',
         paragraphs: ['The map draws an approximate direct sea line between ports rather than the ship’s logged course.'],
       },
-      fieldNoteRefs: [{ chapterId: 6, entryId: 'conte-di-savoia' }, { chapterId: 6, entryId: 'skat' }, { chapterId: 1, entryId: 'food-and-drink' }],
+      fieldNoteRefs: [{ shared: 'conte-di-savoia' }, { local: 'skat' }, { shared: 'food-and-drink' }],
     },
     {
       id: 'gibraltar',
@@ -129,7 +94,7 @@ export default {
           'Britain used Gibraltar to control wartime contraband on neutral ships. Fritz writes only that the British authorities came aboard and left again; his account does not say what they checked.[[p20-s32]]',
         ],
       },
-      fieldNoteRefs: [{ chapterId: 2, entryId: 'borders-and-route' }],
+      fieldNoteRefs: [{ shared: 'borders-and-route' }],
     },
     {
       id: 'the-atlantic',
@@ -147,7 +112,7 @@ export default {
         title: 'An approximate Atlantic track',
         paragraphs: ['The plotted Atlantic track is an approximate great-circle line.'],
       },
-      fieldNoteRefs: [{ chapterId: 6, entryId: 'conte-di-savoia' }, { chapterId: 1, entryId: 'food-and-drink' }],
+      fieldNoteRefs: [{ shared: 'conte-di-savoia' }, { shared: 'food-and-drink' }],
     },
     {
       id: 'new-york',
@@ -175,7 +140,7 @@ export default {
           'Pages 18–19 of the surviving typescript are missing. The letter carries the name Fritz. Fred is the name he was later known by.',
         ],
       },
-      fieldNoteRefs: [{ chapterId: 2, entryId: 'borders-and-route' }, { chapterId: 6, entryId: 'distance' }, { chapterId: 6, entryId: 'conte-di-savoia' }],
+      fieldNoteRefs: [{ shared: 'borders-and-route' }, { shared: 'distance' }, { shared: 'conte-di-savoia' }],
     },
   ],
 } satisfies Chapter
