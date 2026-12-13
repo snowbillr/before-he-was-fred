@@ -1,11 +1,13 @@
 import type { Chapter } from '../../story/model'
 import ankaraPhoto from './ankara-station.jpg'
+import mauroisPortrait from './andre-maurois.jpg'
 import cetinkayaPhoto from './cetinkaya.jpg'
 import cobandedePhoto from './cobandede-bridge.jpg'
+import dentalTray from './dental-impression-tray.jpg'
+import earthquakeMap from './earthquakes-in-turkey.webp'
 import hasankalePhoto from './hasankale-castle.jpg'
 import haydarpasaPhoto from './haydarpasa-station.jpg'
 import sivasPhoto from './sivas-station.jpg'
-import vakitFrontPage from './vakit-1939-12-28.jpg'
 
 export default {
   id: 4,
@@ -29,7 +31,7 @@ export default {
   fieldNoteEntries: [
     {
       id: 'erzincan-relief',
-      title: 'Erzincan: the earthquake and the relief',
+      title: 'The 1939 Erzincan Earthquake',
       paragraphs: [
         'The earthquake struck at 1:57 a.m. local time on December 27, 1939. International catalogs such as the USGS list it as 23:57 UTC on December 26; that is the same moment, not a disagreement about the date.',
         'Fritz was not there. He passed through the city about sixteen days later, and only in hindsight did he write that without their delays they would have landed “right in the middle of the earthquake.”[[p07-s03]][[p07-s04]]',
@@ -38,7 +40,7 @@ export default {
         {
           label: 'Dec 27, 1939 · The regional toll',
           paragraphs: [
-            'The USGS lists a magnitude of 7.8 (surface-wave scale) and 32,700 deaths. A 2022 study in the Royal Society’s Notes and Records gives close to 33,000 dead, 100,000 injured and 250,000 left homeless across the region.',
+            'The USGS lists a magnitude of 7.8 (surface-wave scale) and 32,700 deaths. A 2022 study in the Royal Society’s Notes and Records gives close to 33,000 dead, 100,000 injured and 250,000 left homeless across the region. It estimates that the quake ruptured roughly 360 km of the North Anatolian Fault at the surface.',
           ],
         },
         {
@@ -63,19 +65,51 @@ export default {
         {
           label: 'Afterward · Rebuilding',
           paragraphs: [
-            'The Royal Society study describes how the disaster led Turkey to ask the United States for information on earthquake-resistant concrete construction and to develop a national disaster-management program, a seismic zone map and earthquake building codes.',
+            'The Royal Society study documents Turkey’s request for information about earthquake-resistant concrete construction developed in California. In July 1944, Turkey adopted Law 4623, which established measures to take before and after earthquakes.',
             'Erzincan was rebuilt after the earthquake. The map pin marks today’s city as an approximate location for Fritz’s visit, not the footprint of the 1939 town or its station.',
           ],
         },
       ],
       figure: {
-        src: vakitFrontPage,
-        alt: 'Masthead and banner headline from the front page of the Istanbul newspaper Vakit, dated Thursday, 28 Birincikânun 1939.',
-        caption: 'Vakit (Istanbul), Thursday, December 28, 1939, the day after the earthquake: masthead and headline only, translated above. The masthead’s “Birincikânun” is the old Turkish name for December, although Commons catalogs the scan as January. The page reports early figures, not the final toll, and shows nothing Fritz saw.',
-        creator: 'Vakit Gazetesi; scan from İstanbul Üniversitesi Kütüphane ve Dokümantasyon Daire Başkanlığı',
-        source: 'https://commons.wikimedia.org/wiki/File:Vakit_1939_birincikanun_28.pdf',
-        license: 'Public domain',
-        licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Turkey',
+        src: earthquakeMap,
+        alt: 'Map of Turkey and neighboring areas showing earthquake locations, magnitudes and depths from 1900 to 2020.',
+        caption: 'Earthquakes in Turkey, 1900–2020. This modern map shows the wider seismic setting, not the damage or Fritz’s route in 1939. Rendered from the original SVG.',
+        creator: 'Phoenix7777',
+        source: 'https://commons.wikimedia.org/wiki/File:Map_of_earthquakes_in_Turkey_1900-2020.svg',
+        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        modern: true, diagram: true,
+      },
+    },
+    {
+      id: 'dental-impression-trays',
+      title: 'Dental Impression Trays',
+      paragraphs: [
+        'An impression tray (Abdrucklöffel in German) holds soft material against the teeth and gums. When that material sets, it leaves a negative mold of the patient’s mouth. The Science Museum Group records an English lower tray of nickel-plated brass dated 1920–40; the letter doesn’t describe the shape or material of the trays Strauss carried.',
+        'In Erzurum a guest bought four trays for 4.50 Turkish lira in all. Fritz joked that the buyer might bring them home as cookie molds; he didn’t know what they would be used for. The money helped pay for a proper meal and cocoa while they waited for the train to run again.[[p12-s35]][[p12-s36]][[p12-s37]][[p13-s14]]',
+      ],
+      figure: {
+        src: dentalTray,
+        alt: 'Two horseshoe-shaped metal impression trays with short handles, one with holes in the bowl.',
+        caption: 'Historic lower impression trays of unknown date and provenance. These are not Strauss’s trays. Resized from the original photograph.',
+        creator: 'Dentina54',
+        source: 'https://commons.wikimedia.org/wiki/File:ZM_historische_Instrumente_(7).jpg',
+        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
+    },
+    {
+      id: 'wandlungen-der-liebe',
+      title: 'Wandlungen der Liebe (André Maurois)',
+      paragraphs: [
+        'Wandlungen der Liebe is the German title of André Maurois’s novel Climats, published in French by Bernard Grasset in 1928. The bibliography Verbrannte und Verbannte records a 1929 German edition from R. Piper & Co. in Munich. Kate Sturge’s bibliography identifies Karl Stransky as the translator of a later printing.',
+        'On the overnight train from Eskişehir, Fritz wrote that he would pick up his reading where he left off. The letter names the book but doesn’t say which printing he carried.[[p15-s06]]',
+      ],
+      figure: {
+        src: mauroisPortrait,
+        alt: 'Portrait of André Maurois in the Munich Hofgarten.',
+        caption: 'André Maurois in Munich’s Hofgarten, date not established. Resized from the original photograph.',
+        creator: 'Barbara Niggl Radloff',
+        source: 'https://commons.wikimedia.org/wiki/File:FM-2019-1-5-9-71--Niggl-Radloff-B-Andre-Maurois-ONLINE.jpg',
+        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       },
     },
   ],
@@ -139,10 +173,7 @@ export default {
         'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again: they knew he was in this region, he wrote, and had surely heard of the earthquake. He hoped the cable would reach them quickly and reassure them; the letter does not say whether it did.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
         'Guests asked for dental treatment. Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s32]][[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
       ],
-      context: {
-        title: 'Dental tools, not cookie molds',
-        paragraphs: ['An impression tray holds the soft material that takes the shape of a patient’s teeth and gums. The sale paid for a proper meal and cocoa while they waited for the railway to reopen.[[p13-s14]]'],
-      },
+      fieldNoteRefs: [{ chapterId: 4, entryId: 'dental-impression-trays' }],
     },
     {
       id: 'erzurum-to-landslide', kind: 'leg', title: 'Erzurum → Landslide', date: 'Jan 11–12, 1940', detail: '30 hours in third class',
@@ -186,6 +217,7 @@ export default {
         'The few relief workers available were caring for the injured, who were housed in tents until they could be moved—tents the bitter cold cut straight through.[[p14-s16]]',
         '“The horror was written on our faces when we got back to the train,” Fritz wrote. “It couldn’t look any worse on a battlefield.”[[p14-s17]][[p14-s18]]',
       ],
+      fieldNoteRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }],
     },
     {
       id: 'erzincan-to-cetinkaya', kind: 'leg', title: 'Erzincan → Çetinkaya', date: 'Jan 12–13, 1940',
@@ -193,6 +225,7 @@ export default {
       paragraphs: [
         'Fritz tried to sleep in the luggage net. At four he climbed down, the pattern of the net pressed into his back, and joined the officers for poker and 66 until sunrise.[[p14-s19]][[p14-s20]][[p14-s21]][[p14-s22]]',
       ],
+      fieldNoteRefs: [{ chapterId: 3, entryId: 'sixty-six' }],
     },
     {
       id: 'cetinkaya', kind: 'stop', at: 'cetinkaya', title: 'Çetinkaya', date: 'Jan 13, 1940',
@@ -268,6 +301,7 @@ export default {
         'Strauss stretched out asleep on the bench opposite. Fritz planned to keep reading Wandlungen der Liebe because severe pain in his foot would keep him from sleeping—hoping he could finally recover in Istanbul—though exhaustion won for a few hours.[[p15-s06]][[p15-s07]][[p15-s08]][[p15-s12]]',
         'When he opened the window in the dark, mild air came in. Where he had grown used to seeing snowfields, waves from the Sea of Marmara broke against the railway embankment. At sunrise he could see green meadows, boats, and islands off the shore.[[p15-s14]][[p15-s15]][[p15-s16]]',
       ],
+      fieldNoteRefs: [{ chapterId: 4, entryId: 'wandlungen-der-liebe' }],
     },
     {
       id: 'haydarpasa', kind: 'stop', at: 'haydarpasa', title: 'Haydarpaşa Terminal', date: 'Jan 16, 1940', water: 'marmara',

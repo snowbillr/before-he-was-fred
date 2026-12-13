@@ -244,7 +244,7 @@ test('Istanbul opens on treatment and Goldenberg before the deadline at the same
   assert.equal(departure.id, 'istanbul-to-pythion')
 
   assert.equal(chapter.fieldNoteEntries?.some(({ id }) => id === 'istanbul-deadline') ?? false, false, 'istanbul-deadline is folded into the card')
-  assert.deepEqual(stepFieldNotes(chapters, deadline), [])
+  assert.deepEqual(stepFieldNotes(chapters, deadline).map(({ entry }) => entry.id), ['citta-di-bari'])
   assert.match(arrival.context.paragraphs.join(' '), /notes from memory/)
   const deadlineText = deadline.paragraphs.join(' ')
   assert.match(deadlineText, /24-hour registration deadline.*more than 14 days/)
@@ -799,8 +799,8 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   const referrers = chapters.flatMap((chapter) => chapter.steps
     .filter((step) => step.fieldNoteRefs?.some((ref) => ref.entryId === 'erzincan-relief'))
     .map((step) => `${chapter.id}/${step.id}`))
-  assert.deepEqual(referrers, ['3/taslicay', '4/erzincan', '4/sivas'])
-  for (const step of [ch3.steps.find(({ id }) => id === 'taslicay'), arrival, sivas]) {
+  assert.deepEqual(referrers, ['3/taslicay', '4/erzincan', '4/erzincan-tents', '4/sivas'])
+  for (const step of [ch3.steps.find(({ id }) => id === 'taslicay'), arrival, tents, sivas]) {
     const resolved = stepFieldNotes(chapters, step).find(({ ref }) => ref.entryId === 'erzincan-relief')
     assert.equal(resolved.entry, definitions[0].entry)
   }
@@ -810,7 +810,37 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   for (const fact of ['1:57 a.m.', '23:57 UTC', '32,700', '33,000', 'more than 13,000', 'tents', 'freight trains']) {
     assert.ok(dossierText.includes(fact), `dossier should mention ${fact}`)
   }
-  assert.ok(dossier.figure, 'the cleared Vakit clipping supports the dossier')
-  assert.equal(chapterFigures(chapters).some((figure) => figure.src === dossier.figure.src), false, 'field note clipping stays out of the cover')
+  assert.equal(dossier.figure.diagram, true, 'the cleared seismic map is displayed uncropped')
+  assert.equal(chapterFigures(chapters).some((figure) => figure.src === dossier.figure.src), false, 'field note map stays out of the cover')
   assert.match(ch3.steps.find(({ id }) => id === 'taslicay').context.title, /^That same night, to the west/)
+})
+
+test('the new cultural and ship cards resolve to the owning chapter’s Field Notes', async () => {
+  const chapters = await loadAllChapters()
+  const expectations = [
+    [3, 'kizildize', [[3, 'sixty-six']]],
+    [4, 'erzincan-to-cetinkaya', [[3, 'sixty-six']]],
+    [4, 'erzurum', [[4, 'dental-impression-trays']]],
+    [4, 'eskisehir-to-haydarpasa', [[4, 'wandlungen-der-liebe']]],
+    [5, 'istanbul-deadline', [[5, 'citta-di-bari']]],
+    [5, 'piraeus', [[5, 'egitto']]],
+    [5, 'piraeus-to-brindisi', [[5, 'egitto']]],
+    [5, 'naples', [[6, 'conte-di-savoia']]],
+    [6, 'naples-to-gibraltar', [[6, 'conte-di-savoia'], [6, 'skat']]],
+    [6, 'the-atlantic', [[6, 'conte-di-savoia']]],
+    [6, 'new-york', [[6, 'conte-di-savoia']]],
+  ]
+  for (const [chapterId, stepId, refs] of expectations) {
+    const chapter = chapters.find(({ id }) => id === chapterId)
+    const step = chapter.steps.find(({ id }) => id === stepId)
+    const notes = stepFieldNotes(chapters, step)
+    assert.deepEqual(notes.map(({ ref, entry }) => [ref.chapterId, entry.id]), refs, stepId)
+  }
+
+  const conte = resolveFieldNote(chapters, { chapterId: 6, entryId: 'conte-di-savoia' })
+  assert.match(conte.paragraphs[0], /Justin Strauss is on row 11 and Fritz Riesenfeld on row 12/)
+  assert.match(conte.paragraphs[0], /third class from Naples on January 24 and arriving in New York on February 1, 1940/)
+  assert.equal(conte.figure.diagram, true)
+  assert.match(conte.figure.source, /passengercrewlis6439unit\/page\/n133/)
+  assert.equal(chapters.find(({ id }) => id === 6).steps.find(({ id }) => id === 'new-york').date, 'Feb 1, 1940')
 })
