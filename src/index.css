@@ -95,9 +95,8 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .cover-map .map-sea { opacity: .5; }
 .cover-map .map-land { opacity: .68; }
 .cover-map .map-border { opacity: .65; }
-.cover-route, .cover-route-track, .cover-map-pin { stroke: var(--color-accent); }
-.cover-route, .cover-route-track { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.cover-route-track { stroke-width: 1; opacity: .2; }
+.cover-route, .cover-map-pin { stroke: var(--color-accent); }
+.cover-route { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .cover-route { stroke-width: 2.5; opacity: .8; animation: trace-cover-route 4.8s linear both; }
 .cover-map-pin { fill: var(--color-paper); opacity: .75; }
 .cover-map-label {
