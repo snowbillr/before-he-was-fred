@@ -128,7 +128,7 @@ export default {
   steps: [
     {
       id: 'delal-to-horasan', kind: 'leg', title: 'Delal → Horasan', date: 'Jan 7, 1940', detail: '6 a.m. departure',
-      path: ['delal', 'horasan'], transport: { label: 'Four horse sleds', modes: ['sled'] }, atmosphere: 'frost',
+      path: ['delal', 'horasan'], transport: { label: 'Four horse sleds', modes: ['sled'] },
       paragraphs: [
         'They had reached Delal the night before, on Jan 6, hoping for a bus out of the mountains.[[p10-s35]][[p10-s36]][[p10-s37]] No bus came. At six in the morning four sleds set out across the snowfields.[[p10-s38]][[p10-s39]] Fritz and Strauss had the worst horses and soon fell behind under “shredded dark clouds.”[[p10-s40]][[p10-s41]][[p10-s42]]',
       ],
@@ -145,7 +145,7 @@ export default {
     },
     {
       id: 'horasan-to-hasankale', kind: 'leg', title: 'Horasan → Hasankale', date: 'Jan 7, 1940',
-      path: ['horasan', 'hasankale'], transport: { label: 'Horse sled', modes: ['sled'] }, atmosphere: 'frost',
+      path: ['horasan', 'hasankale'], transport: { label: 'Horse sled', modes: ['sled'] },
       paragraphs: [
         'The headwind cut through blankets and clothes.[[p10-s46]] When Fritz’s feet threatened to freeze stiff again, he pulled off his mountain boots and could no longer get them back on, hobbling on top of them into a village teahouse.[[p11-s02]] Inside there was warmth, tea and dry flatbread, though the warmth made their vermin “extremely lively” again.[[p11-s03]][[p11-s04]]',
         'They lost sight of the caravan. The last 16 km felt like 60. They reached Hasankale around six that evening, after eleven and a half hours of actual travel from Delal.[[p11-s05]][[p11-s06]][[p11-s09]]',
@@ -174,7 +174,7 @@ export default {
     },
     {
       id: 'hasankale-to-erzurum', kind: 'leg', title: 'Hasankale → Erzurum', date: 'Jan 8, 1940', detail: 'about 35 km',
-      path: ['hasankale', 'erzurum'], transport: { label: 'Horse sled', modes: ['sled'] }, atmosphere: 'frost',
+      path: ['hasankale', 'erzurum'], transport: { label: 'Horse sled', modes: ['sled'] },
       paragraphs: [
         'In Hasankale the police held back their passports to push them onto a train to Erzurum, even though they had already paid for the sled and had no money to spare.[[p11-s17]][[p11-s18]][[p11-s19]] After a long argument, an official rode along to Erzurum carrying their documents.[[p11-s20]]',
         'Fritz rode with five men. One kept asking the same question in what sounded like French, then decided Fritz could not speak French either. At times the road had been shoveled out between three-meter walls of snow.[[p11-s21]][[p11-s22]][[p11-s23]][[p11-s25]]',
@@ -192,7 +192,7 @@ export default {
     },
     {
       id: 'erzurum-to-landslide', kind: 'leg', title: 'Erzurum → Landslide', date: 'Jan 11–12, 1940', detail: '30 hours in third class',
-      path: ['erzurum', 'landslide'], transport: { label: 'Third-class train', modes: ['train'] }, atmosphere: 'frost',
+      path: ['erzurum', 'landslide'], transport: { label: 'Third-class train', modes: ['train'] },
       paragraphs: [
         'The train pulled out at nine. It stuck in snow after 20 km and again barely 10 km later. At a small station they went to sleep without food or water.[[p13-s24]][[p13-s27]][[p13-s29]][[p13-s30]][[p13-s32]][[p13-s33]] At dawn Fritz hobbled to the village in his galoshes and found bread, spicy hard sausages that seemed to be made of felt, and a hot red cinnamon-tasting drink he called Dar-tschy.[[p13-s35]][[p13-s36]]',
         'At 1:15 p.m. on Jan 12, Fritz wrote that they had spent 30 hours on the train and had been standing for two hours at a landslide a little over 150 km from Erzurum. About 30 workers were blasting the last rock from a buried stretch of track some 50 m long.[[p12-s18]][[p12-s19]][[p12-s21]][[p12-s23]][[p12-s24]]',
@@ -301,13 +301,13 @@ export default {
     },
     {
       id: 'ankara-to-eskisehir', kind: 'leg', title: 'Ankara → Eskişehir', date: 'Jan 15, 1940',
-      path: ['ankara', 'eskisehir'], transport: { label: 'Train', modes: ['train'] }, atmosphere: 'frost',
+      path: ['ankara', 'eskisehir'], transport: { label: 'Train', modes: ['train'] },
       paragraphs: [
         'They continued west to Eskişehir. By eleven that night, Fritz was back on the train writing about their two-hour stop.[[p15-s03]][[p15-s04]]',
       ],
     },
     {
-      id: 'eskisehir', kind: 'stop', at: 'eskisehir', title: 'Eskişehir', date: 'Jan 15, 1940', atmosphere: 'frost',
+      id: 'eskisehir', kind: 'stop', at: 'eskisehir', title: 'Eskişehir', date: 'Jan 15, 1940',
       paragraphs: [
         'They went to a teahouse and stocked up on fruit for the last overnight stretch to Istanbul.[[p15-s04]][[p15-s05]]',
       ],

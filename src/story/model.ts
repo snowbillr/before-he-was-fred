@@ -35,14 +35,8 @@ export interface FieldNoteEntry {
 }
 
 export type Transport = 'car' | 'bus' | 'truck' | 'sled' | 'foot' | 'train' | 'ferry' | 'steamer' | 'liner'
-export const ATMOSPHERES = ['frost', 'haze'] as const
-export type Atmosphere = (typeof ATMOSPHERES)[number]
 export const WATER_PALETTES = ['marmara'] as const
 export type WaterPalette = (typeof WATER_PALETTES)[number]
-
-export function isAtmosphere(value: unknown): value is Atmosphere {
-  return typeof value === 'string' && (ATMOSPHERES as readonly string[]).includes(value)
-}
 
 export function isWaterPalette(value: unknown): value is WaterPalette {
   return typeof value === 'string' && (WATER_PALETTES as readonly string[]).includes(value)
@@ -57,7 +51,6 @@ interface BaseStep {
   context?: { title: string; paragraphs: string[] }
   fieldNoteRefs?: FieldNoteRef[]
   borderEvent?: { kind: 'crossing' | 'control-stop' | 'arrival'; title: string; detail: string }
-  atmosphere?: Atmosphere
   water?: WaterPalette
   steady?: boolean
 }
