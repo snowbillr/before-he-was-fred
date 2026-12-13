@@ -70,31 +70,33 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   useEffect(() => {
     const sections = story.current?.querySelectorAll<HTMLElement>('[data-story-index]')
     if (!sections?.length) return
-    let observer: IntersectionObserver
-    const observe = () => {
-      observer?.disconnect()
+    // A scroll listener rather than an IntersectionObserver with rootMargin: browsers ignore
+    // rootMargin when the page is framed by another origin, which moved the switch point.
+    let frame = 0
+    const update = () => {
+      frame = 0
       const line = stepActivationLine({
         stacked: stackedLayout.matches,
         viewportHeight: window.innerHeight,
         mapBottom: document.querySelector('.map')?.getBoundingClientRect().bottom ?? 0,
         cardInset: parseFloat(getComputedStyle(sections[sections.length - 1]).paddingTop) || 0,
       })
-      const above = Math.max(0, Math.floor(line) - 1)
-      const below = Math.max(0, window.innerHeight - Math.ceil(line) - 1)
-      observer = new IntersectionObserver(() => {
-        const activeSection = Array.from(sections).find((section) => {
-          const { top, bottom } = section.getBoundingClientRect()
-          return top <= line && bottom > line
-        })
-        if (activeSection) setScroll({ hash, index: Number(activeSection.dataset.storyIndex) })
-      }, { rootMargin: `-${above}px 0px -${below}px 0px` })
-      sections.forEach((section) => observer.observe(section))
+      const activeSection = Array.from(sections).find((section) => {
+        const { top, bottom } = section.getBoundingClientRect()
+        return top <= line && bottom > line
+      })
+      if (!activeSection) return
+      const index = Number(activeSection.dataset.storyIndex)
+      setScroll((current) => current.hash === hash && current.index === index ? current : { hash, index })
     }
-    observe()
-    window.addEventListener('resize', observe)
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    schedule()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
     return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', observe)
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
     }
   }, [chapter, hash])
 
