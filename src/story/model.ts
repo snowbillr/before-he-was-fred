@@ -111,6 +111,22 @@ export function parseChapterHash(hash: string) {
   return match ? { chapter: Number(match[1]), step: match[2] } : null
 }
 
+/**
+ * The viewport y at which a story section becomes the active step. Desktop uses the
+ * middle of the screen; stacked layouts switch the moment the next card touches the
+ * pinned map. Sections are observed, so the line sits `cardInset` (the section's top
+ * padding) above the map's edge, where the section top is when its card reaches it.
+ */
+export function stepActivationLine({ stacked, viewportHeight, mapBottom, cardInset = 0 }: {
+  stacked: boolean
+  viewportHeight: number
+  mapBottom: number
+  cardInset?: number
+}) {
+  if (!stacked) return viewportHeight / 2
+  return mapBottom - cardInset
+}
+
 export function stepScrollBlock({
   index,
   stacked,

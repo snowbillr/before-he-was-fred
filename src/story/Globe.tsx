@@ -117,7 +117,7 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
     .scale(view.scale).translate(view.offset).clipAngle(90).clipExtent([[-12, -12], [width + 12, height + 12]])
   const draw = geoPath(projection)
   const line = (coordinates: Coordinate[]) => draw({ type: 'LineString', coordinates }) ?? ''
-  const places = layoutMapPlaces({ chapter, active, view, width, height, stacked })
+  const places = layoutMapPlaces({ chapter, active, view, width, height })
 
   return (
     <div ref={map} className="map" data-water={step?.water} data-steady={steady ? 'true' : undefined} aria-hidden="true">
