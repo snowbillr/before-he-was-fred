@@ -3,6 +3,12 @@ import { Paragraph } from './Paragraph'
 import type { OpenCitation } from './Paragraph'
 import type { Chapter, FieldNoteEntry, FieldNoteRef, Step } from './model'
 
+const borderEventLabels = {
+  crossing: 'Border crossing',
+  'control-stop': 'Wartime control stop',
+  arrival: 'International arrival',
+}
+
 export function StoryCard({ step, chapter, active, fieldNotes, openLetter, openFieldNote }: {
   step: Step
   chapter: Chapter
@@ -19,6 +25,13 @@ export function StoryCard({ step, chapter, active, fieldNotes, openLetter, openF
       <p className="kicker">{step.kind === 'stop' ? 'Stop' : 'On the road'} · {step.date}{step.kind === 'leg' && step.detail ? ` · ${step.detail}` : ''}</p>
       <h2 id={`title-${step.id}`}>{step.title}</h2>
       {step.kind === 'leg' && <p className="transport">{step.transport.label}</p>}
+      {step.borderEvent && (
+        <aside className="border-event">
+          <p className="border-event-label">{borderEventLabels[step.borderEvent.kind]}</p>
+          <strong>{step.borderEvent.title}</strong>
+          <p className="border-event-detail">{step.borderEvent.detail}</p>
+        </aside>
+      )}
       <div className="narrative">
         {step.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} />)}
       </div>
