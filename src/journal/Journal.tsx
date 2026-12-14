@@ -1,14 +1,13 @@
 import { useLayoutEffect, useRef } from 'react'
-import { chapters } from '../chapters'
 import { Paragraph } from '../story/Paragraph'
 import type { SentenceId } from '../story/model'
 import type { JournalView, LetterView } from '../story/overlay'
 import { EntryBody } from './EntryBody'
-import { journalEntries } from './index'
-import { journalOrder } from './order'
+import { journalIndex } from './index'
+import { useCollected } from './progress'
 import { getSection, sections } from './sections'
 
-const slotsBySection = new Map(sections.map((section) => [section.id, journalOrder(chapters, journalEntries, section.id)]))
+const { order, firstSeen } = journalIndex
 const phone = () => typeof window !== 'undefined' && window.matchMedia('(width <= 640px)').matches
 const noCitation = () => {}
 
@@ -27,8 +26,15 @@ export default function Journal({ view, navigate, openLetter }: {
   const shownEntry = useRef<string | undefined>(undefined)
   const mounted = useRef(false)
   const section = getSection(view.section)
-  const slots = slotsBySection.get(section.id) ?? []
-  const selected = slots.find(({ entry }) => entry.id === view.entryId)?.entry
+  const entries = order.get(section.id) ?? []
+  const selected = entries.find((entry) => entry.id === view.entryId)
+  const collected = useCollected()
+  const found = (id: string) => collected.has(id)
+  const progressOf = (id: typeof section.id) => {
+    const list = order.get(id) ?? []
+    return { found: list.filter((entry) => found(entry.id)).length, total: list.length }
+  }
+  const progress = progressOf(section.id)
   const { resume } = view
 
   useLayoutEffect(() => {
@@ -62,10 +68,16 @@ export default function Journal({ view, navigate, openLetter }: {
   return (
     <div className="journal" data-pane={selected ? 'entry' : 'contents'}>
       <nav className="journal-ribbons" aria-label="Journal sections">
-        {sections.map((item) => (
-          <button key={item.id} type="button" className="journal-ribbon" aria-current={item.id === section.id ? 'true' : undefined}
-            onClick={() => navigate({ section: item.id })}>{item.label}</button>
-        ))}
+        {sections.map((item) => {
+          const { found: count, total } = progressOf(item.id)
+          return (
+            <button key={item.id} type="button" className="journal-ribbon" aria-current={item.id === section.id ? 'true' : undefined}
+              onClick={() => navigate({ section: item.id })}>
+              {item.label} <span className="journal-ribbon-count" aria-hidden="true">{count}/{total}</span>
+              <span className="sr-only">, {count} of {total} found</span>
+            </button>
+          )
+        })}
       </nav>
       <div className="journal-spread">
         <section className="journal-page journal-left" ref={left} aria-labelledby="overlay-title">
@@ -78,6 +90,7 @@ export default function Journal({ view, navigate, openLetter }: {
             <div className="journal-intro">
               <p className="kicker">Journal</p>
               <h2 id="overlay-title" tabIndex={-1}>{section.title}</h2>
+              <p className="journal-progress">{progress.found} of {progress.total} found</p>
               {section.intro.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={noCitation} opensDialog={false} />)}
             </div>
           )}
@@ -85,15 +98,26 @@ export default function Journal({ view, navigate, openLetter }: {
         <section className="journal-page journal-right" ref={right} aria-labelledby="journal-contents-title">
           <h2 id="journal-contents-title" className="journal-contents-title">Contents</h2>
           <ol className="journal-contents">
-            {slots.map(({ entry, firstSeen }) => (
-              <li key={entry.id}>
-                <button type="button" data-entry={entry.id} aria-current={entry.id === selected?.id ? 'true' : undefined}
-                  onClick={() => navigate({ section: section.id, entryId: entry.id })}>
-                  <span className="journal-contents-entry">{entry.title}</span>
-                  {firstSeen && <span className="journal-contents-chapter">Ch. {firstSeen.chapter}</span>}
-                </button>
-              </li>
-            ))}
+            {entries.map((entry) => {
+              const seen = firstSeen.get(entry.id)
+              if (!found(entry.id)) return (
+                // A blank line until the reader passes the card where this entry first comes up.
+                <li key={entry.id} className="journal-contents-blank">
+                  <span className="sr-only">Not yet found{seen ? ` — chapter ${seen.chapter}` : ''}</span>
+                  <span className="journal-contents-entry" aria-hidden="true" />
+                  {seen && <span className="journal-contents-chapter" aria-hidden="true">Ch. {seen.chapter}</span>}
+                </li>
+              )
+              return (
+                <li key={entry.id}>
+                  <button type="button" data-entry={entry.id} aria-current={entry.id === selected?.id ? 'true' : undefined}
+                    onClick={() => navigate({ section: section.id, entryId: entry.id })}>
+                    <span className="journal-contents-entry">{entry.title}</span>
+                    {seen && <span className="journal-contents-chapter">Ch. {seen.chapter}</span>}
+                  </button>
+                </li>
+              )
+            })}
           </ol>
           <p className="journal-letter-link">
             <button type="button" onClick={() => openLetter({ mode: 'full', key: 'page-1' }, { section: section.id, entryId: selected?.id })}>

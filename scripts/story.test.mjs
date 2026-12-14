@@ -8,7 +8,7 @@ import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
 import { chapterHref, citationPattern, coverHref, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, stepActivationLine, stepScrollBlock, tokenize } from '../src/story/model.ts'
 import { overlayReducer } from '../src/story/overlay.ts'
-import { journalOrder, mergeJournalEntries, stepJournalEntries } from '../src/journal/order.ts'
+import { buildJournalIndex, mergeJournalEntries, stepJournalEntries, stepReferences } from '../src/journal/order.ts'
 import { CPI_U, LETTER_PRESETS, convertCurrency, formatCompactNumber, formatModernUsd, formatUsd } from '../src/journal/entries/money-on-the-journey/currency.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
@@ -132,38 +132,118 @@ test('opening one overlay replaces the other, and back without a journal closes'
   assert.equal(overlayReducer(null, { type: 'navigate', view: { section: 'notes' } }), null)
 })
 
-test('journal entries are ordered by their first reference across the chapters', () => {
+const indexIds = ({ order, firstSeen, collectsAt }) => ({
+  order: Object.fromEntries([...order].map(([section, list]) => [section, list.map(({ id }) => id)])),
+  firstSeen: Object.fromEntries(firstSeen),
+  collectsAt: Object.fromEntries(collectsAt),
+})
+
+test('the journal index finds where each entry is first seen, which step collects it, and its slot', () => {
   const a = { ...otherFieldNote, id: 'a' }
   const b = { ...otherFieldNote, id: 'b' }
   const c = { ...otherFieldNote, id: 'c' }
+  const soup = { ...otherFieldNote, id: 'soup', section: 'food' }
   const unused = { ...otherFieldNote, id: 'unused' }
   const chapters = [
-    { id: 2, journalEntries: [c], steps: [{ id: 'x', journalRefs: ['a', 'c'] }] },
+    { id: 2, journalEntries: [c], steps: [{ id: 'x', journalRefs: ['a', 'c', 'soup'] }] },
     { id: 1, steps: [{ id: 'first' }, { id: 'second', journalRefs: ['b', 'missing'] }, { id: 'third', journalRefs: ['b'] }] },
   ]
-  const entries = mergeJournalEntries([unused, a, b], chapters)
-  assert.deepEqual(entries.map(({ id }) => id), ['unused', 'a', 'b', 'c'])
-  assert.deepEqual(journalOrder(chapters, entries).map(({ entry, firstSeen }) => [entry.id, firstSeen]), [
-    ['b', { chapter: 1, step: 'second' }],
-    ['a', { chapter: 2, step: 'x' }],
-    ['c', { chapter: 2, step: 'x' }],
-    ['unused', undefined],
-  ])
-  // Moving a reference to an earlier card moves the entry up.
+  const entries = mergeJournalEntries([unused, a, b, soup], chapters)
+  assert.deepEqual(entries.map(({ id }) => id), ['unused', 'a', 'b', 'soup', 'c'])
+  const index = buildJournalIndex(chapters, entries)
+  assert.deepEqual(indexIds(index), {
+    order: { notes: ['b', 'a', 'c', 'unused'], food: ['soup'] },
+    firstSeen: { b: { chapter: 1, step: 'second' }, a: { chapter: 2, step: 'x' }, c: { chapter: 2, step: 'x' }, soup: { chapter: 2, step: 'x' } },
+    // Unknown ids and repeat references collect nothing; a step only collects what it is first to mention.
+    collectsAt: { '1/second': ['b'], '2/x': ['a', 'c', 'soup'] },
+  })
+  assert.equal(index.order.get('notes')[0], b, 'slots hold the entries themselves')
+
+  // Moving a reference to an earlier card moves where the entry is collected and its slot.
   chapters[1].steps[0].journalRefs = ['c']
-  assert.deepEqual(journalOrder(chapters, entries).map(({ entry }) => entry.id), ['c', 'b', 'a', 'unused'])
-  assert.deepEqual(journalOrder(chapters, entries, 'food'), [])
+  assert.deepEqual(indexIds(buildJournalIndex(chapters, entries)), {
+    order: { notes: ['c', 'b', 'a', 'unused'], food: ['soup'] },
+    firstSeen: { c: { chapter: 1, step: 'first' }, b: { chapter: 1, step: 'second' }, a: { chapter: 2, step: 'x' }, soup: { chapter: 2, step: 'x' } },
+    collectsAt: { '1/first': ['c'], '1/second': ['b'], '2/x': ['a', 'soup'] },
+  })
+  assert.deepEqual(stepReferences({ journalRefs: ['b', 'a'] }), ['b', 'a'])
+  assert.deepEqual(stepReferences({}), [])
   assert.deepEqual(stepJournalEntries({ journalRefs: ['b', 'missing', 'a'] }, entries), [b, a])
   assert.deepEqual(stepJournalEntries({}, entries), [])
 })
 
+test('stored journal progress parses tolerantly and drops ids the journal no longer has', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { PROGRESS_KEY, parseProgress, serializeProgress } = await server.ssrLoadModule('/src/journal/progress.ts')
+    const known = new Set(['a', 'b', 'c'])
+    assert.equal(PROGRESS_KEY, 'bhwf.journal.v1')
+    assert.deepEqual(parseProgress(null, known), [])
+    assert.deepEqual(parseProgress('', known), [])
+    assert.deepEqual(parseProgress('{not json', known), [])
+    assert.deepEqual(parseProgress('{"a":true}', known), [])
+    assert.deepEqual(parseProgress('"a"', known), [])
+    assert.deepEqual(parseProgress('["b", "gone", 3, null, "a", "b"]', known), ['b', 'a'])
+    assert.equal(serializeProgress(new Set(['b', 'a'])), '["b","a"]')
+    assert.deepEqual(parseProgress(serializeProgress(['c', 'a']), known), ['c', 'a'])
+  } finally {
+    await server.close()
+  }
+})
+
+test('the progress store collects once, announces batches, and falls back to memory when storage throws', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { PROGRESS_KEY, createProgressStore } = await server.ssrLoadModule('/src/journal/progress.ts')
+    const known = new Set(['a', 'b', 'c'])
+    const saved = new Map([[PROGRESS_KEY, '["c","stale"]']])
+    const storage = { getItem: (key) => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value), removeItem: (key) => saved.delete(key) }
+    const store = createProgressStore(known, () => storage)
+    let changes = 0
+    store.subscribe(() => changes++)
+    assert.deepEqual([...store.getCollected()], ['c'])
+    const before = store.getCollected()
+    store.collect(['c', 'unknown'])
+    store.collect(undefined)
+    assert.equal(changes, 0, 'nothing new, no change')
+    assert.equal(store.getCollected(), before, 'the snapshot keeps its identity')
+    store.collect(['a'])
+    store.collect(['b', 'a'])
+    assert.deepEqual([...store.getCollected()], ['c', 'a', 'b'])
+    assert.equal(saved.get(PROGRESS_KEY), '["c","a","b"]')
+    assert.deepEqual(store.getRecent().ids, ['a', 'b'], 'batches gather until the notice closes')
+    store.dismissRecent()
+    assert.equal(store.getRecent(), null)
+    store.resetJournal()
+    assert.equal(store.getCollected().size, 0)
+    assert.equal(saved.has(PROGRESS_KEY), false)
+    store.collect(['b'], { announce: false })
+    assert.equal(store.getRecent(), null, 'opening a note directly collects it quietly')
+    saved.set(PROGRESS_KEY, '["a"]')
+    store.reload()
+    assert.deepEqual([...store.getCollected()], ['a'], 'another tab’s change is picked up')
+
+    const blocked = createProgressStore(known, () => { throw new Error('SecurityError') })
+    assert.equal(blocked.getCollected().size, 0)
+    blocked.collect(['a', 'b'])
+    assert.deepEqual([...blocked.getCollected()], ['a', 'b'])
+    blocked.reload()
+    assert.deepEqual([...blocked.getCollected()], ['a', 'b'], 'progress survives in memory')
+  } finally {
+    await server.close()
+  }
+})
+
 test('the site’s Field Notes follow the journey, with Roadside Villages only on its first card', async () => {
   const { chapters, journalEntries } = await loadStory()
-  const order = journalOrder(chapters, journalEntries, 'notes')
-  assert.equal(order.length, journalEntries.length)
-  assert.ok(order.every(({ firstSeen }) => firstSeen), 'every note is referenced')
-  assert.deepEqual(order.slice(0, 3).map(({ entry }) => entry.id), ['german-jewish-refuge', 'food-and-drink', 'money-on-the-journey'])
-  assert.equal(order.at(-1).entry.id, 'distance')
+  const { order, firstSeen, collectsAt } = buildJournalIndex(chapters, journalEntries)
+  const notes = order.get('notes')
+  assert.equal(notes.length, journalEntries.length)
+  assert.ok(notes.every(({ id }) => firstSeen.has(id)), 'every note is referenced')
+  assert.deepEqual(notes.slice(0, 3).map(({ id }) => id), ['german-jewish-refuge', 'food-and-drink', 'money-on-the-journey'])
+  assert.equal(notes.at(-1).id, 'distance')
+  assert.equal([...collectsAt.values()].flat().length, journalEntries.length, 'each entry is collected at exactly one step')
+  assert.ok(collectsAt.get('1/taserkand').includes('roadside-villages'))
   const roadside = chapters.flatMap((chapter) => chapter.steps
     .filter((step) => step.journalRefs?.includes('roadside-villages')).map((step) => `${chapter.id}/${step.id}`))
   assert.deepEqual(roadside, ['1/taserkand'])
@@ -204,6 +284,8 @@ test('a card’s Field Note button opens the journal at that entry, which render
     const { StoryCard } = await server.ssrLoadModule('/src/story/StoryCard.tsx')
     const { EntryBody } = await server.ssrLoadModule('/src/journal/EntryBody.tsx')
     const { default: Journal } = await server.ssrLoadModule('/src/journal/Journal.tsx')
+    const { collect, resetJournal } = await server.ssrLoadModule('/src/journal/progress.ts')
+    resetJournal()
     const chapter = chapters.find(({ id }) => id === 3)
     const step = chapter.steps.find(({ id }) => id === 'taslicay')
     const entries = stepJournalEntries(step, journalEntries)
@@ -214,16 +296,30 @@ test('a card’s Field Note button opens the journal at that entry, which render
     assert.ok(body.includes(`<h2 id="overlay-title" tabindex="-1">${entry.title}</h2>`))
     assert.match(body, /vakit-1939-12-28\.jpg[\s\S]+PD-Turkey[\s\S]+earthquakes-in-turkey\.webp/)
 
+    // Nothing found yet: every contents line is blank but for its chapter, and none is a link.
+    const blank = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
+    assert.equal((blank.match(/data-entry="/g) ?? []).length, 0)
+    assert.equal((blank.match(/class="journal-contents-blank"/g) ?? []).length, journalEntries.length)
+    assert.ok(blank.includes('<span class="sr-only">Not yet found — chapter 3</span>'))
+    assert.ok(!blank.includes(`>${entry.title}<`))
+    assert.match(blank, new RegExp(`0 of ${journalEntries.length} found`))
+
+    collect([entry.id], { announce: false })
     const open = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes', entryId: entry.id } }))
     assert.match(open, /data-pane="entry"/)
     assert.ok(open.includes(`<h2 id="overlay-title" tabindex="-1">${entry.title}</h2>`))
     assert.match(open, new RegExp(`data-entry="${entry.id}" aria-current="true"`))
-    assert.match(open, /aria-current="true">Field Notes<\/button>/)
+    assert.match(open, /aria-current="true">Field Notes <span class="journal-ribbon-count" aria-hidden="true">1\/\d+<\/span>/)
     assert.match(open, /Fritz’s letter/)
     const contents = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
     assert.match(contents, /data-pane="contents"/)
     assert.match(contents, /<h2 id="overlay-title" tabindex="-1">Field Notes<\/h2>/)
-    assert.equal((contents.match(/data-entry="/g) ?? []).length, journalEntries.length)
+    assert.equal((contents.match(/data-entry="/g) ?? []).length, 1)
+    assert.match(contents, new RegExp(`1 of ${journalEntries.length} found`))
+    collect(journalEntries.map(({ id }) => id))
+    const full = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
+    assert.equal((full.match(/data-entry="/g) ?? []).length, journalEntries.length)
+    resetJournal()
   } finally {
     await server.close()
   }
