@@ -1,5 +1,5 @@
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-const license = /^(Public domain|PD-Turkey|PD-Italy, PD-1996|PD-Italia|CC0 1\.0|CC BY(?:-SA)? (?:2\.0|3\.0|4\.0)|CC BY-SA 2\.5)$/
+const license = /^(Public domain|PD-Turkey|PD-TR-currency|PD-Italy, PD-1996|PD-Italia|PD-Iran|CC0 1\.0|CC BY(?:-SA)? (?:2\.0|3\.0|4\.0)|CC BY-SA 2\.5)$/
 const https = /^https:\/\//
 
 export const isSlug = (value) => typeof value === 'string' && slug.test(value)
@@ -52,6 +52,7 @@ export function validateFieldNotes(chapters, sharedNotes, citations) {
       }
       check(filled(entry?.title), path, 'field note title is required')
       checkParagraphs(entry?.paragraphs, path)
+      check(entry?.widget === undefined || typeof entry.widget === 'function', path, 'widget must be a component')
       if (entry?.figure !== undefined) validateFigure(entry.figure, path, check)
       if (entry?.additionalFigures !== undefined) {
         const figures = entry.additionalFigures

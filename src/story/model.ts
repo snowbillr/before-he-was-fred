@@ -1,3 +1,5 @@
+import type { ComponentType } from 'react'
+
 export type Coordinate = [longitude: number, latitude: number]
 export type SentenceId = `p${number}-s${number}`
 
@@ -13,7 +15,7 @@ export interface Figure {
   caption: string
   creator: string
   source: string
-  license: 'Public domain' | 'PD-Turkey' | 'PD-Italy, PD-1996' | 'PD-Italia'
+  license: 'Public domain' | 'PD-Turkey' | 'PD-TR-currency' | 'PD-Italy, PD-1996' | 'PD-Italia' | 'PD-Iran'
     | 'CC0 1.0' | 'CC BY 2.0' | 'CC BY 3.0' | 'CC BY 4.0' | 'CC BY-SA 2.0' | 'CC BY-SA 2.5' | 'CC BY-SA 3.0' | 'CC BY-SA 4.0'
   licenseUrl: string
   modern?: boolean
@@ -31,6 +33,8 @@ export interface FieldNoteEntry {
   title: string
   paragraphs: string[]
   items?: { label: string; paragraphs: string[] }[]
+  /** An interactive piece the note supplies itself, rendered after its paragraphs. */
+  widget?: ComponentType
   figure?: Figure
   additionalFigures?: Figure[]
 }

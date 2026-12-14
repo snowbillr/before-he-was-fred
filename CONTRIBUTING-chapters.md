@@ -26,6 +26,8 @@ For optional Field Notes, decide where the note lives:
 
 Each entry has a lowercase hyphenated `id`, a `title`, non-empty `paragraphs`, and optionally ordered `items` (each with a `label` and non-empty `paragraphs`) and one `figure` (plus `additionalFigures`). Use the same plain-text citation syntax and figure attribution and rights fields as for story cards. Field Note figures are not part of the cover gallery. On a step, list `fieldNoteRefs` in reading order; a ref cannot repeat within a step. Keep the essential story on the card even when the drawer is closed.
 
+A note can also carry an interactive `widget`: a React component kept in the note's own folder (with any data and CSS it needs) and set as `widget: MyComponent`. The drawer renders it after the paragraphs without knowing what it is; see `src/fieldNotes/money-on-the-journey/` for the currency converter.
+
 The Distance note (`src/fieldNotes/distance/`) is measured from every chapter's waypoints and legs when the site loads, so editing a route updates it automatically.
 
 Use the repository's Node version (Node 24 here):

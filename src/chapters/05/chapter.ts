@@ -149,7 +149,7 @@ export default {
         'The agent went to the harbour to try to hold the Città di Bari, but at 3 p.m. he came back saying the ship could wait no longer. It sailed without them.[[p17-s04]][[p17-s05]] A fingerprint mix-up with another Fritz whose father was also named Wilhelm cost more time until photos proved the other man was bald.[[p17-s06]][[p17-s07]] At 5:30 p.m. they finally had their exit visas—together with an expulsion order to leave Turkey that same day.[[p17-s08]]',
         'Between hearings they had dinner with the Goldenbergs.[[p16-s24]]',
       ],
-      fieldNoteRefs: [{ local: 'citta-di-bari' }, { shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }],
+      fieldNoteRefs: [{ local: 'citta-di-bari' }, { shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'money-on-the-journey' }],
     },
     {
       id: 'istanbul-to-pythion', kind: 'leg', title: 'Istanbul → Pythion', date: 'Jan 19–20, 1940', detail: 'From about 10:30 p.m.',
@@ -233,7 +233,7 @@ export default {
         license: 'CC BY-SA 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       },
-      fieldNoteRefs: [{ local: 'egitto' }],
+      fieldNoteRefs: [{ local: 'egitto' }, { shared: 'money-on-the-journey' }],
     },
     {
       id: 'piraeus-to-brindisi', kind: 'leg', title: 'Piraeus → Corinth Canal → Brindisi', date: 'Jan 22–23, 1940',

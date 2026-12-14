@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
 import { chapterHref, citationPattern, coverHref, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveFieldNote, stepActivationLine, stepFieldNotes, stepScrollBlock } from '../src/story/model.ts'
+import { CPI_U, LETTER_PRESETS, convertCurrency, formatCompactNumber, formatModernUsd, formatUsd } from '../src/fieldNotes/money-on-the-journey/currency.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
@@ -353,7 +354,7 @@ test('Istanbul opens on treatment and Goldenberg before the deadline at the same
   assert.equal(departure.id, 'istanbul-to-pythion')
 
   assert.equal(chapter.fieldNoteEntries?.some(({ id }) => id === 'istanbul-deadline') ?? false, false, 'istanbul-deadline is folded into the card')
-  assert.deepEqual(deadline.fieldNoteRefs, [{ local: 'citta-di-bari' }, { shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }])
+  assert.deepEqual(deadline.fieldNoteRefs, [{ local: 'citta-di-bari' }, { shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'money-on-the-journey' }])
   assert.match(arrival.context.paragraphs.join(' '), /notes from memory/)
   const deadlineText = deadline.paragraphs.join(' ')
   assert.match(deadlineText, /24-hour registration deadline.*more than 14 days/)
@@ -908,14 +909,14 @@ test('the new cultural and ship cards resolve to their chapter’s own or shared
   const { chapters, sharedFieldNotes } = await loadStory()
   const expectations = [
     [1, 'taserkand', [['shared', 'food-and-drink'], ['shared', 'roadside-villages']]],
-    [2, 'tabriz', [['shared', 'food-and-drink'], ['shared', 'languages-of-the-journey']]],
+    [2, 'tabriz', [['shared', 'food-and-drink'], ['shared', 'languages-of-the-journey'], ['shared', 'money-on-the-journey']]],
     [3, 'taslicay', [['shared', 'erzincan-relief'], ['shared', 'food-and-drink'], ['shared', 'languages-of-the-journey'], ['shared', 'roadside-villages']]],
     [3, 'kizildize', [['shared', 'sixty-six'], ['shared', 'food-and-drink'], ['shared', 'roadside-villages']]],
     [4, 'erzincan-to-cetinkaya', [['shared', 'sixty-six']]],
-    [4, 'erzurum', [['local', 'dental-impression-trays'], ['shared', 'food-and-drink'], ['shared', 'languages-of-the-journey']]],
+    [4, 'erzurum', [['local', 'dental-impression-trays'], ['shared', 'food-and-drink'], ['shared', 'languages-of-the-journey'], ['shared', 'money-on-the-journey']]],
     [4, 'eskisehir-to-haydarpasa', [['local', 'wandlungen-der-liebe'], ['shared', 'roadside-villages']]],
-    [5, 'istanbul-deadline', [['local', 'citta-di-bari'], ['shared', 'food-and-drink'], ['shared', 'languages-of-the-journey']]],
-    [5, 'piraeus', [['local', 'egitto']]],
+    [5, 'istanbul-deadline', [['local', 'citta-di-bari'], ['shared', 'food-and-drink'], ['shared', 'languages-of-the-journey'], ['shared', 'money-on-the-journey']]],
+    [5, 'piraeus', [['local', 'egitto'], ['shared', 'money-on-the-journey']]],
     [5, 'piraeus-to-brindisi', [['shared', 'borders-and-route'], ['local', 'egitto'], ['shared', 'food-and-drink']]],
     [5, 'naples', [['shared', 'conte-di-savoia']]],
     [6, 'naples-to-gibraltar', [['shared', 'conte-di-savoia'], ['local', 'skat'], ['shared', 'food-and-drink']]],
@@ -946,8 +947,83 @@ test('the new cultural and ship cards resolve to their chapter’s own or shared
   assert.match(conte.figure.source, /passengercrewlis6439unit\/page\/n133/)
   assert.equal(chapters.find(({ id }) => id === 6).steps.find(({ id }) => id === 'new-york').date, 'Feb 1, 1940')
 })
-
 test('stacked layouts switch steps when the card touches the pinned map; desktop keeps the screen middle', () => {
   assert.equal(stepActivationLine({ stacked: false, viewportHeight: 900, mapBottom: 900, cardInset: 12 }), 450)
   assert.equal(stepActivationLine({ stacked: true, viewportHeight: 844, mapBottom: 270, cardInset: 12 }), 258)
+})
+
+test('field note widget validation accepts a component and rejects anything else', () => {
+  assert.deepEqual(checkFieldNote(localNotes([{ ...otherFieldNote, widget: () => null }])).issues, [])
+  assert.deepEqual(checkFieldNote(localNotes([{ ...otherFieldNote, widget: 'currency-converter' }])).issues, [
+    'chapter 2/field-note/other-entry: widget must be a component',
+  ])
+})
+
+test('currency converter computes exact Iranian units, Bazargan swap, official 1939–40 USD, and BLS CPI-U modern USD', () => {
+  const toman130 = convertCurrency(130, 'toman')
+  assert.deepEqual(toman130.iranianUnits, { toman: 130, kran: 1300, shahi: 26000 })
+  assert.equal(toman130.bazarganSwap?.value, '65.00 Turkish lira')
+  assert.equal(formatUsd(toman130.historicalUsd), '$76.47')
+  assert.equal(formatModernUsd(toman130.modernUsd), '~$1,836')
+  assert.equal(toman130.cpiBaseValue, CPI_U.base['dec-1939'].value)
+
+  const kran8 = convertCurrency(8, 'kran')
+  assert.deepEqual(kran8.iranianUnits, { toman: 0.8, kran: 8, shahi: 160 })
+  assert.equal(formatUsd(kran8.historicalUsd), '$0.47')
+  assert.equal(formatModernUsd(kran8.modernUsd), '~$11')
+
+  const bazarganLira = convertCurrency(7, 'lira')
+  assert.equal(bazarganLira.iranianUnits, null)
+  assert.equal(bazarganLira.bazarganSwap?.value, '14 toman (140 kran)')
+  assert.equal(formatUsd(bazarganLira.historicalUsd), '$5.38')
+
+  const rail1750 = convertCurrency(17.5, 'lira')
+  assert.equal(formatUsd(rail1750.historicalUsd), '$13.46')
+  assert.equal(formatModernUsd(rail1750.modernUsd), '~$325')
+  assert.equal(rail1750.cpiBaseValue, CPI_U.base['jan-1940'].value)
+
+  const shahi1 = convertCurrency(1, 'shahi')
+  assert.deepEqual(shahi1.iranianUnits, { toman: 0.005, kran: 0.05, shahi: 1 })
+  assert.equal(formatCompactNumber(shahi1.iranianUnits.toman), '0.005')
+  assert.equal(formatCompactNumber(shahi1.iranianUnits.kran), '0.05')
+
+  const drachma1000 = convertCurrency(1000, 'drachma')
+  assert.equal(drachma1000.bazarganSwap, null)
+  assert.equal(formatUsd(drachma1000.historicalUsd), '$7.16')
+
+  assert.deepEqual(
+    LETTER_PRESETS.map(({ id, amount, currency }) => [id, amount, currency]),
+    [
+      ['qazvin-borscht', 8, 'kran'],
+      ['khoy-socks', 3, 'kran'],
+      ['tabriz-deal', 130, 'toman'],
+      ['impression-trays', 4.5, 'lira'],
+      ['erzurum-rail', 17.5, 'lira'],
+      ['istanbul-fine', 25, 'lira'],
+    ],
+  )
+})
+
+test('Money on the Journey Field Note renders the accessible currency converter and period imagery', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { sharedFieldNotes } = await server.ssrLoadModule('/src/fieldNotes/index.ts')
+    const { FieldNoteBody } = await server.ssrLoadModule('/src/story/FieldNoteBody.tsx')
+    const { CurrencyConverter } = await server.ssrLoadModule('/src/fieldNotes/money-on-the-journey/CurrencyConverter.tsx')
+    const entry = sharedFieldNotes.find(({ id }) => id === 'money-on-the-journey')
+    assert.ok(entry)
+    assert.equal(entry.widget, CurrencyConverter)
+    const html = renderToStaticMarkup(createElement(FieldNoteBody, { entry }))
+    assert.ok(html.includes('Currency Converter'))
+    assert.ok(html.includes('aria-live="polite"'))
+    assert.ok(html.includes('aria-pressed="true"'))
+    assert.ok(html.includes('1,300 kran · 26,000 shahi'))
+    assert.ok(html.includes('65.00 Turkish lira'))
+    assert.ok(html.includes('$76.47'))
+    assert.ok(html.includes('~$1,836'))
+    assert.ok(html.includes('CUUR0000SA0'))
+    assert.match(html, /iran-10-rial-note\.jpg[\s\S]+iran-1938-coin\.jpg[\s\S]+turkey-1-lira-note\.jpg[\s\S]+greece-1935-drachma\.webp/)
+  } finally {
+    await server.close()
+  }
 })

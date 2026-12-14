@@ -94,7 +94,7 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:Museum-Rietberg-Z%C3%BCrich-2023.00010.28.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'money-on-the-journey' }],
     },
     {
       id: 'qazvin-to-zanjan', kind: 'leg', title: 'Qazvin → Zanjan', date: 'Night of Dec 19–20, 1939',
