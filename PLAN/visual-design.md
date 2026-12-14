@@ -96,13 +96,21 @@ Contents, top to bottom:
 3. **Scan:** in a 260 px tall frame (dark backing, slight shadow), zoomed 2.2× and panned so the cited sentence is centered (700 ms ease-out pan when the sentence changes). Highlight rectangles: `highlight` fill, `mix-blend-mode: multiply`, 85% opacity, 2 px radius. "Full page" shows the whole page at 1×, with the highlight still visible.
 4. Two columns (one column on narrow screens): **GERMAN (TYPESCRIPT)** in the typewriter face, 15 px, and **ENGLISH** in the body face, 15 px. Each shows the cited sentence highlighted (`highlight` at 55% behind the text, `ink`), with the sentences before and after it dimmed (`muted`, 60% opacity). Clicking a neighboring sentence makes it the current one.
 
+### The journal in the same frame
+
+The journal fills the same dialog, wider (`min(1180px, 100vw − 48px)`): an open booklet on an oxblood cover with section ribbons down the outer edge. Left page: the section intro, or the open entry (and Money's converter under either). Right page: a contents list (Field Notes), a 4-column badge grid, or a 2-column stamp grid on sage "passport" paper, 20 slots a page. Each page scrolls on its own; one that still has more below fades its bottom edge. The stamp slots are sized to the frame's height so all eight fit a 900 px-tall window.
+
+* **Phones (≤ 640 px):** one page at a time in the full-screen sheet. The ribbons become a 3 × 2 grid of tabs. The contents page shows first, with an "Introduction" button (plus "and converter" in Money); a reading page has "← Badges" (or Contents, Stamps) back.
+* **Page turns:** a new section slides the spread in (14 px, from the side of its ribbon); a new grid page swings in from the spine (a small `rotateY`); a phone page switch slides 28 px (forward into reading, back to the contents); a new entry beside the grid fades the left page. 280 ms, `cubic-bezier(.2, .7, .3, 1)`; the fade is 180 ms. With `prefers-reduced-motion`, every turn is a 160 ms opacity fade with no movement.
+* **Reset:** "Reset journal…" in small muted type at the foot of the contents page, opposite "Fritz's letter →". It opens an inline confirm (accent-bordered box, "Keep my journal" focused, "Reset journal" in solid accent).
+
 The full-letter reader, missing-pages placeholder (pp. 18–19) and calibration rules are defined in `design_doc.md`. Highlight geometry must come from the real per-page calibration, not the prototype's guessed values.
 
 ## 7. Atmosphere effects
 
 * **Frost (Chapter 3):** a fixed full-screen inset vignette, `box-shadow: inset 0 0 160px 50px rgba(222,238,250,.85), inset 0 0 30px 10px rgba(255,255,255,.9)`, fading in over 1.4 s when the active step has `frost: true` (the overnight Ford ride and the failed blizzard crossing) and out when it doesn't. On screens ≤ 640 px use `inset 0 0 50px 14px` / `0 0 12px 4px`, otherwise it washes out the whole screen. See `04-blizzard-frost.png`.
 * **Manhattan haze (Chapter 6):** not prototyped. Same idea as frost: a single CSS overlay tied to step flags.
-* Respect `prefers-reduced-motion`: jump the globe instead of flying, skip the route draw-in, the pulse and the frost fade.
+* Respect `prefers-reduced-motion`: jump the globe instead of flying, skip the route draw-in, the pulse and the frost fade. The dialog appears without motion, and journal page turns become a short opacity fade.
 
 ## 8. Design tokens
 

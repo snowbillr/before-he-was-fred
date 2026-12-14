@@ -1,13 +1,20 @@
 import type { SectionId } from '../journal/model'
 import type { SentenceId } from './model'
 
-/** Where the journal is open. `resume` restores the left page after a trip to the letter. */
+/**
+ * Where the journal is open. `pane: 'intro'` is the section intro as its own page on phones
+ * (wider screens always show it beside the contents). `resume` restores the pages after a trip to
+ * the letter: the scroll of each page and of the spread (phones scroll the spread), and focus on
+ * the citation used, or on the "Fritz's letter" link when `citationIndex` is absent.
+ */
 export type JournalView = {
   section: SectionId
   entryId?: string
   page?: number
-  resume?: { scrollTop: number; citationIndex: number }
+  pane?: 'intro'
+  resume?: JournalResume
 }
+export type JournalResume = { scroll: { left: number; right: number; spread: number }; citationIndex?: number }
 export type LetterView = { mode: 'citation'; sentenceId: SentenceId } | { mode: 'full'; key: string }
 export type Overlay =
   | { kind: 'letter'; view: LetterView; returnTo?: JournalView }
