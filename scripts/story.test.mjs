@@ -837,7 +837,7 @@ test('steady map presentation is opt-in and leaves traveling steps and other cha
   const steadySteps = chapters.flatMap((chapter) =>
     chapter.steps.filter((step) => step.steady).map((step) => `${chapter.id}/${step.id}`),
   )
-  assert.deepEqual(steadySteps, ['3/tahir-whiteout', '3/turkali-retreat', '3/turkali', '4/erzincan-tents', '6/brooklyn'])
+  assert.deepEqual(steadySteps, ['3/tahir-whiteout', '3/turkali-retreat', '3/turkali', '4/erzincan-tents', '6/brooklyn', '6/together-again', '6/fred'])
   for (const chapter of chapters) {
     for (const step of chapter.steps) {
       if (!steadySteps.includes(`${chapter.id}/${step.id}`)) {
