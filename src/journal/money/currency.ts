@@ -175,6 +175,25 @@ export const LETTER_PRESETS: LetterPricePreset[] = [
   },
 ]
 
+export function isCurrencyCode(value: unknown): value is CurrencyCode {
+  return typeof value === 'string' && (CURRENCY_ORDER as string[]).includes(value)
+}
+
+/** With nothing preset, the converter opens on the Tabriz–Trabzon deal. */
+export const DEFAULT_PRESET = LETTER_PRESETS[2]
+
+/**
+ * Where the converter starts. With no (or an unknown) currency it opens on the default letter
+ * price. A currency on its own starts at 1 of it; with an amount, at that amount. A start that
+ * matches one of the letter's priced items selects that item too.
+ */
+export function converterStart(initialCurrency?: unknown, initialAmount?: unknown): { amount: number; currency: CurrencyCode; presetId: string | null } {
+  if (!isCurrencyCode(initialCurrency)) return { amount: DEFAULT_PRESET.amount, currency: DEFAULT_PRESET.currency, presetId: DEFAULT_PRESET.id }
+  const amount = typeof initialAmount === 'number' && Number.isFinite(initialAmount) && initialAmount >= 0 ? initialAmount : 1
+  const preset = LETTER_PRESETS.find((item) => item.currency === initialCurrency && item.amount === amount)
+  return { amount, currency: initialCurrency, presetId: preset?.id ?? null }
+}
+
 export interface ConversionResult {
   amount: number
   currency: CurrencyMeta

@@ -61,12 +61,19 @@ Considered and left out: generic "bread" (it's everywhere, and Lavash covers fla
 
 ---
 
-## 2. Languages (17)
+## 2. Languages (5)
 
-Most of these badges are phrases and moments, with only a few for whole languages.
+One badge per language actually spoken on the journey. Each entry gathers that language's moments; the card mentions it where it first comes up. (Revised from an earlier list of 17 phrase-and-moment badges: pointing at the pots, talking with hands, "Doctor", the guestbook, "Thanks be to Allah…", "the holy land" and "Galata" are no longer badges and stay as plain card text; the gestures are told inside the Turkish entry.)
 
-| # | Badge | Card text | First seen | Later mentions | Icon idea |
+| # | Badge | Moments gathered in the entry | First seen | Later mentions | Icon idea |
 |---|---|---|---|---|---|
+| L1 | German | the letter itself ("My beloved parents!"); Strauss's "Prosit Neujahr, Fritz"; the officer at Türkali, the police official in Erzurum, the railway official in Istanbul who spoke German | 1 · tehran | 3·turkali ("a little German") | speech bubble "ja" |
+| L2 | French | Rabinowitsch interprets in Tabriz; the customs director at Bazargan; "what sounded like French" out of Hasankale; the night-time policeman in Erzurum | 2 · tabriz | 2·bazargan, 4·hasankale-to-erzurum | speech bubble "oui" |
+| L3 | English | the English-speaking man at the Tabriz bazaar; the "Istanbul welcomes you!" poster | 2 · tabriz | — | speech bubble "yes" |
+| L4 | Persian | "Salam aleikum" to the director; Ismael interpreting at Gürbulak because nobody spoke Persian; the villager at Taşlıçay; the hotel keepers at Karaköse | 2 · bazargan | 3·taslicay | bubble with Persian script |
+| L5 | Turkish | pointing at pots in Bayazit and talking with hands at Taşlıçay; the numbers bir–on (with a 1–10 counting card in the entry); Fritz's word list | 3 · taslicay | — | tally card "1 bir" |
+
+---|---|---|---|---|---|
 | L1 | German: the letter itself | "My beloved parents!" | 1 · tehran | — | typewriter key "Ä" |
 | L2 | French | Rabinowitsch "interpreted in French" | 2 · tabriz | 2·bazargan (the director), 4·hasankale-to-erzurum ("what sounded like French"), 4·erzurum (the policeman) | speech bubble "oui" |
 | L3 | English | "asked for an English-speaking man at the bazaar" | 2 · tabriz | — | speech bubble "yes" |
@@ -159,11 +166,11 @@ This section takes in five one-off notes (Sixty-Six, Skat, wool socks, impressio
 | Section | Badges | Silhouette slots per chapter (1–6) |
 |---|---|---|
 | Food & Drink | 36 | 5 · 12 · 6 · 11 · 1 · 1 |
-| Languages | 17 | 1 · 5 · 9 · 0 · 1 · 1 |
+| Languages | 5 | 1 · 3 · 1 · 0 · 0 · 0 |
 | Money | 9 | 1 · 4 · 1 · 0 · 3 · 0 |
 | Stamps | 8 | 0 · 2 · 0 · 0 · 4 · 2 |
 | Kit & Pastimes | 19 | 3 · 2 · 7 · 5 · 1 · 1 |
-| **Total** | **89** | |
+| **Total** | **77** | |
 
 ## Card text changes needed (⚠)
 

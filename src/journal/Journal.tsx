@@ -4,7 +4,7 @@ import type { SentenceId } from '../story/model'
 import type { JournalView, LetterView } from '../story/overlay'
 import { Badge } from './Badge'
 import { EntryBody } from './EntryBody'
-import { journalIndex } from './index'
+import { journalEntries, journalIndex } from './index'
 import { useCollected } from './progress'
 import { getSection, sections, SLOTS_PER_PAGE } from './sections'
 
@@ -25,6 +25,7 @@ export default function Journal({ view, navigate, openLetter }: {
 }) {
   const left = useRef<HTMLElement>(null)
   const right = useRef<HTMLElement>(null)
+  const spread = useRef<HTMLDivElement>(null)
   const shownEntry = useRef<string | undefined>(undefined)
   const mounted = useRef(false)
   const section = getSection(view.section)
@@ -37,6 +38,7 @@ export default function Journal({ view, navigate, openLetter }: {
     return { found: list.filter((entry) => found(entry.id)).length, total: list.length }
   }
   const progress = progressOf(section.id)
+  const SectionWidget = section.widget
   const { resume } = view
   const grid = section.layout !== 'contents'
   const pageCount = grid ? Math.max(1, Math.ceil(entries.length / SLOTS_PER_PAGE)) : 1
@@ -65,6 +67,8 @@ export default function Journal({ view, navigate, openLetter }: {
     }
     if (previous === selected?.id) return
     if (left.current) left.current.scrollTop = 0
+    // Phones scroll the whole spread rather than each page.
+    if (spread.current) spread.current.scrollTop = 0
     if (!phone()) return
     // One page at a time: follow the reader to the page they asked for.
     if (selected) left.current?.querySelector<HTMLElement>('#overlay-title')?.focus({ preventScroll: true })
@@ -91,7 +95,7 @@ export default function Journal({ view, navigate, openLetter }: {
           )
         })}
       </nav>
-      <div className="journal-spread">
+      <div className="journal-spread" ref={spread}>
         <section className="journal-page journal-left" ref={left} aria-labelledby="overlay-title">
           {selected ? (
             <>
@@ -100,7 +104,8 @@ export default function Journal({ view, navigate, openLetter }: {
               </button>
               <EntryBody key={selected.id} entry={selected} openLetter={citeFromEntry}
                 openMention={(entryId) => {
-                  const entry = entries.find(({ id }) => id === entryId)
+                  // A mention can point into another section (a Money badge naming a Kit one).
+                  const entry = journalEntries.find(({ id }) => id === entryId)
                   if (entry) navigate({ section: entry.section, entryId })
                 }} />
             </>
@@ -112,6 +117,7 @@ export default function Journal({ view, navigate, openLetter }: {
               {section.intro.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={noCitation} opensDialog={false} />)}
             </div>
           )}
+          {SectionWidget && <SectionWidget key={selected?.id ?? 'intro'} entry={selected} />}
         </section>
         <section className="journal-page journal-right" ref={right} aria-labelledby="journal-contents-title">
           <h2 id="journal-contents-title" className="journal-contents-title">{grid ? 'Badges' : 'Contents'}</h2>

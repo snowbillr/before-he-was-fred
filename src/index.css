@@ -523,10 +523,12 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .overlay-journal { width: min(1180px, calc(100vw - 48px)); background: var(--journal-cover); border-color: var(--journal-cover); }
 .overlay-journal .overlay-actions { padding-inline: 22px; }
 .overlay-journal .overlay-action { color: var(--journal-paper); }
-.journal { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 4px 0 18px 18px; }
+/* One row the height of the frame (not of the content), so only the pages scroll, never the dialog. */
+.journal { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); padding: 4px 0 18px 18px; }
 .journal-spread {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   min-height: 0;
   background: var(--journal-paper);
   border-radius: 3px;
@@ -603,6 +605,12 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .entry-subtitle { margin: -8px 0 14px; font-style: italic; color: var(--color-ink-2); }
 .entry-copy { font-size: 16px; line-height: 1.6; }
 .entry-copy p + p { margin-top: 10px; }
+/* The Turkish badge's 1–10 counting card. */
+.counting-card { margin-top: 20px; padding: 12px 14px; border: 1px solid rgb(68 64 60 / .18); background: rgb(255 255 255 / .45); }
+.counting-card figcaption { font: bold 12px/1.4 var(--font-typewriter); letter-spacing: .08em; text-transform: uppercase; color: var(--color-accent); }
+.counting-card ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 12px; margin-top: 8px; list-style: none; padding: 0; }
+.counting-card li { font-size: 16px; line-height: 1.3; }
+.counting-card-digit { display: block; font: bold 18px/1.2 var(--font-typewriter); }
 .entry-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
 .entry-items li { padding: 12px; list-style: decimal inside; border: 1px solid rgb(68 64 60 / .18); background: rgb(255 255 255 / .45); }
 .entry-items li::marker, .entry-items h3 { font: bold 14px/1.4 var(--font-typewriter); color: var(--color-accent); }
@@ -711,7 +719,13 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
   .journal-ribbon[aria-current=true] { padding-left: 14px; }
   .journal-spread { grid-template-columns: 1fr; border-radius: 0; }
   .journal-page { padding: 18px 18px 26px; box-shadow: none; }
-  .journal[data-pane=contents] .journal-left, .journal[data-pane=entry] .journal-right { display: none; }
+  .journal[data-pane=entry] .journal-right { display: none; }
+  /* The section page: the grid first, then the intro and any section widget (Money's converter)
+     below it, scrolling together as one page. Full phone polish is step 6. */
+  .journal-spread { grid-template-rows: none; overflow: auto; overscroll-behavior: contain; }
+  .journal-page { overflow: visible; }
+  .journal[data-pane=contents] .journal-right { order: -1; }
+  .journal[data-pane=contents] .journal-left { border-top: 1px dashed rgb(68 64 60 / .3); }
   .journal-back { display: inline-block; margin-bottom: 10px; color: var(--color-accent); font: 14px var(--font-typewriter); padding: 6px 0; }
 }
 @media (width <= 460px) {

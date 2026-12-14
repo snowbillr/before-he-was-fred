@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import type { Figure } from '../story/model'
+import type { CurrencyCode } from './money/currency'
 
 export const SECTION_IDS = ['notes', 'food', 'languages', 'money', 'kit', 'stamps'] as const
 export type SectionId = (typeof SECTION_IDS)[number]
@@ -28,6 +29,12 @@ export interface JournalEntry {
   widget?: ComponentType<{ entry: JournalEntry }>
   /** Badge sections only (food, languages, money, kit); notes have none. */
   icon?: BadgeIcon
+  /**
+   * Money badges only: what the section's currency converter shows while this entry is open. A
+   * currency badge sets its currency (and the amount the card first gives, if any); the border swap
+   * sets 14 toman, so the converter's Bazargan line shows the lira it bought.
+   */
+  converter?: { currency: CurrencyCode; amount?: number }
   /** Stamps only; notes have none. */
   stamp?: StampArt
 }

@@ -1,9 +1,7 @@
 import type { Chapter } from '../../story/model'
 import ankaraPhoto from './ankara-station.jpg'
-import mauroisPortrait from './andre-maurois.jpg'
 import cetinkayaPhoto from './cetinkaya.jpg'
 import cobandedePhoto from './cobandede-bridge.jpg'
-import dentalTray from './dental-impression-tray.jpg'
 import hasankalePhoto from './hasankale-castle.jpg'
 import haydarpasaPhoto from './haydarpasa-station.jpg'
 import sivasPhoto from './sivas-station.jpg'
@@ -27,42 +25,6 @@ export default {
     'izmit-gulf': { label: 'Gulf of İzmit rail corridor', coordinates: [29.8000, 40.7650], approximate: true },
     haydarpasa: { label: 'Haydarpaşa Terminal', coordinates: [29.0192, 40.9969] },
   },
-  journalEntries: [
-    {
-      id: 'dental-impression-trays',
-      section: 'notes',
-      title: 'Dental Impression Trays',
-      paragraphs: [
-        'An impression tray (Abdrucklöffel in German) holds soft material against the teeth and gums. When that material sets, it leaves a negative mold of the patient’s mouth. The Science Museum Group records an English lower tray of nickel-plated brass dated 1920–40; the letter doesn’t describe the shape or material of the trays Strauss carried.',
-        'In Erzurum a guest bought four trays for 4.50 Turkish lira in all. Fritz joked that the buyer might bring them home as cookie molds; he didn’t know what they would be used for. The money helped pay for a proper meal and cocoa while they waited for the train to run again.[[p12-s35]][[p12-s36]][[p12-s37]][[p13-s14]]',
-      ],
-      figure: {
-        src: dentalTray,
-        alt: 'Two horseshoe-shaped metal impression trays with short handles, one with holes in the bowl.',
-        caption: 'Historic lower impression trays of unknown date and provenance. These are not Strauss’s trays. Resized from the original photograph.',
-        creator: 'Dentina54',
-        source: 'https://commons.wikimedia.org/wiki/File:ZM_historische_Instrumente_(7).jpg',
-        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-      },
-    },
-    {
-      id: 'wandlungen-der-liebe',
-      section: 'notes',
-      title: 'Wandlungen der Liebe (André Maurois)',
-      paragraphs: [
-        'Wandlungen der Liebe is the German title of André Maurois’s novel Climats, published in French by Bernard Grasset in 1928. The bibliography Verbrannte und Verbannte records a 1929 German edition from R. Piper & Co. in Munich. Kate Sturge’s bibliography identifies Karl Stransky as the translator of a later printing.',
-        'On the overnight train from Eskişehir, Fritz wrote that he would pick up his reading where he left off. The letter names the book but doesn’t say which printing he carried.[[p15-s07]]',
-      ],
-      figure: {
-        src: mauroisPortrait,
-        alt: 'Portrait of André Maurois in the Munich Hofgarten.',
-        caption: 'André Maurois in Munich’s Hofgarten, date not established. Resized from the original photograph.',
-        creator: 'Barbara Niggl Radloff',
-        source: 'https://commons.wikimedia.org/wiki/File:FM-2019-1-5-9-71--Niggl-Radloff-B-Andre-Maurois-ONLINE.jpg',
-        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-      },
-    },
-  ],
   steps: [
     {
       id: 'delal-to-horasan', kind: 'leg', title: 'Delal → Horasan', date: 'Jan 7, 1940', detail: '6 a.m. departure',
@@ -113,24 +75,22 @@ export default {
       path: ['hasankale', 'erzurum'], transport: { label: 'Horse sled', modes: ['sled'] },
       paragraphs: [
         'In Hasankale the police held back their passports to push them onto a train to Erzurum, even though they had already paid for the sled and had no money to spare.[[p11-s17]][[p11-s18]][[p11-s19]] After a long argument, an official rode along to Erzurum carrying their documents.[[p11-s20]]',
-        'Fritz rode with five men. One kept asking the same question in what sounded like French, then decided Fritz could not speak French either. At times the road had been shoveled out between three-meter walls of snow.[[p11-s21]][[p11-s22]][[p11-s23]][[p11-s25]]',
+        'Fritz rode with five men. One kept asking the same question in what sounded like {{french|French}}, then decided Fritz could not speak French either. At times the road had been shoveled out between three-meter walls of snow.[[p11-s21]][[p11-s22]][[p11-s23]][[p11-s25]]',
       ],
-      journalRefs: ['languages-of-the-journey'],
     },
     {
       id: 'erzurum', kind: 'stop', at: 'erzurum', title: 'Erzurum', date: 'Jan 8–11, 1940',
       paragraphs: [
         'The “Palast Hotel” gave them an expensive, cold room. A German-speaking officer phoned the station and heard that a train would leave that evening.[[p11-s27]][[p11-s32]][[p11-s33]] They had {{cocoa|cocoa}} and {{cake|cake}} that evening.[[p11-s38]] That night a French-speaking policeman questioned them for over an hour and asked what they had done in Japan.[[p12-s01]][[p12-s02]][[p12-s05]][[p12-s06]]',
         'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again: they knew he was in this region, he wrote, and had surely heard of the earthquake. He hoped the cable would reach them quickly and reassure them; the letter does not say whether it did.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
-        'Guests asked for dental treatment. Fritz and Strauss gestured that they couldn’t help.[[p12-s32]][[p12-s34]] Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
+        'Guests asked for dental treatment. Fritz and Strauss gestured that they couldn’t help.[[p12-s32]][[p12-s34]] Strauss brought out a few {{dental-impression-trays|impression trays}} to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
       ],
-      journalRefs: ['dental-impression-trays', 'languages-of-the-journey', 'money-on-the-journey'],
     },
     {
       id: 'erzurum-to-landslide', kind: 'leg', title: 'Erzurum → Landslide', date: 'Jan 11–12, 1940', detail: '30 hours in third class',
       path: ['erzurum', 'landslide'], transport: { label: 'Third-class train', modes: ['train'] },
       paragraphs: [
-        'The train pulled out at nine. It stuck in snow after 20 km and again barely 10 km later. At a small station they went to sleep without food or water.[[p13-s24]][[p13-s27]][[p13-s29]][[p13-s30]][[p13-s32]][[p13-s33]] At dawn Fritz hobbled to the village in his galoshes and found bread, {{spicy-sausages|spicy hard sausages}} that seemed to be made of felt, and a hot red cinnamon-tasting drink he called {{dar-tschy|Dar-tschy}}.[[p13-s35]][[p13-s36]]',
+        'The train pulled out at nine. It stuck in snow after 20 km and again barely 10 km later. At a small station they went to sleep without food or water.[[p13-s24]][[p13-s27]][[p13-s29]][[p13-s30]][[p13-s32]][[p13-s33]] At dawn Fritz hobbled to the village in his {{galoshes|galoshes}} and found bread, {{spicy-sausages|spicy hard sausages}} that seemed to be made of felt, and a hot red cinnamon-tasting drink he called {{dar-tschy|Dar-tschy}}.[[p13-s35]][[p13-s36]]',
         'At 1:15 p.m. on Jan 12, Fritz wrote that they had spent 30 hours on the train and had been standing for two hours at a landslide a little over 150 km from Erzurum. About 30 workers were blasting the last rock from a buried stretch of track some 50 m long.[[p12-s18]][[p12-s19]][[p12-s21]][[p12-s23]][[p12-s24]]',
         'He expected the line to be passable in two or three hours. Later he added that it was supposed to be clear in ten minutes; they had just been down to the {{river-water|river to drink}}, using his shaving-water heater as a cup.[[p12-s25]][[p14-s02]][[p14-s03]]',
       ],
@@ -175,9 +135,8 @@ export default {
       id: 'erzincan-to-cetinkaya', kind: 'leg', title: 'Erzincan → Çetinkaya', date: 'Jan 12–13, 1940',
       path: ['erzincan', 'cetinkaya'], transport: { label: 'Overnight train', modes: ['train'] },
       paragraphs: [
-        'Fritz tried to sleep in the luggage net. At four he climbed down, the pattern of the net pressed into his back, and joined the officers for poker and 66 until sunrise.[[p14-s19]][[p14-s20]][[p14-s21]][[p14-s22]]',
+        'Fritz tried to sleep in the luggage net. At four he climbed down, the pattern of the net pressed into his back, and joined the officers for {{poker|poker}} and {{sixty-six|66}} until sunrise.[[p14-s19]][[p14-s20]][[p14-s21]][[p14-s22]]',
       ],
-      journalRefs: ['sixty-six'],
     },
     {
       id: 'cetinkaya', kind: 'stop', at: 'cetinkaya', title: 'Çetinkaya', date: 'Jan 13, 1940',
@@ -196,7 +155,7 @@ export default {
       id: 'cetinkaya-to-sivas', kind: 'leg', title: 'Çetinkaya → Sivas', date: 'Jan 13, 1940',
       path: ['cetinkaya', 'sivas'], transport: { label: 'Connecting train', modes: ['train'] },
       paragraphs: [
-        'On the Sivas train, Fritz noticed that the lined knitted gloves Gerd had given him were gone. They reached Sivas at nine that night and were told to expect the Ankara connection at two in the morning.[[p14-s26]][[p14-s27]][[p14-s30]]',
+        'On the Sivas train, Fritz noticed that the {{knitted-gloves|lined knitted gloves}} Gerd had given him were gone. They reached Sivas at nine that night and were told to expect the Ankara connection at two in the morning.[[p14-s26]][[p14-s27]][[p14-s30]]',
       ],
     },
     {
@@ -250,10 +209,9 @@ export default {
       id: 'eskisehir-to-haydarpasa', kind: 'leg', title: 'Eskişehir → Haydarpaşa', date: 'Jan 15–16, 1940',
       path: ['eskisehir', 'izmit-gulf', 'haydarpasa'], transport: { label: 'Overnight train', modes: ['train'] }, water: 'marmara',
       paragraphs: [
-        'Strauss stretched out asleep on the bench opposite. Fritz planned to keep reading Wandlungen der Liebe because severe pain in his foot would keep him from sleeping—hoping he could finally recover in Istanbul—though exhaustion won for a few hours.[[p15-s06]][[p15-s07]][[p15-s08]][[p15-s12]]',
+        'Strauss stretched out asleep on the bench opposite. Fritz planned to keep reading {{wandlungen-der-liebe|Wandlungen der Liebe}} because severe pain in his foot would keep him from sleeping—hoping he could finally recover in Istanbul—though exhaustion won for a few hours.[[p15-s06]][[p15-s07]][[p15-s08]][[p15-s12]]',
         'When he opened the window in the dark, mild air came in. Where he had grown used to seeing snowfields, waves from the Sea of Marmara broke against the railway embankment. At sunrise he could see green meadows, boats, and islands dotted with villages.[[p15-s14]][[p15-s15]][[p15-s16]]',
       ],
-      journalRefs: ['wandlungen-der-liebe'],
     },
     {
       id: 'haydarpasa', kind: 'stop', at: 'haydarpasa', title: 'Haydarpaşa Terminal', date: 'Jan 16, 1940', water: 'marmara',

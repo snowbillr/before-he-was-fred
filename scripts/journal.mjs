@@ -1,5 +1,6 @@
 import { stepReferences } from '../src/journal/order.ts'
 import { tokenize } from '../src/story/model.ts'
+import { isCurrencyCode } from '../src/journal/money/currency.ts'
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const license = /^(Public domain|PD-Turkey|PD-TR-currency|PD-Italy, PD-1996|PD-Italia|PD-Iran|CC0 1\.0|CC BY(?:-SA)? (?:2\.0|3\.0|4\.0)|CC BY-SA 2\.5)$/
@@ -53,6 +54,7 @@ export function validateJournal(chapters, journeyEntries, sections, citations) {
   const check = (condition, path, message) => { if (!condition) issues.push(`${path}: ${message}`) }
   const sectionIds = new Set((sections ?? []).map(({ id }) => id))
   const layouts = new Map((sections ?? []).map(({ id, layout }) => [id, layout]))
+  for (const section of sections ?? []) check(section.widget === undefined || typeof section.widget === 'function', `section ${section.id}`, 'widget must be a component')
   const known = new Map()
   const texts = []
   const checkParagraphs = (paragraphs, path) => {
@@ -90,6 +92,12 @@ export function validateJournal(chapters, journeyEntries, sections, citations) {
       check(entry?.subtitle === undefined || filled(entry.subtitle), path, 'subtitle must not be empty')
       checkParagraphs(entry?.paragraphs, path)
       check(entry?.widget === undefined || typeof entry.widget === 'function', path, 'widget must be a component')
+      if (entry?.converter !== undefined) {
+        const { currency, amount } = entry.converter ?? {}
+        check(entry.section === 'money', path, 'only Money badges preset the currency converter')
+        check(isCurrencyCode(currency), path, `unknown converter currency ${JSON.stringify(currency)}`)
+        check(amount === undefined || (typeof amount === 'number' && Number.isFinite(amount) && amount >= 0), path, 'converter amount must be zero or more')
+      }
       if (entry?.figure !== undefined) validateFigure(entry.figure, path, check)
       if (entry?.additionalFigures !== undefined) {
         const figures = entry.additionalFigures
