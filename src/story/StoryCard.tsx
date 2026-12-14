@@ -3,20 +3,23 @@ import { Paragraph } from './Paragraph'
 import type { OpenCitation } from './Paragraph'
 import type { OpenMention } from '../journal/Mention'
 import type { JournalEntry } from '../journal/model'
-import type { Chapter, Step } from './model'
+import type { BorderEvent, Chapter, Step } from './model'
 
-const borderEventLabels = {
+const borderEventLabels: Record<BorderEvent['kind'], string> = {
+  exit: 'Exit formalities',
   crossing: 'Border crossing',
   'control-stop': 'Wartime control stop',
   arrival: 'International arrival',
 }
 
-export function StoryCard({ step, chapter, active, journalEntries, openLetter, openJournal, openMention }: {
+export function StoryCard({ step, chapter, active, journalEntries, stamp, openLetter, openJournal, openMention }: {
   step: Step
   chapter: Chapter
   active: boolean
   /** The entries this step's `journalRefs` point at, in order. */
   journalEntries: JournalEntry[]
+  /** The Stamps entry the border banner names (`borderEvent.stamp`); the banner links to it. */
+  stamp?: JournalEntry
   openLetter: OpenCitation
   openJournal: (entry: JournalEntry, trigger: HTMLButtonElement) => void
   /** Opens the journal at an inline `{{id|text}}` mention's entry. */
@@ -31,10 +34,15 @@ export function StoryCard({ step, chapter, active, journalEntries, openLetter, o
       <h2 id={`title-${step.id}`}>{step.title}</h2>
       {step.kind === 'leg' && <p className="transport">{step.transport.label}</p>}
       {step.borderEvent && (
-        <aside className="border-event">
-          <p className="border-event-label">{borderEventLabels[step.borderEvent.kind]}</p>
-          <strong>{step.borderEvent.title}</strong>
-          <p className="border-event-detail">{step.borderEvent.detail}</p>
+        <aside className="border-event" data-kind={step.borderEvent.kind}>
+          {stamp ? (
+            // The whole banner is the stamp's link: it opens the journal at this stamp.
+            <button type="button" className="border-event-link" aria-haspopup="dialog"
+              onClick={(event) => openJournal(stamp, event.currentTarget)}>
+              <BorderEventText event={step.borderEvent} />
+              <span className="border-event-stamp">Stamp · <span className="border-event-stamp-title">{stamp.title}</span></span>
+            </button>
+          ) : <BorderEventText event={step.borderEvent} />}
         </aside>
       )}
       <div className="narrative">
@@ -57,5 +65,15 @@ export function StoryCard({ step, chapter, active, journalEntries, openLetter, o
       )}
       {approximate.length > 0 && <p className="approximate">Approximate {approximate.length === 1 ? 'location' : 'locations'}: {approximate.map(({ label }) => label).join(', ')}.</p>}
     </article>
+  )
+}
+
+function BorderEventText({ event }: { event: BorderEvent }) {
+  return (
+    <>
+      <span className="border-event-label">{borderEventLabels[event.kind]}</span>
+      <strong>{event.title}</strong>
+      <span className="border-event-detail">{event.detail}</span>
+    </>
   )
 }

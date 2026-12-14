@@ -8,14 +8,15 @@ export function mergeJournalEntries(journeyEntries: JournalEntry[], chapters: Ch
 }
 
 /**
- * Every journal id a step points at, in reading order and without repeats: inline `{{id|text}}`
- * mentions in its paragraphs, then its context note, then the card's `journalRefs`. This is the
- * one place that knows where references come from, so the index and collecting agree;
- * `borderEvent.stamp` joins here in a later step.
+ * Every journal id a step points at, in reading order and without repeats: the border banner's
+ * stamp (it sits above the text), inline `{{id|text}}` mentions in its paragraphs, then its
+ * context note, then the card's `journalRefs`. This is the one place that knows where references
+ * come from, so the index and collecting agree.
  */
-export function stepReferences(step: Partial<Pick<Step, 'journalRefs' | 'paragraphs' | 'context'>>): string[] {
+export function stepReferences(step: Partial<Pick<Step, 'journalRefs' | 'paragraphs' | 'context' | 'borderEvent'>>): string[] {
   const text = [...(step.paragraphs ?? []), ...(step.context?.paragraphs ?? [])]
-  return [...new Set([...text.flatMap(mentionedIds), ...(step.journalRefs ?? [])])]
+  const stamp = step.borderEvent?.stamp ? [step.borderEvent.stamp] : []
+  return [...new Set([...stamp, ...text.flatMap(mentionedIds), ...(step.journalRefs ?? [])])]
 }
 
 export interface JournalIndex {

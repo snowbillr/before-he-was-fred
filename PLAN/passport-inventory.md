@@ -121,15 +121,15 @@ The stamps are illustrations, not reproductions of anything in Fritz's passport.
 | # | Stamp | Date | Collected at | Card text |
 |---|---|---|---|---|
 | S1 | Iran: exit, Bazargan | Dec 23, 1939 | 2 · bazargan | Iranian customs, the director, the bags closed |
-| S2 | Turkey: entry, Gürbulak | Dec 23, 1939 | 2 · gurbulak | "Customs listed their money, silver, and collection in their passports" |
+| S2 | Turkey: entry, Gürbulak | Dec 23, 1939 | 2 · border-crossing | "Customs listed their money, silver, and collection in their passports" |
 | S3 | Turkey: exit visa and expulsion order, Istanbul | Jan 19, 1940 | 5 · istanbul-deadline | "exit visas—together with an expulsion order" |
 | S4 | Greece: entry, Pythion | Jan 20, 1940 | 5 · pythion | customs seal the trunks |
 | S5 | Greece: exit, Piraeus | Jan 22, 1940 | 5 · piraeus | "Fritz handled the formalities" |
-| S6 | Italy: entry, Brindisi | Jan 23, 1940 | 5 · brindisi | "passport and baggage checks" |
+| S6 | Italy: entry, Brindisi | Jan 23, 1940 | 5 · piraeus-to-brindisi | "passport and baggage checks" |
 | S7 | Gibraltar: British control | Jan 26, 1940 | 6 · gibraltar | "British authorities came aboard" |
 | S8 | United States: arrival, New York | Feb 1, 1940 | 6 · new-york | the skyline, the manifest |
 
-The trigger steps already carry `borderEvent` (except S1, S3 and S5).
+S2, S4, S6, S7 and S8 use the cards' existing `borderEvent` banners; S2 and S6 sit on the crossing legs (Bazargan → Gürbulak, Piraeus → Brindisi), where those banners already were. S1, S3 and S5 got new `kind: 'exit'` banners. Each banner names its stamp in `borderEvent.stamp`.
 
 ---
 

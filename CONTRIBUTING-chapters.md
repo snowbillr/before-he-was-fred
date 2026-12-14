@@ -22,7 +22,7 @@ Chapter 3 is the first consumer of the production story components. Build the ot
 Optional Field Notes are **journal entries** (`JournalEntry` in [`src/journal/model.ts`](src/journal/model.ts)) with `section: 'notes'`. They appear in the reader's journal, a booklet that opens in the same dialog as the letter. Decide where an entry lives:
 
 - **Only this chapter uses it:** define it in the chapter's own `journalEntries` array.
-- **More than one chapter uses it, or it covers the whole journey** (food, languages, borders, distance): create `src/journal/entries/<id>/entry.ts` with a default export ending in `satisfies JournalEntry`, and keep its images in that folder. The directory name must match the `id`. Discovery is automatic. If a chapter-local entry starts being needed elsewhere, move it here.
+- **More than one chapter uses it, or it covers the whole journey** (food, languages, stamps, distance): create `src/journal/entries/<id>/entry.ts` with a default export ending in `satisfies JournalEntry`, and keep its images in that folder. The directory name must match the `id`. Discovery is automatic. If a chapter-local entry starts being needed elsewhere, move it here.
 
 Entry IDs are lowercase, hyphenated and **unique across the whole journal** (journey-wide and every chapter's `journalEntries`), so a step points at an entry by its plain id: `journalRefs: ['erzincan-relief', 'food-and-drink']`, in reading order, without repeats. Each ref renders as a "Field Note · <title>" button on the card that opens the journal at that entry. Every entry must be referenced by at least one step; the journal's contents list orders entries by the first card that references them, so moving a ref moves the entry. Link an entry from the first card where it comes up rather than from every card that touches the topic.
 
@@ -31,6 +31,8 @@ Readers **collect** entries as they read: an entry is added to their journal whe
 Each entry has an `id`, `section: 'notes'`, a `title`, non-empty `paragraphs`, and optionally a `subtitle`, ordered `items` (each with a `label` and non-empty `paragraphs`) and one `figure` (plus `additionalFigures`). Field Notes never set `icon` or `stamp`; those belong to later journal sections. Use the same plain-text citation syntax and figure attribution and rights fields as for story cards. Journal figures are not part of the cover gallery. Keep the essential story on the card even when the journal is closed.
 
 An entry can also carry an interactive `widget`: a React component kept in the entry's own folder (with any data and CSS it needs) and set as `widget: MyComponent`. The journal renders it after the paragraphs and passes it the `entry`; see `src/journal/entries/money-on-the-journey/` for the currency converter.
+
+**Border banners and stamps.** A step where the travelers meet a frontier formality carries `borderEvent: { kind, title, detail, stamp }`. `kind` is `'exit'`, `'crossing'`, `'control-stop'` or `'arrival'` and sets the banner's label. `stamp` names a Stamps entry (`section: 'stamps'`, with `stamp: StampArt` and no `icon`): the whole banner becomes that stamp's link and the card collects it. Every stamp must be named by a banner. `StampArt` holds only the words, ink and outline; `src/journal/Stamp.tsx` draws them.
 
 The Distance entry (`src/journal/entries/distance/`) is measured from every chapter's waypoints and legs when the site loads, so editing a route updates it automatically.
 

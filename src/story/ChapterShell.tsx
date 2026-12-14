@@ -151,6 +151,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
         {chapter.steps.map((item, index) => (
           <section key={item.id} className="step-section" data-story-index={index} id={item.id}>
             <StoryCard step={item} chapter={chapter} active={active === index} journalEntries={stepJournalEntries(item, journalEntries)}
+              stamp={journalEntries.find(({ id }) => id === item.borderEvent?.stamp)}
               openLetter={(sentenceId, trigger) => overlay.openLetter({ mode: 'citation', sentenceId }, trigger)}
               openJournal={openEntry}
               openMention={(entryId, trigger) => {

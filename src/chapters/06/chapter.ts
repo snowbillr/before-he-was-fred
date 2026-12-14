@@ -59,7 +59,7 @@ export default {
       at: 'gibraltar',
       title: 'Gibraltar',
       date: 'Jan 26, 1940',
-      borderEvent: { kind: 'control-stop', title: 'British authorities boarded', detail: 'Six-hour stop at Gibraltar' },
+      borderEvent: { kind: 'control-stop', title: 'British authorities boarded', detail: 'Six-hour stop at Gibraltar', stamp: 'gibraltar-control' },
       paragraphs: [
         'Two days out of Naples, they reached Gibraltar in the finest weather.[[p20-s30]] To Fritz the scene had a wonderful calm: Gibraltar lying “peacefully and so harmless-looking,” southern Spain across the bay, and on the opposite shore the long coast and blue mountains of Africa.[[p20-s31]]',
         'The liner lay at anchor for six hours while British authorities came aboard and left again.[[p20-s32]] Not a trace of unrest was to be felt, Fritz noted, “and rightly so.”[[p20-s33]]',
@@ -79,7 +79,6 @@ export default {
           'Britain used Gibraltar to control wartime contraband on neutral ships. Fritz writes only that the British authorities came aboard and left again; his account does not say what they checked.[[p20-s32]]',
         ],
       },
-      journalRefs: ['borders-and-route'],
     },
     {
       id: 'the-atlantic',
@@ -105,7 +104,7 @@ export default {
       at: 'new-york',
       title: 'New York Harbor',
       date: 'Feb 1, 1940',
-      borderEvent: { kind: 'arrival', title: 'Arrival in the United States', detail: 'New York Harbor aboard the Conte di Savoia' },
+      borderEvent: { kind: 'arrival', title: 'Arrival in the United States', detail: 'New York Harbor aboard the Conte di Savoia', stamp: 'us-arrival' },
       paragraphs: [
         '“It was far more impressive than in all the cinemas put together,” Fritz wrote. The skyscrapers of Manhattan rose out of the haze. As the ship passed the great bridges, the first towers disappeared and others came into view: “an impressive end to our remarkable journey!”[[p20-s38]]',
       ],
@@ -124,7 +123,7 @@ export default {
           'The pin marks the approximate approach to Manhattan described on the last page.[[p20-s38]] The passenger manifest records their arrival on February 1; Fritz, writing on February 21, put it “3 weeks ago.”[[p15-s10]]',
         ],
       },
-      journalRefs: ['borders-and-route', 'distance', 'conte-di-savoia'],
+      journalRefs: ['distance', 'conte-di-savoia'],
     },
     {
       id: 'brooklyn',

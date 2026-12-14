@@ -3,20 +3,29 @@ import { Paragraph } from '../story/Paragraph'
 import type { SentenceId } from '../story/model'
 import type { JournalView, LetterView } from '../story/overlay'
 import { Badge } from './Badge'
+import type { BadgeState } from './Badge'
 import { EntryBody } from './EntryBody'
 import { journalEntries, journalIndex } from './index'
 import { useCollected } from './progress'
+import type { JournalEntry } from './model'
 import { getSection, sections, SLOTS_PER_PAGE } from './sections'
+import { Stamp } from './Stamp'
 
 const { order, firstSeen } = journalIndex
 const phone = () => typeof window !== 'undefined' && window.matchMedia('(width <= 640px)').matches
 const noCitation = () => {}
 
+/** A grid slot's picture: the entry's stamp or badge, in the given state. */
+function SlotArt({ entry, state }: { entry: JournalEntry; state: BadgeState }) {
+  if (entry.stamp) return <Stamp art={entry.stamp} state={state} decorative />
+  return entry.icon ? <Badge icon={entry.icon} state={state} /> : null
+}
+
 /**
  * The reader's journal: an open booklet inside the shared overlay frame. Left page: the selected
  * entry, or the section intro. Right page: the section's contents in journey order, as a list
- * (Field Notes) or a grid of badges, at most 20 a page. Below 640px one page shows at a time and
- * the ribbons become a tab row.
+ * (Field Notes), a grid of badges or, styled as passport pages, a grid of stamps; at most 20 a
+ * page. Below 640px one page shows at a time and the ribbons become a tab row.
  */
 export default function Journal({ view, navigate, openLetter }: {
   view: JournalView
@@ -82,7 +91,7 @@ export default function Journal({ view, navigate, openLetter }: {
   }
 
   return (
-    <div className="journal" data-pane={selected ? 'entry' : 'contents'}>
+    <div className="journal" data-pane={selected ? 'entry' : 'contents'} data-layout={section.layout}>
       <nav className="journal-ribbons" aria-label="Journal sections">
         {sections.map((item) => {
           const { found: count, total } = progressOf(item.id)
@@ -120,18 +129,18 @@ export default function Journal({ view, navigate, openLetter }: {
           {SectionWidget && <SectionWidget key={selected?.id ?? 'intro'} entry={selected} />}
         </section>
         <section className="journal-page journal-right" ref={right} aria-labelledby="journal-contents-title">
-          <h2 id="journal-contents-title" className="journal-contents-title">{grid ? 'Badges' : 'Contents'}</h2>
+          <h2 id="journal-contents-title" className="journal-contents-title">{section.layout === 'stamps' ? 'Stamps' : grid ? 'Badges' : 'Contents'}</h2>
           {grid ? (
             <>
-              <ol className="journal-grid" start={page * SLOTS_PER_PAGE + 1}>
+              <ol className={`journal-grid journal-grid-${section.layout}`} start={page * SLOTS_PER_PAGE + 1}>
                 {slots.map((entry) => {
                   const seen = firstSeen.get(entry.id)
                   const chapter = seen && <span className="journal-slot-chapter" aria-hidden="true">Ch. {seen.chapter}</span>
-                  if (!found(entry.id) || !entry.icon) return (
-                    // A silhouette until the reader passes the card where this badge first comes up.
+                  if (!found(entry.id) || !(entry.icon || entry.stamp)) return (
+                    // A silhouette until the reader passes the card where this badge or stamp first comes up.
                     <li key={entry.id} className="journal-slot journal-slot-blank">
                       <span className="sr-only">Not yet found{seen ? ` — chapter ${seen.chapter}` : ''}</span>
-                      {entry.icon && <Badge icon={entry.icon} state="silhouette" />}
+                      <SlotArt entry={entry} state="silhouette" />
                       {chapter}
                     </li>
                   )
@@ -139,7 +148,7 @@ export default function Journal({ view, navigate, openLetter }: {
                   return (
                     <li key={entry.id} className="journal-slot">
                       <button type="button" data-entry={entry.id} aria-current={current ? 'true' : undefined} onClick={() => open(entry.id)}>
-                        <Badge icon={entry.icon} state={current ? 'selected' : 'collected'} />
+                        <SlotArt entry={entry} state={current ? 'selected' : 'collected'} />
                         <span className="journal-slot-label">{entry.title}</span>
                         {chapter}
                       </button>
