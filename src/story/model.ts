@@ -13,7 +13,7 @@ export interface Figure {
   caption: string
   creator: string
   source: string
-  license: 'Public domain' | 'PD-Turkey' | 'PD-Italy, PD-1996' | 'PD-Italia'
+  license: 'Public domain' | 'PD-Turkey' | 'PD-TR-currency' | 'PD-Italy, PD-1996' | 'PD-Italia' | 'PD-Iran'
     | 'CC0 1.0' | 'CC BY 2.0' | 'CC BY 3.0' | 'CC BY 4.0' | 'CC BY-SA 2.0' | 'CC BY-SA 2.5' | 'CC BY-SA 3.0' | 'CC BY-SA 4.0'
   licenseUrl: string
   modern?: boolean
@@ -25,11 +25,19 @@ export interface FieldNoteRef {
   entryId: string
 }
 
+export const FIELD_NOTE_WIDGETS = ['currency-converter'] as const
+export type FieldNoteWidget = (typeof FIELD_NOTE_WIDGETS)[number]
+
+export function isFieldNoteWidget(value: unknown): value is FieldNoteWidget {
+  return typeof value === 'string' && (FIELD_NOTE_WIDGETS as readonly string[]).includes(value)
+}
+
 export interface FieldNoteEntry {
   id: string
   title: string
   paragraphs: string[]
   items?: { label: string; paragraphs: string[] }[]
+  widget?: FieldNoteWidget
   figure?: Figure
   additionalFigures?: Figure[]
 }

@@ -1,7 +1,15 @@
+import { CurrencyConverter } from './CurrencyConverter'
 import { FigureView } from './FigureView'
 import { Paragraph } from './Paragraph'
 import type { OpenCitation } from './Paragraph'
-import type { FieldNoteEntry } from './model'
+import type { FieldNoteEntry, FieldNoteWidget } from './model'
+
+function FieldNoteWidgetView({ widget }: { widget: FieldNoteWidget }) {
+  switch (widget) {
+    case 'currency-converter':
+      return <CurrencyConverter />
+  }
+}
 
 export function FieldNoteBody({ entry, openLetter }: { entry: FieldNoteEntry; openLetter: OpenCitation }) {
   return (
@@ -11,6 +19,7 @@ export function FieldNoteBody({ entry, openLetter }: { entry: FieldNoteEntry; op
       <div className="field-note-copy">
         {entry.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} opensDialog={false} />)}
       </div>
+      {entry.widget && <FieldNoteWidgetView widget={entry.widget} />}
       {entry.items && entry.items.length > 0 && (
         <ol className="field-note-items">
           {entry.items.map((item, index) => (
