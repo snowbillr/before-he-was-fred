@@ -154,7 +154,7 @@ Unit tests in `story.test.mjs` cover `tokenize`, `buildJournalIndex` (first appe
 
 Each step leaves the site working and is its own PR.
 
-1. **Restructure.** Add `JournalEntry` and move `src/fieldNotes/*` to `src/journal/entries/*`. Rename `fieldNoteEntries`/`fieldNoteRefs`. Add the tokenizer, the overlay coordinator and `OverlayFrame`. Move the letter into the centered frame and strip its field-note mode. Add `Journal` with only the Field Notes section, everything visible, plus the "Fritz's letter" link. Update `visual-design.md` §6. Also trim Roadside Villages to a single `journalRefs` entry on its first card (Ch. 1 · taserkand), dropping the other 21.
+1. **Restructure.** Add `JournalEntry` and move `src/fieldNotes/*` to `src/journal/entries/*`. Rename `fieldNoteEntries`/`fieldNoteRefs`. Add the tokenizer, the overlay coordinator and `OverlayFrame`. Move the letter into the centered frame and strip its field-note mode. Add `Journal` with only the Field Notes section, everything visible, plus the "Fritz's letter" link. Add an always-visible "Read Fritz's letter" link to the cover page that opens the full letter in the same dialog. Update `visual-design.md` §6. Also trim Roadside Villages to a single `journalRefs` entry on its first card (Ch. 1 · taserkand), dropping the other 21.
 2. **Progress.** Add the store, collect on scroll, the top bar button, the notice, and contents lines that fill in.
 3. **Food & Drink.** Add the mention tokens and `Mention`. Split the Food note into 36 entries, add the card text for the porridge, yogurt and "giant cigarette", and draw the Food icons. Retire the Food note.
 4. **Languages, Money, Kit.** Same pattern, plus the converter's initial props and the Bazargan swap text. Kit takes in Sixty-Six, Skat, the wool socks, the impression trays and *Wandlungen der Liebe*.
@@ -164,6 +164,7 @@ Each step leaves the site working and is its own PR.
 ## Settled questions
 
 - **Cover page:** the Journal button shows there once at least one entry is collected. It's hidden for first-time visitors.
+- **The letter from the cover page:** the cover always links to the full letter ("Read Fritz's letter"), opening it in the shared dialog. This doesn't depend on journal progress, and it lands in step 1.
 - **The full letter:** the journal links to it ("Fritz's letter"), in addition to the finale's "Read the Full Letter".
 - **Roadside Villages:** linked only from the first card where it comes up. That saves 21 card links, and it happens in step 1.
 - **Letter presentation:** a centered dialog in the same frame as the journal, not a side panel.
