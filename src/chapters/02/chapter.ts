@@ -6,7 +6,6 @@ import khoyBazaar from './khoy-bazaar.jpg'
 import makuEngraving from './maku.jpg'
 import tabrizPhoto from './tabriz.jpg'
 import teahousePhoto from './teahouse.jpg'
-import turkishAlphabet from './turkish-alphabet.webp'
 
 export default {
   id: 2,
@@ -23,64 +22,6 @@ export default {
     kizildize: { label: 'Kızıldize', coordinates: [43.8300, 39.6300], approximate: true },
   },
   fieldNoteEntries: [
-    {
-      id: 'borders-and-route',
-      title: 'Borders & Route',
-      paragraphs: [
-        'Fritz’s journey began in Tehran, Iran, and took him through Turkey, Greece, and Italy to the United States. The stop at Gibraltar was a British wartime control stop, not another country crossing.',
-      ],
-      items: [
-        {
-          label: 'Iran → Turkey · Dec 23, 1939',
-          paragraphs: [
-            'Fritz sent a telegram from Bazargan, where Iranian customs inspected their luggage. They drove on to Gürbulak, where Turkish customs entered their valuables in their passports and searched the truck. The exact crossing route is not known.[[p01-s04]][[p04-s11]][[p04-s28]][[p04-s31]][[p04-s32]]',
-          ],
-        },
-        {
-          label: 'Turkey → Greece · Jan 20, 1940',
-          paragraphs: [
-            'In Istanbul they received exit visas and an order to leave Turkey that day. Their police escort left the Orient Express one station before Pythion, the first Greek stop Fritz names. They underwent baggage checks and spent the night in the station after missing their connection.[[p17-s08]][[p17-s23]][[p17-s24]][[p17-s26]][[p17-s27]]',
-            'Page 17 traces the onward train journey through Alexandroupolis and Salonika, past Thebes, to Piraeus at about 11:30 a.m. Pages 18–19 are missing; page 20 picks up with word of a noon sailing.[[p17-s28]][[p17-s33]][[p17-s35]][[p17-s36]][[p17-s37]][[p20-s01]]',
-          ],
-        },
-        {
-          label: 'Greece → Italy · Jan 22–23, 1940',
-          paragraphs: [
-            'At Piraeus they exchanged their tickets and boarded the Egitto. Fritz places their arrival in Brindisi on January 23, where passport and baggage checks delayed them. His account dates the sailing to the previous day; no January timetable has been verified.[[p20-s01]][[p20-s03]][[p20-s07]][[p20-s12]][[p20-s14]]',
-          ],
-        },
-        {
-          label: 'Gibraltar · Jan 26, 1940',
-          paragraphs: [
-            'Two days out of Naples, the Conte di Savoia stopped for six hours at Gibraltar and British authorities came aboard.[[p20-s30]][[p20-s32]] A January 20, 1940 U.S. State Department memorandum describes British contraband control at Gibraltar. Fritz does not say what, if anything, was searched on this sailing.',
-          ],
-        },
-        {
-          label: 'United States · Feb 1, 1940',
-          paragraphs: [
-            'Fritz describes Manhattan’s skyline emerging from the haze as the ship entered New York Harbor. The Conte di Savoia passenger manifest, List 18, dates the arrival; the letter does not give the berth or describe immigration checks.[[p20-s38]]',
-          ],
-        },
-      ],
-    },
-    {
-      id: 'languages-of-the-journey',
-      title: 'Languages of the Journey',
-      paragraphs: [
-        'The letter is in German, but on the road the travelers needed whatever language worked. In Tabriz, Isaac Rabinowitsch interpreted in French when they struggled to understand Hamid-Aga. Fritz also sought out an English-speaking man there; much later, he quoted the English “Istanbul welcomes you!” sign as their train left the city under guard.[[p02-s19]][[p02-s20]][[p02-s26]][[p02-s27]][[p17-s20]][[p17-s21]][[p17-s22]]',
-        'At Iranian customs, Fritz greeted the director with “Salam aleikum,” an Arabic-origin greeting meaning “peace be upon you.” The director replied with a question in French. On the Turkish side, nobody at customs spoke Persian or another language the travelers knew, so their driver Ismael interpreted.[[p04-s05]][[p04-s06]][[p04-s29]][[p04-s30]]',
-        'At Taşlıçay they conversed with their hands over tea. Later a villager who knew some Persian became their interpreter. Fritz and Strauss learned Turkish numbers, and Fritz started a list of words they kept needing. He doesn’t give the list or say how far they learned to count.[[p06-s28]][[p06-s29]][[p06-s30]][[p06-s33]][[p06-s34]][[p06-s36]]',
-        'Turkish numbers, 1–10: 1 bir, 2 iki, 3 üç, 4 dört, 5 beş. Then 6 altı, 7 yedi, 8 sekiz, 9 dokuz, 10 on.',
-        'Pointing to pots got them dinner in Bayazit; in Erzurum they used gestures to explain that they couldn’t treat the people asking for dental help. German also proved useful: in Istanbul a German-speaking railway official heard Fritz out, and the travelers were allowed to put their cases in the corridor.[[p04-s34]][[p04-s35]][[p04-s36]][[p12-s32]][[p12-s34]][[p17-s18]][[p17-s19]]',
-      ],
-      figure: {
-        src: turkishAlphabet, alt: 'Mustafa Kemal Atatürk beside an outdoor chalkboard, with spectators watching',
-        caption: 'Mustafa Kemal Atatürk presenting the new Turkish alphabet in Kayseri, September 20, 1928. Resized.',
-        creator: 'Presidency of the Republic of Turkey',
-        source: 'https://commons.wikimedia.org/wiki/File:Ataturk-September_20,_1928.jpg',
-        license: 'PD-Turkey', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Turkey',
-      },
-    },
     {
       id: 'patterned-wool-socks',
       title: 'Patterned Wool Socks of Iranian Azerbaijan',
@@ -121,7 +62,7 @@ export default {
           'Fritz began his letter on December 25, six days after leaving Tehran, and dated his telegram from Bazargan to the 23rd. The dates between those events are reconstructed from his account.[[p01-s01]][[p01-s04]][[p01-s06]] The lines on the map connect waypoints rather than tracing the exact 1939 roads. Pages 18 and 19 of the letter are missing; this stretch is recorded on pages 2–4.',
         ],
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'money-on-the-journey' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'money-on-the-journey' }],
     },
     {
       id: 'tabriz-to-khoy', kind: 'leg', title: 'Tabriz → Khoy', date: 'Dec 21–22, 1939', detail: 'evening to about 1 a.m.',
@@ -139,7 +80,7 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'khoy', kind: 'stop', at: 'khoy', title: 'Khoy', date: 'Dec 22, 1939',
@@ -156,7 +97,7 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      fieldNoteRefs: [{ chapterId: 2, entryId: 'patterned-wool-socks' }, { chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'money-on-the-journey' }],
+      fieldNoteRefs: [{ local: 'patterned-wool-socks' }, { shared: 'food-and-drink' }, { shared: 'money-on-the-journey' }],
     },
     {
       id: 'khoy-to-maku', kind: 'leg', title: 'Khoy → Maku', date: 'Dec 22, 1939', detail: '3–11 p.m.',
@@ -174,7 +115,7 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'maku', kind: 'stop', at: 'maku', title: 'Maku', date: 'Dec 22–23, 1939',
@@ -191,7 +132,7 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'roadside-villages' }],
     },
     {
       id: 'maku-to-bazargan', kind: 'leg', title: 'Maku → Bazargan', date: 'Dec 23, 1939', detail: 'about 9 a.m.',
@@ -200,7 +141,7 @@ export default {
         'After tea, bread, and cheese, they left at nine on their first ride in the Chevrolet.[[p03-s31]] With room for only three, the driver Ismael rode on the mudguard.[[p03-s32]][[p03-s04]]',
         'Fritz remembered a level road and put the distance at four kilometers. The mapped endpoints are farther apart even in a straight line, so that mileage cannot be taken as the full Maku–Bazargan distance.[[p03-s33]]',
       ],
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }],
     },
     {
       id: 'bazargan', kind: 'stop', at: 'bazargan', title: 'Bazargan', date: 'Dec 23, 1939',
@@ -219,7 +160,7 @@ export default {
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
         modern: true,
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'april-1939-plane-crashes' }, { chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'roadside-villages' }, { chapterId: 1, entryId: 'money-on-the-journey' }],
+      fieldNoteRefs: [{ shared: 'april-1939-plane-crashes' }, { shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }, { shared: 'money-on-the-journey' }],
     },
     {
       id: 'border-crossing', kind: 'leg', title: 'Bazargan → Gürbulak', date: 'Dec 23, 1939', detail: 'afternoon',
@@ -228,7 +169,7 @@ export default {
       paragraphs: [
         'After lunch they drove between the hills to the Turkish border village of Gürbulak, which Fritz put about four kilometers from Bazargan.[[p04-s26]][[p04-s28]] The exact 1939 crossing route is not known.',
       ],
-      fieldNoteRefs: [{ chapterId: 2, entryId: 'borders-and-route' }, { chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'borders-and-route' }, { shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'gurbulak', kind: 'stop', at: 'gurbulak', title: 'Gürbulak', date: 'Dec 23, 1939',
@@ -236,7 +177,7 @@ export default {
         'Nobody at Turkish customs spoke Persian or any other language the travelers knew, so Ismael interpreted. Customs listed their money, silver, and collection in their passports because there were no seals.[[p04-s29]][[p04-s30]][[p04-s31]]',
         'The officers took two brand-new tires from Ismael and searched the truck down to the smallest detail. While they waited, Fritz and Strauss walked on the hills and wrote rude words in the fresh snow.[[p04-s32]][[p04-s33]]',
       ],
-      fieldNoteRefs: [{ chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'into-the-snow', kind: 'leg', title: 'Gürbulak → Doğubayazıt → Kızıldize', date: 'Dec 23, 1939', detail: 'after dark',
@@ -245,7 +186,7 @@ export default {
         'They drove on at dark to Bayazit, now Doğubayazıt. The restaurant had menus and white tablecloths, but Fritz and Strauss went into the kitchen, peered into the twenty or so pots on the stove, and pointed to what they wanted.[[p04-s34]][[p04-s35]][[p04-s36]]',
         'The snow thickened after supper. Another 25 kilometers brought them to a small village already deep in snow, which Fritz called “Kizildice.”[[p04-s37]][[p04-s38]] They would have to find out whether the trucks could go any farther.',
       ],
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }],
     },
   ],
 } satisfies Chapter

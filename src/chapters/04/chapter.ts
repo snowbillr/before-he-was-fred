@@ -4,11 +4,9 @@ import mauroisPortrait from './andre-maurois.jpg'
 import cetinkayaPhoto from './cetinkaya.jpg'
 import cobandedePhoto from './cobandede-bridge.jpg'
 import dentalTray from './dental-impression-tray.jpg'
-import earthquakeMap from './earthquakes-in-turkey.webp'
 import hasankalePhoto from './hasankale-castle.jpg'
 import haydarpasaPhoto from './haydarpasa-station.jpg'
 import sivasPhoto from './sivas-station.jpg'
-import vakitFrontPage from './vakit-1939-12-28.jpg'
 
 export default {
   id: 4,
@@ -30,68 +28,6 @@ export default {
     haydarpasa: { label: 'Haydarpaşa Terminal', coordinates: [29.0192, 40.9969] },
   },
   fieldNoteEntries: [
-    {
-      id: 'erzincan-relief',
-      title: 'The 1939 Erzincan Earthquake',
-      paragraphs: [
-        'The earthquake struck at 1:57 a.m. local time on December 27, 1939. International catalogs such as the USGS list it as 23:57 UTC on December 26; that is the same moment, not a disagreement about the date.',
-        'Fritz was not there. He passed through the city about sixteen days later, and only in hindsight did he write that without their delays they would have landed “right in the middle of the earthquake.”[[p07-s03]][[p07-s04]]',
-      ],
-      items: [
-        {
-          label: 'Dec 27, 1939 · The regional toll',
-          paragraphs: [
-            'The USGS lists a magnitude of 7.8 (surface-wave scale) and 32,700 deaths. A 2022 study in the Royal Society’s Notes and Records gives close to 33,000 dead, 100,000 injured and 250,000 left homeless across the region. It estimates that the quake ruptured roughly 360 km of the North Anatolian Fault at the surface.',
-          ],
-        },
-        {
-          label: 'Dec 28 · First reports',
-          paragraphs: [
-            'Istanbul’s Vakit led its front page with: “A bitter blow of nature: We have lost hundreds of our compatriots to the earthquake! Erzincan has become a ruin. The loss of life there could not be determined with certainty.” Those first figures were far below the final count.',
-          ],
-        },
-        {
-          label: 'About Jan 12, 1940 · What Fritz saw in Erzincan',
-          paragraphs: [
-            'During a four-hour stop he walked through the ruins of a city he called completely destroyed. Nothing had been cleared because of the bitter cold, and the few relief workers were caring for the injured in tents the cold got into.[[p14-s12]][[p14-s13]][[p14-s15]][[p14-s16]]',
-            'He reported more than 13,000 dead out of 18,000 inhabitants.[[p14-s14]] That is the figure he gives for the city, not an official count, and it should not be compared directly with the regional totals above.',
-          ],
-        },
-        {
-          label: 'Jan 13 · What Fritz saw in Sivas',
-          paragraphs: [
-            'In the station police office he met a 14-year-old boy from Erzincan who had lost his parents and three brothers. The tracks were full of freight trains fitted out as makeshift hospitals for the injured from the earthquake zone.[[p14-s35]][[p14-s36]]',
-          ],
-        },
-        {
-          label: 'Afterward · Rebuilding',
-          paragraphs: [
-            'The Royal Society study documents Turkey’s request for information about earthquake-resistant concrete construction developed in California. In July 1944, Turkey adopted Law 4623, which established measures to take before and after earthquakes.',
-            'Erzincan was rebuilt after the earthquake. The map pin marks today’s city as an approximate location for Fritz’s visit, not the footprint of the 1939 town or its station.',
-          ],
-        },
-      ],
-      figure: {
-        src: vakitFrontPage,
-        alt: 'Masthead and banner headline from the front page of the Istanbul newspaper Vakit, dated Thursday, 28 Birincikânun 1939.',
-        caption: 'Vakit (Istanbul), Thursday, December 28, 1939, the day after the earthquake: masthead and headline only, translated above. The masthead’s “Birincikânun” is the old Turkish name for December, although Commons catalogs the scan as January. The page reports early figures, not the final toll, and shows nothing Fritz saw.',
-        creator: 'Vakit Gazetesi; scan from İstanbul Üniversitesi Kütüphane ve Dokümantasyon Daire Başkanlığı',
-        source: 'https://commons.wikimedia.org/wiki/File:Vakit_1939_birincikanun_28.pdf',
-        license: 'PD-Turkey', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Turkey',
-        diagram: true,
-      },
-      additionalFigures: [
-        {
-          src: earthquakeMap,
-          alt: 'Map of Turkey and neighboring areas showing earthquake locations, magnitudes and depths from 1900 to 2020.',
-          caption: 'Earthquakes in Turkey, 1900–2020. This modern map shows the wider seismic setting, not the damage or Fritz’s route in 1939. Rendered from the original SVG.',
-          creator: 'Phoenix7777',
-          source: 'https://commons.wikimedia.org/wiki/File:Map_of_earthquakes_in_Turkey_1900-2020.svg',
-          license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-          modern: true, diagram: true,
-        },
-      ],
-    },
     {
       id: 'dental-impression-trays',
       title: 'Dental Impression Trays',
@@ -156,7 +92,7 @@ export default {
         creator: 'Mehmet Yıldırım', source: 'https://commons.wikimedia.org/wiki/File:Çobandede_Köprüsü.jpg',
         license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'hasankale', kind: 'stop', at: 'hasankale', title: 'Hasankale (Pasinler)', date: 'Jan 7–8, 1940',
@@ -170,7 +106,7 @@ export default {
         creator: 'D3moll3k', source: 'https://commons.wikimedia.org/wiki/File:HasanKale.jpg',
         license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }],
     },
     {
       id: 'hasankale-to-erzurum', kind: 'leg', title: 'Hasankale → Erzurum', date: 'Jan 8, 1940', detail: 'about 35 km',
@@ -179,7 +115,7 @@ export default {
         'In Hasankale the police held back their passports to push them onto a train to Erzurum, even though they had already paid for the sled and had no money to spare.[[p11-s17]][[p11-s18]][[p11-s19]] After a long argument, an official rode along to Erzurum carrying their documents.[[p11-s20]]',
         'Fritz rode with five men. One kept asking the same question in what sounded like French, then decided Fritz could not speak French either. At times the road had been shoveled out between three-meter walls of snow.[[p11-s21]][[p11-s22]][[p11-s23]][[p11-s25]]',
       ],
-      fieldNoteRefs: [{ chapterId: 2, entryId: 'languages-of-the-journey' }],
+      fieldNoteRefs: [{ shared: 'languages-of-the-journey' }],
     },
     {
       id: 'erzurum', kind: 'stop', at: 'erzurum', title: 'Erzurum', date: 'Jan 8–11, 1940',
@@ -188,7 +124,7 @@ export default {
         'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again: they knew he was in this region, he wrote, and had surely heard of the earthquake. He hoped the cable would reach them quickly and reassure them; the letter does not say whether it did.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
         'Guests asked for dental treatment. Fritz and Strauss gestured that they couldn’t help.[[p12-s32]][[p12-s34]] Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
       ],
-      fieldNoteRefs: [{ chapterId: 4, entryId: 'dental-impression-trays' }, { chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'money-on-the-journey' }],
+      fieldNoteRefs: [{ local: 'dental-impression-trays' }, { shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'money-on-the-journey' }],
     },
     {
       id: 'erzurum-to-landslide', kind: 'leg', title: 'Erzurum → Landslide', date: 'Jan 11–12, 1940', detail: '30 hours in third class',
@@ -202,7 +138,7 @@ export default {
         title: 'An unnamed landslide',
         paragraphs: ['The map places the break roughly 50 km east of Erzincan along the railway, using the distance Fritz gives for the next train ride. He does not name the site.[[p14-s11]]'],
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'landslide-to-erzincan', kind: 'leg', title: 'Landslide → Erzincan', date: 'About Jan 12, 1940',
@@ -225,7 +161,7 @@ export default {
           'Fritz wrote up the transfer and the ruins under a Jan 15 heading. The travel sequence places the visit around the evening of Jan 12; he gives no time of arrival.[[p14-s04]][[p14-s11]]',
         ],
       },
-      fieldNoteRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }],
+      fieldNoteRefs: [{ shared: 'erzincan-relief' }],
     },
     {
       id: 'erzincan-tents', kind: 'stop', at: 'erzincan', title: 'The tents', date: 'About Jan 12, 1940', steady: true,
@@ -233,7 +169,7 @@ export default {
         'The few relief workers available were caring for the injured, who were housed in tents until they could be moved—tents the bitter cold cut straight through.[[p14-s16]]',
         '“The horror was written on our faces when we got back to the train,” Fritz wrote. “It couldn’t look any worse on a battlefield.”[[p14-s17]][[p14-s18]]',
       ],
-      fieldNoteRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }],
+      fieldNoteRefs: [{ shared: 'erzincan-relief' }],
     },
     {
       id: 'erzincan-to-cetinkaya', kind: 'leg', title: 'Erzincan → Çetinkaya', date: 'Jan 12–13, 1940',
@@ -241,7 +177,7 @@ export default {
       paragraphs: [
         'Fritz tried to sleep in the luggage net. At four he climbed down, the pattern of the net pressed into his back, and joined the officers for poker and 66 until sunrise.[[p14-s19]][[p14-s20]][[p14-s21]][[p14-s22]]',
       ],
-      fieldNoteRefs: [{ chapterId: 3, entryId: 'sixty-six' }],
+      fieldNoteRefs: [{ shared: 'sixty-six' }],
     },
     {
       id: 'cetinkaya', kind: 'stop', at: 'cetinkaya', title: 'Çetinkaya', date: 'Jan 13, 1940',
@@ -255,7 +191,7 @@ export default {
         creator: 'Hüseyin Öcal', source: 'https://commons.wikimedia.org/wiki/File:Çetinkaya_1_-_panoramio.jpg',
         license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', modern: true,
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }],
     },
     {
       id: 'cetinkaya-to-sivas', kind: 'leg', title: 'Çetinkaya → Sivas', date: 'Jan 13, 1940',
@@ -277,7 +213,7 @@ export default {
         creator: 'Quintucket', source: 'https://commons.wikimedia.org/wiki/File:Sivas_Gar.jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
       },
-      fieldNoteRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }],
+      fieldNoteRefs: [{ shared: 'erzincan-relief' }],
     },
     {
       id: 'sivas-to-ankara', kind: 'leg', title: 'Sivas → Ankara', date: 'Jan 14–15, 1940',
@@ -297,7 +233,7 @@ export default {
         creator: 'Abu aamir', source: 'https://commons.wikimedia.org/wiki/File:Ankara_Gari.jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }],
     },
     {
       id: 'ankara-to-eskisehir', kind: 'leg', title: 'Ankara → Eskişehir', date: 'Jan 15, 1940',
@@ -311,7 +247,7 @@ export default {
       paragraphs: [
         'They went to a teahouse and stocked up on fruit for the last overnight stretch to Istanbul.[[p15-s04]][[p15-s05]]',
       ],
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }],
     },
     {
       id: 'eskisehir-to-haydarpasa', kind: 'leg', title: 'Eskişehir → Haydarpaşa', date: 'Jan 15–16, 1940',
@@ -320,7 +256,7 @@ export default {
         'Strauss stretched out asleep on the bench opposite. Fritz planned to keep reading Wandlungen der Liebe because severe pain in his foot would keep him from sleeping—hoping he could finally recover in Istanbul—though exhaustion won for a few hours.[[p15-s06]][[p15-s07]][[p15-s08]][[p15-s12]]',
         'When he opened the window in the dark, mild air came in. Where he had grown used to seeing snowfields, waves from the Sea of Marmara broke against the railway embankment. At sunrise he could see green meadows, boats, and islands dotted with villages.[[p15-s14]][[p15-s15]][[p15-s16]]',
       ],
-      fieldNoteRefs: [{ chapterId: 4, entryId: 'wandlungen-der-liebe' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ local: 'wandlungen-der-liebe' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'haydarpasa', kind: 'stop', at: 'haydarpasa', title: 'Haydarpaşa Terminal', date: 'Jan 16, 1940', water: 'marmara',

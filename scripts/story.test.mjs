@@ -6,22 +6,27 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
-import { chapterHref, citationPattern, coverHref, isCoverHash, isFieldNoteWidget, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveFieldNote, stepActivationLine, stepFieldNotes, stepScrollBlock } from '../src/story/model.ts'
-import { CPI_U, LETTER_PRESETS, convertCurrency, formatCompactNumber, formatModernUsd, formatUsd } from '../src/story/currency.ts'
+import { chapterHref, citationPattern, coverHref, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveFieldNote, stepActivationLine, stepFieldNotes, stepScrollBlock } from '../src/story/model.ts'
+import { CPI_U, LETTER_PRESETS, convertCurrency, formatCompactNumber, formatModernUsd, formatUsd } from '../src/fieldNotes/money-on-the-journey/currency.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
 import { validateFieldNotes } from './fieldNotes.mjs'
-import { summarizeRouteDistances } from './routeDistances.mjs'
+import { summarizeRouteDistances } from '../src/story/routeDistances.ts'
 
-async function loadAllChapters() {
+async function loadStory() {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
-    return chapters
+    const { sharedFieldNotes } = await server.ssrLoadModule('/src/fieldNotes/index.ts')
+    return { chapters, sharedFieldNotes }
   } finally {
     await server.close()
   }
+}
+
+async function loadAllChapters() {
+  return (await loadStory()).chapters
 }
 
 const page = (number) => JSON.parse(readFileSync(new URL(`../PLAN/letter/pages/page-${number}.json`, import.meta.url), 'utf8'))
@@ -57,8 +62,8 @@ const fieldNoteFigure = {
   creator: 'Archive', source: 'https://example.com/source',
   license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
 }
-const fieldNoteRef = { chapterId: 2, entryId: 'shared-entry' }
-const otherRef = { chapterId: 2, entryId: 'other-entry' }
+const fieldNoteRef = { shared: 'shared-entry' }
+const otherRef = { local: 'other-entry' }
 const sharedFieldNote = {
   id: 'shared-entry',
   title: 'Shared field note',
@@ -68,43 +73,61 @@ const sharedFieldNote = {
 }
 const otherFieldNote = { id: 'other-entry', title: 'Another entry', paragraphs: ['More context.'] }
 const fieldNoteChapters = (entries, refs) => [
-  { id: 1, steps: [{ id: 'first-stop', fieldNoteRefs: refs }, { id: 'another-stop', fieldNoteRefs: refs }] },
-  { id: 2, fieldNoteEntries: entries, steps: [{ id: 'last-stop', fieldNoteRefs: refs }] },
+  { id: 1, fieldNoteEntries: [otherFieldNote], steps: [{ id: 'first-stop', fieldNoteRefs: refs }, { id: 'another-stop', fieldNoteRefs: refs }] },
+  { id: 2, fieldNoteEntries: [otherFieldNote], steps: [{ id: 'last-stop', fieldNoteRefs: refs }] },
 ]
-const checkFieldNote = (chapters) => validateFieldNotes(chapters, {
+const localNotes = (entries) => [{ id: 2, fieldNoteEntries: entries, steps: [] }]
+const checkFieldNote = (chapters, shared) => validateFieldNotes(chapters, shared, {
   citationPattern,
   getCitation: (id) => id === 'p08-s28' ? { scan: './scan.jpg', sentence: { de: 'Original', en: 'Translation' } } : undefined,
 })
 
-test('field note resolves in step reference order and validates each definition once across chapters', () => {
-  const chapters = fieldNoteChapters([sharedFieldNote, otherFieldNote], [otherRef, fieldNoteRef])
+test('field note resolves local and shared refs in step reference order and validates each definition once', () => {
+  const shared = [sharedFieldNote]
+  const chapters = fieldNoteChapters(shared, [otherRef, fieldNoteRef])
   const expected = [{ ref: otherRef, entry: otherFieldNote }, { ref: fieldNoteRef, entry: sharedFieldNote }]
-  assert.equal(resolveFieldNote(chapters, fieldNoteRef), sharedFieldNote)
+  assert.equal(resolveFieldNote(chapters[0], shared, fieldNoteRef), sharedFieldNote)
+  assert.equal(resolveFieldNote(chapters[1], shared, otherRef), otherFieldNote)
   for (const chapter of chapters) {
-    for (const step of chapter.steps) assert.deepEqual(stepFieldNotes(chapters, step), expected)
+    for (const step of chapter.steps) assert.deepEqual(stepFieldNotes(chapter, shared, step), expected)
   }
-  assert.deepEqual(checkFieldNote(chapters), { issues: [], totalReferences: 2 })
+  assert.deepEqual(checkFieldNote(chapters, shared), { issues: [], totalReferences: 2 })
+})
+
+test('a chapter cannot reach into another chapter’s local Field Notes', () => {
+  const chapters = [
+    { id: 1, steps: [{ id: 'first-stop', fieldNoteRefs: [{ local: 'other-entry' }] }] },
+    { id: 2, fieldNoteEntries: [otherFieldNote], steps: [] },
+  ]
+  assert.equal(resolveFieldNote(chapters[0], [], { local: 'other-entry' }), undefined)
+  assert.deepEqual(checkFieldNote(chapters, []).issues, [
+    'chapter 1/first-stop: unknown field note local/other-entry (local notes must be defined in this chapter)',
+  ])
+  assert.deepEqual(checkFieldNote([{ ...chapters[1], fieldNoteEntries: [sharedFieldNote] }], [sharedFieldNote]).issues, [
+    'chapter 2/field-note/shared-entry: id is also a shared field note; pick one home',
+  ])
 })
 
 test('field note is optional and only resolved refs are rendered', () => {
-  const missing = { chapterId: 2, entryId: 'missing' }
+  const missing = { shared: 'missing' }
   const chapters = fieldNoteChapters([], [missing])
-  assert.equal(resolveFieldNote(chapters, missing), undefined)
-  assert.deepEqual(stepFieldNotes(chapters, chapters[0].steps[0]), [])
-  assert.deepEqual(stepFieldNotes(chapters, { id: 'no-refs' }), [])
-  assert.deepEqual(checkFieldNote(fieldNoteChapters(undefined, undefined)), { issues: [], totalReferences: 0 })
-  assert.deepEqual(checkFieldNote(fieldNoteChapters([], [])), { issues: [], totalReferences: 0 })
+  assert.equal(resolveFieldNote(chapters[0], [], missing), undefined)
+  assert.deepEqual(stepFieldNotes(chapters[0], [], chapters[0].steps[0]), [])
+  assert.deepEqual(stepFieldNotes(chapters[0], [], { id: 'no-refs' }), [])
+  assert.deepEqual(checkFieldNote(fieldNoteChapters(undefined, undefined), undefined), { issues: [], totalReferences: 0 })
+  assert.deepEqual(checkFieldNote([{ id: 1, steps: [{ id: 'first-stop', fieldNoteRefs: [] }] }], []), { issues: [], totalReferences: 0 })
 })
 
 test('a Field Note uses its own title as the story button and drawer heading', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    const { sharedFieldNotes } = await server.ssrLoadModule('/src/fieldNotes/index.ts')
     const { StoryCard } = await server.ssrLoadModule('/src/story/StoryCard.tsx')
     const { FieldNoteBody } = await server.ssrLoadModule('/src/story/FieldNoteBody.tsx')
     const chapter = chapters.find(({ id }) => id === 3)
     const step = chapter.steps.find(({ id }) => id === 'taslicay')
-    const fieldNotes = stepFieldNotes(chapters, step)
+    const fieldNotes = stepFieldNotes(chapter, sharedFieldNotes, step)
     const [{ entry }] = fieldNotes
     const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, fieldNotes }))
     const body = renderToStaticMarkup(createElement(FieldNoteBody, { entry }))
@@ -120,14 +143,14 @@ test('only the five border event cards render a stamp and link to the shared iti
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    const { sharedFieldNotes } = await server.ssrLoadModule('/src/fieldNotes/index.ts')
     const { StoryCard } = await server.ssrLoadModule('/src/story/StoryCard.tsx')
-    const borderRef = { chapterId: 2, entryId: 'borders-and-route' }
-    const borderNote = resolveFieldNote(chapters, borderRef)
+    const borderNote = sharedFieldNotes.find(({ id }) => id === 'borders-and-route')
     assert.equal(borderNote.items.length, 5)
     const renderedEvents = []
     for (const chapter of chapters) {
       for (const step of chapter.steps) {
-        const fieldNotes = stepFieldNotes(chapters, step)
+        const fieldNotes = stepFieldNotes(chapter, sharedFieldNotes, step)
         const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, fieldNotes }))
         const stamp = card.match(/<aside class="border-event"><p class="border-event-label">([^<]+)/)
         if (stamp) {
@@ -173,12 +196,12 @@ test('route measurement keeps backtracking and mixed modes but does not bridge g
   })
 })
 
-test('the Distance Field Note uses the current measured chapter and mode breakdown', async () => {
-  const chapters = await loadAllChapters()
-  const generated = JSON.parse(readFileSync(new URL('../src/chapters/06/route-distances.json', import.meta.url), 'utf8'))
-  assert.deepEqual(generated, summarizeRouteDistances(chapters), 'Regenerate with node scripts/routeDistances.mjs')
-  const arrival = chapters.find(({ id }) => id === 6).steps.find(({ id }) => id === 'new-york')
-  const { entry } = stepFieldNotes(chapters, arrival).find(({ ref }) => ref.entryId === 'distance')
+test('the Distance Field Note is measured from the current chapters', async () => {
+  const { chapters, sharedFieldNotes } = await loadStory()
+  const generated = summarizeRouteDistances(chapters)
+  const finale = chapters.find(({ id }) => id === 6)
+  const arrival = finale.steps.find(({ id }) => id === 'new-york')
+  const { entry } = stepFieldNotes(finale, sharedFieldNotes, arrival).find(({ ref }) => ref.shared === 'distance')
   assert.match(entry.paragraphs[0], /Distances in the letter:.*100 km.*22 km.*18 km/)
   assert.ok(entry.paragraphs[1].includes(`approximately ${generated.km.toLocaleString('en-US')} km`))
   assert.equal(entry.items.length, generated.chapters.length)
@@ -191,30 +214,29 @@ test('the Distance Field Note uses the current measured chapter and mode breakdo
 })
 
 test('the field note validator rejects invalid or duplicate IDs, invalid or duplicate refs, and missing targets', () => {
-  const { issues } = checkFieldNote(fieldNoteChapters(
-    [sharedFieldNote, sharedFieldNote, { ...sharedFieldNote, id: 'Not/Slug' }, { ...sharedFieldNote, id: 42 }],
-    [fieldNoteRef, fieldNoteRef, null, { ...fieldNoteRef, chapterId: 2.5 }, { ...fieldNoteRef, entryId: 'Not/Slug' },
-      { chapterId: 3, entryId: 'shared-entry' }, { chapterId: 2, entryId: 'missing' }],
-  ))
+  const { issues } = checkFieldNote(fieldNoteChapters(undefined,
+    [fieldNoteRef, fieldNoteRef, null, { chapterId: 2, entryId: 'shared-entry' }, { shared: 'Not/Slug' },
+      { local: 'other-entry', shared: 'shared-entry' }, { shared: 'missing' }, { local: 'missing' }],
+  ), [sharedFieldNote, sharedFieldNote, { ...sharedFieldNote, id: 'Not/Slug' }, { ...sharedFieldNote, id: 42 }])
   assert.equal(issues.filter((issue) => issue.endsWith('invalid field note entry id')).length, 2)
-  assert.ok(issues.includes('chapter 2/field-note/shared-entry: duplicate field note entry id'))
+  assert.ok(issues.includes('shared/field-note/shared-entry: duplicate field note entry id'))
   assert.deepEqual(issues.filter((issue) => issue.startsWith('chapter 1/first-stop:')), [
-    'chapter 1/first-stop: duplicate field note ref 2/shared-entry',
-    ...Array(3).fill('chapter 1/first-stop: invalid field note ref; use { chapterId, entryId }'),
-    'chapter 1/first-stop: unknown field note chapter 3',
-    'chapter 1/first-stop: unknown field note entry 2/missing',
+    'chapter 1/first-stop: duplicate field note ref shared/shared-entry',
+    ...Array(4).fill("chapter 1/first-stop: invalid field note ref; use { local: 'id' } or { shared: 'id' }"),
+    'chapter 1/first-stop: unknown field note shared/missing (add it under src/fieldNotes/)',
+    'chapter 1/first-stop: unknown field note local/missing (local notes must be defined in this chapter)',
   ])
 })
 
 test('the field note validator checks unused entries, item copy, citations and figure attribution', () => {
-  const result = checkFieldNote(fieldNoteChapters([{
+  const result = checkFieldNote(localNotes([{
     ...sharedFieldNote, title: ' ', paragraphs: [],
     items: [
       { label: '', paragraphs: [' '] },
       { label: 'Second', paragraphs: ['Missing.[[p99-s99]] Malformed.[[p8-s28]]'] },
     ],
     figure: { ...fieldNoteFigure, licenseUrl: 'http://example.com' },
-  }], []))
+  }]))
   assert.deepEqual(result, {
     issues: [
       'chapter 2/field-note/shared-entry: field note title is required',
@@ -233,19 +255,19 @@ test('the field note validator accepts the CC BY-SA 2.5 figure license', () => {
   const noteWithLicense = (license) => ({
     ...otherFieldNote, figure: { ...fieldNoteFigure, license, licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/' },
   })
-  assert.deepEqual(checkFieldNote(fieldNoteChapters([noteWithLicense('CC BY-SA 2.5')], [])), { issues: [], totalReferences: 0 })
-  assert.deepEqual(checkFieldNote(fieldNoteChapters([noteWithLicense('CC BY 2.5')], [])).issues, [
+  assert.deepEqual(checkFieldNote(localNotes([noteWithLicense('CC BY-SA 2.5')])), { issues: [], totalReferences: 0 })
+  assert.deepEqual(checkFieldNote(localNotes([noteWithLicense('CC BY 2.5')])).issues, [
     'chapter 2/field-note/other-entry: figure needs an image, alt text, caption, creator, source and open license',
   ])
 })
 
 test('the field note validator checks supplemental figure attribution', () => {
   const note = { ...sharedFieldNote, additionalFigures: [{ ...fieldNoteFigure, license: 'PD-Italy, PD-1996' }] }
-  assert.deepEqual(checkFieldNote(fieldNoteChapters([note], [])).issues, [])
-  assert.deepEqual(checkFieldNote(fieldNoteChapters([{ ...note, additionalFigures: [{ ...note.additionalFigures[0], creator: '' }] }], [])).issues, [
+  assert.deepEqual(checkFieldNote(localNotes([note])).issues, [])
+  assert.deepEqual(checkFieldNote(localNotes([{ ...note, additionalFigures: [{ ...note.additionalFigures[0], creator: '' }] }])).issues, [
     'chapter 2/field-note/shared-entry/additional figure 1: figure needs an image, alt text, caption, creator, source and open license',
   ])
-  assert.deepEqual(checkFieldNote(fieldNoteChapters([{ ...note, additionalFigures: {} }], [])).issues, [
+  assert.deepEqual(checkFieldNote(localNotes([{ ...note, additionalFigures: {} }])).issues, [
     'chapter 2/field-note/shared-entry: additionalFigures must be an array',
   ])
 })
@@ -332,7 +354,7 @@ test('Istanbul opens on treatment and Goldenberg before the deadline at the same
   assert.equal(departure.id, 'istanbul-to-pythion')
 
   assert.equal(chapter.fieldNoteEntries?.some(({ id }) => id === 'istanbul-deadline') ?? false, false, 'istanbul-deadline is folded into the card')
-  assert.deepEqual(stepFieldNotes(chapters, deadline).map(({ entry }) => entry.id), ['citta-di-bari', 'food-and-drink', 'languages-of-the-journey', 'money-on-the-journey'])
+  assert.deepEqual(deadline.fieldNoteRefs, [{ local: 'citta-di-bari' }, { shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'money-on-the-journey' }])
   assert.match(arrival.context.paragraphs.join(' '), /notes from memory/)
   const deadlineText = deadline.paragraphs.join(' ')
   assert.match(deadlineText, /24-hour registration deadline.*more than 14 days/)
@@ -726,7 +748,7 @@ test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 t
 
   for (const retired of ['two-trucks', 'tahir-attempts', 'turkali-refuge']) {
     assert.equal(ch3.fieldNoteEntries?.some(({ id }) => id === retired) ?? false, false, `${retired} is folded into the cards`)
-    assert.equal(ch3.steps.some((step) => step.fieldNoteRefs?.some(({ chapterId, entryId }) => chapterId === 3 && entryId === retired)), false)
+    assert.equal(ch3.steps.some((step) => step.fieldNoteRefs?.some((ref) => ref.local === retired)), false)
   }
   const diagrams = ch3.steps.flatMap(({ figure }) => figure?.diagram ? [figure] : [])
   assert.ok(diagrams.length > 0, 'Tahir schematic is inline on a story card')
@@ -825,7 +847,7 @@ test('steady map presentation is opt-in and leaves traveling steps and other cha
 })
 
 test('Erzincan opens on arrival, holds the same frame for the tents, and shares one relief dossier with Taşlıçay and Sivas', async () => {
-  const chapters = await loadAllChapters()
+  const { chapters, sharedFieldNotes } = await loadStory()
   const ch3 = chapters.find((chapter) => chapter.id === 3)
   const ch4 = chapters.find((chapter) => chapter.id === 4)
   for (const step of ['erzincan', 'sivas']) assert.deepEqual(parseChapterHash(`#/chapter/4/${step}`), { chapter: 4, step })
@@ -862,20 +884,17 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   assert.match(sivas.paragraphs[1], /14-year-old boy/)
   assert.match(sivas.figure.caption, /not a photograph of the relief trains/)
 
-  const definitions = chapters.flatMap((chapter) => (chapter.fieldNoteEntries ?? [])
-    .filter((entry) => entry.id === 'erzincan-relief').map((entry) => ({ chapter: chapter.id, entry })))
-  assert.equal(definitions.length, 1)
-  assert.equal(definitions[0].chapter, 4)
+  const dossier = sharedFieldNotes.find(({ id }) => id === 'erzincan-relief')
+  assert.ok(chapters.every((chapter) => !chapter.fieldNoteEntries?.some(({ id }) => id === 'erzincan-relief')), 'defined once, as a shared note')
   const referrers = chapters.flatMap((chapter) => chapter.steps
-    .filter((step) => step.fieldNoteRefs?.some((ref) => ref.entryId === 'erzincan-relief'))
+    .filter((step) => step.fieldNoteRefs?.some((ref) => ref.shared === 'erzincan-relief'))
     .map((step) => `${chapter.id}/${step.id}`))
   assert.deepEqual(referrers, ['3/taslicay', '4/erzincan', '4/erzincan-tents', '4/sivas'])
-  for (const step of [ch3.steps.find(({ id }) => id === 'taslicay'), arrival, tents, sivas]) {
-    const resolved = stepFieldNotes(chapters, step).find(({ ref }) => ref.entryId === 'erzincan-relief')
-    assert.equal(resolved.entry, definitions[0].entry)
+  for (const [chapter, step] of [[ch3, ch3.steps.find(({ id }) => id === 'taslicay')], [ch4, arrival], [ch4, tents], [ch4, sivas]]) {
+    const resolved = stepFieldNotes(chapter, sharedFieldNotes, step).find(({ ref }) => ref.shared === 'erzincan-relief')
+    assert.equal(resolved.entry, dossier)
   }
 
-  const dossier = definitions[0].entry
   const dossierText = [...dossier.paragraphs, ...dossier.items.flatMap((item) => item.paragraphs)].join(' ')
   for (const fact of ['1:57 a.m.', '23:57 UTC', '32,700', '33,000', 'more than 13,000', 'tents', 'freight trains']) {
     assert.ok(dossierText.includes(fact), `dossier should mention ${fact}`)
@@ -886,41 +905,42 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   assert.match(ch3.steps.find(({ id }) => id === 'taslicay').context.title, /^That same night, to the west/)
 })
 
-test('the new cultural and ship cards resolve to the owning chapter’s Field Notes', async () => {
-  const chapters = await loadAllChapters()
+test('the new cultural and ship cards resolve to their chapter’s own or shared Field Notes', async () => {
+  const { chapters, sharedFieldNotes } = await loadStory()
   const expectations = [
-    [1, 'taserkand', [[1, 'food-and-drink'], [1, 'roadside-villages']]],
-    [2, 'tabriz', [[1, 'food-and-drink'], [2, 'languages-of-the-journey'], [1, 'money-on-the-journey']]],
-    [3, 'taslicay', [[4, 'erzincan-relief'], [1, 'food-and-drink'], [2, 'languages-of-the-journey'], [1, 'roadside-villages']]],
-    [3, 'kizildize', [[3, 'sixty-six'], [1, 'food-and-drink'], [1, 'roadside-villages']]],
-    [4, 'erzincan-to-cetinkaya', [[3, 'sixty-six']]],
-    [4, 'erzurum', [[4, 'dental-impression-trays'], [1, 'food-and-drink'], [2, 'languages-of-the-journey'], [1, 'money-on-the-journey']]],
-    [4, 'eskisehir-to-haydarpasa', [[4, 'wandlungen-der-liebe'], [1, 'roadside-villages']]],
-    [5, 'istanbul-deadline', [[5, 'citta-di-bari'], [1, 'food-and-drink'], [2, 'languages-of-the-journey'], [1, 'money-on-the-journey']]],
-    [5, 'piraeus', [[5, 'egitto'], [1, 'money-on-the-journey']]],
-    [5, 'piraeus-to-brindisi', [[2, 'borders-and-route'], [5, 'egitto'], [1, 'food-and-drink']]],
-    [5, 'naples', [[6, 'conte-di-savoia']]],
-    [6, 'naples-to-gibraltar', [[6, 'conte-di-savoia'], [6, 'skat'], [1, 'food-and-drink']]],
-    [6, 'the-atlantic', [[6, 'conte-di-savoia'], [1, 'food-and-drink']]],
-    [6, 'new-york', [[2, 'borders-and-route'], [6, 'distance'], [6, 'conte-di-savoia']]],
+    [1, 'taserkand', [['shared', 'food-and-drink'], ['shared', 'roadside-villages']]],
+    [2, 'tabriz', [['shared', 'food-and-drink'], ['shared', 'languages-of-the-journey'], ['shared', 'money-on-the-journey']]],
+    [3, 'taslicay', [['shared', 'erzincan-relief'], ['shared', 'food-and-drink'], ['shared', 'languages-of-the-journey'], ['shared', 'roadside-villages']]],
+    [3, 'kizildize', [['shared', 'sixty-six'], ['shared', 'food-and-drink'], ['shared', 'roadside-villages']]],
+    [4, 'erzincan-to-cetinkaya', [['shared', 'sixty-six']]],
+    [4, 'erzurum', [['local', 'dental-impression-trays'], ['shared', 'food-and-drink'], ['shared', 'languages-of-the-journey'], ['shared', 'money-on-the-journey']]],
+    [4, 'eskisehir-to-haydarpasa', [['local', 'wandlungen-der-liebe'], ['shared', 'roadside-villages']]],
+    [5, 'istanbul-deadline', [['local', 'citta-di-bari'], ['shared', 'food-and-drink'], ['shared', 'languages-of-the-journey'], ['shared', 'money-on-the-journey']]],
+    [5, 'piraeus', [['local', 'egitto'], ['shared', 'money-on-the-journey']]],
+    [5, 'piraeus-to-brindisi', [['shared', 'borders-and-route'], ['local', 'egitto'], ['shared', 'food-and-drink']]],
+    [5, 'naples', [['shared', 'conte-di-savoia']]],
+    [6, 'naples-to-gibraltar', [['shared', 'conte-di-savoia'], ['local', 'skat'], ['shared', 'food-and-drink']]],
+    [6, 'the-atlantic', [['shared', 'conte-di-savoia'], ['shared', 'food-and-drink']]],
+    [6, 'new-york', [['shared', 'borders-and-route'], ['shared', 'distance'], ['shared', 'conte-di-savoia']]],
   ]
+  const byChapter = new Map(chapters.map((chapter) => [chapter.id, chapter]))
   for (const [chapterId, stepId, refs] of expectations) {
-    const chapter = chapters.find(({ id }) => id === chapterId)
+    const chapter = byChapter.get(chapterId)
     const step = chapter.steps.find(({ id }) => id === stepId)
-    const notes = stepFieldNotes(chapters, step)
-    assert.deepEqual(notes.map(({ ref, entry }) => [ref.chapterId, entry.id]), refs, stepId)
+    const notes = stepFieldNotes(chapter, sharedFieldNotes, step)
+    assert.deepEqual(notes.map(({ ref, entry }) => ['shared' in ref ? 'shared' : 'local', entry.id]), refs, stepId)
   }
 
-  const maurois = resolveFieldNote(chapters, { chapterId: 4, entryId: 'wandlungen-der-liebe' })
+  const maurois = resolveFieldNote(byChapter.get(4), sharedFieldNotes, { local: 'wandlungen-der-liebe' })
   assert.ok(maurois.paragraphs[1].includes('[[p15-s07]]'), 'cites Fritz naming the book, not Strauss sleeping')
-  const citta = resolveFieldNote(chapters, { chapterId: 5, entryId: 'citta-di-bari' })
+  const citta = resolveFieldNote(byChapter.get(5), sharedFieldNotes, { local: 'citta-di-bari' })
   assert.ok(citta.paragraphs[1].includes('[[p20-s03]]'), 'cites the ticket exchange, not the luggage transfer')
   assert.match(citta.figure.source, /MN_Citt%C3%A0_di_Bari1\.PNG$/)
   assert.match(citta.additionalFigures[0].source, /Esplosione_CdBari\.PNG$/)
-  const egitto = resolveFieldNote(chapters, { chapterId: 5, entryId: 'egitto' })
+  const egitto = resolveFieldNote(byChapter.get(5), sharedFieldNotes, { local: 'egitto' })
   assert.equal(egitto.figure.source, 'https://it.wikipedia.org/wiki/File:MN_Egitto1.jpg')
 
-  const conte = resolveFieldNote(chapters, { chapterId: 6, entryId: 'conte-di-savoia' })
+  const conte = resolveFieldNote(byChapter.get(6), sharedFieldNotes, { shared: 'conte-di-savoia' })
   assert.match(conte.paragraphs[0], /Justin Strauss is on row 11 and Fritz Riesenfeld on row 12/)
   assert.match(conte.paragraphs[0], /third class from Naples on January 24 and arriving in New York on February 1, 1940/)
   assert.equal(conte.figure.diagram, true)
@@ -932,14 +952,11 @@ test('stacked layouts switch steps when the card touches the pinned map; desktop
   assert.equal(stepActivationLine({ stacked: true, viewportHeight: 844, mapBottom: 270, cardInset: 12 }), 258)
 })
 
-test('field note widget validation accepts known widgets and rejects unknown ones', () => {
-  assert.equal(isFieldNoteWidget('currency-converter'), true)
-  assert.equal(isFieldNoteWidget('unknown-widget'), false)
-  const valid = fieldNoteChapters([{ ...otherFieldNote, widget: 'currency-converter' }], [otherRef])
-  assert.deepEqual(checkFieldNote(valid).issues, [])
-  const invalid = fieldNoteChapters([{ ...otherFieldNote, widget: 'unknown-widget' }], [otherRef])
-  assert.equal(invalid.length > 0, true)
-  assert.match(checkFieldNote(invalid).issues.join('\n'), /invalid field note widget/)
+test('field note widget validation accepts a component and rejects anything else', () => {
+  assert.deepEqual(checkFieldNote(localNotes([{ ...otherFieldNote, widget: () => null }])).issues, [])
+  assert.deepEqual(checkFieldNote(localNotes([{ ...otherFieldNote, widget: 'currency-converter' }])).issues, [
+    'chapter 2/field-note/other-entry: widget must be a component',
+  ])
 })
 
 test('currency converter computes exact Iranian units, Bazargan swap, official 1939–40 USD, and BLS CPI-U modern USD', () => {
@@ -990,11 +1007,12 @@ test('currency converter computes exact Iranian units, Bazargan swap, official 1
 test('Money on the Journey Field Note renders the accessible currency converter and period imagery', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
-    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    const { sharedFieldNotes } = await server.ssrLoadModule('/src/fieldNotes/index.ts')
     const { FieldNoteBody } = await server.ssrLoadModule('/src/story/FieldNoteBody.tsx')
-    const entry = resolveFieldNote(chapters, { chapterId: 1, entryId: 'money-on-the-journey' })
+    const { CurrencyConverter } = await server.ssrLoadModule('/src/fieldNotes/money-on-the-journey/CurrencyConverter.tsx')
+    const entry = sharedFieldNotes.find(({ id }) => id === 'money-on-the-journey')
     assert.ok(entry)
-    assert.equal(entry.widget, 'currency-converter')
+    assert.equal(entry.widget, CurrencyConverter)
     const html = renderToStaticMarkup(createElement(FieldNoteBody, { entry }))
     assert.ok(html.includes('Currency Converter'))
     assert.ok(html.includes('aria-live="polite"'))

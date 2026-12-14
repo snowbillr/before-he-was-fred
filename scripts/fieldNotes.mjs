@@ -1,7 +1,6 @@
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const license = /^(Public domain|PD-Turkey|PD-TR-currency|PD-Italy, PD-1996|PD-Italia|PD-Iran|CC0 1\.0|CC BY(?:-SA)? (?:2\.0|3\.0|4\.0)|CC BY-SA 2\.5)$/
 const https = /^https:\/\//
-const fieldNoteWidgets = new Set(['currency-converter'])
 
 export const isSlug = (value) => typeof value === 'string' && slug.test(value)
 export const filled = (value) => typeof value === 'string' && value.trim().length > 0
@@ -25,7 +24,7 @@ export function validateCitations(paragraph, path, { citationPattern, getCitatio
   return count
 }
 
-export function validateFieldNotes(chapters, citations) {
+export function validateFieldNotes(chapters, sharedNotes, citations) {
   const issues = []
   let totalReferences = 0
   const check = (condition, path, message) => { if (!condition) issues.push(`${path}: ${message}`) }
@@ -36,17 +35,14 @@ export function validateFieldNotes(chapters, citations) {
     }
     for (const paragraph of paragraphs) totalReferences += validateCitations(paragraph, path, citations, check)
   }
-  const fieldNoteByChapter = new Map()
-  for (const chapter of chapters) {
-    const label = `chapter ${chapter.id}`
+  const checkEntries = (list, label) => {
     const entries = new Set()
-    fieldNoteByChapter.set(chapter.id, entries)
-    if (chapter.fieldNoteEntries === undefined) continue
-    if (!Array.isArray(chapter.fieldNoteEntries)) {
-      check(false, label, 'fieldNoteEntries must be an array')
-      continue
+    if (list === undefined) return entries
+    if (!Array.isArray(list)) {
+      check(false, label, 'field note entries must be an array')
+      return entries
     }
-    for (const [index, entry] of chapter.fieldNoteEntries.entries()) {
+    for (const [index, entry] of list.entries()) {
       const id = entry?.id
       const path = `${label}/field-note/${isSlug(id) ? id : index + 1}`
       check(isSlug(id), path, 'invalid field note entry id')
@@ -56,7 +52,7 @@ export function validateFieldNotes(chapters, citations) {
       }
       check(filled(entry?.title), path, 'field note title is required')
       checkParagraphs(entry?.paragraphs, path)
-      check(entry?.widget === undefined || fieldNoteWidgets.has(entry.widget), path, 'invalid field note widget')
+      check(entry?.widget === undefined || typeof entry.widget === 'function', path, 'widget must be a component')
       if (entry?.figure !== undefined) validateFigure(entry.figure, path, check)
       if (entry?.additionalFigures !== undefined) {
         const figures = entry.additionalFigures
@@ -76,10 +72,14 @@ export function validateFieldNotes(chapters, citations) {
         checkParagraphs(item?.paragraphs, itemPath)
       }
     }
+    return entries
   }
-  for (const { id, steps } of chapters) {
-    for (const step of steps) {
-      const path = `chapter ${id}/${step.id}`
+  const shared = checkEntries(sharedNotes, 'shared')
+  for (const chapter of chapters) {
+    const local = checkEntries(chapter.fieldNoteEntries, `chapter ${chapter.id}`)
+    for (const id of local) check(!shared.has(id), `chapter ${chapter.id}/field-note/${id}`, 'id is also a shared field note; pick one home')
+    for (const step of chapter.steps) {
+      const path = `chapter ${chapter.id}/${step.id}`
       if (step.fieldNoteRefs === undefined) continue
       if (!Array.isArray(step.fieldNoteRefs)) {
         check(false, path, 'fieldNoteRefs must be an array')
@@ -87,16 +87,17 @@ export function validateFieldNotes(chapters, citations) {
       }
       const seen = new Set()
       for (const ref of step.fieldNoteRefs) {
-        if (!Number.isInteger(ref?.chapterId) || !isSlug(ref?.entryId)) {
-          check(false, path, 'invalid field note ref; use { chapterId, entryId }')
+        const keys = ref && typeof ref === 'object' ? Object.keys(ref) : []
+        const kind = keys.length === 1 ? keys[0] : undefined
+        if ((kind !== 'local' && kind !== 'shared') || !isSlug(ref[kind])) {
+          check(false, path, "invalid field note ref; use { local: 'id' } or { shared: 'id' }")
           continue
         }
-        const key = `${ref.chapterId}/${ref.entryId}`
+        const key = `${kind}/${ref[kind]}`
         check(!seen.has(key), path, `duplicate field note ref ${key}`)
         seen.add(key)
-        const entries = fieldNoteByChapter.get(ref.chapterId)
-        if (!entries) check(false, path, `unknown field note chapter ${ref.chapterId}`)
-        else check(entries.has(ref.entryId), path, `unknown field note entry ${key}`)
+        if (kind === 'local') check(local.has(ref.local), path, `unknown field note ${key} (local notes must be defined in this chapter)`)
+        else check(shared.has(ref.shared), path, `unknown field note ${key} (add it under src/fieldNotes/)`)
       }
     }
   }

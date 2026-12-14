@@ -1,6 +1,7 @@
 import { FigureView } from './FigureView'
 import { Paragraph } from './Paragraph'
 import type { OpenCitation } from './Paragraph'
+import { fieldNoteKey } from './model'
 import type { Chapter, FieldNoteEntry, FieldNoteRef, Step } from './model'
 
 const borderEventLabels = {
@@ -45,7 +46,7 @@ export function StoryCard({ step, chapter, active, fieldNotes, openLetter, openF
       {fieldNotes.length > 0 && (
         <div className="story-field-notes">
           {fieldNotes.map(({ ref, entry }) => (
-            <button key={`${ref.chapterId}/${ref.entryId}`} type="button" aria-haspopup="dialog"
+            <button key={fieldNoteKey(ref)} type="button" aria-haspopup="dialog"
               onClick={(event) => openFieldNote(ref, entry, event.currentTarget)}>{entry.title}</button>
           ))}
         </div>

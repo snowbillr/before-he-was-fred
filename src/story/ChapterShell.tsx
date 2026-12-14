@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
+import { sharedFieldNotes } from '../fieldNotes'
 import { Globe } from './Globe'
 import type { DrawerView } from './LetterDrawer'
 import { StoryCard } from './StoryCard'
@@ -141,7 +142,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
         </section>
         {chapter.steps.map((item, index) => (
           <section key={item.id} className="step-section" data-story-index={index} id={item.id}>
-            <StoryCard step={item} chapter={chapter} active={active === index} fieldNotes={stepFieldNotes(chapters, item)}
+            <StoryCard step={item} chapter={chapter} active={active === index} fieldNotes={stepFieldNotes(chapter, sharedFieldNotes, item)}
               openLetter={(sentenceId, trigger) => openDrawer({ mode: 'citation', sentenceId }, trigger)}
               openFieldNote={(ref, entry, trigger) => openDrawer({ mode: 'field-note', ref, entry }, trigger)} />
           </section>
