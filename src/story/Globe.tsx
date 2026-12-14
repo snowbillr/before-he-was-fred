@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo'
 import { journey } from './journey'
 import { frameMap, layoutMapPlaces, stepPoints } from './mapGeometry'
@@ -46,49 +46,59 @@ function useAnimatedView(target: MapView, reduced: boolean) {
   return reduced ? target : view
 }
 
-function TransportMarker({ path, modes, reduced }: { path: string; modes: Transport[]; reduced: boolean }) {
-  const track = useRef<SVGPathElement>(null)
-  const marker = useRef<SVGGElement>(null)
-  const label = useRef<SVGTextElement>(null)
-  const progress = useRef(0)
-  useEffect(() => {
-    const start = performance.now()
-    let frame = 0
-    const update = (now: number) => {
-      const fraction = reduced ? 1 : 1 - (1 - Math.min(1, (now - start) / 1600)) ** 3
-      progress.current = fraction
-      if (track.current && marker.current && label.current) {
-        positionMarker(track.current, marker.current, fraction)
-        label.current.textContent = symbols[modes[Math.min(modes.length - 1, Math.floor(fraction * modes.length))]]
-      }
-      if (fraction < 1) frame = requestAnimationFrame(update)
-    }
-    frame = requestAnimationFrame(update)
-    return () => cancelAnimationFrame(frame)
-  }, [modes, reduced])
-  useEffect(() => {
-    if (track.current && marker.current) positionMarker(track.current, marker.current, reduced ? 1 : progress.current)
-  }, [path, reduced])
-  return (
-    <>
-      <path ref={track} className="route-active" d={path} pathLength={1} />
-      <g ref={marker} className="transport-marker" visibility="hidden">
-        <circle r="10" />
-        <text ref={label} textAnchor="middle" dominantBaseline="central" />
-      </g>
-    </>
-  )
+/** Where each mode's badge sits along the leg: the middle of its equal share of the route. */
+function modeFractions(count: number) {
+  return Array.from({ length: count }, (_, i) => (i + 0.5) / count)
 }
 
-function positionMarker(path: SVGPathElement, marker: SVGGElement, fraction: number) {
-  const length = path.getAttribute('d') ? path.getTotalLength() : 0
-  if (!length) {
-    marker.setAttribute('visibility', 'hidden')
-    return
-  }
-  const point = path.getPointAtLength(length * fraction)
-  marker.setAttribute('transform', `translate(${point.x},${point.y})`)
-  marker.removeAttribute('visibility')
+/** Time (as a share of the draw-in) when a cubic ease-out reveal reaches `fraction` of the route. */
+function revealDelay(fraction: number) {
+  return 1 - Math.cbrt(1 - fraction)
+}
+
+const drawSeconds = 1.6
+
+/**
+ * The leg being travelled: a dashed line that draws in from the origin and then keeps
+ * flowing toward the destination, with a badge on the route for each mode of transport.
+ */
+function ActiveLeg({ path, modes, still }: { path: string; modes: Transport[]; still: boolean }) {
+  const mask = `leg-reveal-${useId().replace(/[^\w-]/g, '')}`
+  const track = useRef<SVGPathElement>(null)
+  const badges = useRef<(SVGGElement | null)[]>([])
+  const fractions = modeFractions(modes.length)
+  useEffect(() => {
+    if (!track.current) return
+    const length = path ? track.current.getTotalLength() : 0
+    fractions.forEach((fraction, i) => {
+      const badge = badges.current[i]
+      if (!badge) return
+      if (!length) {
+        badge.setAttribute('visibility', 'hidden')
+        return
+      }
+      const point = track.current!.getPointAtLength(length * fraction)
+      badge.setAttribute('transform', `translate(${point.x},${point.y})`)
+      badge.removeAttribute('visibility')
+    })
+  })
+  return (
+    <>
+      {!still && <mask id={mask} maskUnits="userSpaceOnUse">
+        <path className="route-reveal" d={path} pathLength={1} />
+      </mask>}
+      <path ref={track} className={still ? 'route-active route-still' : 'route-active'} d={path}
+        mask={still ? undefined : `url(#${mask})`} />
+      {modes.map((mode, i) => (
+        <g key={i} ref={(node) => { badges.current[i] = node }} className="transport-marker" visibility="hidden">
+          <g className="transport-badge" style={still ? undefined : { animationDelay: `${revealDelay(fractions[i]) * drawSeconds}s` }}>
+            <circle r="11" />
+            <text textAnchor="middle" dominantBaseline="central">{symbols[mode]}</text>
+          </g>
+        </g>
+      ))}
+    </>
+  )
 }
 
 export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: number; reduced: boolean }) {
@@ -131,11 +141,11 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
           <path key={item.id} className={active === -1 ? 'route-done route-overview' : 'route-done'} d={line(stepPoints(chapter, item))} />)}
         {step?.kind === 'leg' && (steady
           ? <path className="route-active route-steady" d={line(stepPoints(chapter, step))} />
-          : <TransportMarker key={step.id} path={line(stepPoints(chapter, step))} modes={step.transport.modes} reduced={reduced} />)}
+          : <ActiveLeg key={step.id} path={line(stepPoints(chapter, step))} modes={step.transport.modes} still={reduced} />)}
         {places.map(({ id, waypoint, x, y, visited, focused, current, label }) => (
           <g key={id} className={current ? 'map-current' : undefined}>
             {current && !steady && <circle className="map-pulse" cx={x} cy={y} r="6" />}
-            <circle className={visited || focused ? 'map-pin visited' : 'map-pin'} cx={x} cy={y} r={current ? 6 : 4}
+            <circle className={visited || (focused && step?.kind === 'stop') ? 'map-pin visited' : 'map-pin'} cx={x} cy={y} r={current ? 6 : 4}
               strokeDasharray={waypoint.approximate ? '2 1.5' : undefined} />
             {label && <text className="map-label" x={label.x} y={label.y}>{label.text}</text>}
           </g>

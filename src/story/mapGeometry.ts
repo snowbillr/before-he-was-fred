@@ -50,7 +50,7 @@ export function frameMap(points: Coordinate[], width: number, height: number, ov
   const usableHeight = Math.max(1, bottom - top - 28)
   let maxScale = scaleLimit
   if (!overview && span > 1e-5) {
-    const minLegPx = Math.min(stacked ? 96 : 140, usableWidth * 0.45, usableHeight * 0.45)
+    const minLegPx = Math.min(stacked ? 150 : 240, usableWidth * 0.55, usableHeight * 0.55)
     if (span * scaleLimit < minLegPx) {
       const shortLegCap = width / (0.04 * Math.PI / 180)
       maxScale = Math.min(shortLegCap, Math.max(scaleLimit, minLegPx / span))
