@@ -9,7 +9,7 @@ export default {
   id: 3,
   title: 'The Tahir Pass Blizzard',
   date: 'Dec 23, 1939 – Jan 6, 1940',
-  dek: 'Stranded by snow, Fritz begins his letter to Tehran on Christmas Day. On New Year’s Eve he raises a cup of tea to Aunt Lottchen, thinking of his loved ones in Shanghai.',
+  dek: 'For two weeks the snow decides everything. Their truck breaks an axle, the plan to reach the Black Sea collapses, and the only way on is by horse sled over the Tahir Pass, where a whiteout comes close to killing them. Snowbound on Christmas Day, Fritz begins his letter home.',
   waypoints: {
     kizildize: { label: 'Kızıldize', coordinates: [43.8300, 39.6300], approximate: true },
     taslicay: { label: 'Taşlıçay', coordinates: [43.3556, 39.6328] },
@@ -73,7 +73,7 @@ export default {
       path: ['kizildize', 'taslicay'], transport: { label: 'Ford truck, with a Chevrolet following', modes: ['truck'] },
       paragraphs: [
         'No road showed in the deep snow, only two drifted ruts, and the heavy trucks crawled in first gear.[[p05-s20]][[p05-s21]][[p05-s23]] After 20 km the Ford, in front, got stuck. Two men shoveled it free again and again. Fritz got out to help push and sank above his knees in snow.[[p05-s24]][[p05-s25]][[p05-s29]][[p05-s31]][[p05-s33]]',
-        'Within seconds his nose froze shut. His feet went numb even in mountain boots over thick socks, and the stockings he had pulled over his gloves could not keep out the cold.[[p05-s36]][[p05-s39]][[p05-s40]] He “would gladly have given a kingdom for a warm bed.”[[p05-s41]]',
+        'Within seconds his nose froze shut. His feet went numb even in mountain boots over thick socks, and the stockings he had pulled over his gloves could not keep out the cold.[[p05-s36]][[p05-s39]][[p05-s40]] He cursed “the whole journey, America, and in particular human helplessness in the face of the forces of nature,” and he “would gladly have given a kingdom for a warm bed.”[[p05-s41]]',
         'At the next rise one of the shovelers came back howling like a child and collapsed. They tore the rags off his feet, rubbed them with snow, dried them with Fritz’s blanket, and put Fritz’s glove stockings on him.[[p05-s45]][[p05-s46]] Still 40 km from Karaköse, with nothing eaten in 24 hours, the five of them prepared to spend the night crammed into the open truck.[[p05-s47]][[p05-s48]]',
         'The lighter Chevrolet squeezed past, until it too got stuck for good, out of gasoline.[[p05-s49]][[p06-s02]][[p06-s03]] The Ford backed down the track and stopped near a lonely house with barking dogs. Inside, they were given the better of two beds.[[p06-s05]][[p06-s06]][[p06-s12]]',
       ],
@@ -105,8 +105,8 @@ export default {
       id: 'karakose', kind: 'stop', at: 'karakose', title: 'Karaköse', date: 'Dec 27–31, 1939',
       paragraphs: [
         'At the hotel Strauss pulled the shoes off Fritz’s feet, which were frozen stiff, and Fritz thawed them out in great pain.[[p07-s26]][[p07-s27]] Their room stayed so cold that by morning the water in the carafe had frozen to the bottom.[[p07-s32]][[p07-s36]]',
-        'The 130 toman they had paid in Tabriz for the ride to Trabzon was spent, and they were on their own.[[p07-s38]] The road was closed to cars indefinitely. They ate a substantial meal.[[p07-s28]] Days passed with inquiries at the bus office, cards, backgammon, and writing. The Persian-speaking hotel keepers were their only interpreters.[[p07-s42]][[p07-s43]]',
-        'The only way out was a 185 km sled ride to Erzurum. They made the chauffeur pay half of it, 9 lira, because they had already paid through to Trabzon.[[p08-s03]]',
+        'The plan was finished. “We were rid of our 130 toman,” Fritz wrote, “sat in Karagossa instead of Trebizond, and knew that we had to rely on ourselves alone.”[[p07-s38]] The road was closed to cars indefinitely, and the Black Sea was out of reach. They ate a substantial meal.[[p07-s28]] Days passed with inquiries at the bus office, cards, backgammon, and writing. The Persian-speaking hotel keepers were their only interpreters.[[p07-s42]][[p07-s43]]',
+        'The only way out was a 185 km sled ride over the mountains to Erzurum and the railway west. They made the chauffeur pay half of it, 9 lira, because they had already paid through to Trabzon.[[p08-s03]]',
       ],
       context: { title: 'A name on the map', paragraphs: ['Fritz wrote “Karagossa (Karagöse)” for the town then officially called Karakilise. It was later renamed Karaköse and is now Ağrı.'] },
       fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }, { shared: 'money-on-the-journey' }],

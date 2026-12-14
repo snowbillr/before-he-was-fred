@@ -11,7 +11,7 @@ export default {
   id: 2,
   title: 'The Persian Frontier',
   date: 'Dec 21–23, 1939',
-  dek: 'At Iran’s frontier, Fritz sends his parents a telegram from Bazargan. Across the border in Turkey, the snow keeps falling until there’s doubt the truck can go on.',
+  dek: 'In Tabriz, Fritz and Strauss hire a truck to take them all the way to the Black Sea. They wire home from the frontier and cross into Turkey, where the snow keeps falling until there’s doubt the truck can go on.',
   waypoints: {
     tabriz: { label: 'Tabriz', coordinates: [46.2738, 38.0962] },
     khoy: { label: 'Khoy', coordinates: [44.9521, 38.5524] },
@@ -138,15 +138,18 @@ export default {
       id: 'maku-to-bazargan', kind: 'leg', title: 'Maku → Bazargan', date: 'Dec 23, 1939', detail: 'about 9 a.m.',
       path: ['maku', 'bazargan'], transport: { label: 'Chevrolet truck', modes: ['truck'] },
       paragraphs: [
-        'After tea, bread, and cheese, they left at nine on their first ride in the Chevrolet.[[p03-s31]] With room for only three, the driver Ismael rode on the mudguard.[[p03-s32]][[p03-s04]]',
-        'Fritz remembered a level road and put the distance at four kilometers. The mapped endpoints are farther apart even in a straight line, so that mileage cannot be taken as the full Maku–Bazargan distance.[[p03-s33]]',
+        'After tea, bread, and cheese, they left at nine on their first ride in the Chevrolet.[[p03-s31]] With room for only three, the driver Ismael rode on the mudguard.[[p03-s32]][[p03-s04]] Fritz remembered a level road of about four kilometers.[[p03-s33]]',
       ],
+      context: {
+        title: 'A short four kilometers',
+        paragraphs: ['The mapped endpoints are farther apart than four kilometers even in a straight line, so Fritz’s figure cannot be the full Maku–Bazargan distance.[[p03-s33]]'],
+      },
       fieldNoteRefs: [{ shared: 'food-and-drink' }],
     },
     {
       id: 'bazargan', kind: 'stop', at: 'bazargan', title: 'Bazargan', date: 'Dec 23, 1939',
       paragraphs: [
-        'Before they reached Iranian customs, Ismael, their driver, had warned Fritz and Strauss that the customs director had two teeth that were causing him terrible pain. Fritz worried what kind of mood he would be in.[[p03-s04]][[p04-s02]][[p04-s03]] Fritz greeted the director with “Salam aleikum.”[[p04-s05]] The director spoke to him in French, and while an assistant searched their bags, he asked the two dentists for help. Fritz and Strauss examined him and suggested what he could do at home; they had no instruments or medicine with them.[[p04-s06]][[p04-s11]][[p04-s12]] They looked through Strauss’s photo album together. When Fritz’s album came out, the director told his assistant to close the bags.[[p04-s13]][[p04-s14]] He sold Fritz an Iraqi banknote for ten toman. The note’s denomination is unclear in the scan.[[p04-s15]]',
+        'Before they reached Iranian customs, Ismael, their driver, had warned Fritz and Strauss that the customs director had two teeth that were causing him terrible pain. Fritz worried what kind of mood he would be in.[[p03-s04]][[p04-s02]][[p04-s03]] Fritz greeted the director with “Salam aleikum.”[[p04-s05]] The director spoke to him in French, and while an assistant searched their bags, he asked the two dentists for help. Fritz and Strauss examined him and suggested what he could do at home; they had no instruments or medicine with them.[[p04-s06]][[p04-s11]][[p04-s12]] They looked through Strauss’s photo album together. When Fritz’s album came out, the director told his assistant to close the bags.[[p04-s13]][[p04-s14]] He sold Fritz an Iraqi banknote for ten toman.[[p04-s15]]',
         'The director said the view of Ararat had been beautiful the day before. Now the summit was hidden in a “black, impenetrable wall of fog,” and Fritz joked about looking in vain for Noah’s Ark.[[p04-s19]][[p04-s20]] On the road to Tabriz, their chauffeur had pointed out a mountain where he said two Turkish planes had crashed after the crown prince’s wedding.[[p02-s13]] Fritz identified the wreckage at Bazargan as the remains of those planes. After saying goodbye to the director, Fritz and Strauss walked among the wreckage, which was awaiting collection by the Turks.[[p04-s21]]',
         'In the village Fritz sent a telegram to his parents in Tehran.[[p04-s22]] Writing to them at Christmas, he called himself an old fool for forgetting to use it to congratulate them on their 28th wedding anniversary.[[p01-s04]] Then Abdil, the transport manager, took them to his two-room mud house. Among its few furnishings was a samovar. They ate pilaf, roast chicken, potatoes, flatbread, and grapes sitting on a mat.[[p04-s23]][[p04-s25]][[p04-s26]]',
       ],
@@ -160,6 +163,10 @@ export default {
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
         modern: true,
       },
+      context: {
+        title: 'An Iraqi banknote',
+        paragraphs: ['The denomination of the note the director sold Fritz is unclear in the scan.[[p04-s15]]'],
+      },
       fieldNoteRefs: [{ shared: 'april-1939-plane-crashes' }, { shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }, { shared: 'money-on-the-journey' }],
     },
     {
@@ -167,8 +174,12 @@ export default {
       path: ['bazargan', 'gurbulak'], transport: { label: 'Chevrolet truck', modes: ['truck'] },
       borderEvent: { kind: 'crossing', title: 'Iran → Turkey', detail: 'Bazargan to Gürbulak by truck' },
       paragraphs: [
-        'After lunch they drove between the hills to the Turkish border village of Gürbulak, which Fritz put about four kilometers from Bazargan.[[p04-s26]][[p04-s28]] The exact 1939 crossing route is not known.',
+        'After lunch they drove between the hills to the Turkish border village of Gürbulak, which Fritz put about four kilometers from Bazargan.[[p04-s26]][[p04-s28]]',
       ],
+      context: {
+        title: 'The crossing point',
+        paragraphs: ['The exact 1939 crossing route is not known. The map joins the two border villages directly.'],
+      },
       fieldNoteRefs: [{ shared: 'borders-and-route' }, { shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
     },
     {

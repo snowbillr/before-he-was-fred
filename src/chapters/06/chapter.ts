@@ -10,7 +10,7 @@ export default {
   id: 6,
   title: 'The Atlantic Crossing',
   date: 'Jan 24–Feb 1, 1940',
-  dek: 'About five weeks after leaving his parents in Tehran, Fritz sails from Naples aboard the Conte di Savoia. There are cards with fellow emigrants, days of seasickness, and the sight his letter ends on: Manhattan rising out of the haze.',
+  dek: 'About five weeks after leaving his parents in Tehran, Fritz sails from Naples aboard the Conte di Savoia. There are cards with fellow emigrants, days of seasickness, and the sight his letter ends on: Manhattan rising out of the haze. Three weeks later, in Brooklyn, he finishes the letter he began in the snow.',
   finale: true,
   waypoints: {
     naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },
@@ -136,11 +136,29 @@ export default {
       context: {
         title: 'The Brooklyn dateline',
         paragraphs: [
-          'The pin marks the approximate approach to Manhattan described on the last page.[[p20-s38]] Fritz dated the second half of his account “Brooklyn, N.Y. 21.2.40.” Writing from notes and memory, he said they had reached their goal safely “3 weeks ago.” The passenger manifest records their arrival on February 1.[[p15-s09]][[p15-s10]]',
-          'Pages 18–19 of the surviving typescript are missing. The letter carries the name Fritz. Fred is the name he was later known by.',
+          'The pin marks the approximate approach to Manhattan described on the last page.[[p20-s38]] The passenger manifest records their arrival on February 1; Fritz, writing on February 21, put it “3 weeks ago.”[[p15-s10]]',
         ],
       },
       fieldNoteRefs: [{ shared: 'borders-and-route' }, { shared: 'distance' }, { shared: 'conte-di-savoia' }],
+    },
+    {
+      id: 'brooklyn',
+      kind: 'stop',
+      at: 'new-york',
+      title: 'Brooklyn, three weeks later',
+      date: 'Feb 21, 1940, and after',
+      steady: true,
+      paragraphs: [
+        'Three weeks after the Conte di Savoia docked, Fritz sat down in Brooklyn to finish the letter he had begun, snowbound, on Christmas Day in Taşlıçay. He called what remained “the second part of the comedy” and wrote it up from his notes and from memory.[[p15-s09]][[p15-s10]]',
+        'He had opened that letter with a wish: that next Christmas they might all be together again, and that his parents would soon make the crossing themselves.[[p01-s05]]',
+        'Fritz was not the only one who got out. His brothers, Kurt and Ernst, each made their own way from Europe to New York by routes no letter records, and the three brothers were reunited there. The woman he would marry escaped Germany too. She worked as an au pair in London through the bombing before she also reached New York.',
+        'In America, Fritz became Fred. He became a successful dentist in New York and a stamp collector. On the road out of Tehran, Strauss had teased him on every rough stretch of road about whether his postage stamps would survive the trip.[[p02-s12]]',
+        'Fred and his wife had two sons. Each son had two children, and they now have children of their own. Every one of them traces back to the winter of 1939, when a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
+      ],
+      context: {
+        title: 'From the family',
+        paragraphs: ['The letter ends with the arrival in New York. The stories of Fritz’s brothers and his wife, and of his life as Fred, come from family memory, not from the letter.'],
+      },
     },
   ],
 } satisfies Chapter
