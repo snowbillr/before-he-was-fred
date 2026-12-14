@@ -9,7 +9,7 @@ import { chapterFigures } from '../src/story/coverFigures.ts'
 import { chapterHref, citationPattern, coverHref, isCoverHash, isWaterPalette, mentionedIds, parseChapterHash, resolveChapterEnd, stepActivationLine, stepScrollBlock, tokenize } from '../src/story/model.ts'
 import { overlayReducer } from '../src/story/overlay.ts'
 import { buildJournalIndex, mergeJournalEntries, stepJournalEntries, stepReferences } from '../src/journal/order.ts'
-import { CPI_U, LETTER_PRESETS, convertCurrency, formatCompactNumber, formatModernUsd, formatUsd } from '../src/journal/entries/money-on-the-journey/currency.ts'
+import { CPI_U, DEFAULT_PRESET, LETTER_PRESETS, TOMAN_PER_LIRA_BAZARGAN, convertCurrency, converterStart, formatCompactNumber, formatModernUsd, formatUsd, isCurrencyCode } from '../src/journal/money/currency.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
@@ -328,7 +328,7 @@ test('the site’s Field Notes follow the journey, with Roadside Villages only o
   assert.equal(notes.length, journalEntries.filter(({ section }) => section === 'notes').length)
   assert.equal([...order.values()].flat().length, journalEntries.length, 'every entry has a slot in its section')
   assert.ok(journalEntries.every(({ id }) => firstSeen.has(id)), 'every entry is referenced')
-  assert.deepEqual(notes.slice(0, 3).map(({ id }) => id), ['german-jewish-refuge', 'money-on-the-journey', 'roadside-villages'])
+  assert.deepEqual(notes.slice(0, 3).map(({ id }) => id), ['german-jewish-refuge', 'roadside-villages', 'april-1939-plane-crashes'])
   assert.equal(notes.at(-1).id, 'distance')
   assert.equal([...collectsAt.values()].flat().length, journalEntries.length, 'each entry is collected at exactly one step')
   assert.ok(collectsAt.get('1/taserkand').includes('roadside-villages'))
@@ -348,7 +348,7 @@ test('Food & Drink: 36 badges collected from inline mentions in journey order, a
   assert.ok(chapters.every((chapter) => chapter.steps.every((step) => !step.journalRefs?.includes('food-and-drink'))))
   assert.deepEqual(food.slice(0, 5).map(({ id }) => id), ['borscht', 'tea', 'hot-milk', 'roast-chicken', 'fried-potatoes'])
   assert.equal(food.at(-1).id, 'liners-menus')
-  assert.deepEqual(collectsAt.get('1/qazvin'), ['borscht', 'tea', 'money-on-the-journey'], 'mentions come before the card’s Field Note refs')
+  assert.deepEqual(collectsAt.get('1/qazvin'), ['radio-set', 'borscht', 'tea', 'kran'], 'mentions are collected in reading order, across sections')
   assert.deepEqual(collectsAt.get('2/khoy-to-maku'), ['pistachios', 'yogurt', 'mutton-fat-porridge', 'giant-cigarette'])
   assert.deepEqual(collectsAt.get('4/cetinkaya'), ['smoked-meat', 'biscuits', 'peanuts', 'figs'])
   // Later mentions link to the badge but don't move where it is collected.
@@ -695,7 +695,7 @@ test('Istanbul opens on treatment and Goldenberg before the deadline at the same
   assert.equal(departure.id, 'istanbul-to-pythion')
 
   assert.equal(chapter.journalEntries?.some(({ id }) => id === 'istanbul-deadline') ?? false, false, 'istanbul-deadline is folded into the card')
-  assert.deepEqual(deadline.journalRefs, ['citta-di-bari', 'languages-of-the-journey', 'money-on-the-journey'])
+  assert.deepEqual(deadline.journalRefs, ['citta-di-bari'])
   assert.match(arrival.context.paragraphs.join(' '), /notes from memory/)
   const deadlineText = deadline.paragraphs.join(' ')
   assert.match(deadlineText, /24-hour registration deadline.*more than 14 days/)
@@ -1250,17 +1250,17 @@ test('the new cultural and ship cards resolve to their journal entries', async (
   const { chapters, journalEntries } = await loadStory()
   const expectations = [
     [1, 'taserkand', ['roadside-villages']],
-    [2, 'tabriz', ['languages-of-the-journey', 'money-on-the-journey']],
-    [3, 'taslicay', ['erzincan-relief', 'languages-of-the-journey']],
-    [3, 'kizildize', ['sixty-six']],
-    [4, 'erzincan-to-cetinkaya', ['sixty-six']],
-    [4, 'erzurum', ['dental-impression-trays', 'languages-of-the-journey', 'money-on-the-journey']],
-    [4, 'eskisehir-to-haydarpasa', ['wandlungen-der-liebe']],
-    [5, 'istanbul-deadline', ['citta-di-bari', 'languages-of-the-journey', 'money-on-the-journey']],
-    [5, 'piraeus', ['egitto', 'money-on-the-journey']],
+    [2, 'tabriz', []],
+    [3, 'taslicay', ['erzincan-relief']],
+    [3, 'kizildize', []],
+    [4, 'erzincan-to-cetinkaya', []],
+    [4, 'erzurum', []],
+    [4, 'eskisehir-to-haydarpasa', []],
+    [5, 'istanbul-deadline', ['citta-di-bari']],
+    [5, 'piraeus', ['egitto']],
     [5, 'piraeus-to-brindisi', ['borders-and-route', 'egitto']],
     [5, 'naples', ['conte-di-savoia']],
-    [6, 'naples-to-gibraltar', ['conte-di-savoia', 'skat']],
+    [6, 'naples-to-gibraltar', ['conte-di-savoia']],
     [6, 'the-atlantic', ['conte-di-savoia']],
     [6, 'new-york', ['borders-and-route', 'distance', 'conte-di-savoia']],
   ]
@@ -1343,26 +1343,121 @@ test('currency converter computes exact Iranian units, Bazargan swap, official 1
   )
 })
 
-test('Money on the Journey Field Note renders the accessible currency converter and period imagery', async () => {
+test('the Money section keeps the converter on its left page, preset by the open badge', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { journalEntries } = await server.ssrLoadModule('/src/journal/index.ts')
-    const { EntryBody } = await server.ssrLoadModule('/src/journal/EntryBody.tsx')
-    const { CurrencyConverter } = await server.ssrLoadModule('/src/journal/entries/money-on-the-journey/CurrencyConverter.tsx')
-    const entry = journalEntries.find(({ id }) => id === 'money-on-the-journey')
-    assert.ok(entry)
-    assert.equal(entry.widget, CurrencyConverter)
-    const html = renderToStaticMarkup(createElement(EntryBody, { entry }))
-    assert.ok(html.includes('Currency Converter'))
-    assert.ok(html.includes('aria-live="polite"'))
-    assert.ok(html.includes('aria-pressed="true"'))
-    assert.ok(html.includes('1,300 kran · 26,000 shahi'))
-    assert.ok(html.includes('65.00 Turkish lira'))
-    assert.ok(html.includes('$76.47'))
-    assert.ok(html.includes('~$1,836'))
-    assert.ok(html.includes('CUUR0000SA0'))
-    assert.match(html, /iran-10-rial-note\.jpg[\s\S]+iran-1938-coin\.jpg[\s\S]+turkey-1-lira-note\.jpg[\s\S]+greece-1935-drachma\.webp/)
+    const { sections } = await server.ssrLoadModule('/src/journal/sections.ts')
+    const { MoneyConverter } = await server.ssrLoadModule('/src/journal/money/CurrencyConverter.tsx')
+    const { default: Journal } = await server.ssrLoadModule('/src/journal/Journal.tsx')
+    const { collect, resetJournal } = await server.ssrLoadModule('/src/journal/progress.ts')
+    assert.equal(sections.find(({ id }) => id === 'money').widget, MoneyConverter)
+    assert.ok(sections.filter(({ id }) => id !== 'money').every(({ widget }) => widget === undefined))
+    resetJournal()
+    // The intro: the converter opens on the Tabriz–Trabzon deal, as the old Money note's did.
+    const intro = renderToStaticMarkup(createElement(Journal, { view: { section: 'money' } }))
+    assert.match(intro, /<h2 id="overlay-title" tabindex="-1">Money<\/h2>[\s\S]+Currency Converter/)
+    assert.ok(intro.includes('aria-live="polite"'))
+    assert.match(intro, /aria-pressed="true"><span>Tabriz–Trabzon deal<\/span>/)
+    for (const text of ['1,300 kran · 26,000 shahi', '65.00 Turkish lira', '$76.47', '~$1,836', 'CUUR0000SA0']) assert.ok(intro.includes(text), text)
+    collect(journalEntries.filter(({ section }) => section === 'money').map(({ id }) => id), { announce: false })
+    // The border swap: 14 toman, and the Bazargan line shows the 7 lira it bought.
+    const swap = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', entryId: 'border-swap' } }))
+    assert.match(swap, /<h2 id="overlay-title" tabindex="-1">The border swap<\/h2>/)
+    assert.match(swap, /value="14"/)
+    assert.match(swap, /<option value="toman" selected="">/)
+    assert.match(swap, /Fritz’s Bazargan swap[\s\S]*?<dd>7\.00 Turkish lira<\/dd>/)
+    // A currency badge sets its currency, and the amount its card first gives.
+    const lira = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', entryId: 'turkish-lira' } }))
+    assert.match(lira, /<option value="lira" selected="">/)
+    assert.match(lira, /value="9"/)
+    const fine = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', entryId: 'lira-fine' } }))
+    assert.match(fine, /aria-pressed="true"><span>Court fine \(waived\)<\/span>/, 'a preset matching a letter price selects it')
+    const dollars = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', entryId: 'dollars' } }))
+    assert.match(dollars, /<option value="usd" selected="">/)
+    assert.match(dollars, /value="1"/)
+    assert.doesNotMatch(dollars, /aria-pressed="true"/)
+    // Other sections have no widget.
+    assert.doesNotMatch(renderToStaticMarkup(createElement(Journal, { view: { section: 'kit' } })), /Currency Converter/)
+    resetJournal()
   } finally {
     await server.close()
   }
+})
+
+test('converter presets: a badge’s currency and amount, a letter price when they match, else the default', () => {
+  assert.deepEqual(converterStart(), { amount: DEFAULT_PRESET.amount, currency: DEFAULT_PRESET.currency, presetId: 'tabriz-deal' })
+  assert.deepEqual(converterStart('rupees', 5), converterStart(), 'unknown currencies fall back to the default')
+  assert.deepEqual(converterStart('drachma'), { amount: 1, currency: 'drachma', presetId: null })
+  assert.deepEqual(converterStart('kran', 8), { amount: 8, currency: 'kran', presetId: 'qazvin-borscht' })
+  assert.deepEqual(converterStart('toman', 14), { amount: 14, currency: 'toman', presetId: null })
+  assert.deepEqual(converterStart('lira', -3), { amount: 1, currency: 'lira', presetId: null })
+  assert.deepEqual(converterStart('usd', Number.NaN), { amount: 1, currency: 'usd', presetId: null })
+  assert.ok(isCurrencyCode('shahi') && !isCurrencyCode('lire') && !isCurrencyCode(undefined))
+  assert.equal(14 / TOMAN_PER_LIRA_BAZARGAN, 7, 'the border swap’s 14 toman bought 7 lira')
+})
+
+test('converter presets are validated: Money badges only, known currencies, amounts of zero or more', () => {
+  const sections = [...testSections, { id: 'money', label: 'Money', title: 'Money', intro: ['Intro'], layout: 'icons' }]
+  const coin = (converter, section = 'money') => ({ id: 'coin', section, title: 'Coin', paragraphs: ['Paid.'], icon: { paths: 'M1 1' }, converter })
+  const run = (entry) => validateJournal([{ id: 2, steps: [{ id: 'pay', paragraphs: ['{{coin|coins}}'] }] }], [entry], sections,
+    { citationPattern, getCitation: () => undefined }).issues
+  assert.deepEqual(run(coin({ currency: 'toman', amount: 14 })), [])
+  assert.deepEqual(run(coin({ currency: 'drachma' })), [])
+  assert.deepEqual(run(coin({ currency: 'lire', amount: -1 })), [
+    'journal/coin: unknown converter currency "lire"',
+    'journal/coin: converter amount must be zero or more',
+  ])
+  const food = run({ ...coin({ currency: 'kran' }), section: 'notes', icon: undefined })
+  assert.deepEqual(food, ['journal/coin: only Money badges preset the currency converter'])
+})
+
+test('Languages, Money and Kit & Pastimes: badges collected in journey order, with the old notes retired', async () => {
+  const { chapters, journalEntries } = await loadStory()
+  const { order, firstSeen, collectsAt } = buildJournalIndex(chapters, journalEntries)
+  const ids = (section) => order.get(section).map(({ id }) => id)
+  assert.deepEqual(ids('languages'), ['beloved-parents', 'french', 'english', 'salam-aleikum', 'ismael-interprets', 'pointing-at-pots',
+    'talking-with-hands', 'some-persian', 'turkish-numbers', 'word-list', 'prosit-neujahr', 'a-little-german', 'doctor', 'guestbook',
+    'thanks-be-to-allah', 'istanbul-welcomes-you', 'holy-land'])
+  assert.deepEqual(ids('money'), ['kran', 'toman', 'shahi', 'iraqi-banknote', 'border-swap', 'turkish-lira', 'lira-fine', 'drachma', 'dollars'])
+  assert.deepEqual(ids('kit'), ['radio-set', 'postage-stamps', 'cinema', 'patterned-wool-socks', 'photo-albums', 'sixty-six', 'mountain-boots',
+    'ski-cap-and-gloves', 'backgammon', 'gramophone', 'pocketknife', 'multi-tool', 'dental-impression-trays', 'galoshes', 'poker',
+    'knitted-gloves', 'wandlungen-der-liebe', 'turkish-bath', 'skat'])
+  for (const section of ['languages', 'money', 'kit']) {
+    assert.ok(order.get(section).every(({ icon }) => typeof icon?.paths === 'string' && /^M[\d.]/.test(icon.paths)), `every ${section} badge draws an icon`)
+  }
+  // Slots per chapter, as in the inventory's totals.
+  const perChapter = (section) => [1, 2, 3, 4, 5, 6].map((chapter) => order.get(section).filter(({ id }) => firstSeen.get(id).chapter === chapter).length)
+  assert.deepEqual(perChapter('languages'), [1, 5, 9, 0, 1, 1])
+  assert.deepEqual(perChapter('money'), [1, 4, 1, 0, 3, 0])
+  assert.deepEqual(perChapter('kit'), [3, 2, 7, 5, 1, 1])
+  // One card collects across sections, in reading order.
+  assert.deepEqual(collectsAt.get('2/bazargan'), ['salam-aleikum', 'photo-albums', 'iraqi-banknote', 'border-swap', 'samovar', 'pilaf', 'grapes'])
+  // Later mentions link without moving where a badge is collected.
+  assert.deepEqual(firstSeen.get('french'), { chapter: 2, step: 'tabriz' })
+  assert.deepEqual(firstSeen.get('sixty-six'), { chapter: 3, step: 'kizildize' })
+  assert.deepEqual(firstSeen.get('postage-stamps'), { chapter: 1, step: 'mianeh-to-tabriz' })
+  // The retired Field Notes and their card buttons are gone; the kit notes live on as badges.
+  for (const id of ['languages-of-the-journey', 'money-on-the-journey']) assert.equal(journalEntries.some((entry) => entry.id === id), false, id)
+  const retired = ['languages-of-the-journey', 'money-on-the-journey', 'sixty-six', 'skat', 'patterned-wool-socks', 'dental-impression-trays', 'wandlungen-der-liebe']
+  assert.ok(chapters.every((chapter) => chapter.steps.every((step) => !(step.journalRefs ?? []).some((id) => retired.includes(id)))))
+  assert.ok(chapters.every((chapter) => (chapter.journalEntries ?? []).every(({ section }) => section === 'notes')))
+  const entry = (id) => journalEntries.find((item) => item.id === id)
+  for (const id of ['sixty-six', 'skat', 'patterned-wool-socks', 'dental-impression-trays', 'wandlungen-der-liebe']) {
+    assert.equal(entry(id).section, 'kit', id)
+    assert.ok(entry(id).figure, `${id} keeps its picture`)
+  }
+  assert.deepEqual(entry('sixty-six').items.map(({ label }) => label), ['The deck', 'The goal'])
+  assert.ok(entry('wandlungen-der-liebe').paragraphs[1].includes('[[p15-s07]]'), 'cites Fritz naming the book')
+  // The old notes' pictures moved onto the matching badges.
+  assert.match(entry('toman').figure.src, /iran-10-rial-note/)
+  assert.match(entry('kran').figure.src, /iran-1938-coin/)
+  assert.match(entry('turkish-lira').figure.src, /turkey-1-lira-note/)
+  assert.match(entry('drachma').figure.src, /greece-1935-drachma/)
+  assert.match(entry('word-list').figure.src, /turkish-alphabet/)
+  // The border swap is now in the card text, cited.
+  const bazargan = chapters.find(({ id }) => id === 2).steps.find(({ id }) => id === 'bazargan').paragraphs.join(' ')
+  assert.match(bazargan, /\{\{border-swap\|gave him 14 toman for 7 lira\}\}\.\[\[p04-s16\]\]/)
+  assert.deepEqual(entry('border-swap').converter, { currency: 'toman', amount: 14 })
+  assert.ok(journalEntries.filter(({ section }) => section === 'money').every(({ converter }) => isCurrencyCode(converter?.currency)))
 })

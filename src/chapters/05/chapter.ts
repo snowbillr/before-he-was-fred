@@ -138,7 +138,7 @@ export default {
     {
       id: 'istanbul', kind: 'stop', at: 'istanbul', title: 'Istanbul', date: 'Jan 16–17, 1940',
       paragraphs: [
-        'Fritz hobbled beside Strauss into a cheap room and then a Turkish bath.[[p15-s23]][[p15-s24]] His foot looked bad—Strauss tried once more to open it without success—and every step hurt even in a wide rubber galosh worn over two thick Tabriz socks.[[p15-s27]][[p15-s28]][[p15-s29]] After a sleepless night of pain, they went to the university clinic’s surgical department, where a surgeon opened a deep abscess and sent Fritz back with bandages and orders to stay off his feet.[[p15-s34]][[p15-s35]][[p15-s36]]',
+        'Fritz hobbled beside Strauss into a cheap room and then a {{turkish-bath|Turkish bath}}.[[p15-s23]][[p15-s24]] His foot looked bad—Strauss tried once more to open it without success—and every step hurt even in a wide rubber galosh worn over two thick Tabriz socks.[[p15-s27]][[p15-s28]][[p15-s29]] After a sleepless night of pain, they went to the university clinic’s surgical department, where a surgeon opened a deep abscess and sent Fritz back with bandages and orders to stay off his feet.[[p15-s34]][[p15-s35]][[p15-s36]]',
         'Mr. Goldenberg, whose sister had recommended them to him, helped with money and arranged passage to Naples on the Italian ship Città di Bari.[[p15-s31]][[p15-s32]][[p15-s38]][[p16-s20]] The plan was to arrive on the very day the Conte di Savoia sailed for New York; Goldenberg had already reserved their berths on the liner by telegram.[[p15-s39]] Fritz had to cancel the next evening’s dinner plans.[[p15-s33]][[p15-s37]] While Fritz rested, Strauss went to the police to register—and came back with a long face.[[p15-s37]][[p15-s40]]',
       ],
       context: {
@@ -150,18 +150,18 @@ export default {
       id: 'istanbul-deadline', kind: 'stop', at: 'istanbul', title: 'The ship won’t wait', date: 'Jan 18–19, 1940',
       paragraphs: [
         'The police threatened court and penalties because Fritz and Strauss had missed the 24-hour registration deadline and had already been in Turkey more than 14 days.[[p16-s01]] The next morning Fritz shuffled to the station in one shoe and one galosh.[[p16-s03]] After hours of forms and lunch breaks, a judge adjourned their case to January 26. Through a travel agent sent by Goldenberg, Fritz protested that snowstorms and earthquakes were not their fault—and warned that further delays would cost them their chance to enter America and leave them stuck in Turkey for good.[[p16-s06]][[p16-s14]][[p16-s15]][[p16-s16]]',
-        'Ordered back at 9 a.m. on sailing day, they raced to get an appeal heard before the Città di Bari was due to sail at 2 p.m.[[p16-s18]][[p16-s20]][[p16-s25]][[p16-s26]] At 11 a.m. the judge arrived only for papers to be missing; at 11:30 a.m. the brief hearing ended with the agent reporting a sentence of 14 days in prison and a 25-lira fine—then adding that the penalty was waived because it was their first offence.[[p16-s28]][[p16-s36]][[p16-s37]][[p16-s39]]',
+        'Ordered back at 9 a.m. on sailing day, they raced to get an appeal heard before the Città di Bari was due to sail at 2 p.m.[[p16-s18]][[p16-s20]][[p16-s25]][[p16-s26]] At 11 a.m. the judge arrived only for papers to be missing; at 11:30 a.m. the brief hearing ended with the agent reporting a sentence of 14 days in prison and {{lira-fine|a 25-lira fine}}—then adding that the penalty was waived because it was their first offence.[[p16-s28]][[p16-s36]][[p16-s37]][[p16-s39]]',
         'The agent went to the harbour to try to hold the Città di Bari, but at 3 p.m. he came back saying the ship could wait no longer. It sailed without them.[[p17-s04]][[p17-s05]] A fingerprint mix-up with another Fritz whose father was also named Wilhelm cost more time until photos proved the other man was bald.[[p17-s06]][[p17-s07]] At 5:30 p.m. they finally had their exit visas—together with an expulsion order to leave Turkey that same day.[[p17-s08]]',
         'Between hearings they had dinner with the Goldenbergs.[[p16-s24]]',
       ],
-      journalRefs: ['citta-di-bari', 'languages-of-the-journey', 'money-on-the-journey'],
+      journalRefs: ['citta-di-bari'],
     },
     {
       id: 'istanbul-to-pythion', kind: 'leg', title: 'Istanbul → Pythion', date: 'Jan 19–20, 1940', detail: 'From about 10:30 p.m.',
       path: ['sirkeci', 'pythion'], transport: { label: 'Orient Express under police escort', modes: ['train'] },
       paragraphs: [
         'Fritz proposed racing to Athens by night train to catch the Città di Bari when it called at Piraeus two days later.[[p17-s09]][[p17-s11]] Under police guard they bought tickets and brought their luggage to the station, where the railway police held them for four hours—shoving them onto a bench when they protested—and refused to let Fritz phone Goldenberg. They did let them order food from the station restaurateur.[[p17-s12]][[p17-s13]][[p17-s14]][[p17-s15]][[p17-s16]]',
-        'Around 10:30 p.m. they were escorted to the Orient Express and placed in a compartment with a policeman. Fritz spoke with a German-speaking railway official, after which they were allowed to put their cases in the corridor.[[p17-s17]][[p17-s18]][[p17-s19]][[p17-s20]] As the train pulled out, a big, colourful poster read “Istanbul welcomes you!” Fritz wrote that they had a different idea of welcome.[[p17-s21]][[p17-s22]] The escort left in the morning, one station before they reached Pythion in Greece.[[p17-s23]]',
+        'Around 10:30 p.m. they were escorted to the Orient Express and placed in a compartment with a policeman. Fritz spoke with a German-speaking railway official, after which they were allowed to put their cases in the corridor.[[p17-s17]][[p17-s18]][[p17-s19]][[p17-s20]] As the train pulled out, a big, colourful poster read {{istanbul-welcomes-you|“Istanbul welcomes you!”}} Fritz wrote that they had a different idea of welcome.[[p17-s21]][[p17-s22]] The escort left in the morning, one station before they reached Pythion in Greece.[[p17-s23]]',
       ],
       figure: {
         src: simplonOrientMap,
@@ -172,7 +172,6 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      journalRefs: ['languages-of-the-journey'],
     },
     {
       id: 'pythion', kind: 'stop', at: 'pythion', title: 'Pythion', date: 'Jan 20, 1940',
@@ -231,7 +230,7 @@ export default {
     {
       id: 'piraeus', kind: 'stop', at: 'piraeus', title: 'Piraeus', date: 'Jan 22, 1940, around noon',
       paragraphs: [
-        'When the letter resumes, Fritz and Strauss have learned that a ship for Brindisi is due to leave at noon.[[p20-s01]] Because it belonged to the same shipping line as the Città di Bari, Strauss exchanged their tickets at the harbour while Fritz handled the formalities.[[p20-s02]][[p20-s03]] Out of Greek money, Fritz paid the porters and the motorboat in dollars. Exhausted, they reached the Egitto—a sister ship of the one they had missed—at the last second.[[p20-s04]][[p20-s05]][[p20-s07]]',
+        'When the letter resumes, Fritz and Strauss have learned that a ship for Brindisi is due to leave at noon.[[p20-s01]] Because it belonged to the same shipping line as the Città di Bari, Strauss exchanged their tickets at the harbour while Fritz handled the formalities.[[p20-s02]][[p20-s03]] Out of {{drachma|Greek money}}, Fritz paid the porters and the motorboat in {{dollars|dollars}}. Exhausted, they reached the Egitto—a sister ship of the one they had missed—at the last second.[[p20-s04]][[p20-s05]][[p20-s07]]',
       ],
       figure: {
         src: piraeusHarbour,
@@ -242,7 +241,7 @@ export default {
         license: 'CC BY-SA 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       },
-      journalRefs: ['egitto', 'money-on-the-journey'],
+      journalRefs: ['egitto'],
     },
     {
       id: 'piraeus-to-brindisi', kind: 'leg', title: 'Piraeus → Corinth Canal → Brindisi', date: 'Jan 22–23, 1940',

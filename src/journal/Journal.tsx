@@ -4,7 +4,7 @@ import type { SentenceId } from '../story/model'
 import type { JournalView, LetterView } from '../story/overlay'
 import { Badge } from './Badge'
 import { EntryBody } from './EntryBody'
-import { journalIndex } from './index'
+import { journalEntries, journalIndex } from './index'
 import { useCollected } from './progress'
 import { getSection, sections, SLOTS_PER_PAGE } from './sections'
 
@@ -37,6 +37,7 @@ export default function Journal({ view, navigate, openLetter }: {
     return { found: list.filter((entry) => found(entry.id)).length, total: list.length }
   }
   const progress = progressOf(section.id)
+  const SectionWidget = section.widget
   const { resume } = view
   const grid = section.layout !== 'contents'
   const pageCount = grid ? Math.max(1, Math.ceil(entries.length / SLOTS_PER_PAGE)) : 1
@@ -100,7 +101,8 @@ export default function Journal({ view, navigate, openLetter }: {
               </button>
               <EntryBody key={selected.id} entry={selected} openLetter={citeFromEntry}
                 openMention={(entryId) => {
-                  const entry = entries.find(({ id }) => id === entryId)
+                  // A mention can point into another section (a Money badge naming a Kit one).
+                  const entry = journalEntries.find(({ id }) => id === entryId)
                   if (entry) navigate({ section: entry.section, entryId })
                 }} />
             </>
@@ -112,6 +114,7 @@ export default function Journal({ view, navigate, openLetter }: {
               {section.intro.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={noCitation} opensDialog={false} />)}
             </div>
           )}
+          {SectionWidget && <SectionWidget key={selected?.id ?? 'intro'} entry={selected} />}
         </section>
         <section className="journal-page journal-right" ref={right} aria-labelledby="journal-contents-title">
           <h2 id="journal-contents-title" className="journal-contents-title">{grid ? 'Badges' : 'Contents'}</h2>

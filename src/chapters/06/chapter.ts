@@ -1,5 +1,4 @@
 import type { Chapter } from '../../story/model'
-import germanJack from './german-jack.png'
 import conteDiSavoiaPhoto from './conte-di-savoia.jpg'
 import gibraltarPhoto from './gibraltar.jpg'
 import manhattanSkylinePhoto from './manhattan-skyline.jpg'
@@ -26,26 +25,6 @@ export default {
     'new-york-bight': { label: 'New York Bight', coordinates: [-73.8, 40.4], approximate: true },
     'new-york': { label: 'New York Harbor', coordinates: [-74.0280, 40.6750], approximate: true },
   },
-  journalEntries: [
-    {
-      id: 'skat',
-      section: 'notes',
-      title: 'Skat',
-      paragraphs: [
-        'Skat is a German trick-taking game for three, played with 32 cards. Players bid to decide who will play alone against the other two. That is a different setup from the two-player Sixty-Six Fritz and Strauss had played on land.',
-        'On the liner the travelers finally had enough company for the “long-awaited game of Skat.” Fritz mentions older couples from southern Germany but doesn’t tell us exactly who sat in or which variant they played.[[p20-s29]]',
-      ],
-      figure: {
-        src: germanJack,
-        alt: 'German-suited playing card with a mirrored green-and-red figure.',
-        caption: 'A modern drawing of an Unter, the equivalent of a jack in a German-suited deck. This is not a card from Fritz’s deck. Rendered from the original SVG.',
-        creator: 'Gunter Gerhardt',
-        source: 'https://commons.wikimedia.org/wiki/File:Playing_card-german-blatt-11_jack.svg',
-        license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-        diagram: true,
-      },
-    },
-  ],
   steps: [
     {
       id: 'naples-to-gibraltar',
@@ -57,7 +36,7 @@ export default {
       transport: { label: 'SS Conte di Savoia (Italian Line)', modes: ['liner'] },
       paragraphs: [
         'At noon sharp on January 24, the Conte di Savoia sailed out of Naples with Fritz, Strauss, and their belongings.[[p20-s13]][[p20-s24]] They had made the connection. The water slammed against their “extremely poor outside cabin,” but at least they had it to themselves.[[p20-s25]][[p20-s26]]',
-        'The days settled into meals and cards. Most passengers were emigrants coming out of Germany.[[p20-s27]] Fritz and Strauss shared a table with three Hungarians and spent time with older couples from southern Germany. At last they had enough players for the game of Skat they’d been waiting for.[[p20-s28]][[p20-s29]]',
+        'The days settled into meals and cards. Most passengers were emigrants coming out of Germany.[[p20-s27]] Fritz and Strauss shared a table with three Hungarians and spent time with older couples from southern Germany. At last they had enough players for the game of {{skat|Skat}} they’d been waiting for.[[p20-s28]][[p20-s29]]',
       ],
       figure: {
         src: conteDiSavoiaPhoto,
@@ -72,7 +51,7 @@ export default {
         title: 'An approximate sea route',
         paragraphs: ['The map draws an approximate direct sea line between ports rather than the ship’s logged course.'],
       },
-      journalRefs: ['conte-di-savoia', 'skat'],
+      journalRefs: ['conte-di-savoia'],
     },
     {
       id: 'gibraltar',
@@ -112,7 +91,7 @@ export default {
       transport: { label: 'SS Conte di Savoia (Italian Line)', modes: ['liner'] },
       paragraphs: [
         'The next day out on the Atlantic, Fritz began to feel queasy.[[p20-s34]] He spent most of the ocean crossing in the cabin, “right on the edge of seasickness.”[[p20-s35]]',
-        'On the day before arrival he was back on his feet and tried to make up for lost time by eating his way up and down the {{liners-menus|menus}}.[[p20-s36]] By the time they neared what he called “the holy land,” the sea was only lightly rippled.[[p20-s37]]',
+        'On the day before arrival he was back on his feet and tried to make up for lost time by eating his way up and down the {{liners-menus|menus}}.[[p20-s36]] By the time they neared what he called {{holy-land|“the holy land,”}} the sea was only lightly rippled.[[p20-s37]]',
       ],
       context: {
         title: 'An approximate Atlantic track',
@@ -213,7 +192,7 @@ export default {
       steady: true,
       paragraphs: [
         'In March 1945, Fritz petitioned for citizenship as “Fritz Liebman Riesenfeld, also known as Fred Liebman Reed,” and asked the court to make the new name his own. He listed himself as stateless, once of Germany. The dental surgeon of 1940 was by then a dental student, starting over. That August he took the oath of allegiance.',
-        'Fritz Riesenfeld had become Fred Reed. He went on to be a successful dentist in New York and a stamp collector. On the road out of Tehran, Strauss had teased him on every rough stretch about whether his postage stamps would survive the trip.[[p02-s12]]',
+        'Fritz Riesenfeld had become Fred Reed. He went on to be a successful dentist in New York and a stamp collector. On the road out of Tehran, Strauss had teased him on every rough stretch about whether his {{postage-stamps|postage stamps}} would survive the trip.[[p02-s12]]',
         'Fred and his wife had two sons. Each son had two children, and they now have children of their own. Every one of them traces back to the winter of 1939, when a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
       ],
       figure: {

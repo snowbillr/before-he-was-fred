@@ -6,11 +6,13 @@ import {
   CURRENCY_ORDER,
   LETTER_PRESETS,
   convertCurrency,
+  converterStart,
   formatCompactNumber,
   formatModernUsd,
   formatUsd,
 } from './currency'
 import type { CurrencyCode, LetterPricePreset } from './currency'
+import type { JournalEntry } from '../model'
 
 function formatOtherIranianUnits(code: CurrencyCode, units: { toman: number; kran: number; shahi: number }) {
   if (code === 'toman') return `${formatCompactNumber(units.kran)} kran · ${formatCompactNumber(units.shahi)} shahi`
@@ -18,14 +20,19 @@ function formatOtherIranianUnits(code: CurrencyCode, units: { toman: number; kra
   return `${formatCompactNumber(units.toman)} toman · ${formatCompactNumber(units.kran)} kran`
 }
 
-export function CurrencyConverter() {
+/**
+ * The Money section's converter. It starts on `initialCurrency` / `initialAmount` when given (a
+ * currency badge, or the border swap's 14 toman), else on the Tabriz–Trabzon deal. They are only
+ * where it starts: remount it (a new `key`) to apply new ones.
+ */
+export function CurrencyConverter({ initialCurrency, initialAmount }: { initialCurrency?: CurrencyCode; initialAmount?: number } = {}) {
   const headingId = useId()
   const amountId = useId()
   const currencyId = useId()
-  const defaultPreset = LETTER_PRESETS[2]
-  const [amountInput, setAmountInput] = useState(String(defaultPreset.amount))
-  const [currency, setCurrency] = useState<CurrencyCode>(defaultPreset.currency)
-  const [activePresetId, setActivePresetId] = useState<string | null>(defaultPreset.id)
+  const [start] = useState(() => converterStart(initialCurrency, initialAmount))
+  const [amountInput, setAmountInput] = useState(String(start.amount))
+  const [currency, setCurrency] = useState<CurrencyCode>(start.currency)
+  const [activePresetId, setActivePresetId] = useState<string | null>(start.presetId)
 
   const activePreset = activePresetId ? LETTER_PRESETS.find(({ id }) => id === activePresetId) ?? null : null
   const parsedAmount = amountInput.trim() === '' ? 0 : Number(amountInput)
@@ -175,4 +182,9 @@ export function CurrencyConverter() {
       </details>
     </section>
   )
+}
+
+/** The converter under the Money section's left page, preset by the open badge, if any. */
+export function MoneyConverter({ entry }: { entry?: JournalEntry }) {
+  return <CurrencyConverter initialCurrency={entry?.converter?.currency} initialAmount={entry?.converter?.amount} />
 }
