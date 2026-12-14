@@ -6,7 +6,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
-import { chapterHref, citationPattern, coverHref, isCoverHash, isWaterPalette, parseChapterHash, resolveChapterEnd, stepActivationLine, stepScrollBlock, tokenize } from '../src/story/model.ts'
+import { chapterHref, citationPattern, coverHref, isCoverHash, isWaterPalette, mentionedIds, parseChapterHash, resolveChapterEnd, stepActivationLine, stepScrollBlock, tokenize } from '../src/story/model.ts'
 import { overlayReducer } from '../src/story/overlay.ts'
 import { buildJournalIndex, mergeJournalEntries, stepJournalEntries, stepReferences } from '../src/journal/order.ts'
 import { CPI_U, LETTER_PRESETS, convertCurrency, formatCompactNumber, formatModernUsd, formatUsd } from '../src/journal/entries/money-on-the-journey/currency.ts'
@@ -104,6 +104,29 @@ test('tokenize splits card text into text and citation tokens', () => {
   assert.deepEqual(tokenize('[[p01-s02]]'), [{ kind: 'cite', id: 'p01-s02' }])
 })
 
+test('tokenize reads {{entry-id|text}} mentions beside citations and leaves malformed ones as text', () => {
+  assert.deepEqual(tokenize('They drank {{doogh|doogh}}, a yogurt drink.[[p03-s10]]'), [
+    { kind: 'text', text: 'They drank ' },
+    { kind: 'mention', entryId: 'doogh', text: 'doogh' },
+    { kind: 'text', text: ', a yogurt drink.' },
+    { kind: 'cite', id: 'p03-s10' },
+  ])
+  assert.deepEqual(tokenize('flatbread he called {{lavash|“hand towels.”}}[[p02-s37]]'), [
+    { kind: 'text', text: 'flatbread he called ' },
+    { kind: 'mention', entryId: 'lavash', text: '“hand towels.”' },
+    { kind: 'cite', id: 'p02-s37' },
+  ])
+  assert.deepEqual(tokenize('{{tea|tea}}{{hot-milk|milk}}'), [
+    { kind: 'mention', entryId: 'tea', text: 'tea' },
+    { kind: 'mention', entryId: 'hot-milk', text: 'milk' },
+  ])
+  assert.deepEqual(tokenize('{{tea|}}'), [{ kind: 'mention', entryId: 'tea', text: '' }], 'empty text is a mention the validator rejects')
+  for (const malformed of ['{{Tea|tea}}', '{{tea tea}}', '{{tea|a|b}}', '{{tea|tea}', '{tea|tea}}', '{{tea|{x}}}']) {
+    assert.ok(tokenize(malformed).some((token) => token.kind === 'text' && /\{|\}/.test(token.text)), malformed)
+  }
+  assert.deepEqual(mentionedIds('{{tea|tea}} then {{borscht|soup}} and {{tea|more tea}}[[p01-s23]]'), ['tea', 'borscht', 'tea'])
+})
+
 test('one overlay at a time: a citation from the journal returns to the same journal view', () => {
   const journal = { section: 'notes', entryId: 'erzincan-relief', resume: { scrollTop: 420, citationIndex: 3 } }
   let state = overlayReducer(null, { type: 'open-journal', view: { section: 'notes', entryId: 'erzincan-relief' } })
@@ -172,6 +195,70 @@ test('the journal index finds where each entry is first seen, which step collect
   assert.deepEqual(stepJournalEntries({}, entries), [])
 })
 
+test('inline mentions count as references: they set first appearance, collecting and slot order', () => {
+  const soup = { ...otherFieldNote, id: 'soup', section: 'food' }
+  const tea = { ...otherFieldNote, id: 'tea', section: 'food' }
+  const bread = { ...otherFieldNote, id: 'bread', section: 'food' }
+  const note = { ...otherFieldNote, id: 'note' }
+  const chapters = [
+    { id: 1, steps: [
+      { id: 'inn', paragraphs: ['Supper was {{soup|soup}} and {{tea|tea}}.[[p01-s23]]'], journalRefs: ['note'] },
+      { id: 'road', paragraphs: ['More {{tea|tea}} and {{bread|bread}}.'], context: { title: 'Aside', paragraphs: ['{{soup|Soup}} again.'] } },
+    ] },
+    { id: 2, steps: [{ id: 'later', paragraphs: ['A last {{bread|loaf}}.'] }] },
+  ]
+  const entries = [bread, note, tea, soup]
+  assert.deepEqual(stepReferences(chapters[0].steps[0]), ['soup', 'tea', 'note'], 'mentions in reading order, then the card’s refs')
+  assert.deepEqual(stepReferences(chapters[0].steps[1]), ['tea', 'bread', 'soup'], 'context mentions follow the narrative; repeats drop')
+  assert.deepEqual(indexIds(buildJournalIndex(chapters, entries)), {
+    order: { food: ['soup', 'tea', 'bread'], notes: ['note'] },
+    firstSeen: { soup: { chapter: 1, step: 'inn' }, tea: { chapter: 1, step: 'inn' }, note: { chapter: 1, step: 'inn' }, bread: { chapter: 1, step: 'road' } },
+    collectsAt: { '1/inn': ['soup', 'tea', 'note'], '1/road': ['bread'] },
+  })
+
+  // Moving a mention to an earlier card moves where the badge is collected and its slot.
+  chapters[0].steps[0].paragraphs = ['Supper was {{bread|bread}}, {{soup|soup}} and {{tea|tea}}.']
+  assert.deepEqual(indexIds(buildJournalIndex(chapters, entries)), {
+    order: { food: ['bread', 'soup', 'tea'], notes: ['note'] },
+    firstSeen: { bread: { chapter: 1, step: 'inn' }, soup: { chapter: 1, step: 'inn' }, tea: { chapter: 1, step: 'inn' }, note: { chapter: 1, step: 'inn' } },
+    collectsAt: { '1/inn': ['bread', 'soup', 'tea', 'note'] },
+  })
+  // A mention of an id the journal doesn't have collects nothing.
+  chapters[1].steps[0].paragraphs = ['{{ghost|ghost}}']
+  assert.equal(buildJournalIndex(chapters, entries).firstSeen.has('ghost'), false)
+})
+
+test('the journal validator checks mentions, badge icons and counts a mention as a reference', () => {
+  const sections = [...testSections, { id: 'food', label: 'Food & Drink', title: 'Food & Drink', intro: ['Intro'], layout: 'icons' }]
+  const check = (chapters, journey) => validateJournal(chapters, journey, sections, {
+    citationPattern,
+    getCitation: (id) => id === 'p08-s28' ? { scan: './scan.jpg', sentence: { de: 'Original', en: 'Translation' } } : undefined,
+  })
+  const tea = { id: 'tea', section: 'food', title: 'Tea', paragraphs: ['Glasses of it.[[p08-s28]]'], icon: { paths: 'M8 4h8' } }
+  const soup = { id: 'soup', section: 'food', title: 'Soup', paragraphs: ['With {{tea|tea}}.'], icon: { paths: 'M3 11h18' } }
+  assert.deepEqual(check([{ id: 1, steps: [{ id: 'inn', paragraphs: ['{{tea|Tea}} and {{soup|soup}}.[[p08-s28]]'] }] }], [tea, soup]).issues, [],
+    'mentions alone reference an entry')
+  const { issues } = check([{ id: 1, steps: [
+    { id: 'inn', paragraphs: ['{{tea|tea}}, {{missing|cake}}, {{soup| }} and {{tea tea}}.'], context: { title: 'Aside', paragraphs: ['Stray }} here.'] } },
+  ] }], [
+    tea,
+    { ...soup, icon: undefined },
+    { ...soup, id: 'pie', icon: { paths: 'M1 1', label: '' }, paragraphs: ['Like {{nothing|nothing}}.'] },
+    { id: 'lonely-food', section: 'food', title: 'Lonely', paragraphs: ['Never mentioned.'], icon: { paths: 'M1 1' } },
+  ])
+  assert.deepEqual(issues, [
+    'journal/soup: food entries need an icon (24×24 stroke path data)',
+    'journal/pie: icon label must not be empty',
+    'journal/pie: unknown journal mention {{nothing|…}}',
+    'chapter 1/inn: unknown journal mention {{missing|…}}',
+    'chapter 1/inn: journal mention {{soup|…}} needs visible text',
+    'chapter 1/inn: malformed journal mention; use {{entry-id|visible text}}',
+    'chapter 1/inn: malformed journal mention; use {{entry-id|visible text}}',
+    "journal/pie: never referenced; mention it in card text or add it to a step's journalRefs",
+    "journal/lonely-food: never referenced; mention it in card text or add it to a step's journalRefs",
+  ])
+})
+
 test('stored journal progress parses tolerantly and drops ids the journal no longer has', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
@@ -238,9 +325,10 @@ test('the site’s Field Notes follow the journey, with Roadside Villages only o
   const { chapters, journalEntries } = await loadStory()
   const { order, firstSeen, collectsAt } = buildJournalIndex(chapters, journalEntries)
   const notes = order.get('notes')
-  assert.equal(notes.length, journalEntries.length)
-  assert.ok(notes.every(({ id }) => firstSeen.has(id)), 'every note is referenced')
-  assert.deepEqual(notes.slice(0, 3).map(({ id }) => id), ['german-jewish-refuge', 'food-and-drink', 'money-on-the-journey'])
+  assert.equal(notes.length, journalEntries.filter(({ section }) => section === 'notes').length)
+  assert.equal([...order.values()].flat().length, journalEntries.length, 'every entry has a slot in its section')
+  assert.ok(journalEntries.every(({ id }) => firstSeen.has(id)), 'every entry is referenced')
+  assert.deepEqual(notes.slice(0, 3).map(({ id }) => id), ['german-jewish-refuge', 'money-on-the-journey', 'roadside-villages'])
   assert.equal(notes.at(-1).id, 'distance')
   assert.equal([...collectsAt.values()].flat().length, journalEntries.length, 'each entry is collected at exactly one step')
   assert.ok(collectsAt.get('1/taserkand').includes('roadside-villages'))
@@ -248,6 +336,28 @@ test('the site’s Field Notes follow the journey, with Roadside Villages only o
     .filter((step) => step.journalRefs?.includes('roadside-villages')).map((step) => `${chapter.id}/${step.id}`))
   assert.deepEqual(roadside, ['1/taserkand'])
   assert.ok(chapters.every((chapter) => chapter.fieldNoteEntries === undefined && chapter.steps.every((step) => step.fieldNoteRefs === undefined)))
+})
+
+test('Food & Drink: 36 badges collected from inline mentions in journey order, and the old Food note is gone', async () => {
+  const { chapters, journalEntries } = await loadStory()
+  const { order, firstSeen, collectsAt } = buildJournalIndex(chapters, journalEntries)
+  const food = order.get('food')
+  assert.equal(food.length, 36)
+  assert.ok(food.every(({ icon }) => typeof icon?.paths === 'string' && /^M[\d.]/.test(icon.paths)), 'every Food badge draws an icon')
+  assert.equal(journalEntries.some(({ id }) => id === 'food-and-drink'), false)
+  assert.ok(chapters.every((chapter) => chapter.steps.every((step) => !step.journalRefs?.includes('food-and-drink'))))
+  assert.deepEqual(food.slice(0, 5).map(({ id }) => id), ['borscht', 'tea', 'hot-milk', 'roast-chicken', 'fried-potatoes'])
+  assert.equal(food.at(-1).id, 'liners-menus')
+  assert.deepEqual(collectsAt.get('1/qazvin'), ['borscht', 'tea', 'money-on-the-journey'], 'mentions come before the card’s Field Note refs')
+  assert.deepEqual(collectsAt.get('2/khoy-to-maku'), ['pistachios', 'yogurt', 'mutton-fat-porridge', 'giant-cigarette'])
+  assert.deepEqual(collectsAt.get('4/cetinkaya'), ['smoked-meat', 'biscuits', 'peanuts', 'figs'])
+  // Later mentions link to the badge but don't move where it is collected.
+  assert.deepEqual(firstSeen.get('lavash'), { chapter: 2, step: 'tabriz-to-khoy' })
+  assert.deepEqual(firstSeen.get('coffee'), { chapter: 3, step: 'turkali-retreat' })
+  const lavash = journalEntries.find(({ id }) => id === 'lavash')
+  assert.equal(lavash.subtitle, '“hand towels”')
+  assert.match(lavash.figure.source, /Lavash_arm%C3%A9nien\.jpg$/)
+  for (const id of ['samovar', 'doogh']) assert.ok(journalEntries.find((entry) => entry.id === id).figure, `${id} keeps its photo`)
 })
 
 test('the journal validator accepts the site’s entries and checks ids, sections and refs across both sources', async () => {
@@ -270,7 +380,7 @@ test('the journal validator accepts the site’s entries and checks ids, section
     'chapter 1/first-stop: invalid journal ref "Not/Slug"; use the entry id, e.g. \'erzincan-relief\'',
     'chapter 1/first-stop: unknown journal entry missing (add it under src/journal/entries/ or to a chapter\'s journalEntries)',
     'chapter 2/second-stop: journalRefs must be an array of entry ids',
-    'journal/lonely: never referenced; add it to a step\'s journalRefs',
+    'journal/lonely: never referenced; mention it in card text or add it to a step\'s journalRefs',
   ])
   assert.deepEqual(checkJournal([{ id: 1, steps: [{ id: 'first-stop', journalRefs: [] }] }]), { issues: [], totalReferences: 0, entryCount: 0 })
   assert.deepEqual(checkJournal([{ id: 1, journalEntries: {}, steps: [] }]).issues, ['chapter 1/journal: journal entries must be an array'])
@@ -286,6 +396,7 @@ test('a card’s Field Note button opens the journal at that entry, which render
     const { default: Journal } = await server.ssrLoadModule('/src/journal/Journal.tsx')
     const { collect, resetJournal } = await server.ssrLoadModule('/src/journal/progress.ts')
     resetJournal()
+    const noteCount = journalEntries.filter(({ section }) => section === 'notes').length
     const chapter = chapters.find(({ id }) => id === 3)
     const step = chapter.steps.find(({ id }) => id === 'taslicay')
     const entries = stepJournalEntries(step, journalEntries)
@@ -299,10 +410,10 @@ test('a card’s Field Note button opens the journal at that entry, which render
     // Nothing found yet: every contents line is blank but for its chapter, and none is a link.
     const blank = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
     assert.equal((blank.match(/data-entry="/g) ?? []).length, 0)
-    assert.equal((blank.match(/class="journal-contents-blank"/g) ?? []).length, journalEntries.length)
+    assert.equal((blank.match(/class="journal-contents-blank"/g) ?? []).length, noteCount)
     assert.ok(blank.includes('<span class="sr-only">Not yet found — chapter 3</span>'))
     assert.ok(!blank.includes(`>${entry.title}<`))
-    assert.match(blank, new RegExp(`0 of ${journalEntries.length} found`))
+    assert.match(blank, new RegExp(`0 of ${noteCount} found`))
 
     collect([entry.id], { announce: false })
     const open = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes', entryId: entry.id } }))
@@ -315,10 +426,68 @@ test('a card’s Field Note button opens the journal at that entry, which render
     assert.match(contents, /data-pane="contents"/)
     assert.match(contents, /<h2 id="overlay-title" tabindex="-1">Field Notes<\/h2>/)
     assert.equal((contents.match(/data-entry="/g) ?? []).length, 1)
-    assert.match(contents, new RegExp(`1 of ${journalEntries.length} found`))
+    assert.match(contents, new RegExp(`1 of ${noteCount} found`))
     collect(journalEntries.map(({ id }) => id))
     const full = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
-    assert.equal((full.match(/data-entry="/g) ?? []).length, journalEntries.length)
+    assert.equal((full.match(/data-entry="/g) ?? []).length, noteCount)
+    resetJournal()
+  } finally {
+    await server.close()
+  }
+})
+
+test('a mention renders as accent words with the badge, and the Food grid shows silhouettes, finds and the selection', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    const { journalEntries, journalIndex } = await server.ssrLoadModule('/src/journal/index.ts')
+    const { StoryCard } = await server.ssrLoadModule('/src/story/StoryCard.tsx')
+    const { default: Journal } = await server.ssrLoadModule('/src/journal/Journal.tsx')
+    const { collect, resetJournal } = await server.ssrLoadModule('/src/journal/progress.ts')
+    resetJournal()
+    const chapter = chapters.find(({ id }) => id === 2)
+    const step = chapter.steps.find(({ id }) => id === 'khoy')
+    const props = { chapter, step, journalEntries: [], openMention: () => {} }
+    const before = renderToStaticMarkup(createElement(StoryCard, props))
+    assert.match(before, /<span role="button" tabindex="0" class="mention" data-collected="false" aria-haspopup="dialog" title="Open Kebab in your journal"><span class="mention-tail">kebab<svg class="badge badge-inline" data-state="silhouette"/)
+    assert.equal(before.includes('{{'), false)
+    collect(['kebab', 'doogh'], { announce: false })
+    const after = renderToStaticMarkup(createElement(StoryCard, props))
+    assert.match(after, /class="mention" data-collected="true"[^>]*><span class="mention-tail">doogh<svg class="badge badge-inline" data-state="collected"/)
+    assert.doesNotMatch(renderToStaticMarkup(createElement(StoryCard, { ...props, openMention: undefined })), /role="button"[^>]*class="mention"/, 'no handler, no link')
+
+    const food = journalIndex.order.get('food')
+    const kebabPage = Math.floor(food.findIndex(({ id }) => id === 'kebab') / 20)
+    const grid = renderToStaticMarkup(createElement(Journal, { view: { section: 'food' } }))
+    assert.match(grid, /<h2 id="journal-contents-title" class="journal-contents-title">Badges<\/h2>/)
+    assert.equal((grid.match(/class="journal-slot( journal-slot-blank)?"/g) ?? []).length, 20, 'twenty slots on the first page')
+    assert.equal((grid.match(/data-state="silhouette"/g) ?? []).length, 18)
+    assert.ok(grid.includes('Page 1 of 2'))
+    assert.match(grid, /aria-disabled="true"><span aria-hidden="true">‹/)
+    assert.match(grid, /2 of 36 found/)
+    const second = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', page: 1 } }))
+    assert.equal((second.match(/class="journal-slot( journal-slot-blank)?"/g) ?? []).length, 16)
+    assert.ok(second.includes('Page 2 of 2'))
+
+    const open = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', entryId: 'doogh' } }))
+    assert.equal(kebabPage, 0)
+    assert.match(open, /data-entry="doogh" aria-current="true"><svg class="badge" data-state="selected"/)
+    assert.match(open, /data-entry="kebab"><svg class="badge" data-state="collected"/)
+    assert.match(open, /<svg class="badge entry-badge" data-state="collected"[\s\S]+<h2 id="overlay-title" tabindex="-1">Doogh<\/h2>/)
+    assert.match(open, /“Dukh”/)
+    assert.match(open, /aria-current="true">Food &amp; Drink <span class="journal-ribbon-count" aria-hidden="true">2\/36<\/span>/)
+    // Inside the journal, a mention of an entry not yet found stays plain text.
+    const kebab = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', entryId: 'kebab' } }))
+    assert.match(kebab, /<span role="button" tabindex="0" class="mention" data-collected="true"[^>]*><span class="mention-tail">doogh/)
+    const porridge = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', entryId: 'mutton-fat-porridge' } }))
+    assert.match(porridge, /<span class="mention" data-collected="false"><span class="mention-tail">yogurt/)
+    // Multi-word mentions keep only their last word with the badge.
+    const ch2 = renderToStaticMarkup(createElement(StoryCard, { ...props, step: chapter.steps.find(({ id }) => id === 'tabriz-to-khoy') }))
+    assert.match(ch2, /title="Open Lavash in your journal">“hand <span class="mention-tail">towels\.”<svg/)
+    collect(journalEntries.map(({ id }) => id), { announce: false })
+    const full = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', entryId: 'liners-menus' } }))
+    assert.ok(full.includes('Page 2 of 2'), 'the page holding the selected badge opens')
+    assert.equal((full.match(/data-state="silhouette"/g) ?? []).length, 0)
     resetJournal()
   } finally {
     await server.close()
@@ -526,7 +695,7 @@ test('Istanbul opens on treatment and Goldenberg before the deadline at the same
   assert.equal(departure.id, 'istanbul-to-pythion')
 
   assert.equal(chapter.journalEntries?.some(({ id }) => id === 'istanbul-deadline') ?? false, false, 'istanbul-deadline is folded into the card')
-  assert.deepEqual(deadline.journalRefs, ['citta-di-bari', 'food-and-drink', 'languages-of-the-journey', 'money-on-the-journey'])
+  assert.deepEqual(deadline.journalRefs, ['citta-di-bari', 'languages-of-the-journey', 'money-on-the-journey'])
   assert.match(arrival.context.paragraphs.join(' '), /notes from memory/)
   const deadlineText = deadline.paragraphs.join(' ')
   assert.match(deadlineText, /24-hour registration deadline.*more than 14 days/)
@@ -1080,19 +1249,19 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
 test('the new cultural and ship cards resolve to their journal entries', async () => {
   const { chapters, journalEntries } = await loadStory()
   const expectations = [
-    [1, 'taserkand', ['food-and-drink', 'roadside-villages']],
-    [2, 'tabriz', ['food-and-drink', 'languages-of-the-journey', 'money-on-the-journey']],
-    [3, 'taslicay', ['erzincan-relief', 'food-and-drink', 'languages-of-the-journey']],
-    [3, 'kizildize', ['sixty-six', 'food-and-drink']],
+    [1, 'taserkand', ['roadside-villages']],
+    [2, 'tabriz', ['languages-of-the-journey', 'money-on-the-journey']],
+    [3, 'taslicay', ['erzincan-relief', 'languages-of-the-journey']],
+    [3, 'kizildize', ['sixty-six']],
     [4, 'erzincan-to-cetinkaya', ['sixty-six']],
-    [4, 'erzurum', ['dental-impression-trays', 'food-and-drink', 'languages-of-the-journey', 'money-on-the-journey']],
+    [4, 'erzurum', ['dental-impression-trays', 'languages-of-the-journey', 'money-on-the-journey']],
     [4, 'eskisehir-to-haydarpasa', ['wandlungen-der-liebe']],
-    [5, 'istanbul-deadline', ['citta-di-bari', 'food-and-drink', 'languages-of-the-journey', 'money-on-the-journey']],
+    [5, 'istanbul-deadline', ['citta-di-bari', 'languages-of-the-journey', 'money-on-the-journey']],
     [5, 'piraeus', ['egitto', 'money-on-the-journey']],
-    [5, 'piraeus-to-brindisi', ['borders-and-route', 'egitto', 'food-and-drink']],
+    [5, 'piraeus-to-brindisi', ['borders-and-route', 'egitto']],
     [5, 'naples', ['conte-di-savoia']],
-    [6, 'naples-to-gibraltar', ['conte-di-savoia', 'skat', 'food-and-drink']],
-    [6, 'the-atlantic', ['conte-di-savoia', 'food-and-drink']],
+    [6, 'naples-to-gibraltar', ['conte-di-savoia', 'skat']],
+    [6, 'the-atlantic', ['conte-di-savoia']],
     [6, 'new-york', ['borders-and-route', 'distance', 'conte-di-savoia']],
   ]
   const byChapter = new Map(chapters.map((chapter) => [chapter.id, chapter]))

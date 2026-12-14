@@ -1,6 +1,7 @@
 import { FigureView } from './FigureView'
 import { Paragraph } from './Paragraph'
 import type { OpenCitation } from './Paragraph'
+import type { OpenMention } from '../journal/Mention'
 import type { JournalEntry } from '../journal/model'
 import type { Chapter, Step } from './model'
 
@@ -10,7 +11,7 @@ const borderEventLabels = {
   arrival: 'International arrival',
 }
 
-export function StoryCard({ step, chapter, active, journalEntries, openLetter, openJournal }: {
+export function StoryCard({ step, chapter, active, journalEntries, openLetter, openJournal, openMention }: {
   step: Step
   chapter: Chapter
   active: boolean
@@ -18,6 +19,8 @@ export function StoryCard({ step, chapter, active, journalEntries, openLetter, o
   journalEntries: JournalEntry[]
   openLetter: OpenCitation
   openJournal: (entry: JournalEntry, trigger: HTMLButtonElement) => void
+  /** Opens the journal at an inline `{{id|text}}` mention's entry. */
+  openMention?: OpenMention
 }) {
   const approximate = (step.kind === 'stop' ? [step.at] : [...new Set(step.path)])
     .map((id) => chapter.waypoints[id]).filter((waypoint) => waypoint.approximate)
@@ -35,13 +38,13 @@ export function StoryCard({ step, chapter, active, journalEntries, openLetter, o
         </aside>
       )}
       <div className="narrative">
-        {step.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} />)}
+        {step.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} openMention={openMention} />)}
       </div>
       {step.figure && <FigureView figure={step.figure} />}
       {step.context && (
         <aside className="context">
           <h3>{step.context.title}</h3>
-          {step.context.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} />)}
+          {step.context.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} openMention={openMention} />)}
         </aside>
       )}
       {journalEntries.length > 0 && (

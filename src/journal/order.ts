@@ -1,3 +1,4 @@
+import { mentionedIds } from '../story/model.ts'
 import type { Chapter, Step } from '../story/model'
 import type { JournalEntry, SectionId } from './model'
 
@@ -7,12 +8,14 @@ export function mergeJournalEntries(journeyEntries: JournalEntry[], chapters: Ch
 }
 
 /**
- * Every journal id a step points at, in reading order. This is the one place that knows where
- * references come from: today the card's `journalRefs`; later inline `{{id|text}}` mentions and
- * `borderEvent.stamp` join here, so the index and collecting pick them up together.
+ * Every journal id a step points at, in reading order and without repeats: inline `{{id|text}}`
+ * mentions in its paragraphs, then its context note, then the card's `journalRefs`. This is the
+ * one place that knows where references come from, so the index and collecting agree;
+ * `borderEvent.stamp` joins here in a later step.
  */
-export function stepReferences(step: Pick<Step, 'journalRefs'>): string[] {
-  return [...(step.journalRefs ?? [])]
+export function stepReferences(step: Partial<Pick<Step, 'journalRefs' | 'paragraphs' | 'context'>>): string[] {
+  const text = [...(step.paragraphs ?? []), ...(step.context?.paragraphs ?? [])]
+  return [...new Set([...text.flatMap(mentionedIds), ...(step.journalRefs ?? [])])]
 }
 
 export interface JournalIndex {
