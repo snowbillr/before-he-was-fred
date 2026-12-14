@@ -1,5 +1,4 @@
 import type { Chapter } from '../../story/model'
-import germanJack from '../german-jack.png'
 import agriTopography from './agri-topography.png'
 import eleskirtPhoto from './eleskirt.jpg'
 import lakeCildirSled from './lake-cildir-sled.jpg'
@@ -23,32 +22,6 @@ export default {
     delal: { label: 'Delal', coordinates: [42.2500, 39.8500], approximate: true },
   },
   fieldNoteEntries: [
-    {
-      id: 'sixty-six',
-      title: 'Sixty-Six (66)',
-      paragraphs: [
-        'Sixty-Six, or Sechsundsechzig, is a Central European trick-taking game for two. Fritz and Strauss played in the freezing inn at Kızıldize, “up to a hundred thousand,” Fritz joked. Later, Fritz played 66 with officers on the overnight train out of Erzincan.[[p05-s09]][[p14-s22]]',
-      ],
-      items: [
-        {
-          label: 'The deck',
-          paragraphs: ['In the 24-card version documented by Pagat, each suit has six cards: ace, ten, king, queen, jack and nine.'],
-        },
-        {
-          label: 'The goal',
-          paragraphs: ['Win tricks and declare a marriage (a king and queen of the same suit) to earn card points. A player who reaches at least 66 card points can claim the hand. The exact variant Fritz played is not recorded.'],
-        },
-      ],
-      figure: {
-        src: germanJack,
-        alt: 'German-suited playing card with a mirrored green-and-red figure.',
-        caption: 'A modern drawing of an Unter, the equivalent of a jack in a German-suited deck. This is not a card from Fritz’s deck. Rendered from the original SVG.',
-        creator: 'Gunter Gerhardt',
-        source: 'https://commons.wikimedia.org/wiki/File:Playing_card-german-blatt-11_jack.svg',
-        license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-        diagram: true,
-      },
-    },
     {
       id: 'winter-horse-sleds',
       title: 'Winter Horse Sleds of Eastern Anatolia (Atlı Kızak)',
@@ -93,7 +66,7 @@ export default {
         'By afternoon they could no longer stand the hunger. They were brought a tin bowl of “unappetizing chunks of meat with even more unappetizing egg over it.” Fritz wrote: “We pounced on it like wolves, even though the sight alone would normally have made us retch.” It tasted only of salt, and they left it after the first bites.[[p05-s10]][[p05-s11]][[p05-s12]][[p05-s13]]',
         'Then Ismael, their chauffeur, told them he had to go back to Gürbulak about the confiscated tires. He had arranged another truck for them: a Ford with no side windows left, covered only by a makeshift tarpaulin.[[p05-s14]][[p05-s15]][[p05-s16]] Late that afternoon five people set out in the Ford, followed by a second truck, a Chevrolet, carrying Strauss’s large luggage. They hoped to cover the nearly 100 km to Karaköse.[[p05-s17]][[p05-s18]][[p05-s19]]',
       ],
-      fieldNoteRefs: [{ chapterId: 3, entryId: 'sixty-six' }, { chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'sixty-six' }, { shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'night-drive', kind: 'leg', title: 'Kızıldize → Taşlıçay', date: 'Dec 24–25, 1939', detail: 'overnight',
@@ -104,7 +77,7 @@ export default {
         'At the next rise one of the shovelers came back howling like a child and collapsed. They tore the rags off his feet, rubbed them with snow, dried them with Fritz’s blanket, and put Fritz’s glove stockings on him.[[p05-s45]][[p05-s46]] Still 40 km from Karaköse, with nothing eaten in 24 hours, the five of them prepared to spend the night crammed into the open truck.[[p05-s47]][[p05-s48]]',
         'The lighter Chevrolet squeezed past, until it too got stuck for good, out of gasoline.[[p05-s49]][[p06-s02]][[p06-s03]] The Ford backed down the track and stopped near a lonely house with barking dogs. Inside, they were given the better of two beds.[[p06-s05]][[p06-s06]][[p06-s12]]',
       ],
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }],
     },
     {
       id: 'taslicay', kind: 'stop', at: 'taslicay', title: 'Taşlıçay', date: 'Dec 25–27, 1939',
@@ -116,7 +89,7 @@ export default {
         title: 'That same night, to the west · Dec 27, 1939',
         paragraphs: ['At 1:57 a.m., hours before the travelers left Taşlıçay, an earthquake destroyed Erzincan, more than 300 km to the west. Fritz only learned of it later. Looking back, he wrote that the delay he had cursed may have saved their health, perhaps their lives: without it they would have landed “right in the middle of the earthquake.”[[p07-s03]][[p07-s04]]'],
       },
-      fieldNoteRefs: [{ chapterId: 4, entryId: 'erzincan-relief' }, { chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'erzincan-relief' }, { shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'broken-axle', kind: 'leg', title: 'Taşlıçay → Karaköse', date: 'Dec 27, 1939',
@@ -126,7 +99,7 @@ export default {
         'They trudged back to Taşlıçay and, through the Persian-speaking villager, rented a horse sled. Their luggage went from the Ford onto it, all but Strauss’s two large cases, which were on the Chevrolet.[[p07-s12]][[p07-s13]] Fritz wrapped his wool shawl around his head and ears. Strauss had his invaluable ski cap but two left gloves; he had lost the right ones. Fritz’s feet soon froze in his mountain boots until he could no longer move them.[[p07-s15]][[p07-s16]][[p07-s18]]',
         'A few kilometers on, the Chevrolet’s chauffeur came toward them, gesturing wildly. His truck had slid off the road and overturned. Its sacks of goods lay scattered across the snow with Strauss’s cases.[[p07-s19]][[p07-s20]][[p07-s22]][[p07-s23]] They loaded both cases onto the sled and drove on, reaching Karaköse at nightfall.[[p07-s24]][[p07-s25]]',
       ],
-      fieldNoteRefs: [{ chapterId: 3, entryId: 'winter-horse-sleds' }, { chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ local: 'winter-horse-sleds' }, { shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'karakose', kind: 'stop', at: 'karakose', title: 'Karaköse', date: 'Dec 27–31, 1939',
@@ -136,7 +109,7 @@ export default {
         'The only way out was a 185 km sled ride to Erzurum. They made the chauffeur pay half of it, 9 lira, because they had already paid through to Trabzon.[[p08-s03]]',
       ],
       context: { title: 'A name on the map', paragraphs: ['Fritz wrote “Karagossa (Karagöse)” for the town then officially called Karakilise. It was later renamed Karaköse and is now Ağrı.'] },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'roadside-villages' }, { chapterId: 1, entryId: 'money-on-the-journey' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }, { shared: 'money-on-the-journey' }],
     },
     {
       id: 'first-sled-day', kind: 'leg', title: 'Karaköse → Eleşkirt', date: 'Dec 31, 1939',
@@ -157,7 +130,7 @@ export default {
         creator: 'Avanakapti', source: 'https://commons.wikimedia.org/wiki/File:Zedka.jpg',
         license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
       },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'failed-crossing', kind: 'leg', title: 'Eleşkirt → Türkali', date: 'Jan 1, 1940', detail: 'dawn – 10 a.m.',
@@ -166,7 +139,7 @@ export default {
         'Three sleds set out at dawn in fine drizzling rain: Fritz and Strauss on one, joined the night before by a young Turk, his wife, four children, and luggage on two others.[[p08-s22]][[p08-s23]][[p08-s24]]',
         'They climbed steadily into the dreaded mountains at a walk until around 10 a.m., after 22 km, when they halted before the gendarmerie in Türkali. Ahead rose the high mountains they had to cross, which Fritz calls the Tahir Mountains.[[p08-s25]][[p08-s27]][[p10-s14]] The driver telephoned Tahir, 18 km away, and was told the road was clear. They drove on.[[p08-s28]][[p08-s29]]',
       ],
-      fieldNoteRefs: [{ chapterId: 3, entryId: 'tahir-mountains' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ local: 'tahir-mountains' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'tahir-whiteout', kind: 'leg', title: 'Below the Tahir Crest', date: 'Jan 1, 1940', detail: 'turned back',
@@ -196,7 +169,7 @@ export default {
         'With their last strength they turned the children’s sled around and left the two luggage sleds on the mountain after more than two hours in the storm.[[p09-s05]][[p09-s06]] Their outward track had long blown over, and the 6 km back to Türkali stretched endlessly. When they rode the horses for a while, they soon froze stiff from sitting still.[[p09-s07]][[p09-s08]][[p09-s09]]',
         'The first house they reached was the gendarmerie. They had their ice crusts scraped off and undressed completely. Fritz poured the water out of his shoes and wrung out his trousers and socks. In many places the wet had inflamed his skin, and drying off hurt badly.[[p09-s10]][[p09-s11]][[p09-s12]][[p09-s13]] The gendarmes made coffee and tea and brought bread.[[p09-s14]]',
       ],
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'turkali', kind: 'stop', at: 'turkali', title: 'Türkali', date: 'Jan 1–6, 1940', steady: true,
@@ -207,7 +180,7 @@ export default {
         'Writing again on January 5, Fritz kept urging the drivers to try, but they would wait for sleds from the other side. He lived “in constant fear” that the weather would turn.[[p09-s33]][[p09-s42]][[p09-s43]][[p09-s44]] At 3 p.m. the first sled came over from the other side, with ten more to follow. This, Fritz wrote, must be how shipwrecked people on a deserted island feel when they see a ship on the horizon.[[p09-s45]][[p09-s46]][[p09-s47]][[p09-s49]] One of the officers who made it across spoke a little German.[[p09-s55]][[p10-s02]]',
       ],
       context: { title: 'From the letter · Türkali, Jan 3, 1940', paragraphs: ['“How endlessly depressing this decade is starting out for us.”[[p06-s16]]'] },
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'tahir-crossing', kind: 'leg', title: 'Türkali → Tahir Pass → Tahir → Delal', date: 'Jan 6, 1940', detail: '6 a.m. – 8:30 p.m.',
@@ -227,14 +200,14 @@ export default {
         'Riding the luggage downhill, the sled slid and tipped Fritz into the snow while Strauss told a story and did not notice his audience crawling out 50 m behind.[[p10-s16]][[p10-s17]] By 10 a.m. they had covered the 18 km to Tahir, where villagers crowded the “Doctor” until Strauss ceremoniously opened his pocketknife.[[p10-s20]][[p10-s23]][[p10-s24]]',
         'Road workers served tea, flatbread, and honey and asked them to sign a guestbook first; Strauss gave them his multi-tool.[[p10-s30]][[p10-s31]][[p10-s32]] Then came another 20 km downhill by sled to Delal, arriving about 8:30 p.m.[[p10-s35]][[p09-s53]]',
       ],
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }],
     },
     {
       id: 'delal', kind: 'stop', at: 'delal', title: 'Delal', date: 'Jan 6, 1940',
       paragraphs: [
         '“We are saved!” Fritz wrote from Delal. “Thanks be to Allah and his colleagues from the other religions!”[[p09-s50]][[p09-s51]][[p09-s52]] One of the village’s four houses was an inn. They were over the mountain and the road ahead to Erzurum was clear.[[p09-s54]]',
       ],
-      fieldNoteRefs: [{ chapterId: 1, entryId: 'roadside-villages' }],
+      fieldNoteRefs: [{ shared: 'roadside-villages' }],
     },
   ],
 } satisfies Chapter

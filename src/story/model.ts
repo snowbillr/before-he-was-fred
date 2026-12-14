@@ -1,3 +1,5 @@
+import type { ComponentType } from 'react'
+
 export type Coordinate = [longitude: number, latitude: number]
 export type SentenceId = `p${number}-s${number}`
 
@@ -20,24 +22,19 @@ export interface Figure {
   diagram?: boolean
 }
 
-export interface FieldNoteRef {
-  chapterId: number
-  entryId: string
-}
-
-export const FIELD_NOTE_WIDGETS = ['currency-converter'] as const
-export type FieldNoteWidget = (typeof FIELD_NOTE_WIDGETS)[number]
-
-export function isFieldNoteWidget(value: unknown): value is FieldNoteWidget {
-  return typeof value === 'string' && (FIELD_NOTE_WIDGETS as readonly string[]).includes(value)
-}
+/**
+ * A step points either at a note its own chapter defines (`local`) or at a journey-wide
+ * note in `src/fieldNotes/` (`shared`). Chapters never reach into each other's notes.
+ */
+export type FieldNoteRef = { local: string } | { shared: string }
 
 export interface FieldNoteEntry {
   id: string
   title: string
   paragraphs: string[]
   items?: { label: string; paragraphs: string[] }[]
-  widget?: FieldNoteWidget
+  /** An interactive piece the note supplies itself, rendered after its paragraphs. */
+  widget?: ComponentType
   figure?: Figure
   additionalFigures?: Figure[]
 }
@@ -79,13 +76,19 @@ export interface Chapter {
   fieldNoteEntries?: FieldNoteEntry[]
 }
 
-export function resolveFieldNote(chapters: Chapter[], ref: FieldNoteRef) {
-  return chapters.find(({ id }) => id === ref.chapterId)?.fieldNoteEntries?.find(({ id }) => id === ref.entryId)
+export function fieldNoteKey(ref: FieldNoteRef) {
+  return 'shared' in ref ? `shared/${ref.shared}` : `local/${ref.local}`
 }
 
-export function stepFieldNotes(chapters: Chapter[], step: Step) {
+export function resolveFieldNote(chapter: Chapter, sharedNotes: FieldNoteEntry[], ref: FieldNoteRef) {
+  return 'shared' in ref
+    ? sharedNotes.find(({ id }) => id === ref.shared)
+    : chapter.fieldNoteEntries?.find(({ id }) => id === ref.local)
+}
+
+export function stepFieldNotes(chapter: Chapter, sharedNotes: FieldNoteEntry[], step: Step) {
   return (step.fieldNoteRefs ?? []).flatMap((ref) => {
-    const entry = resolveFieldNote(chapters, ref)
+    const entry = resolveFieldNote(chapter, sharedNotes, ref)
     return entry ? [{ ref, entry }] : []
   })
 }

@@ -19,7 +19,16 @@ Chapter 3 is the first consumer of the production story components. Build the ot
    - Set `steady: true` on a stop or leg for a static map presentation: the camera snaps on entry, stops omit the pulse ring, and legs draw a static active trace without the moving transport marker (the leg still joins completed traces afterward).
    - Set `finale: true` on the final chapter object (Chapter 6). When there is no next chapter, the chapter footer renders **“Restart the Journey ↺”** (navigating to the first available chapter) and **“Read the Full Letter”** (opening the shared drawer in page-by-page full-letter mode with surviving scans, German + English text, and the missing pp. 18–19 marker).
 
-For optional Field Notes, define entries once in the owning chapter's `fieldNoteEntries` array. Each entry has a lowercase hyphenated `id` unique within the chapter, a `title`, non-empty `paragraphs`, and optionally ordered `items` (each with a `label` and non-empty `paragraphs`) and one `figure`. Use the same plain-text citation syntax and figure attribution and rights fields as for story cards. Field Note figures are not part of the cover gallery. On a step, list `fieldNoteRefs: [{ chapterId, entryId }]` in reading order; references may point to other chapters, but cannot repeat within a step. Keep the essential story on the card even when the drawer is closed.
+For optional Field Notes, decide where the note lives:
+
+- **Only this chapter uses it:** define it in the chapter's own `fieldNoteEntries` array and reference it from a step as `{ local: 'id' }`. A chapter can only reach its own local notes.
+- **More than one chapter uses it, or it covers the whole journey** (food, languages, borders, distance): create `src/fieldNotes/<id>/note.ts` with a default export ending in `satisfies FieldNoteEntry`, keep its images in that folder, and reference it from any chapter as `{ shared: 'id' }`. The directory name must match the `id`. Discovery is automatic. If a chapter-local note starts being needed elsewhere, move it here instead of reaching across chapters.
+
+Each entry has a lowercase hyphenated `id`, a `title`, non-empty `paragraphs`, and optionally ordered `items` (each with a `label` and non-empty `paragraphs`) and one `figure` (plus `additionalFigures`). Use the same plain-text citation syntax and figure attribution and rights fields as for story cards. Field Note figures are not part of the cover gallery. On a step, list `fieldNoteRefs` in reading order; a ref cannot repeat within a step. Keep the essential story on the card even when the drawer is closed.
+
+A note can also carry an interactive `widget`: a React component kept in the note's own folder (with any data and CSS it needs) and set as `widget: MyComponent`. The drawer renders it after the paragraphs without knowing what it is; see `src/fieldNotes/money-on-the-journey/` for the currency converter.
+
+The Distance note (`src/fieldNotes/distance/`) is measured from every chapter's waypoints and legs when the site loads, so editing a route updates it automatically.
 
 Use the repository's Node version (Node 24 here):
 
