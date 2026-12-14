@@ -169,7 +169,6 @@ export default {
         title: 'From the family',
         paragraphs: [
           'The letter ends with the arrival in New York. Everything after it on these last cards comes from family memory, not from the letter.',
-          'Kurt’s and Ernst’s army service is family tradition and has not been checked against military records.',
         ],
       },
     },
