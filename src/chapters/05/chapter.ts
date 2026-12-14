@@ -12,7 +12,7 @@ import simplonOrientMap from './simplon-orient-map.jpg'
 
 export default {
   id: 5,
-  title: 'Across the Aegean',
+  title: 'The Race to Naples',
   date: 'Jan 16–24, 1940',
   dek: 'Fritz and Strauss reach Istanbul safely and arrange passage to Naples. Then their ship sails while they wait for permission to leave Turkey, putting their berth on the New York liner in doubt.',
   waypoints: {

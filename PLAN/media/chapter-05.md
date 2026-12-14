@@ -1,4 +1,4 @@
-# Chapter 5 — Across the Aegean: Media & Context Research
+# Chapter 5 — The Race to Naples: Media & Context Research
 
 **Route:** Istanbul → (Orient Express) → Pythion → (diesel railcar) → Alexandroupolis → Salonika → Thebes → Piraeus → (MV *Egitto*) → Corinth Canal → Brindisi → (train) → Foggia → (train) → Naples
 **Dates:** Jan 16–24, 1940 · **Letter:** p. 15 (end), 16, 17, 20 in `PLAN/translation.md`
