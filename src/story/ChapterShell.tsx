@@ -1,7 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
-import { journalEntries } from '../journal'
-import { stepJournalEntries } from '../journal/order'
+import { journalEntries, journalIndex } from '../journal'
+import { JournalButton } from '../journal/JournalButton'
+import { JournalNotice } from '../journal/JournalNotice'
+import { stepJournalEntries, stepKey } from '../journal/order'
+import { collect } from '../journal/progress'
 import { Globe } from './Globe'
 import { OverlayHost } from './OverlayHost'
 import { useOverlay } from './useOverlay'
@@ -35,6 +38,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   const overlay = useOverlay()
   const story = useRef<HTMLElement>(null)
   const menu = useRef<HTMLDetailsElement>(null)
+  const journalButton = useRef<HTMLButtonElement>(null)
   const reduced = useReducedMotion()
   const targetIndex = chapter.steps.findIndex((step) => step.id === target)
   const active = scroll.hash === hash ? scroll.index : targetIndex
@@ -56,6 +60,13 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   useLayoutEffect(() => {
     jumpTo(story.current, targetIndex)
   }, [targetIndex, hash])
+
+  // Collect what this step first mentions once it is the active card. Steps skipped by a deep
+  // link or the chapter menu never become active, so they don't back-fill.
+  const activeStepId = step?.id
+  useEffect(() => {
+    if (activeStepId) collect(journalIndex.collectsAt.get(stepKey(chapter.id, activeStepId)))
+  }, [chapter.id, activeStepId])
 
   useEffect(() => {
     const sections = story.current?.querySelectorAll<HTMLElement>('[data-story-index]')
@@ -99,7 +110,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
         <nav aria-label="Journey navigation">
           {previous && <a className="chapter-neighbor" href={chapterHref(previous.id)} aria-label={`Previous chapter: ${previous.title}`}>←</a>}
           <details ref={menu}>
-            <summary>Chapter {chapter.id} of 6</summary>
+            <summary><span className="topbar-long">Chapter</span><span className="topbar-short">Ch.</span> {chapter.id} of 6</summary>
             <div className="chapter-menu" onClick={(event) => {
               if ((event.target as HTMLElement).closest('a') && menu.current) menu.current.open = false
             }}>
@@ -115,6 +126,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             </div>
           </details>
           {next && <a className="chapter-neighbor" href={chapterHref(next.id)} aria-label={`Next chapter: ${next.title}`}>→</a>}
+          <JournalButton ref={journalButton} onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, trigger)} />
         </nav>
       </header>
       <p className="sr-only" aria-live="polite" aria-atomic="true">{step ? `${step.title}, ${step.date}` : chapter.title}</p>
@@ -133,7 +145,10 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
           <section key={item.id} className="step-section" data-story-index={index} id={item.id}>
             <StoryCard step={item} chapter={chapter} active={active === index} journalEntries={stepJournalEntries(item, journalEntries)}
               openLetter={(sentenceId, trigger) => overlay.openLetter({ mode: 'citation', sentenceId }, trigger)}
-              openJournal={(entry, trigger) => overlay.openJournal({ section: entry.section, entryId: entry.id }, trigger)} />
+              openJournal={(entry, trigger) => {
+                collect([entry.id], { announce: false })
+                overlay.openJournal({ section: entry.section, entryId: entry.id }, trigger)
+              }} />
           </section>
         ))}
         <footer className="chapter-end">
@@ -150,6 +165,11 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
           )}
         </footer>
       </main>
+      <JournalNotice onView={(entryId) => {
+        // The notice is gone once the journal opens, so focus comes back to the Journal button.
+        const entry = journalEntries.find(({ id }) => id === entryId)
+        if (entry && journalButton.current) overlay.openJournal({ section: entry.section, entryId }, journalButton.current)
+      }} />
       <OverlayHost state={overlay} closeLabel="Back to the map" />
     </>
   )

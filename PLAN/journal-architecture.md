@@ -98,7 +98,7 @@ Each section intro is plain data in `sections.ts`. The Money section's intro car
 `src/journal/progress.ts` is a store built on `useSyncExternalStore`, like `preferences.ts`:
 
 - **Storage:** a set of collected ids in `localStorage` under a versioned key (`bhwf.journal.v1`). It parses tolerantly: unknown ids are dropped and bad JSON resets to empty. It syncs across tabs through the `storage` event.
-- **API:** `useCollected()`, `collect(ids)`, `useRecentlyCollected()` (for the notice), `resetJournal()`.
+- **API:** `useCollected()`, `collect(ids)`, `useRecentlyCollected()` (for the notice), `resetJournal()`. Two small additions from step 2: `collect(ids, { announce: false })` collects quietly (a card's Field Note button, so the notice doesn't pop up behind the dialog), and `dismissRecent()` lets the notice clear the batch it showed. `createProgressStore(known, storage)` is exported so the store is unit-tested with a fake or throwing storage.
 - **Trigger:** `ChapterShell` already computes the active step. One effect calls `collect(index.collectsAt.get(`${chapter.id}/${step.id}`))` whenever it changes. Steps the reader skips with the chapter menu or a deep link aren't collected. Steps passed by scrolling are.
 - **Field Notes collect too.** A note appears in the contents once its card has been passed. Earlier ones show as blank lines marked "Ch. 4". The card button always opens the note, collected or not, and opening it also collects it.
 

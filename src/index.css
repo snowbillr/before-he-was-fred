@@ -320,6 +320,34 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .topbar nav { display: flex; align-items: center; gap: 14px; }
 .topbar summary { color: var(--color-ink-2); white-space: nowrap; }
 .chapter-neighbor { font-size: 18px; }
+.topbar-short { display: none; }
+/* The Journal button: top-bar type, with a small counter that pulses when it rises. */
+.journal-button { display: inline-flex; align-items: baseline; gap: .5em; padding: 6px 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--color-accent); white-space: nowrap; }
+.journal-button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.journal-button-count { display: inline-block; padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; font-size: .9em; letter-spacing: .06em; animation: count-pulse .6s ease-out; }
+@keyframes count-pulse { from { background: var(--color-highlight); transform: scale(1.2); } to { background: transparent; transform: scale(1); } }
+.cover-journal { margin: 12px 0 0 16px; padding: 12px 4px; font: 1rem/1.25 var(--font-typewriter); text-transform: uppercase; letter-spacing: .12em; }
+/* "Added to your journal": bottom of the story column, never over the top of a card's text. */
+.journal-notice-region { position: fixed; z-index: 25; left: clamp(32px, 4.45vw, 80px); bottom: 24px; width: min(30rem, calc(100vw - 64px)); pointer-events: none; }
+.journal-notice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px 10px 16px;
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 6px;
+  background: var(--color-paper);
+  box-shadow: 0 10px 28px rgb(28 25 23 / .18);
+  font-size: 15px;
+  line-height: 1.35;
+  pointer-events: auto;
+  animation: notice-in .3s ease-out both;
+}
+.journal-notice p { flex: 1; min-width: 0; }
+.journal-notice-label { font: 11px/1.5 var(--font-typewriter); text-transform: uppercase; letter-spacing: .14em; color: var(--color-accent); margin-right: 4px; }
+.journal-notice button { flex: none; padding: 6px 12px; border-radius: 4px; background: var(--color-accent); color: var(--color-paper); font: 13px var(--font-typewriter); text-transform: uppercase; letter-spacing: .1em; }
+@keyframes notice-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .chapter-menu {
   position: absolute;
   top: 100%;
@@ -528,6 +556,11 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .journal-contents button[aria-current=true] { color: var(--color-accent); font-weight: bold; }
 .journal-contents-entry { flex: 1; }
 .journal-contents-chapter { flex: none; font: 11px var(--font-typewriter); color: var(--color-muted); letter-spacing: .08em; }
+/* Not found yet: a blank ruled line with only the chapter it turns up in. */
+.journal-contents-blank { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-bottom: 1px dotted rgb(68 64 60 / .35); font-size: 16px; line-height: 1.35; }
+.journal-contents-blank .journal-contents-entry { min-height: 1.35em; }
+.journal-intro p.journal-progress { font: 12px/1.5 var(--font-typewriter); letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent); margin: -6px 0 14px; }
+.journal-ribbon-count { font-size: 11px; letter-spacing: .06em; opacity: .85; }
 .journal-letter-link { margin-top: auto; padding-top: 22px; }
 .journal-letter-link button { color: var(--color-accent); font: 14px var(--font-typewriter); padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
 .entry-subtitle { margin: -8px 0 14px; font-style: italic; color: var(--color-ink-2); }
@@ -624,6 +657,8 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 @media (width <= 640px) {
   .topbar { padding-inline: 12px; font-size: 10px; letter-spacing: .12em; }
   .topbar nav { gap: 8px; }
+  .journal-notice-region { left: 12px; right: 12px; bottom: 12px; width: auto; }
+  .journal-notice { padding: 8px 8px 8px 12px; font-size: 14px; }
   .story-card { padding: 23px; }
   .entry-items { grid-template-columns: 1fr; }
   /* Phones: the overlay is a full-screen sheet; the journal shows one page at a time. */
@@ -640,6 +675,13 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
   .journal-back { display: inline-block; margin-bottom: 10px; color: var(--color-accent); font: 14px var(--font-typewriter); padding: 6px 0; }
 }
 @media (width <= 460px) {
+  /* Room for the Journal button: the chapter menu shortens to "Ch. 1 of 6". */
+  .topbar-long { display: none; }
+  .topbar-short { display: inline; }
+  .topbar { gap: 8px; letter-spacing: .08em; }
+  .topbar nav { gap: 6px; }
+  .journal-button { gap: .35em; }
+  .journal-button-count { padding: 0 3px; }
   .translations { grid-template-columns: 1fr; }
   .scan.zoomed svg { height: 205px; }
   .scan.uncalibrated:not(.full) img { height: 205px; }
