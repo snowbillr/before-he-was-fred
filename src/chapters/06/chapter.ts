@@ -183,7 +183,7 @@ export default {
       paragraphs: [
         'Fritz’s mother knew the Plauts, a Jewish family in Brooklyn, and they helped bring the whole family to America. When Fritz applied for citizenship, Julius Plaut of St. Nicholas Avenue, Brooklyn, swore as his witness that he had known him since March 1, 1940. Each of them took a different road. His parents came by way of Shanghai, where Fritz’s thoughts had gone on New Year’s Eve in the snow. His brother Kurt came through Cuba. How his brother Ernst made it, no one knows. All three brothers were reunited in New York.',
         'Kurt and Ernst both joined the US Army. Ernst enlisted in New York on April 24, 1941, months before Pearl Harbor. In November 1943 he was transferred from a field artillery battalion to Camp Ritchie, Maryland, to train in military intelligence. That made him one of the Ritchie Boys: German-speaking soldiers, many of them Jewish refugees, most of whom were sent to Europe to interrogate prisoners and gather intelligence. Family memory says both brothers went back to Germany as interrogators.',
-        'Maria, the woman Fritz married, had her own escape. Born in Vienna in 1922, she worked as an au pair in London during the Blitz before reaching New York on March 29, 1941. She and Fritz married in New York on November 12, 1942.',
+        'The woman Fritz would marry escaped Germany too. She worked as an au pair in London through the bombing before she also reached New York.',
       ],
       context: {
         title: 'From the family',
@@ -213,7 +213,7 @@ export default {
       paragraphs: [
         'In March 1945, Fritz petitioned for citizenship as “Fritz Liebman Riesenfeld, also known as Fred Liebman Reed,” and asked the court to make the new name his own. He listed himself as stateless, once of Germany. The dental surgeon of 1940 was by then a dental student, starting over. That August he took the oath of allegiance.',
         'Fritz Riesenfeld had become Fred Reed. He went on to be a successful dentist in New York and a stamp collector. On the road out of Tehran, Strauss had teased him on every rough stretch about whether his postage stamps would survive the trip.[[p02-s12]]',
-        'Fred and Maria had two sons. Each son had two children, and they now have children of their own. Every one of them traces back to the winter of 1939, when a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
+        'Fred and his wife had two sons. Each son had two children, and they now have children of their own. Every one of them traces back to the winter of 1939, when a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
       ],
       figure: {
         src: fredPetition,
