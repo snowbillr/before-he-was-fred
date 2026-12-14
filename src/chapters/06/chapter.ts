@@ -183,7 +183,7 @@ export default {
       paragraphs: [
         'Fritz’s mother knew the Plauts, a Jewish family in Brooklyn, and they helped bring the whole family to America. When Fritz applied for citizenship, Julius Plaut of St. Nicholas Avenue, Brooklyn, swore as his witness that he had known him since March 1, 1940. Each of them took a different road. His parents came by way of Shanghai, where Fritz’s thoughts had gone on New Year’s Eve in the snow. His brother Kurt came through Cuba. How his brother Ernst made it, no one knows. All three brothers were reunited in New York.',
         'Kurt and Ernst both joined the US Army. Ernst enlisted in New York on April 24, 1941, months before Pearl Harbor. In November 1943 he was transferred from a field artillery battalion to Camp Ritchie, Maryland, to train in military intelligence. That made him one of the Ritchie Boys: German-speaking soldiers, many of them Jewish refugees, most of whom were sent to Europe to interrogate prisoners and gather intelligence. Family memory says both brothers went back to Germany as interrogators.',
-        'The woman Fritz would marry escaped Germany too. She worked as an au pair in London through the bombing before she also reached New York.',
+        'The woman who would become the mother of his sons had escaped Germany too. She worked as an au pair in London through the bombing before she reached New York, and the two met there, a world away from Tehran.',
       ],
       context: {
         title: 'From the family',
