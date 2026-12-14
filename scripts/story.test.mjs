@@ -1377,6 +1377,9 @@ test('the Money section keeps the converter on its left page, preset by the open
     assert.match(dollars, /<option value="usd" selected="">/)
     assert.match(dollars, /value="1"/)
     assert.doesNotMatch(dollars, /aria-pressed="true"/)
+    const turkish = renderToStaticMarkup(createElement(Journal, { view: { section: 'languages', entryId: 'turkish' } }))
+    assert.match(turkish, /Turkish, 1–10[\s\S]+<span lang="tr">dokuz<\/span>/, 'the Turkish badge carries its counting card')
+    assert.doesNotMatch(turkish, /Currency Converter/)
     // Other sections have no widget.
     assert.doesNotMatch(renderToStaticMarkup(createElement(Journal, { view: { section: 'kit' } })), /Currency Converter/)
     resetJournal()
@@ -1416,9 +1419,7 @@ test('Languages, Money and Kit & Pastimes: badges collected in journey order, wi
   const { chapters, journalEntries } = await loadStory()
   const { order, firstSeen, collectsAt } = buildJournalIndex(chapters, journalEntries)
   const ids = (section) => order.get(section).map(({ id }) => id)
-  assert.deepEqual(ids('languages'), ['beloved-parents', 'french', 'english', 'salam-aleikum', 'ismael-interprets', 'pointing-at-pots',
-    'talking-with-hands', 'some-persian', 'turkish-numbers', 'word-list', 'prosit-neujahr', 'a-little-german', 'doctor', 'guestbook',
-    'thanks-be-to-allah', 'istanbul-welcomes-you', 'holy-land'])
+  assert.deepEqual(ids('languages'), ['german', 'french', 'english', 'persian', 'turkish'], 'one badge per language actually spoken')
   assert.deepEqual(ids('money'), ['kran', 'toman', 'shahi', 'iraqi-banknote', 'border-swap', 'turkish-lira', 'lira-fine', 'drachma', 'dollars'])
   assert.deepEqual(ids('kit'), ['radio-set', 'postage-stamps', 'cinema', 'patterned-wool-socks', 'photo-albums', 'sixty-six', 'mountain-boots',
     'ski-cap-and-gloves', 'backgammon', 'gramophone', 'pocketknife', 'multi-tool', 'dental-impression-trays', 'galoshes', 'poker',
@@ -1428,11 +1429,11 @@ test('Languages, Money and Kit & Pastimes: badges collected in journey order, wi
   }
   // Slots per chapter, as in the inventory's totals.
   const perChapter = (section) => [1, 2, 3, 4, 5, 6].map((chapter) => order.get(section).filter(({ id }) => firstSeen.get(id).chapter === chapter).length)
-  assert.deepEqual(perChapter('languages'), [1, 5, 9, 0, 1, 1])
+  assert.deepEqual(perChapter('languages'), [1, 3, 1, 0, 0, 0])
   assert.deepEqual(perChapter('money'), [1, 4, 1, 0, 3, 0])
   assert.deepEqual(perChapter('kit'), [3, 2, 7, 5, 1, 1])
   // One card collects across sections, in reading order.
-  assert.deepEqual(collectsAt.get('2/bazargan'), ['salam-aleikum', 'photo-albums', 'iraqi-banknote', 'border-swap', 'samovar', 'pilaf', 'grapes'])
+  assert.deepEqual(collectsAt.get('2/bazargan'), ['persian', 'photo-albums', 'iraqi-banknote', 'border-swap', 'samovar', 'pilaf', 'grapes'])
   // Later mentions link without moving where a badge is collected.
   assert.deepEqual(firstSeen.get('french'), { chapter: 2, step: 'tabriz' })
   assert.deepEqual(firstSeen.get('sixty-six'), { chapter: 3, step: 'kizildize' })
@@ -1454,7 +1455,13 @@ test('Languages, Money and Kit & Pastimes: badges collected in journey order, wi
   assert.match(entry('kran').figure.src, /iran-1938-coin/)
   assert.match(entry('turkish-lira').figure.src, /turkey-1-lira-note/)
   assert.match(entry('drachma').figure.src, /greece-1935-drachma/)
-  assert.match(entry('word-list').figure.src, /turkish-alphabet/)
+  assert.match(entry('turkish').figure.src, /turkish-alphabet/)
+  // German and Persian gather their later moments; Turkish carries the 1–10 counting card.
+  assert.deepEqual(firstSeen.get('german'), { chapter: 1, step: 'tehran' })
+  assert.deepEqual(firstSeen.get('persian'), { chapter: 2, step: 'bazargan' })
+  assert.match(entry('german').paragraphs.join(' '), /Prosit Neujahr[\s\S]+railway official/)
+  assert.match(entry('persian').paragraphs.join(' '), /Salam aleikum[\s\S]+Ismael[\s\S]+hotel keepers/)
+  assert.equal(typeof entry('turkish').widget, 'function')
   // The border swap is now in the card text, cited.
   const bazargan = chapters.find(({ id }) => id === 2).steps.find(({ id }) => id === 'bazargan').paragraphs.join(' ')
   assert.match(bazargan, /\{\{border-swap\|gave him 14 toman for 7 lira\}\}\.\[\[p04-s16\]\]/)

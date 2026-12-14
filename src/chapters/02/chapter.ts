@@ -123,7 +123,7 @@ export default {
     {
       id: 'bazargan', kind: 'stop', at: 'bazargan', title: 'Bazargan', date: 'Dec 23, 1939',
       paragraphs: [
-        'Before they reached Iranian customs, Ismael, their driver, had warned Fritz and Strauss that the customs director had two teeth that were causing him terrible pain. Fritz worried what kind of mood he would be in.[[p03-s04]][[p04-s02]][[p04-s03]] Fritz greeted the director with {{salam-aleikum|“Salam aleikum.”}}[[p04-s05]] The director spoke to him in {{french|French}}, and while an assistant searched their bags, he asked the two dentists for help. Fritz and Strauss examined him and suggested what he could do at home; they had no instruments or medicine with them.[[p04-s06]][[p04-s11]][[p04-s12]] They looked through Strauss’s {{photo-albums|photo album}} together. When Fritz’s album came out, the director told his assistant to close the bags.[[p04-s13]][[p04-s14]] He sold Fritz an {{iraqi-banknote|Iraqi banknote}} for ten toman.[[p04-s15]] Following his example, the assistant brought out Turkish money, and Fritz {{border-swap|gave him 14 toman for 7 lira}}.[[p04-s16]]',
+        'Before they reached Iranian customs, Ismael, their driver, had warned Fritz and Strauss that the customs director had two teeth that were causing him terrible pain. Fritz worried what kind of mood he would be in.[[p03-s04]][[p04-s02]][[p04-s03]] Fritz greeted the director with {{persian|“Salam aleikum.”}}[[p04-s05]] The director spoke to him in {{french|French}}, and while an assistant searched their bags, he asked the two dentists for help. Fritz and Strauss examined him and suggested what he could do at home; they had no instruments or medicine with them.[[p04-s06]][[p04-s11]][[p04-s12]] They looked through Strauss’s {{photo-albums|photo album}} together. When Fritz’s album came out, the director told his assistant to close the bags.[[p04-s13]][[p04-s14]] He sold Fritz an {{iraqi-banknote|Iraqi banknote}} for ten toman.[[p04-s15]] Following his example, the assistant brought out Turkish money, and Fritz {{border-swap|gave him 14 toman for 7 lira}}.[[p04-s16]]',
         'The director said the view of Ararat had been beautiful the day before. Now the summit was hidden in a “black, impenetrable wall of fog,” and Fritz joked about looking in vain for Noah’s Ark.[[p04-s19]][[p04-s20]] On the road to Tabriz, their chauffeur had pointed out a mountain where he said two Turkish planes had crashed after the crown prince’s wedding.[[p02-s13]] Fritz identified the wreckage at Bazargan as the remains of those planes. After saying goodbye to the director, Fritz and Strauss walked among the wreckage, which was awaiting collection by the Turks.[[p04-s21]]',
         'In the village Fritz sent a telegram to his parents in Tehran.[[p04-s22]] Writing to them at Christmas, he called himself an old fool for forgetting to use it to congratulate them on their 28th wedding anniversary.[[p01-s04]] Then Abdil, the transport manager, took them to his two-room mud house. Among its few furnishings was a {{samovar|samovar}}. They ate {{pilaf|pilaf}}, roast chicken, potatoes, flatbread, and {{grapes|grapes}} sitting on a mat.[[p04-s23]][[p04-s25]][[p04-s26]]',
       ],
@@ -159,7 +159,7 @@ export default {
     {
       id: 'gurbulak', kind: 'stop', at: 'gurbulak', title: 'Gürbulak', date: 'Dec 23, 1939',
       paragraphs: [
-        'Nobody at Turkish customs spoke Persian or any other language the travelers knew, so {{ismael-interprets|Ismael interpreted}}. Customs listed their money, silver, and collection in their passports because there were no seals.[[p04-s29]][[p04-s30]][[p04-s31]]',
+        'Nobody at Turkish customs spoke Persian or any other language the travelers knew, so Ismael interpreted. Customs listed their money, silver, and collection in their passports because there were no seals.[[p04-s29]][[p04-s30]][[p04-s31]]',
         'The officers took two brand-new tires from Ismael and searched the truck down to the smallest detail. While they waited, Fritz and Strauss walked on the hills and wrote rude words in the fresh snow.[[p04-s32]][[p04-s33]]',
       ],
     },
@@ -167,7 +167,7 @@ export default {
       id: 'into-the-snow', kind: 'leg', title: 'Gürbulak → Doğubayazıt → Kızıldize', date: 'Dec 23, 1939', detail: 'after dark',
       path: ['gurbulak', 'dogubayazit', 'kizildize'], transport: { label: 'Chevrolet truck', modes: ['truck'] },
       paragraphs: [
-        'They drove on at dark to Bayazit, now Doğubayazıt. The restaurant had menus and white tablecloths, but Fritz and Strauss went into the kitchen, peered into the twenty or so pots on the stove, and {{pointing-at-pots|pointed to what they wanted}}.[[p04-s34]][[p04-s35]][[p04-s36]]',
+        'They drove on at dark to Bayazit, now Doğubayazıt. The restaurant had menus and white tablecloths, but Fritz and Strauss went into the kitchen, peered into the twenty or so pots on the stove, and pointed to what they wanted.[[p04-s34]][[p04-s35]][[p04-s36]]',
         'The snow thickened after supper. Another 25 kilometers brought them to a small village already deep in snow, which Fritz called “Kizildice.”[[p04-s37]][[p04-s38]] They would have to find out whether the trucks could go any farther.',
       ],
     },

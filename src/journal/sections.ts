@@ -48,8 +48,8 @@ export const sections: JournalSection[] = [
     label: 'Languages',
     title: 'Languages',
     intro: [
-      'The letter is in German, but on the road Fritz and Strauss got by with whatever worked: French with a pharmacist and a customs director, a villager’s Persian, their driver as interpreter, Turkish numbers, a word list, their hands, and pointing at pots.',
-      'Most of these badges are phrases and moments rather than whole languages. Each is added when you reach the card where it first comes up; until then its slot shows only a silhouette and the chapter.',
+      'The languages Fritz and Strauss actually met on the road: the German of the letter itself, French with a pharmacist, a customs director and a policeman, an English-speaking man in a bazaar, Persian across Iran and into eastern Turkey, and the Turkish they began to learn in the snow.',
+      'Each badge is added when you reach the card where that language first comes up; until then its slot shows only a silhouette and the chapter.',
     ],
     layout: 'icons',
   },

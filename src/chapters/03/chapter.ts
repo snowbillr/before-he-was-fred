@@ -82,8 +82,8 @@ export default {
     {
       id: 'taslicay', kind: 'stop', at: 'taslicay', title: 'Taşlıçay', date: 'Dec 25–27, 1939',
       paragraphs: [
-        'They woke to a brilliant winter day and {{talking-with-hands|talked with their hands}} over tea at the village elder’s house.[[p06-s28]][[p06-s30]] At the inn they learned the night had brought “35 degrees of cold.” They had to wait for gasoline from Karaköse, 35 km away.[[p06-s32]] One villager spoke {{some-persian|some Persian}} and became their interpreter.[[p06-s33]][[p06-s34]]',
-        'After learning the {{turkish-numbers|Turkish numbers}} and making a {{word-list|word list}}, Fritz began his account.[[p06-s36]] He dated the first page December 25, 1939, at Taşlıçay in Asia Minor.[[p01-s01]][[p01-s02]] He hoped they could all spend the next Christmas together.[[p01-s05]] On a map, he told his father, follow the Euphrates up from Baghdad and take the southern headstream where the river divides. It leads to Karaköse, and near its very beginning lies Taşlıçay.[[p06-s37]][[p06-s38]]',
+        'They woke to a brilliant winter day and talked with their hands over tea at the village elder’s house.[[p06-s28]][[p06-s30]] At the inn they learned the night had brought “35 degrees of cold.” They had to wait for gasoline from Karaköse, 35 km away.[[p06-s32]] One villager spoke some {{persian|Persian}} and became their interpreter.[[p06-s33]][[p06-s34]]',
+        'After learning the {{turkish|Turkish numbers}} and making a word list, Fritz began his account.[[p06-s36]] He dated the first page December 25, 1939, at Taşlıçay in Asia Minor.[[p01-s01]][[p01-s02]] He hoped they could all spend the next Christmas together.[[p01-s05]] On a map, he told his father, follow the Euphrates up from Baghdad and take the southern headstream where the river divides. It leads to Karaköse, and near its very beginning lies Taşlıçay.[[p06-s37]][[p06-s38]]',
       ],
       context: {
         title: 'That same night, to the west · Dec 27, 1939',
@@ -121,7 +121,7 @@ export default {
       id: 'eleskirt', kind: 'stop', at: 'eleskirt', title: 'Eleşkirt', date: 'Dec 31, 1939 – Jan 1, 1940',
       paragraphs: [
         'After 35 km they ate {{roast-mutton|roast mutton}}, “the only edible thing.”[[p08-s10]][[p08-s11]] On New Year’s Eve in Eleşkirt, Fritz’s thoughts went to his loved ones in Shanghai. All he had for a toast to Aunt Lottchen was {{tea|tea}}.[[p08-s16]]',
-        'At 5 a.m. a faint {{prosit-neujahr|“Prosit Neujahr, Fritz”}} woke him.[[p08-s19]] Strauss had barely slept: water had been dripping onto his bed all night.[[p08-s20]]',
+        'At 5 a.m. a faint “Prosit Neujahr, Fritz” woke him.[[p08-s19]] Strauss had barely slept: water had been dripping onto his bed all night.[[p08-s20]]',
       ],
       figure: {
         src: eleskirtPhoto, alt: 'A hillside park with a playground beside a road in the Eleşkirt area',
@@ -174,7 +174,7 @@ export default {
         'That evening they landed in a dark room of stones and mud lit only by a 20 cm ceiling opening drifted over with snow.[[p09-s15]][[p06-s17]][[p06-s18]] Writing from Türkali on January 3, Fritz described three nights indoors: drinking {{melted-snow|melted snow}} from a shared tin bowl, “almost eaten up by vermin.”[[p06-s14]][[p09-s20]][[p09-s22]][[p09-s23]]',
         'One evening their travel companion invited them for a meal: a calf was slaughtered in the crowded room and its {{calfs-head|lightly roasted head}} served while he set up a {{gramophone|gramophone}} none of the villagers had ever seen.[[p09-s24]][[p09-s26]][[p09-s30]]',
         'On January 4, in clear weather, the two luggage sleds were brought back from the mountain. The gendarmes took Fritz and Strauss into their own quarters and made them a bed from two benches and a mattress.[[p09-s34]][[p09-s36]]',
-        'Writing again on January 5, Fritz kept urging the drivers to try, but they would wait for sleds from the other side. He lived “in constant fear” that the weather would turn.[[p09-s33]][[p09-s42]][[p09-s43]][[p09-s44]] At 3 p.m. the first sled came over from the other side, with ten more to follow. This, Fritz wrote, must be how shipwrecked people on a deserted island feel when they see a ship on the horizon.[[p09-s45]][[p09-s46]][[p09-s47]][[p09-s49]] One of the officers who made it across spoke {{a-little-german|a little German}}.[[p09-s55]][[p10-s02]]',
+        'Writing again on January 5, Fritz kept urging the drivers to try, but they would wait for sleds from the other side. He lived “in constant fear” that the weather would turn.[[p09-s33]][[p09-s42]][[p09-s43]][[p09-s44]] At 3 p.m. the first sled came over from the other side, with ten more to follow. This, Fritz wrote, must be how shipwrecked people on a deserted island feel when they see a ship on the horizon.[[p09-s45]][[p09-s46]][[p09-s47]][[p09-s49]] One of the officers who made it across spoke a little {{german|German}}.[[p09-s55]][[p10-s02]]',
       ],
       context: { title: 'From the letter · Türkali, Jan 3, 1940', paragraphs: ['“How endlessly depressing this decade is starting out for us.”[[p06-s16]]'] },
     },
@@ -193,14 +193,14 @@ export default {
       },
       paragraphs: [
         'Fritz was awake from 1 a.m. listening for wind. At 4:30 he watched the stars fade and went to wake the driver; they set out at 6 a.m.[[p10-s04]][[p10-s07]][[p10-s08]][[p10-s09]] Walking behind the luggage sled in clear sun, they passed the scene of the disaster, reached the pass of the Tahir Mountains after two hours, and walked two hours along the heights.[[p10-s10]][[p10-s11]][[p10-s14]]',
-        'Riding the luggage downhill, the sled slid and tipped Fritz into the snow while Strauss told a story and did not notice his audience crawling out 50 m behind.[[p10-s16]][[p10-s17]] By 10 a.m. they had covered the 18 km to Tahir, where villagers crowded the {{doctor|“Doctor”}} until Strauss ceremoniously opened his {{pocketknife|pocketknife}}.[[p10-s20]][[p10-s23]][[p10-s24]]',
-        'Road workers served tea, {{lavash|flatbread}}, and {{honey|honey}} and asked them to sign a {{guestbook|guestbook}} first; Strauss gave them his {{multi-tool|multi-tool}}.[[p10-s30]][[p10-s31]][[p10-s32]] Then came another 20 km downhill by sled to Delal, arriving about 8:30 p.m.[[p10-s35]][[p09-s53]]',
+        'Riding the luggage downhill, the sled slid and tipped Fritz into the snow while Strauss told a story and did not notice his audience crawling out 50 m behind.[[p10-s16]][[p10-s17]] By 10 a.m. they had covered the 18 km to Tahir, where villagers crowded the “Doctor” until Strauss ceremoniously opened his {{pocketknife|pocketknife}}.[[p10-s20]][[p10-s23]][[p10-s24]]',
+        'Road workers served tea, {{lavash|flatbread}}, and {{honey|honey}} and asked them to sign a guestbook first; Strauss gave them his {{multi-tool|multi-tool}}.[[p10-s30]][[p10-s31]][[p10-s32]] Then came another 20 km downhill by sled to Delal, arriving about 8:30 p.m.[[p10-s35]][[p09-s53]]',
       ],
     },
     {
       id: 'delal', kind: 'stop', at: 'delal', title: 'Delal', date: 'Jan 6, 1940',
       paragraphs: [
-        '“We are saved!” Fritz wrote from Delal. {{thanks-be-to-allah|“Thanks be to Allah and his colleagues from the other religions!”}}[[p09-s50]][[p09-s51]][[p09-s52]] One of the village’s four houses was an inn. They were over the mountain and the road ahead to Erzurum was clear.[[p09-s54]]',
+        '“We are saved!” Fritz wrote from Delal. “Thanks be to Allah and his colleagues from the other religions!”[[p09-s50]][[p09-s51]][[p09-s52]] One of the village’s four houses was an inn. They were over the mountain and the road ahead to Erzurum was clear.[[p09-s54]]',
       ],
     },
   ],

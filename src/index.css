@@ -603,6 +603,12 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .entry-subtitle { margin: -8px 0 14px; font-style: italic; color: var(--color-ink-2); }
 .entry-copy { font-size: 16px; line-height: 1.6; }
 .entry-copy p + p { margin-top: 10px; }
+/* The Turkish badge's 1–10 counting card. */
+.counting-card { margin-top: 20px; padding: 12px 14px; border: 1px solid rgb(68 64 60 / .18); background: rgb(255 255 255 / .45); }
+.counting-card figcaption { font: bold 12px/1.4 var(--font-typewriter); letter-spacing: .08em; text-transform: uppercase; color: var(--color-accent); }
+.counting-card ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 12px; margin-top: 8px; list-style: none; padding: 0; }
+.counting-card li { font-size: 16px; line-height: 1.3; }
+.counting-card-digit { display: block; font: bold 18px/1.2 var(--font-typewriter); }
 .entry-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
 .entry-items li { padding: 12px; list-style: decimal inside; border: 1px solid rgb(68 64 60 / .18); background: rgb(255 255 255 / .45); }
 .entry-items li::marker, .entry-items h3 { font: bold 14px/1.4 var(--font-typewriter); color: var(--color-accent); }
