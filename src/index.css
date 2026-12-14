@@ -273,8 +273,12 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .route-done, .route-active { fill: none; stroke: var(--color-accent); stroke-linecap: round; }
 .route-done { stroke-width: 2.5; opacity: .85; }
 .route-overview { opacity: .5; }
-.route-active { stroke-width: 3.5; stroke-dasharray: 1; animation: draw-route 1.6s ease-out both; }
+/* The leg in progress: dashes flow from origin to destination after a draw-in reveal. */
+.route-active { stroke-width: 3; stroke-dasharray: 7 6; animation: route-flow .9s linear infinite; }
+.route-active.route-still { animation: none; }
 .route-active.route-steady { stroke-dasharray: none; animation: none; }
+.route-reveal { fill: none; stroke: #fff; stroke-width: 14; stroke-linecap: round; stroke-dasharray: 1; animation: draw-route 1.6s cubic-bezier(.33, 1, .68, 1) both; }
+@keyframes route-flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -13; } }
 @keyframes draw-route { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .map-pin { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.2; }
 .map-pin.visited { fill: var(--color-accent); }
@@ -282,8 +286,10 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .map-current .map-label { font-size: 14px; }
 .map-pulse { fill: none; stroke: var(--color-accent); transform-box: fill-box; transform-origin: center; animation: pulse 1.8s ease-out infinite; }
 @keyframes pulse { from { transform: scale(1); opacity: .85; } to { transform: scale(3); opacity: 0; } }
-.transport-marker circle { fill: var(--color-paper); stroke: var(--color-ink-2); stroke-width: .8; }
+.transport-marker circle { fill: var(--color-paper); stroke: var(--color-accent); stroke-width: 1.2; }
 .transport-marker text { font: 12px var(--font-typewriter); filter: grayscale(1); }
+.transport-badge { transform-box: fill-box; transform-origin: center; animation: badge-in .35s ease-out both; }
+@keyframes badge-in { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
 
 .topbar {
   position: fixed;
@@ -557,5 +563,4 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .map-pulse { display: none; }
-  .route-active { stroke-dasharray: none; }
 }
