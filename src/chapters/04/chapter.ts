@@ -188,7 +188,7 @@ export default {
         'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again: they knew he was in this region, he wrote, and had surely heard of the earthquake. He hoped the cable would reach them quickly and reassure them; the letter does not say whether it did.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
         'Guests asked for dental treatment. Fritz and Strauss gestured that they couldn’t help.[[p12-s32]][[p12-s34]] Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
       ],
-      fieldNoteRefs: [{ chapterId: 4, entryId: 'dental-impression-trays' }, { chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }],
+      fieldNoteRefs: [{ chapterId: 4, entryId: 'dental-impression-trays' }, { chapterId: 1, entryId: 'food-and-drink' }, { chapterId: 2, entryId: 'languages-of-the-journey' }, { chapterId: 1, entryId: 'money-on-the-journey' }],
     },
     {
       id: 'erzurum-to-landslide', kind: 'leg', title: 'Erzurum → Landslide', date: 'Jan 11–12, 1940', detail: '30 hours in third class',
