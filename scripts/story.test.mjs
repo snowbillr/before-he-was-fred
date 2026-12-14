@@ -1004,7 +1004,7 @@ test('Money on the Journey Field Note renders the accessible currency converter 
     assert.ok(html.includes('$76.47'))
     assert.ok(html.includes('~$1,836'))
     assert.ok(html.includes('CUUR0000SA0'))
-    assert.match(html, /iran-10-rial-note\.jpg[\s\S]+iran-1938-coin\.jpg[\s\S]+greece-1935-drachma\.webp/)
+    assert.match(html, /iran-10-rial-note\.jpg[\s\S]+iran-1938-coin\.jpg[\s\S]+turkey-1-lira-note\.jpg[\s\S]+greece-1935-drachma\.webp/)
   } finally {
     await server.close()
   }

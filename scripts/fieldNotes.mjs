@@ -1,5 +1,5 @@
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-const license = /^(Public domain|PD-Turkey|PD-Italy, PD-1996|PD-Italia|PD-Iran|CC0 1\.0|CC BY(?:-SA)? (?:2\.0|3\.0|4\.0)|CC BY-SA 2\.5)$/
+const license = /^(Public domain|PD-Turkey|PD-TR-currency|PD-Italy, PD-1996|PD-Italia|PD-Iran|CC0 1\.0|CC BY(?:-SA)? (?:2\.0|3\.0|4\.0)|CC BY-SA 2\.5)$/
 const https = /^https:\/\//
 const fieldNoteWidgets = new Set(['currency-converter'])
 

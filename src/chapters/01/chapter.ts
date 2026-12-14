@@ -14,6 +14,7 @@ import doogh from './doogh.webp'
 import qazvinPlateau from './qazvin-plateau.webp'
 import iran10RialNote from './iran-10-rial-note.jpg'
 import iran1938Coin from './iran-1938-coin.jpg'
+import turkey1LiraNote from './turkey-1-lira-note.jpg'
 import greece1935Drachma from './greece-1935-drachma.webp'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
@@ -147,6 +148,16 @@ export default {
           source: 'https://commons.wikimedia.org/wiki/File:Reza_Shah_Pahlavi_1938_silver_coin.JPG',
           license: 'CC BY-SA 3.0',
           licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        },
+        {
+          src: turkey1LiraNote,
+          alt: 'A violet 1 Turkish lira banknote of the Central Bank of the Republic of Turkey showing a portrait of İsmet İnönü.',
+          caption: 'Central Bank of the Republic of Turkey 1-lira note from the Second Emission (E2) series, bearing a portrait of President İsmet İnönü. Illustrates period Turkish lira currency.',
+          creator: 'Central Bank of the Republic of Turkey / turkishbanknotes.info',
+          source: 'https://commons.wikimedia.org/wiki/File:1_Turk_Liras%C4%B1_on.jpg',
+          license: 'PD-TR-currency',
+          licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-TR-currency',
+          diagram: true,
         },
         {
           src: greece1935Drachma,

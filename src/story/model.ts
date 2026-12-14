@@ -13,7 +13,7 @@ export interface Figure {
   caption: string
   creator: string
   source: string
-  license: 'Public domain' | 'PD-Turkey' | 'PD-Italy, PD-1996' | 'PD-Italia' | 'PD-Iran'
+  license: 'Public domain' | 'PD-Turkey' | 'PD-TR-currency' | 'PD-Italy, PD-1996' | 'PD-Italia' | 'PD-Iran'
     | 'CC0 1.0' | 'CC BY 2.0' | 'CC BY 3.0' | 'CC BY 4.0' | 'CC BY-SA 2.0' | 'CC BY-SA 2.5' | 'CC BY-SA 3.0' | 'CC BY-SA 4.0'
   licenseUrl: string
   modern?: boolean
