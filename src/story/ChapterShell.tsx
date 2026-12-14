@@ -4,6 +4,7 @@ import { journalEntries, journalIndex } from '../journal'
 import { JournalButton } from '../journal/JournalButton'
 import { JournalNotice } from '../journal/JournalNotice'
 import { stepJournalEntries, stepKey } from '../journal/order'
+import type { JournalEntry } from '../journal/model'
 import { collect } from '../journal/progress'
 import { Globe } from './Globe'
 import { OverlayHost } from './OverlayHost'
@@ -55,6 +56,12 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
     if (focusCard) {
       story.current?.querySelector<HTMLElement>(`[data-story-index="${index}"] .story-card`)?.focus({ preventScroll: true })
     }
+  }
+
+  // A card's Field Note button or inline mention always opens its entry, and collects it quietly.
+  const openEntry = (entry: JournalEntry, trigger: HTMLElement) => {
+    collect([entry.id], { announce: false })
+    overlay.openJournal({ section: entry.section, entryId: entry.id }, trigger)
   }
 
   useLayoutEffect(() => {
@@ -145,9 +152,10 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
           <section key={item.id} className="step-section" data-story-index={index} id={item.id}>
             <StoryCard step={item} chapter={chapter} active={active === index} journalEntries={stepJournalEntries(item, journalEntries)}
               openLetter={(sentenceId, trigger) => overlay.openLetter({ mode: 'citation', sentenceId }, trigger)}
-              openJournal={(entry, trigger) => {
-                collect([entry.id], { announce: false })
-                overlay.openJournal({ section: entry.section, entryId: entry.id }, trigger)
+              openJournal={openEntry}
+              openMention={(entryId, trigger) => {
+                const entry = journalEntries.find(({ id }) => id === entryId)
+                if (entry) openEntry(entry, trigger)
               }} />
           </section>
         ))}

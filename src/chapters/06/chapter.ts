@@ -72,7 +72,7 @@ export default {
         title: 'An approximate sea route',
         paragraphs: ['The map draws an approximate direct sea line between ports rather than the ship’s logged course.'],
       },
-      journalRefs: ['conte-di-savoia', 'skat', 'food-and-drink'],
+      journalRefs: ['conte-di-savoia', 'skat'],
     },
     {
       id: 'gibraltar',
@@ -112,13 +112,13 @@ export default {
       transport: { label: 'SS Conte di Savoia (Italian Line)', modes: ['liner'] },
       paragraphs: [
         'The next day out on the Atlantic, Fritz began to feel queasy.[[p20-s34]] He spent most of the ocean crossing in the cabin, “right on the edge of seasickness.”[[p20-s35]]',
-        'On the day before arrival he was back on his feet and tried to make up for lost time by eating his way up and down the menus.[[p20-s36]] By the time they neared what he called “the holy land,” the sea was only lightly rippled.[[p20-s37]]',
+        'On the day before arrival he was back on his feet and tried to make up for lost time by eating his way up and down the {{liners-menus|menus}}.[[p20-s36]] By the time they neared what he called “the holy land,” the sea was only lightly rippled.[[p20-s37]]',
       ],
       context: {
         title: 'An approximate Atlantic track',
         paragraphs: ['The plotted Atlantic track is an approximate great-circle line.'],
       },
-      journalRefs: ['conte-di-savoia', 'food-and-drink'],
+      journalRefs: ['conte-di-savoia'],
     },
     {
       id: 'new-york',

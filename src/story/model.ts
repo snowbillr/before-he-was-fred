@@ -75,22 +75,38 @@ export function resolveChapterEnd(chapter: Chapter, chapters: Chapter[]): Chapte
 
 export const citationPattern = /\[\[(p\d{2}-s\d{2})\]\]/g
 
+/** `{{entry-id|visible text}}`: an inline link to a journal entry. The text may not contain braces or `|`. */
+export const mentionPattern = /\{\{([a-z0-9]+(?:-[a-z0-9]+)*)\|([^{}|]*)\}\}/g
+
+const tokenPattern = new RegExp(`${citationPattern.source}|${mentionPattern.source}`, 'g')
+
 /**
- * Rich card text, split into what `Paragraph` renders. Step 3 adds a `mention` token for
- * `{{entry-id|text}}`; the validator and the journal index read the same tokens.
+ * Rich card text, split into what `Paragraph` renders: plain text, `[[p08-s28]]` letter citations
+ * and `{{entry-id|text}}` journal mentions. The validator and the journal index read the same
+ * tokens, so they can't disagree about what a paragraph cites or mentions. Anything malformed
+ * stays in a text token, where the validator finds it.
  */
-export type Token = { kind: 'text'; text: string } | { kind: 'cite'; id: SentenceId }
+export type Token =
+  | { kind: 'text'; text: string }
+  | { kind: 'cite'; id: SentenceId }
+  | { kind: 'mention'; entryId: string; text: string }
 
 export function tokenize(text: string): Token[] {
   const tokens: Token[] = []
   let last = 0
-  for (const match of text.matchAll(citationPattern)) {
+  for (const match of text.matchAll(tokenPattern)) {
     if (match.index > last) tokens.push({ kind: 'text', text: text.slice(last, match.index) })
-    tokens.push({ kind: 'cite', id: match[1] as SentenceId })
+    if (match[1]) tokens.push({ kind: 'cite', id: match[1] as SentenceId })
+    else tokens.push({ kind: 'mention', entryId: match[2], text: match[3] })
     last = match.index + match[0].length
   }
   if (last < text.length) tokens.push({ kind: 'text', text: text.slice(last) })
   return tokens
+}
+
+/** The journal entry ids a piece of text mentions, in order (repeats kept). */
+export function mentionedIds(text: string): string[] {
+  return tokenize(text).flatMap((token) => token.kind === 'mention' ? [token.entryId] : [])
 }
 
 export const coverHref = '#/'

@@ -145,7 +145,6 @@ export default {
         title: 'Written later in Brooklyn',
         paragraphs: ['Fritz wrote this part on February 21, 1940, filling in his notes from memory after they had reached safety.[[p15-s09]][[p15-s10]]'],
       },
-      journalRefs: ['food-and-drink'],
     },
     {
       id: 'istanbul-deadline', kind: 'stop', at: 'istanbul', title: 'The ship won’t wait', date: 'Jan 18–19, 1940',
@@ -155,7 +154,7 @@ export default {
         'The agent went to the harbour to try to hold the Città di Bari, but at 3 p.m. he came back saying the ship could wait no longer. It sailed without them.[[p17-s04]][[p17-s05]] A fingerprint mix-up with another Fritz whose father was also named Wilhelm cost more time until photos proved the other man was bald.[[p17-s06]][[p17-s07]] At 5:30 p.m. they finally had their exit visas—together with an expulsion order to leave Turkey that same day.[[p17-s08]]',
         'Between hearings they had dinner with the Goldenbergs.[[p16-s24]]',
       ],
-      journalRefs: ['citta-di-bari', 'food-and-drink', 'languages-of-the-journey', 'money-on-the-journey'],
+      journalRefs: ['citta-di-bari', 'languages-of-the-journey', 'money-on-the-journey'],
     },
     {
       id: 'istanbul-to-pythion', kind: 'leg', title: 'Istanbul → Pythion', date: 'Jan 19–20, 1940', detail: 'From about 10:30 p.m.',
@@ -173,7 +172,7 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      journalRefs: ['food-and-drink', 'languages-of-the-journey'],
+      journalRefs: ['languages-of-the-journey'],
     },
     {
       id: 'pythion', kind: 'stop', at: 'pythion', title: 'Pythion', date: 'Jan 20, 1940',
@@ -255,7 +254,7 @@ export default {
       ],
       transport: { label: 'Motor ship Egitto', modes: ['steamer'] },
       paragraphs: [
-        'Famished, they ordered coffee and rolls aboard the Egitto.[[p20-s08]] By late afternoon a small tug was pulling the Egitto through the narrow Corinth Canal, which Fritz called “a marvel of engineering.”[[p20-s10]] Beyond the canal they reached open sea. The ship was due in Brindisi at noon the next day, with a 1 p.m. train to Naples. There was still hope of catching the Conte di Savoia on the 24th.[[p20-s11]][[p20-s12]][[p20-s13]]',
+        'Famished, they ordered {{coffee|coffee}} and {{rolls|rolls}} aboard the Egitto.[[p20-s08]] By late afternoon a small tug was pulling the Egitto through the narrow Corinth Canal, which Fritz called “a marvel of engineering.”[[p20-s10]] Beyond the canal they reached open sea. The ship was due in Brindisi at noon the next day, with a 1 p.m. train to Naples. There was still hope of catching the Conte di Savoia on the 24th.[[p20-s11]][[p20-s12]][[p20-s13]]',
       ],
       figure: {
         src: corinthCanal,
@@ -270,14 +269,13 @@ export default {
         title: 'A cut too narrow for the base map',
         paragraphs: ['The line follows the actual canal between its two mouths, though the base map does not show the narrow cut. Elsewhere it shows an approximate sea route, not the ship’s recorded course.', 'Fritz estimated the canal at about 3 km; it is about 6.4 km long.[[p20-s10]]'],
       },
-      journalRefs: ['borders-and-route', 'egitto', 'food-and-drink'],
+      journalRefs: ['borders-and-route', 'egitto'],
     },
     {
       id: 'brindisi', kind: 'stop', at: 'brindisi', title: 'Brindisi', date: 'Jan 23, 1940',
       paragraphs: [
         'The Egitto docked an hour early, but passport and baggage checks left just ten minutes to catch the 1 p.m. train.[[p20-s12]][[p20-s14]] Strauss got aboard with the small luggage while Fritz tried to check the two trunks. The clerk was at breakfast and the train left without him.[[p20-s15]][[p20-s16]] “So there I sat alone in Brindisi.”[[p20-s17]]',
       ],
-      journalRefs: ['food-and-drink'],
     },
     {
       id: 'brindisi-to-naples', kind: 'leg', title: 'Brindisi → Foggia → Naples', date: 'Jan 23–24, 1940',

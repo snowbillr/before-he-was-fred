@@ -94,7 +94,6 @@ export default {
         creator: 'Mehmet Yıldırım', source: 'https://commons.wikimedia.org/wiki/File:Çobandede_Köprüsü.jpg',
         license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
       },
-      journalRefs: ['food-and-drink'],
     },
     {
       id: 'hasankale', kind: 'stop', at: 'hasankale', title: 'Hasankale (Pasinler)', date: 'Jan 7–8, 1940',
@@ -108,7 +107,6 @@ export default {
         creator: 'D3moll3k', source: 'https://commons.wikimedia.org/wiki/File:HasanKale.jpg',
         license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
       },
-      journalRefs: ['food-and-drink'],
     },
     {
       id: 'hasankale-to-erzurum', kind: 'leg', title: 'Hasankale → Erzurum', date: 'Jan 8, 1940', detail: 'about 35 km',
@@ -122,25 +120,24 @@ export default {
     {
       id: 'erzurum', kind: 'stop', at: 'erzurum', title: 'Erzurum', date: 'Jan 8–11, 1940',
       paragraphs: [
-        'The “Palast Hotel” gave them an expensive, cold room. A German-speaking officer phoned the station and heard that a train would leave that evening.[[p11-s27]][[p11-s32]][[p11-s33]] They had cocoa and cake that evening.[[p11-s38]] That night a French-speaking policeman questioned them for over an hour and asked what they had done in Japan.[[p12-s01]][[p12-s02]][[p12-s05]][[p12-s06]]',
+        'The “Palast Hotel” gave them an expensive, cold room. A German-speaking officer phoned the station and heard that a train would leave that evening.[[p11-s27]][[p11-s32]][[p11-s33]] They had {{cocoa|cocoa}} and {{cake|cake}} that evening.[[p11-s38]] That night a French-speaking policeman questioned them for over an hour and asked what they had done in Japan.[[p12-s01]][[p12-s02]][[p12-s05]][[p12-s06]]',
         'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again: they knew he was in this region, he wrote, and had surely heard of the earthquake. He hoped the cable would reach them quickly and reassure them; the letter does not say whether it did.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
         'Guests asked for dental treatment. Fritz and Strauss gestured that they couldn’t help.[[p12-s32]][[p12-s34]] Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
       ],
-      journalRefs: ['dental-impression-trays', 'food-and-drink', 'languages-of-the-journey', 'money-on-the-journey'],
+      journalRefs: ['dental-impression-trays', 'languages-of-the-journey', 'money-on-the-journey'],
     },
     {
       id: 'erzurum-to-landslide', kind: 'leg', title: 'Erzurum → Landslide', date: 'Jan 11–12, 1940', detail: '30 hours in third class',
       path: ['erzurum', 'landslide'], transport: { label: 'Third-class train', modes: ['train'] },
       paragraphs: [
-        'The train pulled out at nine. It stuck in snow after 20 km and again barely 10 km later. At a small station they went to sleep without food or water.[[p13-s24]][[p13-s27]][[p13-s29]][[p13-s30]][[p13-s32]][[p13-s33]] At dawn Fritz hobbled to the village in his galoshes and found bread, spicy hard sausages that seemed to be made of felt, and a hot red cinnamon-tasting drink he called Dar-tschy.[[p13-s35]][[p13-s36]]',
+        'The train pulled out at nine. It stuck in snow after 20 km and again barely 10 km later. At a small station they went to sleep without food or water.[[p13-s24]][[p13-s27]][[p13-s29]][[p13-s30]][[p13-s32]][[p13-s33]] At dawn Fritz hobbled to the village in his galoshes and found bread, {{spicy-sausages|spicy hard sausages}} that seemed to be made of felt, and a hot red cinnamon-tasting drink he called {{dar-tschy|Dar-tschy}}.[[p13-s35]][[p13-s36]]',
         'At 1:15 p.m. on Jan 12, Fritz wrote that they had spent 30 hours on the train and had been standing for two hours at a landslide a little over 150 km from Erzurum. About 30 workers were blasting the last rock from a buried stretch of track some 50 m long.[[p12-s18]][[p12-s19]][[p12-s21]][[p12-s23]][[p12-s24]]',
-        'He expected the line to be passable in two or three hours. Later he added that it was supposed to be clear in ten minutes; they had just been down to the river to drink, using his shaving-water heater as a cup.[[p12-s25]][[p14-s02]][[p14-s03]]',
+        'He expected the line to be passable in two or three hours. Later he added that it was supposed to be clear in ten minutes; they had just been down to the {{river-water|river to drink}}, using his shaving-water heater as a cup.[[p12-s25]][[p14-s02]][[p14-s03]]',
       ],
       context: {
         title: 'An unnamed landslide',
         paragraphs: ['The map places the break roughly 50 km east of Erzincan along the railway, using the distance Fritz gives for the next train ride. He does not name the site.[[p14-s11]]'],
       },
-      journalRefs: ['food-and-drink'],
     },
     {
       id: 'landslide-to-erzincan', kind: 'leg', title: 'Landslide → Erzincan', date: 'About Jan 12, 1940',
@@ -185,7 +182,7 @@ export default {
     {
       id: 'cetinkaya', kind: 'stop', at: 'cetinkaya', title: 'Çetinkaya', date: 'Jan 13, 1940',
       paragraphs: [
-        'At five in the afternoon their train reached the junction where it turned south for Malatya. Before changing for Sivas, they drank tea and bought bread, smoked meat, biscuits, peanuts and figs.[[p14-s23]][[p14-s24]][[p14-s25]][[p14-s26]]',
+        'At five in the afternoon their train reached the junction where it turned south for Malatya. Before changing for Sivas, they drank tea and bought bread, {{smoked-meat|smoked meat}}, {{biscuits|biscuits}}, {{peanuts|peanuts}} and {{figs|figs}}.[[p14-s23]][[p14-s24]][[p14-s25]][[p14-s26]]',
         'They said goodbye to the family who had traveled with them since Karaköse. Their companion was on his way to Hatay, where he had been transferred to serve as mayor.[[p14-s28]][[p14-s29]]',
       ],
       figure: {
@@ -194,7 +191,6 @@ export default {
         creator: 'Hüseyin Öcal', source: 'https://commons.wikimedia.org/wiki/File:Çetinkaya_1_-_panoramio.jpg',
         license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', modern: true,
       },
-      journalRefs: ['food-and-drink'],
     },
     {
       id: 'cetinkaya-to-sivas', kind: 'leg', title: 'Çetinkaya → Sivas', date: 'Jan 13, 1940',
@@ -228,7 +224,7 @@ export default {
     {
       id: 'ankara', kind: 'stop', at: 'ankara', title: 'Ankara', date: 'Jan 15, 1940',
       paragraphs: [
-        'The capital rose on hills in a broad valley. In the station restaurant they sat at white-clothed tables, ate their first warm meal in four days and shared a bottle of “excellent Ankara beer.”[[p14-s48]][[p14-s49]][[p15-s01]][[p15-s02]]',
+        'The capital rose on hills in a broad valley. In the station restaurant they sat at white-clothed tables, ate their first warm meal in four days and shared a bottle of “excellent {{ankara-beer|Ankara beer}}.”[[p14-s48]][[p14-s49]][[p15-s01]][[p15-s02]]',
       ],
       figure: {
         src: ankaraPhoto, alt: 'Ankara station’s stone façade with tall windows and a red Ankara Garı sign',
@@ -236,7 +232,6 @@ export default {
         creator: 'Abu aamir', source: 'https://commons.wikimedia.org/wiki/File:Ankara_Gari.jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
       },
-      journalRefs: ['food-and-drink'],
     },
     {
       id: 'ankara-to-eskisehir', kind: 'leg', title: 'Ankara → Eskişehir', date: 'Jan 15, 1940',
@@ -248,9 +243,8 @@ export default {
     {
       id: 'eskisehir', kind: 'stop', at: 'eskisehir', title: 'Eskişehir', date: 'Jan 15, 1940',
       paragraphs: [
-        'They went to a teahouse and stocked up on fruit for the last overnight stretch to Istanbul.[[p15-s04]][[p15-s05]]',
+        'They went to a teahouse and stocked up on {{fruit|fruit}} for the last overnight stretch to Istanbul.[[p15-s04]][[p15-s05]]',
       ],
-      journalRefs: ['food-and-drink'],
     },
     {
       id: 'eskisehir-to-haydarpasa', kind: 'leg', title: 'Eskişehir → Haydarpaşa', date: 'Jan 15–16, 1940',

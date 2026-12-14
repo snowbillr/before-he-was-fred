@@ -1,3 +1,6 @@
+import { stepReferences } from '../src/journal/order.ts'
+import { tokenize } from '../src/story/model.ts'
+
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const license = /^(Public domain|PD-Turkey|PD-TR-currency|PD-Italy, PD-1996|PD-Italia|PD-Iran|CC0 1\.0|CC BY(?:-SA)? (?:2\.0|3\.0|4\.0)|CC BY-SA 2\.5)$/
 const https = /^https:\/\//
@@ -25,21 +28,42 @@ export function validateCitations(paragraph, path, { citationPattern, getCitatio
 }
 
 /**
- * Journal entries (journey-wide and chapter-local) and the steps' `journalRefs`.
- * `sections` is the section table; an entry's `section` must be one of its ids.
+ * `{{entry-id|text}}` mentions, read with the same tokenizer the site renders with. Each one must
+ * name a known entry and show some text; nothing brace-shaped may be left over as plain text.
+ */
+export function validateMentions(paragraph, path, known, check) {
+  for (const token of tokenize(paragraph)) {
+    if (token.kind === 'mention') {
+      check(known.has(token.entryId), path, `unknown journal mention {{${token.entryId}|…}}`)
+      check(filled(token.text), path, `journal mention {{${token.entryId}|…}} needs visible text`)
+    } else if (token.kind === 'text') {
+      check(!token.text.includes('{{') && !token.text.includes('}}'), path, 'malformed journal mention; use {{entry-id|visible text}}')
+    }
+  }
+}
+
+/**
+ * Journal entries (journey-wide and chapter-local), the steps' `journalRefs` and the inline
+ * mentions in card and entry text. `sections` is the section table; an entry's `section` must be
+ * one of its ids, and its layout decides whether the entry needs an `icon` (badges) or `stamp`.
  */
 export function validateJournal(chapters, journeyEntries, sections, citations) {
   const issues = []
   let totalReferences = 0
   const check = (condition, path, message) => { if (!condition) issues.push(`${path}: ${message}`) }
   const sectionIds = new Set((sections ?? []).map(({ id }) => id))
+  const layouts = new Map((sections ?? []).map(({ id, layout }) => [id, layout]))
   const known = new Map()
+  const texts = []
   const checkParagraphs = (paragraphs, path) => {
     if (!Array.isArray(paragraphs) || !paragraphs.length || !paragraphs.every(filled)) {
       check(false, path, 'paragraphs must not be empty')
       return
     }
-    for (const paragraph of paragraphs) totalReferences += validateCitations(paragraph, path, citations, check)
+    for (const paragraph of paragraphs) {
+      totalReferences += validateCitations(paragraph, path, citations, check)
+      texts.push([paragraph, path])
+    }
   }
   const checkEntries = (list, label) => {
     if (list === undefined) return
@@ -57,6 +81,11 @@ export function validateJournal(chapters, journeyEntries, sections, citations) {
       }
       check(sectionIds.has(entry?.section), path, `unknown section ${JSON.stringify(entry?.section)}`)
       if (entry?.section === 'notes') check(entry.icon === undefined && entry.stamp === undefined, path, 'field notes have no icon or stamp')
+      if (layouts.get(entry?.section) === 'icons') {
+        check(filled(entry.icon?.paths), path, `${entry.section} entries need an icon (24×24 stroke path data)`)
+        check(entry.icon?.label === undefined || filled(entry.icon.label), path, 'icon label must not be empty')
+      }
+      if (layouts.get(entry?.section) === 'stamps') check(entry.stamp !== undefined, path, 'stamps need stamp art')
       check(filled(entry?.title), path, 'journal entry title is required')
       check(entry?.subtitle === undefined || filled(entry.subtitle), path, 'subtitle must not be empty')
       checkParagraphs(entry?.paragraphs, path)
@@ -87,24 +116,27 @@ export function validateJournal(chapters, journeyEntries, sections, citations) {
   for (const chapter of chapters) {
     for (const step of chapter.steps) {
       const path = `chapter ${chapter.id}/${step.id}`
-      if (step.journalRefs === undefined) continue
-      if (!Array.isArray(step.journalRefs)) {
+      for (const paragraph of [...(step.paragraphs ?? []), ...(step.context?.paragraphs ?? [])]) texts.push([paragraph, path])
+      if (step.journalRefs !== undefined && !Array.isArray(step.journalRefs)) {
         check(false, path, 'journalRefs must be an array of entry ids')
-        continue
-      }
-      const seen = new Set()
-      for (const id of step.journalRefs) {
-        if (!isSlug(id)) {
-          check(false, path, `invalid journal ref ${JSON.stringify(id)}; use the entry id, e.g. 'erzincan-relief'`)
-          continue
+      } else {
+        const seen = new Set()
+        for (const id of step.journalRefs ?? []) {
+          if (!isSlug(id)) {
+            check(false, path, `invalid journal ref ${JSON.stringify(id)}; use the entry id, e.g. 'erzincan-relief'`)
+            continue
+          }
+          check(!seen.has(id), path, `duplicate journal ref ${id}`)
+          seen.add(id)
+          check(known.has(id), path, `unknown journal entry ${id} (add it under src/journal/entries/ or to a chapter's journalEntries)`)
         }
-        check(!seen.has(id), path, `duplicate journal ref ${id}`)
-        seen.add(id)
-        check(known.has(id), path, `unknown journal entry ${id} (add it under src/journal/entries/ or to a chapter's journalEntries)`)
-        referenced.add(id)
       }
+      // Mentions and refs both make a card collect an entry (the same rule the site uses).
+      const refs = Array.isArray(step.journalRefs) ? step : { ...step, journalRefs: [] }
+      for (const id of stepReferences(refs)) referenced.add(id)
     }
   }
-  for (const [id, label] of known) check(referenced.has(id), `${label}/${id}`, 'never referenced; add it to a step\'s journalRefs')
+  for (const [paragraph, path] of texts) validateMentions(paragraph, path, known, check)
+  for (const [id, label] of known) check(referenced.has(id), `${label}/${id}`, 'never referenced; mention it in card text or add it to a step\'s journalRefs')
   return { issues, totalReferences, entryCount: known.size }
 }

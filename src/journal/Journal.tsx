@@ -2,10 +2,11 @@ import { useLayoutEffect, useRef } from 'react'
 import { Paragraph } from '../story/Paragraph'
 import type { SentenceId } from '../story/model'
 import type { JournalView, LetterView } from '../story/overlay'
+import { Badge } from './Badge'
 import { EntryBody } from './EntryBody'
 import { journalIndex } from './index'
 import { useCollected } from './progress'
-import { getSection, sections } from './sections'
+import { getSection, sections, SLOTS_PER_PAGE } from './sections'
 
 const { order, firstSeen } = journalIndex
 const phone = () => typeof window !== 'undefined' && window.matchMedia('(width <= 640px)').matches
@@ -13,8 +14,9 @@ const noCitation = () => {}
 
 /**
  * The reader's journal: an open booklet inside the shared overlay frame. Left page: the selected
- * entry, or the section intro. Right page: the section's contents in journey order. Below 640px
- * one page shows at a time and the ribbons become a tab row.
+ * entry, or the section intro. Right page: the section's contents in journey order, as a list
+ * (Field Notes) or a grid of badges, at most 20 a page. Below 640px one page shows at a time and
+ * the ribbons become a tab row.
  */
 export default function Journal({ view, navigate, openLetter }: {
   view: JournalView
@@ -36,6 +38,16 @@ export default function Journal({ view, navigate, openLetter }: {
   }
   const progress = progressOf(section.id)
   const { resume } = view
+  const grid = section.layout !== 'contents'
+  const pageCount = grid ? Math.max(1, Math.ceil(entries.length / SLOTS_PER_PAGE)) : 1
+  const selectedPage = selected ? Math.floor(entries.indexOf(selected) / SLOTS_PER_PAGE) : 0
+  const page = Math.min(Math.max(view.page ?? selectedPage, 0), pageCount - 1)
+  const slots = grid ? entries.slice(page * SLOTS_PER_PAGE, (page + 1) * SLOTS_PER_PAGE) : entries
+  const open = (entryId: string) => navigate({ section: section.id, entryId, ...(grid ? { page } : {}) })
+  const turnTo = (next: number) => {
+    if (next < 0 || next >= pageCount) return
+    navigate({ section: section.id, entryId: selected?.id, page: next })
+  }
 
   useLayoutEffect(() => {
     const previous = shownEntry.current
@@ -62,7 +74,7 @@ export default function Journal({ view, navigate, openLetter }: {
   const citeFromEntry = (sentenceId: SentenceId, trigger: HTMLButtonElement) => {
     const scrollTop = left.current?.scrollTop ?? 0
     const citationIndex = Array.from(left.current?.querySelectorAll('.citation') ?? []).indexOf(trigger)
-    openLetter({ mode: 'citation', sentenceId }, { section: section.id, entryId: selected?.id, resume: { scrollTop, citationIndex } })
+    openLetter({ mode: 'citation', sentenceId }, { section: section.id, entryId: selected?.id, page: grid ? page : undefined, resume: { scrollTop, citationIndex } })
   }
 
   return (
@@ -83,8 +95,14 @@ export default function Journal({ view, navigate, openLetter }: {
         <section className="journal-page journal-left" ref={left} aria-labelledby="overlay-title">
           {selected ? (
             <>
-              <button type="button" className="journal-back" onClick={() => navigate({ section: section.id })}>← Contents</button>
-              <EntryBody key={selected.id} entry={selected} openLetter={citeFromEntry} />
+              <button type="button" className="journal-back" onClick={() => navigate({ section: section.id, ...(grid ? { page } : {}) })}>
+                ← {grid ? section.label : 'Contents'}
+              </button>
+              <EntryBody key={selected.id} entry={selected} openLetter={citeFromEntry}
+                openMention={(entryId) => {
+                  const entry = entries.find(({ id }) => id === entryId)
+                  if (entry) navigate({ section: entry.section, entryId })
+                }} />
             </>
           ) : (
             <div className="journal-intro">
@@ -96,7 +114,46 @@ export default function Journal({ view, navigate, openLetter }: {
           )}
         </section>
         <section className="journal-page journal-right" ref={right} aria-labelledby="journal-contents-title">
-          <h2 id="journal-contents-title" className="journal-contents-title">Contents</h2>
+          <h2 id="journal-contents-title" className="journal-contents-title">{grid ? 'Badges' : 'Contents'}</h2>
+          {grid ? (
+            <>
+              <ol className="journal-grid" start={page * SLOTS_PER_PAGE + 1}>
+                {slots.map((entry) => {
+                  const seen = firstSeen.get(entry.id)
+                  const chapter = seen && <span className="journal-slot-chapter" aria-hidden="true">Ch. {seen.chapter}</span>
+                  if (!found(entry.id) || !entry.icon) return (
+                    // A silhouette until the reader passes the card where this badge first comes up.
+                    <li key={entry.id} className="journal-slot journal-slot-blank">
+                      <span className="sr-only">Not yet found{seen ? ` — chapter ${seen.chapter}` : ''}</span>
+                      {entry.icon && <Badge icon={entry.icon} state="silhouette" />}
+                      {chapter}
+                    </li>
+                  )
+                  const current = entry.id === selected?.id
+                  return (
+                    <li key={entry.id} className="journal-slot">
+                      <button type="button" data-entry={entry.id} aria-current={current ? 'true' : undefined} onClick={() => open(entry.id)}>
+                        <Badge icon={entry.icon} state={current ? 'selected' : 'collected'} />
+                        <span className="journal-slot-label">{entry.title}</span>
+                        {chapter}
+                      </button>
+                    </li>
+                  )
+                })}
+              </ol>
+              {pageCount > 1 && (
+                <nav className="journal-pager" aria-label={`${section.label} pages`}>
+                  <button type="button" aria-disabled={page === 0} onClick={() => turnTo(page - 1)}>
+                    <span aria-hidden="true">‹</span><span className="sr-only">Previous page</span>
+                  </button>
+                  <span>Page {page + 1} of {pageCount}</span>
+                  <button type="button" aria-disabled={page === pageCount - 1} onClick={() => turnTo(page + 1)}>
+                    <span aria-hidden="true">›</span><span className="sr-only">Next page</span>
+                  </button>
+                </nav>
+              )}
+            </>
+          ) : (
           <ol className="journal-contents">
             {entries.map((entry) => {
               const seen = firstSeen.get(entry.id)
@@ -111,7 +168,7 @@ export default function Journal({ view, navigate, openLetter }: {
               return (
                 <li key={entry.id}>
                   <button type="button" data-entry={entry.id} aria-current={entry.id === selected?.id ? 'true' : undefined}
-                    onClick={() => navigate({ section: section.id, entryId: entry.id })}>
+                    onClick={() => open(entry.id)}>
                     <span className="journal-contents-entry">{entry.title}</span>
                     {seen && <span className="journal-contents-chapter">Ch. {seen.chapter}</span>}
                   </button>
@@ -119,8 +176,9 @@ export default function Journal({ view, navigate, openLetter }: {
               )
             })}
           </ol>
+          )}
           <p className="journal-letter-link">
-            <button type="button" onClick={() => openLetter({ mode: 'full', key: 'page-1' }, { section: section.id, entryId: selected?.id })}>
+            <button type="button" onClick={() => openLetter({ mode: 'full', key: 'page-1' }, { section: section.id, entryId: selected?.id, page: grid ? page : undefined })}>
               Fritz’s letter →
             </button>
           </p>

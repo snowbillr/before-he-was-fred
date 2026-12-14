@@ -87,7 +87,7 @@ export default {
       id: 'qazvin', kind: 'stop', at: 'qazvin', title: 'Qazvin', date: 'Dec 19, 1939 · 7:30 p.m.',
       paragraphs: [
         'Fritz and Strauss stopped for a short rest at the Grand Hotel.[[p01-s21]] Strauss had spent four days there on his way to Tehran and rushed back to its venerable radio set, “without noteworthy success.”[[p01-s22]]',
-        'Fritz ordered borscht and tea so they could save their bread.[[p01-s23]][[p01-s24]] The hotel charged them 8 kran for the meager snack, which Fritz put down to how prosperous they looked.[[p01-s25]]',
+        'Fritz ordered {{borscht|borscht}} and {{tea|tea}} so they could save their bread.[[p01-s23]][[p01-s24]] The hotel charged them 8 kran for the meager snack, which Fritz put down to how prosperous they looked.[[p01-s25]]',
       ],
       figure: {
         src: qazvinHotel, alt: 'A two-story hotel with arched openings and a columned porch, viewed above trees',
@@ -96,7 +96,7 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:Museum-Rietberg-Z%C3%BCrich-2023.00010.28.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
-      journalRefs: ['food-and-drink', 'money-on-the-journey'],
+      journalRefs: ['money-on-the-journey'],
     },
     {
       id: 'qazvin-to-zanjan', kind: 'leg', title: 'Qazvin → Zanjan', date: 'Night of Dec 19–20, 1939',
@@ -125,12 +125,11 @@ export default {
       paragraphs: [
         'Past Zanjan the terrain grew hilly. Snow-white stretches gave way abruptly to bare ground and back again.[[p02-s04]][[p02-s05]] The girl, who Fritz thought had eaten a big breakfast, became terribly carsick. Fritz was grateful all over again that he was sitting in the back.[[p02-s06]][[p02-s07]]',
       ],
-      journalRefs: ['food-and-drink'],
     },
     {
       id: 'taserkand', kind: 'stop', at: 'taserkand', title: 'Taserkand', date: 'Dec 20, 1939 · 10 a.m.',
       paragraphs: [
-        'At ten they stopped in a small village Fritz called Taserkand. He describes it as a tea break, though he and Strauss actually drank delicious hot milk.[[p02-s08]]',
+        'At ten they stopped in a small village Fritz called Taserkand. He describes it as a tea break, though he and Strauss actually drank delicious {{hot-milk|hot milk}}.[[p02-s08]]',
       ],
       figure: {
         src: roadsideTeahouse, alt: 'People gathered in the shade of trees at an outdoor teahouse',
@@ -139,14 +138,14 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-179.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
-      journalRefs: ['food-and-drink', 'roadside-villages'],
+      journalRefs: ['roadside-villages'],
     },
     {
       id: 'taserkand-to-mianeh', kind: 'leg', title: 'Taserkand → Mianeh', date: 'Dec 20, 1939', detail: 'late morning to lunch',
       path: ['taserkand', 'mianeh'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
       paragraphs: [
         'Before lunch the car made it through a high, heavily snow-covered mountain range. Many other cars had become stuck in the snow.[[p02-s09]]',
-        'Once across the mountains they stopped for lunch at Mianeh.[[p02-s09]] The roast chicken and fried potatoes were both good and cheap.[[p02-s10]]',
+        'Once across the mountains they stopped for lunch at Mianeh.[[p02-s09]] The {{roast-chicken|roast chicken}} and {{fried-potatoes|fried potatoes}} were both good and cheap.[[p02-s10]]',
       ],
       figure: {
         src: qezelOwzanBridge, alt: 'Engraving of a many-arched bridge over a river, with rocky peaks behind it',
@@ -159,7 +158,6 @@ export default {
         title: 'The crossing before Mianeh',
         paragraphs: ['The Qaflankuh range near Mianeh is a plausible match, but Fritz did not name the mountains. The route shows the stop sequence, not a known pass or road alignment.[[p02-s09]] The lunch stop is read in the letter as Mianeh.[[p02-s09]]'],
       },
-      journalRefs: ['food-and-drink'],
     },
     {
       id: 'mianeh-to-tabriz', kind: 'leg', title: 'Mianeh → Tabriz', date: 'Dec 20, 1939', detail: 'afternoon',
@@ -168,12 +166,12 @@ export default {
         'Fritz and Strauss both sprang up when they spotted their luggage bus outside a lone teahouse, 100 km short of Tabriz by Fritz’s account. The bus had already been on the road four days.[[p02-s10]][[p02-s11]] On every rough stretch Strauss had teased Fritz about whether any of his postage stamps would survive. Seeing the bus was a relief.[[p02-s12]]',
         'The car wound up a high mountain in a seemingly endless series of switchbacks, into the clouds. The chauffeur pointed out where he said two Turkish planes had crashed after the Crown Prince’s wedding.[[p02-s13]]',
       ],
-      journalRefs: ['april-1939-plane-crashes', 'food-and-drink'],
+      journalRefs: ['april-1939-plane-crashes'],
     },
     {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 20, 1939 · 6:30 p.m.',
       paragraphs: [
-        'They reached Tabriz at half past six.[[p02-s13]] Over tea, Hamid-Aga, a garage owner recommended by Mr. Fischer, told them a truck was due to leave on Thursday for Trabzon, on Turkey’s Black Sea coast. He would try to get them aboard.[[p02-s14]][[p02-s15]] That became the plan: a truck all the way to the sea.',
+        'They reached Tabriz at half past six.[[p02-s13]] Over {{tea|tea}}, Hamid-Aga, a garage owner recommended by Mr. Fischer, told them a truck was due to leave on Thursday for Trabzon, on Turkey’s Black Sea coast. He would try to get them aboard.[[p02-s14]][[p02-s15]] That became the plan: a truck all the way to the sea.',
         'They took what was supposedly the last room at the Grand Hotel, washed up, and went to the cinema. They slept there and carried on sleeping back at the hotel.[[p02-s16]][[p02-s17]] By morning their luggage had arrived.[[p02-s18]]',
       ],
       figure: {
@@ -183,7 +181,6 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_T%C3%A4bris_(T%C3%A4briz)-_Stadtansicht_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-06-043.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
-      journalRefs: ['food-and-drink'],
     },
   ],
 } satisfies Chapter
