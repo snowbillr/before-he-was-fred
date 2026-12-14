@@ -122,6 +122,7 @@ export default {
     },
     {
       id: 'bazargan', kind: 'stop', at: 'bazargan', title: 'Bazargan', date: 'Dec 23, 1939',
+      borderEvent: { kind: 'exit', title: 'Leaving Iran', detail: 'Iranian customs at Bazargan', stamp: 'iran-exit' },
       paragraphs: [
         'Before they reached Iranian customs, Ismael, their driver, had warned Fritz and Strauss that the customs director had two teeth that were causing him terrible pain. Fritz worried what kind of mood he would be in.[[p03-s04]][[p04-s02]][[p04-s03]] Fritz greeted the director with {{persian|“Salam aleikum.”}}[[p04-s05]] The director spoke to him in {{french|French}}, and while an assistant searched their bags, he asked the two dentists for help. Fritz and Strauss examined him and suggested what he could do at home; they had no instruments or medicine with them.[[p04-s06]][[p04-s11]][[p04-s12]] They looked through Strauss’s {{photo-albums|photo album}} together. When Fritz’s album came out, the director told his assistant to close the bags.[[p04-s13]][[p04-s14]] He sold Fritz an {{iraqi-banknote|Iraqi banknote}} for ten toman.[[p04-s15]] Following his example, the assistant brought out Turkish money, and Fritz {{border-swap|gave him 14 toman for 7 lira}}.[[p04-s16]]',
         'The director said the view of Ararat had been beautiful the day before. Now the summit was hidden in a “black, impenetrable wall of fog,” and Fritz joked about looking in vain for Noah’s Ark.[[p04-s19]][[p04-s20]] On the road to Tabriz, their chauffeur had pointed out a mountain where he said two Turkish planes had crashed after the crown prince’s wedding.[[p02-s13]] Fritz identified the wreckage at Bazargan as the remains of those planes. After saying goodbye to the director, Fritz and Strauss walked among the wreckage, which was awaiting collection by the Turks.[[p04-s21]]',
@@ -146,7 +147,7 @@ export default {
     {
       id: 'border-crossing', kind: 'leg', title: 'Bazargan → Gürbulak', date: 'Dec 23, 1939', detail: 'afternoon',
       path: ['bazargan', 'gurbulak'], transport: { label: 'Chevrolet truck', modes: ['truck'] },
-      borderEvent: { kind: 'crossing', title: 'Iran → Turkey', detail: 'Bazargan to Gürbulak by truck' },
+      borderEvent: { kind: 'crossing', title: 'Iran → Turkey', detail: 'Bazargan to Gürbulak by truck', stamp: 'turkey-entry' },
       paragraphs: [
         'After lunch they drove between the hills to the Turkish border village of Gürbulak, which Fritz put about four kilometers from Bazargan.[[p04-s26]][[p04-s28]]',
       ],
@@ -154,7 +155,6 @@ export default {
         title: 'The crossing point',
         paragraphs: ['The exact 1939 crossing route is not known. The map joins the two border villages directly.'],
       },
-      journalRefs: ['borders-and-route'],
     },
     {
       id: 'gurbulak', kind: 'stop', at: 'gurbulak', title: 'Gürbulak', date: 'Dec 23, 1939',

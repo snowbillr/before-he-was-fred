@@ -5,8 +5,9 @@ import { Badge } from './Badge'
 import type { OpenMention } from './Mention'
 import type { JournalEntry } from './model'
 import { getSection } from './sections'
+import { Stamp } from './Stamp'
 
-/** One journal entry: kicker, badge, title, subtitle, paragraphs, widget, items and figures. */
+/** One journal entry: kicker, badge or stamp, title, subtitle, paragraphs, widget, items and figures. */
 export function EntryBody({ entry, openLetter, openMention, titleId = 'overlay-title' }: {
   entry: JournalEntry
   openLetter: OpenCitation
@@ -21,6 +22,7 @@ export function EntryBody({ entry, openLetter, openMention, titleId = 'overlay-t
   return (
     <div className="entry-body">
       <p className="kicker">{getSection(entry.section).label}</p>
+      {entry.stamp && <Stamp art={entry.stamp} className="entry-stamp" />}
       <div className={entry.icon ? 'entry-heading entry-heading-badge' : 'entry-heading'}>
         {entry.icon && <Badge icon={entry.icon} className="entry-badge" />}
         <h2 id={titleId} tabIndex={-1}>{entry.title}</h2>

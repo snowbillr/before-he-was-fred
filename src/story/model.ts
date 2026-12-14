@@ -30,6 +30,19 @@ export function isWaterPalette(value: unknown): value is WaterPalette {
   return typeof value === 'string' && (WATER_PALETTES as readonly string[]).includes(value)
 }
 
+export const BORDER_EVENT_KINDS = ['exit', 'crossing', 'control-stop', 'arrival'] as const
+
+/**
+ * The banner on a card where the travelers meet a frontier formality. `stamp` is the id of a
+ * Stamps entry: the banner links to it, and the card collects it.
+ */
+export interface BorderEvent {
+  kind: (typeof BORDER_EVENT_KINDS)[number]
+  title: string
+  detail: string
+  stamp?: string
+}
+
 interface BaseStep {
   id: string
   title: string
@@ -39,7 +52,7 @@ interface BaseStep {
   context?: { title: string; paragraphs: string[] }
   /** Journal entry ids, in reading order; they render as the card's Field Note buttons. */
   journalRefs?: string[]
-  borderEvent?: { kind: 'crossing' | 'control-stop' | 'arrival'; title: string; detail: string }
+  borderEvent?: BorderEvent
   water?: WaterPalette
   steady?: boolean
 }

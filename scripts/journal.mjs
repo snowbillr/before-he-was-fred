@@ -1,5 +1,6 @@
 import { stepReferences } from '../src/journal/order.ts'
-import { tokenize } from '../src/story/model.ts'
+import { BORDER_EVENT_KINDS, tokenize } from '../src/story/model.ts'
+import { STAMP_SHAPES } from '../src/journal/model.ts'
 import { isCurrencyCode } from '../src/journal/money/currency.ts'
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -87,7 +88,16 @@ export function validateJournal(chapters, journeyEntries, sections, citations) {
         check(filled(entry.icon?.paths), path, `${entry.section} entries need an icon (24×24 stroke path data)`)
         check(entry.icon?.label === undefined || filled(entry.icon.label), path, 'icon label must not be empty')
       }
-      if (layouts.get(entry?.section) === 'stamps') check(entry.stamp !== undefined, path, 'stamps need stamp art')
+      if (layouts.get(entry?.section) === 'stamps') {
+        const { country, place, date, ink, shape, mark } = entry.stamp ?? {}
+        check(entry.icon === undefined, path, 'stamps have stamp art, not an icon')
+        check([country, place, date].every(filled), path, 'stamps need stamp art with a country, place and date')
+        check(typeof ink === 'string' && /^#[0-9a-f]{6}$/i.test(ink), path, 'stamp ink must be a #rrggbb colour')
+        check(STAMP_SHAPES.includes(shape), path, `stamp shape must be one of ${STAMP_SHAPES.join(', ')}`)
+        check(mark === undefined || filled(mark), path, 'stamp mark must not be empty')
+      } else if (entry?.stamp !== undefined && entry.section !== 'notes') {
+        check(false, path, 'only Stamps entries have stamp art')
+      }
       check(filled(entry?.title), path, 'journal entry title is required')
       check(entry?.subtitle === undefined || filled(entry.subtitle), path, 'subtitle must not be empty')
       checkParagraphs(entry?.paragraphs, path)
@@ -121,6 +131,10 @@ export function validateJournal(chapters, journeyEntries, sections, citations) {
   checkEntries(journeyEntries, 'journal')
   for (const chapter of chapters) checkEntries(chapter.journalEntries, `chapter ${chapter.id}/journal`)
   const referenced = new Set()
+  const stamps = new Map()
+  for (const entry of [journeyEntries, ...chapters.map(({ journalEntries }) => journalEntries)].flatMap((list) => Array.isArray(list) ? list : [])) {
+    if (layouts.get(entry?.section) === 'stamps') stamps.set(entry.id, entry)
+  }
   for (const chapter of chapters) {
     for (const step of chapter.steps) {
       const path = `chapter ${chapter.id}/${step.id}`
@@ -139,12 +153,24 @@ export function validateJournal(chapters, journeyEntries, sections, citations) {
           check(known.has(id), path, `unknown journal entry ${id} (add it under src/journal/entries/ or to a chapter's journalEntries)`)
         }
       }
-      // Mentions and refs both make a card collect an entry (the same rule the site uses).
-      const refs = Array.isArray(step.journalRefs) ? step : { ...step, journalRefs: [] }
+      if (step.borderEvent !== undefined) {
+        const { kind, title, detail, stamp } = step.borderEvent ?? {}
+        check(BORDER_EVENT_KINDS.includes(kind), path, `borderEvent.kind must be one of ${BORDER_EVENT_KINDS.join(', ')}`)
+        check(filled(title) && filled(detail), path, 'borderEvent needs a title and detail')
+        if (stamp !== undefined) {
+          const entry = stamps.get(stamp)
+          check(entry !== undefined, path, `borderEvent.stamp ${JSON.stringify(stamp)} is not a Stamps entry`)
+        }
+      }
+      // Mentions, refs and border stamps all make a card collect an entry (the same rule the site uses).
+      const refs = { ...step, journalRefs: Array.isArray(step.journalRefs) ? step.journalRefs : [], borderEvent: typeof step.borderEvent?.stamp === 'string' ? step.borderEvent : undefined }
       for (const id of stepReferences(refs)) referenced.add(id)
     }
   }
   for (const [paragraph, path] of texts) validateMentions(paragraph, path, known, check)
-  for (const [id, label] of known) check(referenced.has(id), `${label}/${id}`, 'never referenced; mention it in card text or add it to a step\'s journalRefs')
+  for (const [id, label] of known) {
+    if (stamps.has(id)) check(referenced.has(id), `${label}/${id}`, 'stamp never collected; name it in a step\'s borderEvent.stamp')
+    else check(referenced.has(id), `${label}/${id}`, 'never referenced; mention it in card text or add it to a step\'s journalRefs')
+  }
   return { issues, totalReferences, entryCount: known.size }
 }

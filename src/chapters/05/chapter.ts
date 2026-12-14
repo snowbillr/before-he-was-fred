@@ -148,6 +148,7 @@ export default {
     },
     {
       id: 'istanbul-deadline', kind: 'stop', at: 'istanbul', title: 'The ship won’t wait', date: 'Jan 18–19, 1940',
+      borderEvent: { kind: 'exit', title: 'Leaving Turkey', detail: 'Exit visas and an expulsion order', stamp: 'turkey-exit' },
       paragraphs: [
         'The police threatened court and penalties because Fritz and Strauss had missed the 24-hour registration deadline and had already been in Turkey more than 14 days.[[p16-s01]] The next morning Fritz shuffled to the station in one shoe and one galosh.[[p16-s03]] After hours of forms and lunch breaks, a judge adjourned their case to January 26. Through a travel agent sent by Goldenberg, Fritz protested that snowstorms and earthquakes were not their fault—and warned that further delays would cost them their chance to enter America and leave them stuck in Turkey for good.[[p16-s06]][[p16-s14]][[p16-s15]][[p16-s16]]',
         'Ordered back at 9 a.m. on sailing day, they raced to get an appeal heard before the Città di Bari was due to sail at 2 p.m.[[p16-s18]][[p16-s20]][[p16-s25]][[p16-s26]] At 11 a.m. the judge arrived only for papers to be missing; at 11:30 a.m. the brief hearing ended with the agent reporting a sentence of 14 days in prison and {{lira-fine|a 25-lira fine}}—then adding that the penalty was waived because it was their first offence.[[p16-s28]][[p16-s36]][[p16-s37]][[p16-s39]]',
@@ -175,12 +176,11 @@ export default {
     },
     {
       id: 'pythion', kind: 'stop', at: 'pythion', title: 'Pythion', date: 'Jan 20, 1940',
-      borderEvent: { kind: 'crossing', title: 'Turkey → Greece', detail: 'First documented stop in Greece' },
+      borderEvent: { kind: 'crossing', title: 'Turkey → Greece', detail: 'First documented stop in Greece', stamp: 'greece-entry' },
       paragraphs: [
         'The Orient Express ran late, and the Athens train left without them. With the next connection not due for 24 hours, Fritz thought they had missed the Città di Bari a second time and lost their chance to catch the New York liner.[[p17-s24]][[p17-s25]]',
         'Customs made them pay to seal and check their large trunks and stove. They spent the night in the waiting room.[[p17-s26]][[p17-s27]]',
       ],
-      journalRefs: ['borders-and-route'],
     },
     {
       id: 'pythion-to-salonika', kind: 'leg', title: 'Pythion → Alexandroupolis → Salonika', date: 'Jan 21, 1940',
@@ -229,6 +229,7 @@ export default {
     },
     {
       id: 'piraeus', kind: 'stop', at: 'piraeus', title: 'Piraeus', date: 'Jan 22, 1940, around noon',
+      borderEvent: { kind: 'exit', title: 'Leaving Greece', detail: 'Fritz handled the formalities', stamp: 'greece-exit' },
       paragraphs: [
         'When the letter resumes, Fritz and Strauss have learned that a ship for Brindisi is due to leave at noon.[[p20-s01]] Because it belonged to the same shipping line as the Città di Bari, Strauss exchanged their tickets at the harbour while Fritz handled the formalities.[[p20-s02]][[p20-s03]] Out of {{drachma|Greek money}}, Fritz paid the porters and the motorboat in {{dollars|dollars}}. Exhausted, they reached the Egitto—a sister ship of the one they had missed—at the last second.[[p20-s04]][[p20-s05]][[p20-s07]]',
       ],
@@ -245,7 +246,7 @@ export default {
     },
     {
       id: 'piraeus-to-brindisi', kind: 'leg', title: 'Piraeus → Corinth Canal → Brindisi', date: 'Jan 22–23, 1940',
-      borderEvent: { kind: 'crossing', title: 'Greece → Italy', detail: 'Passport and baggage checks at Brindisi' },
+      borderEvent: { kind: 'crossing', title: 'Greece → Italy', detail: 'Passport and baggage checks at Brindisi', stamp: 'italy-entry' },
       path: [
         'piraeus', 'saronic-gulf', 'corinth-approach', 'corinth-east', 'corinth-canal', 'corinth-west',
         'gulf-of-corinth', 'rio-approach', 'rio-strait', 'gulf-of-patras', 'ionian-sea', 'adriatic-sea',
@@ -268,7 +269,7 @@ export default {
         title: 'A cut too narrow for the base map',
         paragraphs: ['The line follows the actual canal between its two mouths, though the base map does not show the narrow cut. Elsewhere it shows an approximate sea route, not the ship’s recorded course.', 'Fritz estimated the canal at about 3 km; it is about 6.4 km long.[[p20-s10]]'],
       },
-      journalRefs: ['borders-and-route', 'egitto'],
+      journalRefs: ['egitto'],
     },
     {
       id: 'brindisi', kind: 'stop', at: 'brindisi', title: 'Brindisi', date: 'Jan 23, 1940',

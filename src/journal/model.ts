@@ -7,8 +7,13 @@ export type SectionId = (typeof SECTION_IDS)[number]
 
 /** A 24×24 stroke-only icon, with optional text such as "oui" or "TL". Used by badge sections (later steps). */
 export interface BadgeIcon { paths: string; label?: string }
-/** Passport stamp art for the Stamps section (later steps). */
-export interface StampArt { country: string; place: string; date: string; ink: string; shape: 'round' | 'oval' | 'rect' }
+export const STAMP_SHAPES = ['round', 'oval', 'rect'] as const
+/**
+ * A border stamp, drawn by `Stamp`: the words on it and its ink and outline, nothing else. The
+ * renderer owns the layout, type, tilt and ink texture. `ink` is a dark `#rrggbb` colour so the
+ * text stays legible on the page; `mark` is an optional word such as "EXIT" or "ENTRY".
+ */
+export interface StampArt { country: string; place: string; date: string; ink: string; shape: (typeof STAMP_SHAPES)[number]; mark?: string }
 
 /**
  * Every item in the reader's journal, told apart by `section`. Journey-wide entries live in
@@ -35,6 +40,6 @@ export interface JournalEntry {
    * sets 14 toman, so the converter's Bazargan line shows the lira it bought.
    */
   converter?: { currency: CurrencyCode; amount?: number }
-  /** Stamps only; notes have none. */
+  /** Stamps only, and every stamp has one; collected through a card's `borderEvent.stamp`. */
   stamp?: StampArt
 }

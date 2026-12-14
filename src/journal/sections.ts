@@ -74,6 +74,17 @@ export const sections: JournalSection[] = [
     ],
     layout: 'icons',
   },
+  {
+    id: 'stamps',
+    label: 'Stamps',
+    title: 'Stamps',
+    intro: [
+      'One stamp for each frontier on the way from Tehran to New York: leaving Iran at Bazargan, into Turkey at Gürbulak and out of it at Istanbul, into Greece at Pythion and out at Piraeus, into Italy at Brindisi, the British control at Gibraltar and the arrival in New York. Gibraltar was a wartime control stop, not another country crossing.',
+      'These stamps are illustrations, not reproductions of anything in Fritz’s passport. The letter never describes a border stamp. The one place it says a border post wrote something into their passports is Gürbulak, where Turkish customs entered their money, silver and collection because there were no seals.',
+      'Each stamp is added when you reach the card with its border banner; selecting the banner opens the stamp here.',
+    ],
+    layout: 'stamps',
+  },
 ]
 
 export function getSection(id: SectionId) {

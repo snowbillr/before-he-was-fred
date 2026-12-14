@@ -228,6 +228,62 @@ test('inline mentions count as references: they set first appearance, collecting
   assert.equal(buildJournalIndex(chapters, entries).firstSeen.has('ghost'), false)
 })
 
+test('a border banner’s stamp is a reference: it is collected first at its step and orders the stamp slots', () => {
+  const exit = { id: 'exit', section: 'stamps', title: 'Exit', paragraphs: ['Out.'], stamp: { country: 'A', place: 'B', date: 'C', ink: '#000000', shape: 'round' } }
+  const entry = { ...exit, id: 'entry', title: 'Entry' }
+  const soup = { ...otherFieldNote, id: 'soup', section: 'food' }
+  const chapters = [{ id: 1, steps: [
+    { id: 'out', borderEvent: { kind: 'exit', title: 'Leaving', detail: 'Customs', stamp: 'exit' }, paragraphs: ['{{soup|Soup}} first.'] },
+    { id: 'in', borderEvent: { kind: 'crossing', title: 'A → B', detail: 'Over', stamp: 'entry' }, journalRefs: ['exit'] },
+    { id: 'plain', borderEvent: { kind: 'arrival', title: 'Here', detail: 'No stamp' } },
+  ] }]
+  assert.deepEqual(stepReferences(chapters[0].steps[0]), ['exit', 'soup'], 'the banner sits above the text, so its stamp comes first')
+  assert.deepEqual(stepReferences(chapters[0].steps[2]), [])
+  assert.deepEqual(indexIds(buildJournalIndex(chapters, [entry, exit, soup])), {
+    order: { stamps: ['exit', 'entry'], food: ['soup'] },
+    firstSeen: { exit: { chapter: 1, step: 'out' }, soup: { chapter: 1, step: 'out' }, entry: { chapter: 1, step: 'in' } },
+    collectsAt: { '1/out': ['exit', 'soup'], '1/in': ['entry'] },
+  })
+})
+
+test('the journal validator checks stamp art, banner stamps and that every stamp is collected', () => {
+  const sections = [...testSections, { id: 'stamps', label: 'Stamps', title: 'Stamps', intro: ['Intro'], layout: 'stamps' }]
+  const check = (chapters, journey) => validateJournal(chapters, journey, sections, { citationPattern, getCitation: () => undefined })
+  const art = { country: 'IRAN', place: 'BAZARGAN', date: '23 DEC 1939', ink: '#4c2a73', shape: 'round' }
+  const exit = { id: 'iran-exit', section: 'stamps', title: 'Iran: exit', paragraphs: ['Out.'], stamp: art }
+  const banner = (stamp, kind = 'exit') => ({ kind, title: 'Leaving Iran', detail: 'Customs', stamp })
+  assert.deepEqual(check([{ id: 2, steps: [{ id: 'bazargan', paragraphs: ['x'], borderEvent: banner('iran-exit') }] }], [exit]).issues, [])
+  const { issues } = check([{ id: 2, steps: [
+    { id: 'bazargan', paragraphs: ['x'], borderEvent: banner('iran-exit', 'departure') },
+    { id: 'gurbulak', paragraphs: ['x'], borderEvent: { ...banner('note'), detail: ' ' } },
+    { id: 'kizildize', paragraphs: ['x'], borderEvent: banner('nowhere') },
+    { id: 'erzurum', paragraphs: ['x'], journalRefs: ['note'] },
+  ] }], [
+    exit,
+    { ...exit, id: 'iconic', icon: { paths: 'M0 0' }, stamp: { ...art, ink: 'purple', shape: 'star', mark: '' } },
+    { ...exit, id: 'blank', stamp: undefined },
+    { ...otherFieldNote, id: 'note' },
+    { ...otherFieldNote, id: 'stamped-note', section: 'notes', stamp: art },
+  ])
+  assert.deepEqual(issues, [
+    'journal/iconic: stamps have stamp art, not an icon',
+    'journal/iconic: stamp ink must be a #rrggbb colour',
+    'journal/iconic: stamp shape must be one of round, oval, rect',
+    'journal/iconic: stamp mark must not be empty',
+    'journal/blank: stamps need stamp art with a country, place and date',
+    'journal/blank: stamp ink must be a #rrggbb colour',
+    'journal/blank: stamp shape must be one of round, oval, rect',
+    'journal/stamped-note: field notes have no icon or stamp',
+    'chapter 2/bazargan: borderEvent.kind must be one of exit, crossing, control-stop, arrival',
+    'chapter 2/gurbulak: borderEvent needs a title and detail',
+    'chapter 2/gurbulak: borderEvent.stamp "note" is not a Stamps entry',
+    'chapter 2/kizildize: borderEvent.stamp "nowhere" is not a Stamps entry',
+    "journal/iconic: stamp never collected; name it in a step's borderEvent.stamp",
+    "journal/blank: stamp never collected; name it in a step's borderEvent.stamp",
+    "journal/stamped-note: never referenced; mention it in card text or add it to a step's journalRefs",
+  ])
+})
+
 test('the journal validator checks mentions, badge icons and counts a mention as a reference', () => {
   const sections = [...testSections, { id: 'food', label: 'Food & Drink', title: 'Food & Drink', intro: ['Intro'], layout: 'icons' }]
   const check = (chapters, journey) => validateJournal(chapters, journey, sections, {
@@ -494,36 +550,103 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
   }
 })
 
-test('only the five border event cards render a stamp and link to the shared itinerary', async () => {
+test('eight border banners link and collect their stamps, three of them new exit banners', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    const { journalEntries, journalIndex } = await server.ssrLoadModule('/src/journal/index.ts')
+    const { StoryCard } = await server.ssrLoadModule('/src/story/StoryCard.tsx')
+    assert.equal(journalEntries.some(({ id }) => id === 'borders-and-route'), false, 'the Borders & Route note is retired')
+    const banners = []
+    for (const chapter of chapters) {
+      for (const step of chapter.steps) {
+        assert.ok(!(step.journalRefs ?? []).includes('borders-and-route'))
+        const stamp = journalEntries.find(({ id }) => id === step.borderEvent?.stamp)
+        const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, journalEntries: stepJournalEntries(step, journalEntries), stamp }))
+        const banner = card.match(/<aside class="border-event" data-kind="([^"]+)"><button type="button" class="border-event-link" aria-haspopup="dialog"><span class="border-event-label">([^<]+)<\/span>/)
+        assert.equal(Boolean(banner), Boolean(step.borderEvent), `${chapter.id}/${step.id}`)
+        if (!banner) continue
+        assert.ok(card.includes(`<span class="border-event-stamp">Stamp · <span class="border-event-stamp-title">${stamp.title.replace('&', '&amp;')}</span></span></button>`))
+        assert.deepEqual(journalIndex.collectsAt.get(`${chapter.id}/${step.id}`)[0], stamp.id, 'the banner’s stamp is the first thing the card collects')
+        banners.push([chapter.id, step.id, banner[1], banner[2], stamp.id])
+      }
+    }
+    assert.deepEqual(banners, [
+      [2, 'bazargan', 'exit', 'Exit formalities', 'iran-exit'],
+      [2, 'border-crossing', 'crossing', 'Border crossing', 'turkey-entry'],
+      [5, 'istanbul-deadline', 'exit', 'Exit formalities', 'turkey-exit'],
+      [5, 'pythion', 'crossing', 'Border crossing', 'greece-entry'],
+      [5, 'piraeus', 'exit', 'Exit formalities', 'greece-exit'],
+      [5, 'piraeus-to-brindisi', 'crossing', 'Border crossing', 'italy-entry'],
+      [6, 'gibraltar', 'control-stop', 'Wartime control stop', 'gibraltar-control'],
+      [6, 'new-york', 'arrival', 'International arrival', 'us-arrival'],
+    ])
+    const stamps = journalIndex.order.get('stamps')
+    assert.deepEqual(stamps.map(({ id }) => id), banners.map((banner) => banner[4]), 'stamp slots follow the journey')
+    assert.deepEqual([1, 2, 3, 4, 5, 6].map((chapter) => stamps.filter(({ id }) => journalIndex.firstSeen.get(id).chapter === chapter).length), [0, 2, 0, 0, 4, 2])
+    assert.ok(stamps.every(({ stamp, icon }) => stamp && !icon))
+    // Without a stamp the banner is plain text, as before.
+    const gibraltar = chapters.find(({ id }) => id === 6).steps.find(({ id }) => id === 'gibraltar')
+    const plain = renderToStaticMarkup(createElement(StoryCard, { chapter: chapters[5], step: gibraltar, journalEntries: [] }))
+    assert.match(plain, /<aside class="border-event" data-kind="control-stop"><span class="border-event-label">Wartime control stop<\/span><strong>British authorities boarded<\/strong>/)
+    assert.doesNotMatch(plain, /border-event-link/)
+  } finally {
+    await server.close()
+  }
+})
+
+test('a border banner opens the journal at its stamp, which the Stamps grid shows among silhouettes', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
     const { journalEntries } = await server.ssrLoadModule('/src/journal/index.ts')
     const { StoryCard } = await server.ssrLoadModule('/src/story/StoryCard.tsx')
-    const borderNote = journalEntries.find(({ id }) => id === 'borders-and-route')
-    assert.equal(borderNote.items.length, 5)
-    const renderedEvents = []
-    for (const chapter of chapters) {
-      for (const step of chapter.steps) {
-        const entries = stepJournalEntries(step, journalEntries)
-        const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, journalEntries: entries }))
-        const stamp = card.match(/<aside class="border-event"><p class="border-event-label">([^<]+)/)
-        if (stamp) {
-          assert.ok(entries.includes(borderNote))
-          assert.match(card, /aria-haspopup="dialog"><span class="story-field-note-kind">Field Note · <\/span>Borders &amp; Route<\/button>/)
-          renderedEvents.push([chapter.id, step.id, stamp[1]])
-        } else {
-          assert.ok(!entries.includes(borderNote))
-        }
-      }
+    const { default: Journal } = await server.ssrLoadModule('/src/journal/Journal.tsx')
+    const { Stamp } = await server.ssrLoadModule('/src/journal/Stamp.tsx')
+    const { collect, resetJournal } = await server.ssrLoadModule('/src/journal/progress.ts')
+    resetJournal()
+    const chapter = chapters.find(({ id }) => id === 5)
+    const step = chapter.steps.find(({ id }) => id === 'piraeus')
+    const stamp = journalEntries.find(({ id }) => id === 'greece-exit')
+    // StoryCard has no hooks, so its element tree can be walked to the banner's button and clicked.
+    const opened = []
+    const find = (node) => {
+      if (!node || typeof node !== 'object') return undefined
+      if (Array.isArray(node)) return node.map(find).find(Boolean)
+      if (node.props?.className === 'border-event-link') return node
+      return find(node.props?.children)
     }
-    assert.deepEqual(renderedEvents, [
-      [2, 'border-crossing', 'Border crossing'],
-      [5, 'pythion', 'Border crossing'],
-      [5, 'piraeus-to-brindisi', 'Border crossing'],
-      [6, 'gibraltar', 'Wartime control stop'],
-      [6, 'new-york', 'International arrival'],
-    ])
+    const button = find(StoryCard({ chapter, step, journalEntries: [], stamp, openJournal: (entry, trigger) => opened.push([entry.id, trigger]) }))
+    button.props.onClick({ currentTarget: 'banner' })
+    assert.deepEqual(opened, [['greece-exit', 'banner']])
+    // The shell turns that into the journal overlay at the stamp's own section and entry.
+    assert.deepEqual(overlayReducer(null, { type: 'open-journal', view: { section: stamp.section, entryId: stamp.id } }),
+      { kind: 'journal', view: { section: 'stamps', entryId: 'greece-exit' } })
+
+    const blank = renderToStaticMarkup(createElement(Journal, { view: { section: 'stamps' } }))
+    assert.match(blank, /data-layout="stamps"/)
+    assert.match(blank, /<h2 id="journal-contents-title" class="journal-contents-title">Stamps<\/h2>/)
+    assert.match(blank, /illustrations, not reproductions of anything in Fritz’s passport/)
+    assert.match(blank, /Gürbulak/)
+    assert.equal((blank.match(/<svg class="stamp" data-state="silhouette"/g) ?? []).length, 8)
+    assert.doesNotMatch(blank, /<text/, 'silhouettes carry no words')
+
+    collect(['iran-exit', 'greece-exit'], { announce: false })
+    const open = renderToStaticMarkup(createElement(Journal, { view: { section: 'stamps', entryId: 'greece-exit' } }))
+    assert.match(open, /data-entry="greece-exit" aria-current="true"><svg class="stamp" data-state="selected" data-shape="oval"[^>]*aria-hidden="true"/)
+    assert.match(open, /data-entry="iran-exit"><svg class="stamp" data-state="collected" data-shape="round"/)
+    assert.equal((open.match(/data-state="silhouette"/g) ?? []).length, 6)
+    assert.match(open, /<svg class="stamp entry-stamp" data-state="collected" data-shape="oval"[^>]*role="img" aria-label="GREECE EXIT stamp: PIRAEUS, 22 JAN 1940"/)
+    assert.match(open, /<h2 id="overlay-title" tabindex="-1">Greece: exit, Piraeus<\/h2>/)
+    assert.match(open, /aria-current="true">Stamps <span class="journal-ribbon-count" aria-hidden="true">2\/8<\/span>/)
+    resetJournal()
+
+    // The stamp's words are real SVG text, and every shape renders them.
+    for (const shape of ['round', 'oval', 'rect']) {
+      const svg = renderToStaticMarkup(createElement(Stamp, { art: { ...stamp.stamp, shape } }))
+      for (const word of ['GREECE', 'EXIT', 'PIRAEUS', '22 JAN 1940']) assert.match(svg, new RegExp(`>${word}</`), `${shape}: ${word}`)
+      assert.match(svg, /filter="url\(#stamp[\w-]+-ink\)"/)
+    }
   } finally {
     await server.close()
   }
@@ -1258,11 +1381,11 @@ test('the new cultural and ship cards resolve to their journal entries', async (
     [4, 'eskisehir-to-haydarpasa', []],
     [5, 'istanbul-deadline', ['citta-di-bari']],
     [5, 'piraeus', ['egitto']],
-    [5, 'piraeus-to-brindisi', ['borders-and-route', 'egitto']],
+    [5, 'piraeus-to-brindisi', ['egitto']],
     [5, 'naples', ['conte-di-savoia']],
     [6, 'naples-to-gibraltar', ['conte-di-savoia']],
     [6, 'the-atlantic', ['conte-di-savoia']],
-    [6, 'new-york', ['borders-and-route', 'distance', 'conte-di-savoia']],
+    [6, 'new-york', ['distance', 'conte-di-savoia']],
   ]
   const byChapter = new Map(chapters.map((chapter) => [chapter.id, chapter]))
   for (const [chapterId, stepId, ids] of expectations) {
@@ -1433,7 +1556,7 @@ test('Languages, Money and Kit & Pastimes: badges collected in journey order, wi
   assert.deepEqual(perChapter('money'), [1, 4, 1, 0, 3, 0])
   assert.deepEqual(perChapter('kit'), [3, 2, 7, 5, 1, 1])
   // One card collects across sections, in reading order.
-  assert.deepEqual(collectsAt.get('2/bazargan'), ['persian', 'photo-albums', 'iraqi-banknote', 'border-swap', 'samovar', 'pilaf', 'grapes'])
+  assert.deepEqual(collectsAt.get('2/bazargan'), ['iran-exit', 'persian', 'photo-albums', 'iraqi-banknote', 'border-swap', 'samovar', 'pilaf', 'grapes'])
   // Later mentions link without moving where a badge is collected.
   assert.deepEqual(firstSeen.get('french'), { chapter: 2, step: 'tabriz' })
   assert.deepEqual(firstSeen.get('sixty-six'), { chapter: 3, step: 'kizildize' })
