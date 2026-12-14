@@ -523,10 +523,12 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .overlay-journal { width: min(1180px, calc(100vw - 48px)); background: var(--journal-cover); border-color: var(--journal-cover); }
 .overlay-journal .overlay-actions { padding-inline: 22px; }
 .overlay-journal .overlay-action { color: var(--journal-paper); }
-.journal { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 4px 0 18px 18px; }
+/* One row the height of the frame (not of the content), so only the pages scroll, never the dialog. */
+.journal { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); padding: 4px 0 18px 18px; }
 .journal-spread {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   min-height: 0;
   background: var(--journal-paper);
   border-radius: 3px;
@@ -717,7 +719,13 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
   .journal-ribbon[aria-current=true] { padding-left: 14px; }
   .journal-spread { grid-template-columns: 1fr; border-radius: 0; }
   .journal-page { padding: 18px 18px 26px; box-shadow: none; }
-  .journal[data-pane=contents] .journal-left, .journal[data-pane=entry] .journal-right { display: none; }
+  .journal[data-pane=entry] .journal-right { display: none; }
+  /* The section page: the grid first, then the intro and any section widget (Money's converter)
+     below it, scrolling together as one page. Full phone polish is step 6. */
+  .journal-spread { grid-template-rows: none; overflow: auto; overscroll-behavior: contain; }
+  .journal-page { overflow: visible; }
+  .journal[data-pane=contents] .journal-right { order: -1; }
+  .journal[data-pane=contents] .journal-left { border-top: 1px dashed rgb(68 64 60 / .3); }
   .journal-back { display: inline-block; margin-bottom: 10px; color: var(--color-accent); font: 14px var(--font-typewriter); padding: 6px 0; }
 }
 @media (width <= 460px) {

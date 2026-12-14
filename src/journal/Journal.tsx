@@ -25,6 +25,7 @@ export default function Journal({ view, navigate, openLetter }: {
 }) {
   const left = useRef<HTMLElement>(null)
   const right = useRef<HTMLElement>(null)
+  const spread = useRef<HTMLDivElement>(null)
   const shownEntry = useRef<string | undefined>(undefined)
   const mounted = useRef(false)
   const section = getSection(view.section)
@@ -66,6 +67,8 @@ export default function Journal({ view, navigate, openLetter }: {
     }
     if (previous === selected?.id) return
     if (left.current) left.current.scrollTop = 0
+    // Phones scroll the whole spread rather than each page.
+    if (spread.current) spread.current.scrollTop = 0
     if (!phone()) return
     // One page at a time: follow the reader to the page they asked for.
     if (selected) left.current?.querySelector<HTMLElement>('#overlay-title')?.focus({ preventScroll: true })
@@ -92,7 +95,7 @@ export default function Journal({ view, navigate, openLetter }: {
           )
         })}
       </nav>
-      <div className="journal-spread">
+      <div className="journal-spread" ref={spread}>
         <section className="journal-page journal-left" ref={left} aria-labelledby="overlay-title">
           {selected ? (
             <>
