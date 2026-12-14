@@ -24,7 +24,7 @@ Legs are first-class content, not filler. Much of the letter's drama happens bet
 | 2 | The Persian Frontier | Tabriz → Khoy → Maku → Bazargan → Gürbulak → Doğubayazıt → Kızıldize | Dec 21–23, 1939 | [`chapters/02-the-persian-frontier.md`](chapters/02-the-persian-frontier.md) |
 | 3 | The Tahir Pass Blizzard | Kızıldize → Taşlıçay → Karaköse → Eleşkirt → Türkali → Tahir Pass → Delal | Dec 23, 1939 – Jan 6, 1940 | [`chapters/03-the-tahir-pass-blizzard.md`](chapters/03-the-tahir-pass-blizzard.md) |
 | 4 | Through Earthquake Ruins | Delal → Hasankale → Erzurum → Erzincan → Çetinkaya → Sivas → Ankara → Istanbul | Jan 7–16, 1940 | [`chapters/04-through-earthquake-ruins.md`](chapters/04-through-earthquake-ruins.md) |
-| 5 | Across the Aegean | Istanbul → Pythion → Salonika → Piraeus → Corinth Canal → Brindisi → Foggia → Naples | Jan 16–24, 1940 | [`chapters/05-across-the-aegean.md`](chapters/05-across-the-aegean.md) |
+| 5 | The Race to Naples | Istanbul → Pythion → Salonika → Piraeus → Corinth Canal → Brindisi → Foggia → Naples | Jan 16–24, 1940 | [`chapters/05-across-the-aegean.md`](chapters/05-across-the-aegean.md) |
 | 6 | The Atlantic Crossing | Naples → Gibraltar → Atlantic → New York City | Jan 24 – ~Jan 31, 1940 | [`chapters/06-the-atlantic-crossing.md`](chapters/06-the-atlantic-crossing.md) |
 
 The chapter files hold the narrative, citations and feature ideas for every step. `route.md` holds the coordinates and timeline. `additional_info.md` holds background research. `media/chapter-NN.md` lists candidate free-to-use images per step.

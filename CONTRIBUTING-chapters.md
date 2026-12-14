@@ -7,7 +7,7 @@ Chapter 3 is the first consumer of the production story components. Build the ot
 | 1 · Departure from Tehran | `src/chapters/01/` | `PLAN/chapters/01-*.md`, `PLAN/media/chapter-01.md` |
 | 2 · The Persian Frontier | `src/chapters/02/` | `PLAN/chapters/02-*.md`, `PLAN/media/chapter-02.md` |
 | 4 · Through Earthquake Ruins | `src/chapters/04/` | `PLAN/chapters/04-*.md`, `PLAN/media/chapter-04.md` |
-| 5 · Across the Aegean | `src/chapters/05/` | `PLAN/chapters/05-*.md`, `PLAN/media/chapter-05.md` |
+| 5 · The Race to Naples | `src/chapters/05/` | `PLAN/chapters/05-*.md`, `PLAN/media/chapter-05.md` |
 | 6 · The Atlantic Crossing | `src/chapters/06/` | `PLAN/chapters/06-*.md`, `PLAN/media/chapter-06.md` |
 
 1. Use [Chapter 3](src/chapters/03/chapter.ts) and the [shared model](src/story/model.ts) as examples. Add `chapter.ts` with a default export ending in `satisfies Chapter`. Use the numeric chapter ID (e.g. `4` in `04`). Discovery is automatic; do not change the registry or app. The chapter menu lists available chapters and automatically adds Previous/Next between consecutive IDs. The root opens the lowest available chapter until there is a dedicated landing page.
