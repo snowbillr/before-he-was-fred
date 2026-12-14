@@ -3,6 +3,11 @@ import germanJack from './german-jack.png'
 import conteDiSavoiaPhoto from './conte-di-savoia.jpg'
 import gibraltarPhoto from './gibraltar.jpg'
 import manhattanSkylinePhoto from './manhattan-skyline.jpg'
+import ernestPayroll from './ernest-riesenfeld-payroll-1943.webp'
+import fritzDeclaration from './fritz-declaration-of-intention-1940.webp'
+import fredPetition from './fred-reed-naturalization-petition-1945.webp'
+
+const naturalizationPapers = 'https://snowbillr.github.io/before-he-was-fred/documents/fritz-riesenfeld-naturalization-papers.pdf'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 
@@ -10,7 +15,7 @@ export default {
   id: 6,
   title: 'The Atlantic Crossing',
   date: 'Jan 24–Feb 1, 1940',
-  dek: 'About five weeks after leaving his parents in Tehran, Fritz sails from Naples aboard the Conte di Savoia. There are cards with fellow emigrants, days of seasickness, and the sight his letter ends on: Manhattan rising out of the haze.',
+  dek: 'About five weeks after leaving his parents in Tehran, Fritz sails from Naples aboard the Conte di Savoia. There are cards with fellow emigrants, days of seasickness, and the sight his letter ends on: Manhattan rising out of the haze. Three weeks later, in Brooklyn, he finishes the letter he began in the snow.',
   finale: true,
   waypoints: {
     naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },
@@ -137,11 +142,94 @@ export default {
       context: {
         title: 'The Brooklyn dateline',
         paragraphs: [
-          'The pin marks the approximate approach to Manhattan described on the last page.[[p20-s38]] Fritz dated the second half of his account “Brooklyn, N.Y. 21.2.40.” Writing from notes and memory, he said they had reached their goal safely “3 weeks ago.” The passenger manifest records their arrival on February 1.[[p15-s09]][[p15-s10]]',
-          'Pages 18–19 of the surviving typescript are missing. The letter carries the name Fritz. Fred is the name he was later known by.',
+          'The pin marks the approximate approach to Manhattan described on the last page.[[p20-s38]] The passenger manifest records their arrival on February 1; Fritz, writing on February 21, put it “3 weeks ago.”[[p15-s10]]',
         ],
       },
       journalRefs: ['borders-and-route', 'distance', 'conte-di-savoia'],
+    },
+    {
+      id: 'brooklyn',
+      kind: 'stop',
+      at: 'new-york',
+      title: 'Brooklyn, three weeks later',
+      date: 'Feb–Apr 1940',
+      steady: true,
+      paragraphs: [
+        'Three weeks after the Conte di Savoia docked, Fritz sat down in Brooklyn to finish the letter he had begun, snowbound, on Christmas Day in Taşlıçay. He called what remained “the second part of the comedy” and wrote it up from his notes and from memory.[[p15-s09]][[p15-s10]]',
+        'He had opened that letter with a wish: that next Christmas they might all be together again, and that his parents would soon make the crossing themselves.[[p01-s05]] In the end, the wish came true.',
+        'Fritz was already building a new life. On April 29, 1940, living at 1386 Willoughby Avenue in Brooklyn, he went to the federal court and declared his intention to become an American citizen. He signed it Fritz L. Riesenfeld, dental surgeon, age 27.',
+      ],
+      figure: {
+        src: fritzDeclaration,
+        alt: 'A typed Declaration of Intention form with a small photograph of a young man in a jacket and tie, signed Fritz L. Riesenfeld',
+        caption: 'Fritz’s Declaration of Intention, filed in Brooklyn on April 29, 1940, three months after he landed. The photograph is the one he attached to it.',
+        creator: 'U.S. Department of Labor, Immigration and Naturalization Service; family papers',
+        source: naturalizationPapers,
+        license: 'Public domain',
+        licenseUrl: publicDomain,
+        diagram: true,
+      },
+      context: {
+        title: 'From his naturalization papers',
+        paragraphs: ['Declaration of Intention No. 294750, U.S. District Court, Eastern District of New York, April 29, 1940. It gives his full name as Fritz Liebman Riesenfeld, born in Berlin on October 19, 1912, and his last foreign residence as Tehran. A Certificate of Arrival issued on March 12, 1940, records his lawful admission at New York on February 1, 1940, aboard the Conte di Savoia.'],
+      },
+    },
+    {
+      id: 'together-again',
+      kind: 'stop',
+      at: 'new-york',
+      title: 'The family, together again',
+      date: 'The 1940s',
+      steady: true,
+      paragraphs: [
+        'Fritz’s mother knew the Plauts, a Jewish family in Brooklyn, and they helped bring the whole family to America. When Fritz applied for citizenship, Julius Plaut of St. Nicholas Avenue, Brooklyn, swore as his witness that he had known him since March 1, 1940. Each of them took a different road. His parents came by way of Shanghai, where Fritz’s thoughts had gone on New Year’s Eve in the snow. His brother Kurt came through Cuba. How his brother Ernst made it, no one knows. All three brothers were reunited in New York.',
+        'Kurt and Ernst both joined the US Army. Ernst enlisted in New York on April 24, 1941, months before Pearl Harbor. In November 1943 he was transferred from a field artillery battalion to Camp Ritchie, Maryland, to train in military intelligence. That made him one of the Ritchie Boys: German-speaking soldiers, many of them Jewish refugees, most of whom were sent to Europe to interrogate prisoners and gather intelligence. Family memory says both brothers went back to Germany as interrogators.',
+        'The woman who would become the mother of his sons had escaped Germany too. She worked as an au pair in London through the bombing before she reached New York, and the two met there, a world away from Tehran.',
+      ],
+      context: {
+        title: 'From the family',
+        paragraphs: [
+          'The letter ends with the arrival in New York. Everything after it on these last cards comes from family memory, not from the letter, except Ernst’s army service.',
+          'Ernst’s service is documented under his Army serial number, 32088054: the National Archives’ World War II Army enlistment records, a March 1943 payroll of Service Battery, 953rd Field Artillery Battalion, and a November 1943 muster roll recording his transfer to the Military Intelligence Training Center at Camp Ritchie (NARA Muster Rolls and Rosters, NAID 85713803). The enlistment record lists him under the name Reed, the surname Fritz also took.',
+        ],
+      },
+      figure: {
+        src: ernestPayroll,
+        alt: 'A typed Army payroll page listing privates by name, serial number and enlistment date',
+        caption: 'The March 1943 payroll of Service Battery, 953rd Field Artillery Battalion. Line 18: Pvt. Ernest D. Riesenfeld, serial number 32088054, enlisted April 24, 1941.',
+        creator: 'U.S. War Department, via the Ritchie Boys Wiki',
+        source: 'https://ritchieboys.wiki/wiki/Riesenfeld,_Ernest_D._(32088054)',
+        license: 'Public domain',
+        licenseUrl: publicDomain,
+        diagram: true,
+      },
+    },
+    {
+      id: 'fred',
+      kind: 'stop',
+      at: 'new-york',
+      title: 'Fred',
+      date: 'Afterward',
+      steady: true,
+      paragraphs: [
+        'In March 1945, Fritz petitioned for citizenship as “Fritz Liebman Riesenfeld, also known as Fred Liebman Reed,” and asked the court to make the new name his own. He listed himself as stateless, once of Germany. The dental surgeon of 1940 was by then a dental student, starting over. That August he took the oath of allegiance.',
+        'Fritz Riesenfeld had become Fred Reed. He went on to be a successful dentist in New York and a stamp collector. On the road out of Tehran, Strauss had teased him on every rough stretch about whether his postage stamps would survive the trip.[[p02-s12]]',
+        'Fred and his wife had two sons. Each son had two children, and they now have children of their own. Every one of them traces back to the winter of 1939, when a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
+      ],
+      figure: {
+        src: fredPetition,
+        alt: 'A typed Petition for Naturalization form naming Fritz Liebman Riesenfeld, also known as Fred Liebman Reed',
+        caption: 'Fritz’s Petition for Naturalization, filed in Manhattan on March 14, 1945. Item 21 asks that his name be changed to Fred Liebman Reed.',
+        creator: 'U.S. Department of Justice, Immigration and Naturalization Service; family papers',
+        source: naturalizationPapers,
+        license: 'Public domain',
+        licenseUrl: publicDomain,
+        diagram: true,
+      },
+      context: {
+        title: 'Becoming Fred Reed',
+        paragraphs: ['Petition for Naturalization No. 510944, U.S. District Court, Southern District of New York, filed March 14, 1945, with the affidavits of witnesses Josef P. Mendl and Julius Plaut. The oath of allegiance is dated in August 1945. He arrived in 1940 as Fritz Riesenfeld; the name Fred Reed became his with citizenship.'],
+      },
     },
   ],
 } satisfies Chapter

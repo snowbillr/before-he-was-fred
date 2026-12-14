@@ -1,4 +1,4 @@
-# Chapter 5: Across the Aegean
+# Chapter 5: The Race to Naples
 **Route:** Istanbul → (Orient Express) → Pythion → Alexandroupolis → Salonika → Thebes → Piraeus → (*Egitto*) → Corinth Canal → Brindisi → Foggia → Naples
 **Dates:** Jan 16–24, 1940
 **Mode of travel:** Ferry, tram, taxis, the Orient Express under police escort, a diesel railcar, Greek trains, the Italian motor ship *Egitto* (the letter calls it a "luxury steamer"), a bus, and an overnight train

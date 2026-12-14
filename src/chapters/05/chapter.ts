@@ -12,7 +12,7 @@ import simplonOrientMap from './simplon-orient-map.jpg'
 
 export default {
   id: 5,
-  title: 'Across the Aegean',
+  title: 'The Race to Naples',
   date: 'Jan 16–24, 1940',
   dek: 'Fritz and Strauss reach Istanbul safely and arrange passage to Naples. Then their ship sails while they wait for permission to leave Turkey, putting their berth on the New York liner in doubt.',
   waypoints: {
@@ -119,8 +119,12 @@ export default {
       id: 'haydarpasa-to-galata', kind: 'leg', title: 'Haydarpaşa → Galata', date: 'Jan 16, 1940', detail: 'After 7 a.m.',
       path: ['haydarpasa', 'galata'], transport: { label: 'Ferry across the Bosphorus', modes: ['ferry'] },
       paragraphs: [
-        '“Over there, in the rain, lay Europe.”[[p15-s20]] On the ferry, Fritz and Strauss said goodbye to the continent that had given them refuge for nearly three years. Twenty minutes later they landed at Galata, a handwritten correction to the typescript’s “Pera.”[[p15-s21]]',
+        '“Over there, in the rain, lay Europe.”[[p15-s20]] On the ferry, Fritz and Strauss said goodbye to the continent that had given them refuge for nearly three years. Twenty minutes later they landed at Galata.[[p15-s21]]',
       ],
+      context: {
+        title: 'Galata or Pera',
+        paragraphs: ['“Galata” is a handwritten correction to the typescript’s “Pera.”[[p15-s21]]'],
+      },
       figure: {
         src: galataBridge,
         alt: 'Crowds cross the Galata Bridge, with boats on the Golden Horn and the Galata Tower in the distance.',
@@ -207,10 +211,14 @@ export default {
       ],
       transport: { label: 'Overnight train', modes: ['train'] },
       paragraphs: [
-        'At 10 p.m. in Salonika, now Thessaloniki, the compartment filled up. They spent a cramped night in their seats.[[p17-s33]] Past Thebes the next morning, they looked down towards Athens, with Piraeus and the “truly blue Mediterranean” behind it. They went straight to Piraeus to look for a ship, arriving at 11:30 a.m.[[p17-s35]][[p17-s36]][[p17-s37]]',
-        'Fritz names Piraeus, not the station. The map reconstructs the arrival at Agios Dionysios, the historical terminus for trains from Salonika. The base map’s simplified coastline makes the last stretch look like it crosses water, but the station and tracks were on land.',
-        'Page 17 breaks off mid-sentence: “At half past 11 we arrived and…”[[p17-s37]] Pages 18–19 have not survived. The letter picks up on page 20 with word of a noon departure.[[p20-s01]]',
+        'At 10 p.m. in Salonika, now Thessaloniki, the compartment filled up. They spent a cramped night in their seats.[[p17-s33]] Past Thebes the next morning, they looked down towards Athens, with Piraeus and the “truly blue Mediterranean” behind it. [[p17-s35]] They rode straight on to Piraeus to ask about the next ship. The Conte di Savoia would sail from Naples in two days.[[p17-s36]][[p20-s13]]',
+        'Here, at the bottom of page 17, the letter breaks off mid-sentence: “At half past 11 we arrived and…”[[p17-s37]]',
+        'Pages 18 and 19 have never been found.',
       ],
+      context: {
+        title: 'Arriving at Piraeus',
+        paragraphs: ['Fritz names Piraeus, not the station. The map reconstructs the arrival at Agios Dionysios, the historical terminus for trains from Salonika. The base map’s simplified coastline makes the last stretch look like it crosses water, but the station and tracks were on land.'],
+      },
       figure: {
         src: salonikaLane,
         alt: 'A cobbled lane in Salonika runs downhill between houses towards the sea.',
@@ -247,7 +255,7 @@ export default {
       ],
       transport: { label: 'Motor ship Egitto', modes: ['steamer'] },
       paragraphs: [
-        'Famished, they ordered coffee and rolls aboard the Egitto.[[p20-s08]] By late afternoon a small tug was pulling the Egitto through the narrow Corinth Canal, which Fritz called “a marvel of engineering.” He estimated it at about 3 km; the canal is about 6.4 km long.[[p20-s10]] Beyond the canal they reached open sea. The ship was due in Brindisi at noon the next day, with a 1 p.m. train to Naples. There was still hope of catching the Conte di Savoia on the 24th.[[p20-s11]][[p20-s12]][[p20-s13]]',
+        'Famished, they ordered coffee and rolls aboard the Egitto.[[p20-s08]] By late afternoon a small tug was pulling the Egitto through the narrow Corinth Canal, which Fritz called “a marvel of engineering.”[[p20-s10]] Beyond the canal they reached open sea. The ship was due in Brindisi at noon the next day, with a 1 p.m. train to Naples. There was still hope of catching the Conte di Savoia on the 24th.[[p20-s11]][[p20-s12]][[p20-s13]]',
       ],
       figure: {
         src: corinthCanal,
@@ -260,7 +268,7 @@ export default {
       },
       context: {
         title: 'A cut too narrow for the base map',
-        paragraphs: ['The line follows the actual canal between its two mouths, though the base map does not show the narrow cut. Elsewhere it shows an approximate sea route, not the ship’s recorded course.'],
+        paragraphs: ['The line follows the actual canal between its two mouths, though the base map does not show the narrow cut. Elsewhere it shows an approximate sea route, not the ship’s recorded course.', 'Fritz estimated the canal at about 3 km; it is about 6.4 km long.[[p20-s10]]'],
       },
       journalRefs: ['borders-and-route', 'egitto', 'food-and-drink'],
     },
@@ -275,18 +283,18 @@ export default {
       id: 'brindisi-to-naples', kind: 'leg', title: 'Brindisi → Foggia → Naples', date: 'Jan 23–24, 1940',
       path: ['brindisi-station', 'foggia', 'naples'], transport: { label: 'Afternoon train, then overnight train', modes: ['train', 'train'] },
       paragraphs: [
-        'Fritz took the 3 p.m. train to Foggia, hoping a 6 p.m. connection would put him in Naples before Strauss, who was taking the southern route. But the train reached Foggia hours late. The exact arrival time is cut off on the scan.[[p20-s17]][[p20-s18]]',
+        'Fritz took the 3 p.m. train to Foggia, hoping a 6 p.m. connection would put him in Naples before Strauss, who was taking the southern route. But the train reached Foggia hours late, and the connection was gone.[[p20-s17]][[p20-s18]]',
         'There was still a train after midnight. Fritz arrived in Naples at 6:30 a.m. and found Strauss already waiting.[[p20-s19]]',
       ],
       context: {
         title: 'Two routes to Naples',
-        paragraphs: ['The map traces Fritz’s approximate route via Foggia. The letter only calls Strauss’s journey “the southern route” and does not name any stops along it.[[p20-s17]]'],
+        paragraphs: ['The map traces Fritz’s approximate route via Foggia. The letter only calls Strauss’s journey “the southern route” and does not name any stops along it.[[p20-s17]]', 'Fritz expected to reach Foggia shortly after 5. He gives the actual arrival as around 1, but the hour is partly illegible in the scan.[[p20-s18]]'],
       },
     },
     {
       id: 'naples', kind: 'stop', at: 'naples', title: 'Naples', date: 'Jan 24, 1940, morning',
       paragraphs: [
-        'Together again, they walked through the streets of Naples.[[p20-s19]][[p20-s20]] Fritz had looked forward to calling Berlin. Part of that passage is illegible, but he recalls an official at the post office telling him Germany was not accepting calls from abroad.[[p20-s21]][[p20-s22]]',
+        'Together again, they walked through the streets of Naples.[[p20-s19]][[p20-s20]] At the main post office Fritz tried to telephone Berlin. He had been looking forward to the call the whole trip, and was very disappointed when the official told him Germany was not accepting calls from abroad.[[p20-s21]][[p20-s22]]',
         'At nine they went to the shipping company in time to see the Conte di Savoia come in—the New York liner they had feared losing since Istanbul.[[p20-s23]]',
       ],
       figure: {

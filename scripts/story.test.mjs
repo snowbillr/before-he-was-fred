@@ -463,8 +463,9 @@ test('Piraeus keeps its noon-ship entry point and the story marks the missing pa
   assert.equal(arrival.id, 'salonika-to-piraeus')
   assert.equal(piraeus.kind, 'stop')
   assert.equal(piraeus.at, 'piraeus')
-  const handoff = arrival.paragraphs.at(-1)
-  assert.match(handoff, /\[\[p17-s37\]\].*Pages 18–19 have not survived.*\[\[p20-s01\]\]/)
+  const [breakOff, gap] = arrival.paragraphs.slice(-2)
+  assert.match(breakOff, /breaks off mid-sentence.*\[\[p17-s37\]\]$/)
+  assert.match(gap, /^Pages 18 and 19 have never been found\.$/)
   assert.match(piraeus.paragraphs[0], /noon\.\[\[p20-s01\]\].*exchanged their tickets.*Egitto/)
 })
 
@@ -912,7 +913,7 @@ test('steady map presentation is opt-in and leaves traveling steps and other cha
   const steadySteps = chapters.flatMap((chapter) =>
     chapter.steps.filter((step) => step.steady).map((step) => `${chapter.id}/${step.id}`),
   )
-  assert.deepEqual(steadySteps, ['3/tahir-whiteout', '3/turkali-retreat', '3/turkali', '4/erzincan-tents'])
+  assert.deepEqual(steadySteps, ['3/tahir-whiteout', '3/turkali-retreat', '3/turkali', '4/erzincan-tents', '6/brooklyn', '6/together-again', '6/fred'])
   for (const chapter of chapters) {
     for (const step of chapter.steps) {
       if (!steadySteps.includes(`${chapter.id}/${step.id}`)) {
@@ -952,7 +953,7 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
 
   const arrivalText = arrival.paragraphs.join(' ')
   assert.match(arrivalText, /more than 13,000/)
-  assert.match(arrivalText, /about 33,000/)
+  assert.match(arrival.context.paragraphs.join(' '), /about 33,000/, 'the regional toll stays on the card as context')
   assert.match(tents.paragraphs.join(' '), /tents/)
 
   const sivas = ch4.steps.find((step) => step.id === 'sivas')
