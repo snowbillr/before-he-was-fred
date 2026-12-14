@@ -243,8 +243,8 @@ export function convertCurrency(amount: number, code: CurrencyCode, period?: Rat
 
 export function formatCompactNumber(value: number): string {
   if (!Number.isFinite(value)) return '0'
-  const rounded = Math.round(value * 100) / 100
-  return rounded.toLocaleString('en-US', { maximumFractionDigits: Number.isInteger(rounded) ? 0 : 2 })
+  const rounded = Math.round(value * 1000) / 1000
+  return rounded.toLocaleString('en-US', { maximumFractionDigits: Number.isInteger(rounded) ? 0 : 3 })
 }
 
 export function formatDecimal(value: number): string {

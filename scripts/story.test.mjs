@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
 import { chapterHref, citationPattern, coverHref, isCoverHash, isFieldNoteWidget, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveFieldNote, stepActivationLine, stepFieldNotes, stepScrollBlock } from '../src/story/model.ts'
-import { CPI_U, LETTER_PRESETS, convertCurrency, formatModernUsd, formatUsd } from '../src/story/currency.ts'
+import { CPI_U, LETTER_PRESETS, convertCurrency, formatCompactNumber, formatModernUsd, formatUsd } from '../src/story/currency.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
@@ -964,6 +964,11 @@ test('currency converter computes exact Iranian units, Bazargan swap, official 1
   assert.equal(formatUsd(rail1750.historicalUsd), '$13.46')
   assert.equal(formatModernUsd(rail1750.modernUsd), '~$325')
   assert.equal(rail1750.cpiBaseValue, CPI_U.base['jan-1940'].value)
+
+  const shahi1 = convertCurrency(1, 'shahi')
+  assert.deepEqual(shahi1.iranianUnits, { toman: 0.005, kran: 0.05, shahi: 1 })
+  assert.equal(formatCompactNumber(shahi1.iranianUnits.toman), '0.005')
+  assert.equal(formatCompactNumber(shahi1.iranianUnits.kran), '0.05')
 
   const drachma1000 = convertCurrency(1000, 'drachma')
   assert.equal(drachma1000.bazarganSwap, null)
