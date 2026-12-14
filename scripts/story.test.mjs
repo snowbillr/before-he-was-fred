@@ -332,7 +332,7 @@ test('Istanbul opens on treatment and Goldenberg before the deadline at the same
   assert.equal(departure.id, 'istanbul-to-pythion')
 
   assert.equal(chapter.fieldNoteEntries?.some(({ id }) => id === 'istanbul-deadline') ?? false, false, 'istanbul-deadline is folded into the card')
-  assert.deepEqual(stepFieldNotes(chapters, deadline).map(({ entry }) => entry.id), ['citta-di-bari', 'food-and-drink', 'languages-of-the-journey'])
+  assert.deepEqual(stepFieldNotes(chapters, deadline).map(({ entry }) => entry.id), ['citta-di-bari', 'food-and-drink', 'languages-of-the-journey', 'money-on-the-journey'])
   assert.match(arrival.context.paragraphs.join(' '), /notes from memory/)
   const deadlineText = deadline.paragraphs.join(' ')
   assert.match(deadlineText, /24-hour registration deadline.*more than 14 days/)
