@@ -1,0 +1,175 @@
+# Passport: badge inventory
+
+Working inventory for the "passport" feature. Readers collect items as they scroll past the card where each one first appears. The passport collects badges from four shared Field Notes that repeat across many cards: **Food & Drink** (37 card links today), **Languages** (14), **Money** (8) and **Borders & Route** (5). A fifth section, **Kit & Pastimes**, is optional (see the end).
+
+Decisions so far:
+
+- **Wording:** badge labels use Fritz's words where the card does. Lavash is the agreed exception: the badge says "Lavash", and his "hand towels" appears as the subtitle.
+- **Collecting:** a badge is collected when its first-appearance card **scrolls into the active position**. No click is needed. Clicking an inline icon opens the passport to that badge.
+- **Inline links:** every mention in card text gets the badge icon inline. It is outlined until the badge is collected and filled after.
+- **Empty slots:** uncollected badges show as **silhouettes**. Their names are hidden, and only the chapter number shows ("Ch. 3").
+- **Saving progress:** progress is stored in localStorage, with a reset option. The always-visible passport button shows a counter.
+
+Column key: **First seen** is `chapter · step id`, the card that collects the badge. **Later mentions** are other cards that get the inline icon, but those cards don't collect anything. ⚠ means the item is in the Field Note but not in any card's text yet, so a card needs a short phrase added before the item can be collected there.
+
+---
+
+## 1. Food & Drink (36)
+
+| # | Badge | Fritz's word / card text | First seen | Later mentions | Icon idea |
+|---|---|---|---|---|---|
+| F1 | Borscht | "borscht and tea" | 1 · qazvin | — | bowl with steam, beet |
+| F2 | Tea | "borscht and tea" | 1 · qazvin | 1·tabriz, 2·tabriz-to-khoy ("nine glasses"), 2·khoy-to-maku, 2·maku-to-bazargan, 3·taslicay, 3·eleskirt, 3·turkali-retreat, 3·tahir-crossing, 4·horasan-to-hasankale, 4·cetinkaya, 4·eskisehir | tulip glass on saucer |
+| F3 | Hot milk | "delicious hot milk" (the "tea break") | 1 · taserkand | — | mug with steam |
+| F4 | Roast chicken | "roast chicken … good and cheap" | 1 · mianeh | 2·bazargan | roast bird |
+| F5 | Fried potatoes | "fried potatoes" | 1 · mianeh | 2·bazargan | potato |
+| F6 | Partridge | "a serving of partridge" | 2 · tabriz | — | partridge |
+| F7 | Sheep's cheese | "sheep's cheese" | 2 · tabriz-to-khoy | 2·maku-to-bazargan | cheese block |
+| F8 | Lavash ("hand towels") | "sheets of flatbread that Fritz called 'hand towels'" | 2 · tabriz-to-khoy | 2·bazargan, 3·tahir-crossing, 4·horasan-to-hasankale | folded sheet of bread |
+| F9 | Kebab | "kebab and doogh" | 2 · khoy | — | skewer |
+| F10 | Doogh ("Dukh") | "doogh, a tart yogurt drink" | 2 · khoy | — | glass with froth |
+| F11 | Pistachios | "dug a few pistachios out of their bag" | 2 · khoy-to-maku | — | split shell |
+| F12 | Mutton-fat porridge | ⚠ note only: "flour, sugar and mutton fat" | 2 · khoy-to-maku (supper with the Chevrolet men) | — | bowl and spoon |
+| F13 | Yogurt | ⚠ note only | 2 · khoy-to-maku | — | clay pot |
+| F14 | "Like a giant cigarette" | ⚠ note only: bread rolled around cheese, yogurt or porridge | 2 · khoy-to-maku | — | rolled flatbread |
+| F15 | Samovar | "Among its few furnishings was a samovar" | 2 · bazargan | — | samovar |
+| F16 | Pilaf | "pilaf" | 2 · bazargan | — | mound of rice on plate |
+| F17 | Grapes | "grapes" | 2 · bazargan | — | bunch of grapes |
+| F18 | "Unappetizing chunks of meat" | "with even more unappetizing egg over it" | 3 · kizildize | — | tin bowl |
+| F19 | Roast mutton | "the only edible thing" | 3 · eleskirt | — | joint on bone |
+| F20 | Coffee | "The gendarmes made coffee and tea" | 3 · turkali-retreat | 5·piraeus-to-brindisi | cezve (coffee pot) |
+| F21 | Melted snow | "drinking melted snow from a shared tin bowl" | 3 · turkali | — | tin bowl, snowflake |
+| F22 | Calf's head | "its lightly roasted head" | 3 · turkali | — | calf's head |
+| F23 | Honey | "tea, flatbread, and honey" | 3 · tahir-crossing | — | honey pot |
+| F24 | Cocoa | "cocoa and cake" | 4 · erzurum | — | cup with cocoa |
+| F25 | Cake | "cocoa and cake" | 4 · erzurum | — | slice of cake |
+| F26 | Spicy sausages | "spicy hard sausages that seemed to be made of felt" | 4 · erzurum-to-landslide | — | sausage links |
+| F27 | Dar-tschy | "a hot red cinnamon-tasting drink he called Dar-tschy" | 4 · erzurum-to-landslide | — | cup and cinnamon stick |
+| F28 | River water | "using his shaving-water heater as a cup" | 4 · erzurum-to-landslide | — | small heater cup, ripple |
+| F29 | Smoked meat | "smoked meat" | 4 · cetinkaya | — | hanging cured meat |
+| F30 | Biscuits | "biscuits" | 4 · cetinkaya | — | round biscuit |
+| F31 | Peanuts | "peanuts" | 4 · cetinkaya | — | peanut shell |
+| F32 | Figs | "figs" | 4 · cetinkaya | — | halved fig |
+| F33 | Ankara beer | "a bottle of 'excellent Ankara beer'" | 4 · ankara | — | beer bottle |
+| F34 | Fruit | "stocked up on fruit" | 4 · eskisehir | — | apple and pear |
+| F35 | Rolls | "coffee and rolls aboard the Egitto" | 5 · piraeus-to-brindisi | — | bread roll |
+| F36 | The liner's menus | "eating his way up and down the menus" | 6 · the-atlantic | — | folded menu card |
+
+Considered and left out: generic "bread" (it's everywhere, and Lavash covers flatbread), the Armenian girl's "baskets of provisions", Karaköse's "substantial meal", and the station-restaurant food in Istanbul, which is unnamed.
+
+---
+
+## 2. Languages (17)
+
+Most of these badges are phrases and moments, with only a few for whole languages.
+
+| # | Badge | Card text | First seen | Later mentions | Icon idea |
+|---|---|---|---|---|---|
+| L1 | German: the letter itself | "My beloved parents!" | 1 · tehran | — | typewriter key "Ä" |
+| L2 | French | Rabinowitsch "interpreted in French" | 2 · tabriz | 2·bazargan (the director), 4·hasankale-to-erzurum ("what sounded like French"), 4·erzurum (the policeman) | speech bubble "oui" |
+| L3 | English | "asked for an English-speaking man at the bazaar" | 2 · tabriz | — | speech bubble "yes" |
+| L4 | "Salam aleikum" | Fritz greeted the director | 2 · bazargan | — | hand on heart |
+| L5 | Ismael interprets | "Nobody at Turkish customs spoke Persian … so Ismael interpreted" | 2 · gurbulak | — | two linked bubbles |
+| L6 | Pointing at the pots | "peered into the twenty or so pots … and pointed" | 2 · into-the-snow | — | pointing hand over pot |
+| L7 | Talking with hands | "talked with their hands over tea" | 3 · taslicay | 4·erzurum ("gestured that they couldn't help") | two open hands |
+| L8 | Some Persian | "One villager spoke some Persian" | 3 · taslicay | 3·broken-axle, 3·karakose (hotel keepers) | bubble with Persian script |
+| L9 | Turkish numbers, bir–on | "learning the Turkish numbers" | 3 · taslicay | — | tally card "1 bir". Expands into a 1–10 counting card |
+| L10 | Fritz's word list | "making a word list" | 3 · taslicay | — | notebook page |
+| L11 | "Prosit Neujahr, Fritz" | Strauss's New Year's greeting | 3 · eleskirt | — | raised tea glass, "1940" |
+| L12 | A little German | "One of the officers … spoke a little German" | 3 · turkali | 4·erzurum (the officer), 5·istanbul-to-pythion (the railway official) | bubble "ja" |
+| L13 | "Doctor" | "villagers crowded the 'Doctor'" | 3 · tahir-crossing | — | pocketknife |
+| L14 | The guestbook | "asked them to sign a guestbook first" | 3 · tahir-crossing | — | open book with pen |
+| L15 | "Thanks be to Allah…" | "…and his colleagues from the other religions!" | 3 · delal | — | small house with "!" |
+| L16 | "Istanbul welcomes you!" | the poster at the station | 5 · istanbul-to-pythion | — | poster |
+| L17 | "The holy land" | his name for America as they neared it | 6 · the-atlantic | — | horizon with skyline |
+
+Optional: "Galata", the handwritten correction to the typescript's "Pera" (5 · haydarpasa-to-galata). This one is about the typescript, not the spoken journey, so it may not belong here.
+
+---
+
+## 3. Money (9)
+
+| # | Badge | Card text | First seen | Later mentions | Icon idea |
+|---|---|---|---|---|---|
+| M1 | Kran | "charged them 8 kran" | 1 · qazvin | 2·tabriz-to-khoy ("two kran"), 2·khoy ("three kran") | silver coin |
+| M2 | Toman | "130 toman for a ride to Trabzon" | 2 · tabriz | 2·bazargan, 3·karakose | 10-rial (= 1 toman) note |
+| M3 | Shahi | "they added ten shahi" | 2 · tabriz-to-khoy | — | small copper coin |
+| M4 | The Iraqi banknote | "sold Fritz an Iraqi banknote for ten toman" | 2 · bazargan | — | banknote with "?" denomination |
+| M5 | The border swap | ⚠ note only: 14 toman → 7 lira | 2 · bazargan | — | two notes and arrows |
+| M6 | Turkish lira | "9 lira" | 3 · karakose | 4·erzurum (boots, "4.50 lira"), 5·istanbul-deadline | 1-lira note |
+| M7 | The 25-lira fine | "a 25-lira fine … waived" | 5 · istanbul-deadline | — | gavel and note, struck through |
+| M8 | Drachma | "Out of Greek money" | 5 · piraeus | — | drachma note |
+| M9 | U.S. dollars | "paid the porters and the motorboat in dollars" | 5 · piraeus | — | dollar note |
+
+The currency converter becomes the header widget of this section.
+
+---
+
+## 4. Stamps: border crossings (8)
+
+The stamps are illustrations, not reproductions of anything in Fritz's passport. The section intro should say so. Gürbulak is the one place the letter says something went into their passports: customs entered their money, silver and collection there.
+
+| # | Stamp | Date | Collected at | Card text |
+|---|---|---|---|---|
+| S1 | Iran: exit, Bazargan | Dec 23, 1939 | 2 · bazargan | Iranian customs, the director, the bags closed |
+| S2 | Turkey: entry, Gürbulak | Dec 23, 1939 | 2 · gurbulak | "Customs listed their money, silver, and collection in their passports" |
+| S3 | Turkey: exit visa and expulsion order, Istanbul | Jan 19, 1940 | 5 · istanbul-deadline | "exit visas—together with an expulsion order" |
+| S4 | Greece: entry, Pythion | Jan 20, 1940 | 5 · pythion | customs seal the trunks |
+| S5 | Greece: exit, Piraeus | Jan 22, 1940 | 5 · piraeus | "Fritz handled the formalities". This is the weakest stamp and the first to cut |
+| S6 | Italy: entry, Brindisi | Jan 23, 1940 | 5 · brindisi | "passport and baggage checks" |
+| S7 | Gibraltar: British control | Jan 26, 1940 | 6 · gibraltar | "British authorities came aboard" |
+| S8 | United States: arrival, New York | Feb 1, 1940 | 6 · new-york | the skyline, the manifest |
+
+The trigger steps already carry `borderEvent` (except S1, S3 and S5).
+
+---
+
+## 5. Optional section: Kit & Pastimes (19)
+
+This section isn't requested, but it would take in several one-off notes (Sixty-Six, Skat, wool socks, impression trays, *Wandlungen der Liebe*), and the items collect in the same way.
+
+| # | Badge | First seen |
+|---|---|---|
+| K1 | The radio set | 1 · qazvin |
+| K2 | Fritz's postage stamps | 1 · mianeh-to-tabriz |
+| K3 | The cinema | 1 · tabriz |
+| K4 | Patterned wool socks | 2 · khoy (local note) |
+| K5 | The photo albums | 2 · bazargan |
+| K6 | Sixty-Six | 3 · kizildize (shared note) |
+| K7 | Mountain boots | 3 · night-drive |
+| K8 | Strauss's ski cap and two left gloves | 3 · broken-axle |
+| K9 | Backgammon | 3 · karakose |
+| K10 | The gramophone | 3 · turkali |
+| K11 | Strauss's pocketknife | 3 · tahir-crossing |
+| K12 | The multi-tool | 3 · tahir-crossing |
+| K13 | Dental impression trays | 4 · erzurum (local note) |
+| K14 | Galoshes | 4 · erzurum-to-landslide |
+| K15 | Poker | 4 · erzincan-to-cetinkaya |
+| K16 | Gerd's knitted gloves | 4 · cetinkaya-to-sivas |
+| K17 | *Wandlungen der Liebe* | 4 · eskisehir-to-haydarpasa (local note) |
+| K18 | The Turkish bath | 5 · istanbul |
+| K19 | Skat | 6 · naples-to-gibraltar (local note) |
+
+---
+
+## Totals
+
+| Section | Badges | Silhouette slots per chapter (1–6) |
+|---|---|---|
+| Food & Drink | 36 | 5 · 12 · 6 · 11 · 1 · 1 |
+| Languages | 17 | 1 · 5 · 9 · 0 · 1 · 1 |
+| Money | 9 | 1 · 4 · 1 · 0 · 3 · 0 |
+| Stamps | 8 | 0 · 2 · 0 · 0 · 4 · 2 |
+| *Kit & Pastimes (optional)* | *19* | *3 · 2 · 7 · 5 · 1 · 1* |
+| **Total** | **70** (89 with Kit) | |
+
+## Card text changes needed (⚠)
+
+- **2 · khoy-to-maku:** name the supper. One phrase covers F12–F14, e.g. "…took them to supper: bread torn and rolled around cheese, yogurt or mutton-fat porridge 'like a giant cigarette.'" with [[p03-s16]][[p03-s17]].
+- **2 · bazargan:** add the 14-toman-for-7-lira swap after the Iraqi note [[p04-s16]].
+
+## Implementation notes
+
+- **Inline token:** extend `src/story/Paragraph.tsx` alongside `[[pNN-sNN]]` citations with something like `{{food:doogh|doogh}}`. The token gives the badge id and the visible text.
+- **Data:** one record per badge: `id`, `section`, `label`, `subtitle?` (Fritz's word), `first: { chapter, step }`, `paragraphs` (with citations), `icon`. The four Field Notes lose their per-step `fieldNoteRefs`. Their opening paragraphs become each section's intro in the passport.
+- **Fixed slot order:** sorted by first appearance, so slots fill left to right as the reader travels.
