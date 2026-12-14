@@ -186,7 +186,7 @@ export default {
     },
     {
       id: 'tehran-to-qazvin', kind: 'leg', title: 'Tehran → Qazvin', date: 'Dec 19, 1939', detail: 'evening · about 150 km',
-      path: ['tehran', 'qazvin'], transport: { label: 'Hired car with chauffeur', modes: ['car'] }, atmosphere: 'frost',
+      path: ['tehran', 'qazvin'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
       paragraphs: [
         'Light snow began even before Qazvin, enough to make the travelers a little uneasy.[[p01-s19]] A very thin layer had already turned the plain white.[[p01-s20]]',
       ],
@@ -215,7 +215,7 @@ export default {
     },
     {
       id: 'qazvin-to-zanjan', kind: 'leg', title: 'Qazvin → Zanjan', date: 'Night of Dec 19–20, 1939',
-      path: ['qazvin', 'zanjan'], transport: { label: 'Hired car with chauffeur', modes: ['car'] }, atmosphere: 'frost',
+      path: ['qazvin', 'zanjan'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
       paragraphs: [
         'They drove on through the falling snow and reached Zanjan around midnight.[[p01-s26]]',
       ],
@@ -258,7 +258,7 @@ export default {
     },
     {
       id: 'taserkand-to-mianeh', kind: 'leg', title: 'Taserkand → Mianeh', date: 'Dec 20, 1939', detail: 'late morning',
-      path: ['taserkand', 'mianeh'], transport: { label: 'Hired car with chauffeur', modes: ['car'] }, atmosphere: 'frost',
+      path: ['taserkand', 'mianeh'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
       paragraphs: [
         'Before lunch the car made it through a high, heavily snow-covered mountain range. Many other cars had become stuck in the snow.[[p02-s09]]',
       ],

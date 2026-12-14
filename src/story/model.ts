@@ -43,14 +43,8 @@ export interface FieldNoteEntry {
 }
 
 export type Transport = 'car' | 'bus' | 'truck' | 'sled' | 'foot' | 'train' | 'ferry' | 'steamer' | 'liner'
-export const ATMOSPHERES = ['frost', 'haze'] as const
-export type Atmosphere = (typeof ATMOSPHERES)[number]
 export const WATER_PALETTES = ['marmara'] as const
 export type WaterPalette = (typeof WATER_PALETTES)[number]
-
-export function isAtmosphere(value: unknown): value is Atmosphere {
-  return typeof value === 'string' && (ATMOSPHERES as readonly string[]).includes(value)
-}
 
 export function isWaterPalette(value: unknown): value is WaterPalette {
   return typeof value === 'string' && (WATER_PALETTES as readonly string[]).includes(value)
@@ -65,7 +59,6 @@ interface BaseStep {
   context?: { title: string; paragraphs: string[] }
   fieldNoteRefs?: FieldNoteRef[]
   borderEvent?: { kind: 'crossing' | 'control-stop' | 'arrival'; title: string; detail: string }
-  atmosphere?: Atmosphere
   water?: WaterPalette
   steady?: boolean
 }
@@ -124,6 +117,22 @@ export function chapterHref(chapter: number, step?: string) {
 export function parseChapterHash(hash: string) {
   const match = /^#\/chapter\/([1-9]\d*)(?:\/([a-z0-9]+(?:-[a-z0-9]+)*))?\/?$/.exec(hash)
   return match ? { chapter: Number(match[1]), step: match[2] } : null
+}
+
+/**
+ * The viewport y at which a story section becomes the active step. Desktop uses the
+ * middle of the screen; stacked layouts switch the moment the next card touches the
+ * pinned map. Sections are observed, so the line sits `cardInset` (the section's top
+ * padding) above the map's edge, where the section top is when its card reaches it.
+ */
+export function stepActivationLine({ stacked, viewportHeight, mapBottom, cardInset = 0 }: {
+  stacked: boolean
+  viewportHeight: number
+  mapBottom: number
+  cardInset?: number
+}) {
+  if (!stacked) return viewportHeight / 2
+  return mapBottom - cardInset
 }
 
 export function stepScrollBlock({

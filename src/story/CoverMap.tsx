@@ -28,7 +28,6 @@ export function CoverMap() {
         <path className="map-graticule" d={grid} />
         {geography && <path className="map-land" d={geography.land} />}
         {geography && <path className="map-border" d={geography.borders} />}
-        <path className="cover-route-track" d={route} />
         <path className="cover-route" d={route} pathLength={1} />
         {endpoints.map(({ position: [x, y], label, labelOffset, anchor }) => (
           <g key={label}>

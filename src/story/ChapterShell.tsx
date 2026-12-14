@@ -3,7 +3,7 @@ import type { MouseEvent } from 'react'
 import { Globe } from './Globe'
 import type { DrawerView } from './LetterDrawer'
 import { StoryCard } from './StoryCard'
-import { chapterHref, coverHref, resolveChapterEnd, stepFieldNotes, stepScrollBlock } from './model'
+import { chapterHref, coverHref, resolveChapterEnd, stepActivationLine, stepFieldNotes, stepScrollBlock } from './model'
 import type { Chapter } from './model'
 import { stackedLayout, useReducedMotion } from './preferences'
 
@@ -70,24 +70,33 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   useEffect(() => {
     const sections = story.current?.querySelectorAll<HTMLElement>('[data-story-index]')
     if (!sections?.length) return
-    let observer: IntersectionObserver
-    const observe = () => {
-      observer?.disconnect()
-      const half = Math.floor(window.innerHeight / 2) - 1
-      observer = new IntersectionObserver(() => {
-        const activeSection = Array.from(sections).find((section) => {
-          const { top, bottom } = section.getBoundingClientRect()
-          return top <= window.innerHeight / 2 && bottom > window.innerHeight / 2
-        })
-        if (activeSection) setScroll({ hash, index: Number(activeSection.dataset.storyIndex) })
-      }, { rootMargin: `-${half}px 0px -${half}px 0px` })
-      sections.forEach((section) => observer.observe(section))
+    // A scroll listener rather than an IntersectionObserver with rootMargin: browsers ignore
+    // rootMargin when the page is framed by another origin, which moved the switch point.
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const line = stepActivationLine({
+        stacked: stackedLayout.matches,
+        viewportHeight: window.innerHeight,
+        mapBottom: document.querySelector('.map')?.getBoundingClientRect().bottom ?? 0,
+        cardInset: parseFloat(getComputedStyle(sections[sections.length - 1]).paddingTop) || 0,
+      })
+      const activeSection = Array.from(sections).find((section) => {
+        const { top, bottom } = section.getBoundingClientRect()
+        return top <= line && bottom > line
+      })
+      if (!activeSection) return
+      const index = Number(activeSection.dataset.storyIndex)
+      setScroll((current) => current.hash === hash && current.index === index ? current : { hash, index })
     }
-    observe()
-    window.addEventListener('resize', observe)
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+    schedule()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
     return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', observe)
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
     }
   }, [chapter, hash])
 
@@ -151,8 +160,6 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
           )}
         </footer>
       </main>
-      <div className={`frost ${step?.atmosphere === 'frost' ? 'visible' : ''}`} aria-hidden="true" />
-      <div className={`haze ${step?.atmosphere === 'haze' ? 'visible' : ''}`} aria-hidden="true" />
       {hasOpenedDrawer && <Suspense fallback={null}>
         <LetterDrawer view={drawerView} select={setDrawerView} restoreStoryFocus={restoreStoryFocus} />
       </Suspense>}

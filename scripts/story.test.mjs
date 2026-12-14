@@ -6,7 +6,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
-import { chapterHref, citationPattern, coverHref, isAtmosphere, isCoverHash, isFieldNoteWidget, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveFieldNote, stepFieldNotes, stepScrollBlock } from '../src/story/model.ts'
+import { chapterHref, citationPattern, coverHref, isCoverHash, isFieldNoteWidget, isWaterPalette, parseChapterHash, resolveChapterEnd, resolveFieldNote, stepActivationLine, stepFieldNotes, stepScrollBlock } from '../src/story/model.ts'
 import { CPI_U, LETTER_PRESETS, convertCurrency, formatModernUsd, formatUsd } from '../src/story/currency.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
@@ -487,18 +487,6 @@ test('long legs fit their endpoints and mid-route waypoint on desktop and mobile
   }
 })
 
-test('step atmosphere contract supports frost and haze with reduced-motion styling', () => {
-  assert.equal(isAtmosphere('frost'), true)
-  assert.equal(isAtmosphere('haze'), true)
-  assert.equal(isAtmosphere('fog'), false)
-  assert.equal(isAtmosphere(undefined), false)
-
-  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
-  assert.match(css, /\.haze\s*\{/)
-  assert.match(css, /\.haze\.visible\s*\{\s*opacity:\s*1;?\s*\}/)
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.story-card\.atmosphere-haze \.story-figure img\s*\{\s*filter:\s*none;\s*opacity:\s*1;?\s*\}/)
-})
-
 test('resolveChapterEnd handles next chapter, non-finale return, and journey finale restart', () => {
   const ch1 = { id: 1, title: 'Departure from Tehran', date: 'Dec 19–20, 1939', dek: 'd', waypoints: {}, steps: [] }
   const ch3 = { id: 3, title: 'The Tahir Pass Blizzard', date: 'Dec 23–Jan 6', dek: 'd', waypoints: {}, steps: [] }
@@ -571,7 +559,7 @@ test('overview pins and endpoint labels follow actual first and last story-step 
 
     for (const [width, height, stacked] of [[1440, 900, false], [390, 380, true]]) {
       const view = frameMap(points, width, height, true, stacked)
-      const places = layoutMapPlaces({ chapter, active: -1, view, width, height, stacked })
+      const places = layoutMapPlaces({ chapter, active: -1, view, width, height })
       const ids = places.map((place) => place.id)
 
       assert.equal(new Set(ids).size, ids.length, `chapter ${chapter.id} has duplicate overview pins`)
@@ -617,11 +605,8 @@ test('optional step water palette activates Marmara blue on Chapter 4 approach a
   const marmaraLeg = ch4.steps.find((step) => step.id === 'eskisehir-to-haydarpasa')
   const haydarpasa = ch4.steps.find((step) => step.id === 'haydarpasa')
 
-  assert.equal(eskisehir.atmosphere, 'frost')
   assert.equal(eskisehir.water, undefined)
-  assert.equal(marmaraLeg.atmosphere, undefined)
   assert.equal(marmaraLeg.water, 'marmara')
-  assert.equal(haydarpasa.atmosphere, undefined)
   assert.equal(haydarpasa.water, 'marmara')
   for (const step of ch4.steps) {
     if (step.id !== 'eskisehir-to-haydarpasa' && step.id !== 'haydarpasa') {
@@ -641,7 +626,7 @@ test('short Bazargan -> Gürbulak leg separates endpoints and labels on 390px mo
 
   for (const [width, height, stacked, minSep] of [[390, 380, true, 60], [1440, 900, false, 100]]) {
     const view = frameMap(stepPoints(ch2, step), width, height, false, stacked)
-    const places = layoutMapPlaces({ chapter: ch2, active: stepIndex, view, width, height, stacked })
+    const places = layoutMapPlaces({ chapter: ch2, active: stepIndex, view, width, height })
     const bazargan = places.find((place) => place.id === 'bazargan')
     const gurbulak = places.find((place) => place.id === 'gurbulak')
 
@@ -670,10 +655,10 @@ test('short Bazargan -> Gürbulak leg separates endpoints and labels on 390px mo
   assert.ok(normalView.scale <= 1440 / (2.4 * Math.PI / 180) + 1e-6)
 })
 
-test('mobile leg labels stay above the 36svh card edge and endpoints paint after mid-route pins', async () => {
+test('mobile leg labels stay inside the pinned map and endpoints paint after mid-route pins', async () => {
   const chapters = await loadAllChapters()
   const byId = new Map(chapters.map((chapter) => [chapter.id, chapter]))
-  const mobileCardTop = 380 * 0.8
+  const mobileMapBottom = 380 - 12
 
   for (const [chapterId, stepId, departureId] of [
     [4, 'eskisehir-to-haydarpasa', 'eskisehir'],
@@ -682,16 +667,16 @@ test('mobile leg labels stay above the 36svh card edge and endpoints paint after
     const chapter = byId.get(chapterId)
     const index = chapter.steps.findIndex((step) => step.id === stepId)
     const view = frameMap(stepPoints(chapter, chapter.steps[index]), 390, 380, false, true)
-    const places = layoutMapPlaces({ chapter, active: index, view, width: 390, height: 380, stacked: true })
+    const places = layoutMapPlaces({ chapter, active: index, view, width: 390, height: 380 })
     const departure = places.find((place) => place.id === departureId)
     assert.ok(departure?.label, `expected departure label for ch${chapterId}/${stepId} on mobile`)
-    assert.ok(departure.label.y < mobileCardTop, `expected ${departureId} label above mobile card (${mobileCardTop}px), got ${departure.label.y}px`)
+    assert.ok(departure.label.y <= mobileMapBottom, `expected ${departureId} label inside the mobile map (${mobileMapBottom}px), got ${departure.label.y}px`)
   }
 
   const ch6 = byId.get(6)
   const atlanticIndex = ch6.steps.findIndex((step) => step.id === 'the-atlantic')
   const view = frameMap(stepPoints(ch6, ch6.steps[atlanticIndex]), 390, 380, false, true)
-  const places = layoutMapPlaces({ chapter: ch6, active: atlanticIndex, view, width: 390, height: 380, stacked: true })
+  const places = layoutMapPlaces({ chapter: ch6, active: atlanticIndex, view, width: 390, height: 380 })
   const harborIndex = places.findIndex((place) => place.id === 'new-york')
   const bightIndex = places.findIndex((place) => place.id === 'new-york-bight')
   assert.ok(harborIndex >= 0 && bightIndex >= 0)
@@ -718,7 +703,6 @@ test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 t
   assert.equal(whiteout.path.includes('tahir-pass'), false, 'Jan 1 whiteout must not visit tahir-pass')
   assert.equal(ch3.waypoints['tahir-turnaround'].approximate, true)
   assert.equal(whiteout.steady, true)
-  assert.equal(whiteout.atmosphere, 'frost')
 
   assert.equal(retreat.id, 'turkali-retreat')
   assert.equal(retreat.kind, 'stop')
@@ -778,8 +762,6 @@ test('Chapter 3 cards carry the truck, sled, storm and cold-feet story without f
 test('Tahir Pass steps lay out non-overlapping labels on 390px mobile and desktop and isolate attempt pins', async () => {
   const chapters = await loadAllChapters()
   const ch3 = chapters.find((chapter) => chapter.id === 3)
-  const mobileCardTop = 380 * 0.8
-
   const cases = [
     ['failed-crossing', ['eleskirt', 'turkali'], ['tahir-turnaround', 'tahir-pass']],
     ['tahir-whiteout', ['turkali', 'tahir-turnaround'], ['tahir-pass', 'tahir']],
@@ -793,7 +775,7 @@ test('Tahir Pass steps lay out non-overlapping labels on 390px mobile and deskto
     const step = ch3.steps[index]
     for (const [width, height, stacked] of [[390, 380, true], [1440, 900, false]]) {
       const view = frameMap(stepPoints(ch3, step), width, height, false, stacked)
-      const places = layoutMapPlaces({ chapter: ch3, active: index, view, width, height, stacked })
+      const places = layoutMapPlaces({ chapter: ch3, active: index, view, width, height })
 
       for (const forbidden of forbiddenPins) {
         assert.equal(places.some((place) => place.id === forbidden), false, `unexpected pin "${forbidden}" on ${stepId}`)
@@ -802,7 +784,7 @@ test('Tahir Pass steps lay out non-overlapping labels on 390px mobile and deskto
         const place = places.find((item) => item.id === required)
         assert.ok(place?.label, `missing label for "${required}" on ${stepId} at ${width}x${height}`)
         assert.ok(place.label.x >= 3 && place.label.x + place.label.width <= width - 3)
-        assert.ok(place.label.y > 45 && place.label.y < (stacked ? mobileCardTop : height - 12))
+        assert.ok(place.label.y > 45 && place.label.y <= height - 12)
       }
       const labelled = places.filter((place) => place.label)
       for (let i = 0; i < labelled.length; i++) {
@@ -944,6 +926,10 @@ test('the new cultural and ship cards resolve to the owning chapter’s Field No
   assert.equal(conte.figure.diagram, true)
   assert.match(conte.figure.source, /passengercrewlis6439unit\/page\/n133/)
   assert.equal(chapters.find(({ id }) => id === 6).steps.find(({ id }) => id === 'new-york').date, 'Feb 1, 1940')
+})
+test('stacked layouts switch steps when the card touches the pinned map; desktop keeps the screen middle', () => {
+  assert.equal(stepActivationLine({ stacked: false, viewportHeight: 900, mapBottom: 900, cardInset: 12 }), 450)
+  assert.equal(stepActivationLine({ stacked: true, viewportHeight: 844, mapBottom: 270, cardInset: 12 }), 258)
 })
 
 test('field note widget validation accepts known widgets and rejects unknown ones', () => {
