@@ -3,6 +3,7 @@ import germanJack from './german-jack.png'
 import conteDiSavoiaPhoto from './conte-di-savoia.jpg'
 import gibraltarPhoto from './gibraltar.jpg'
 import manhattanSkylinePhoto from './manhattan-skyline.jpg'
+import ernestPayroll from './ernest-riesenfeld-payroll-1943.webp'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 
@@ -162,14 +163,25 @@ export default {
       steady: true,
       paragraphs: [
         'Fritz’s mother knew the Plauts, a Jewish family in Brooklyn, and they helped bring the whole family to America. Each of them took a different road. His parents came by way of Shanghai, where Fritz’s thoughts had gone on New Year’s Eve in the snow. His brother Kurt came through Cuba. How his brother Ernst made it, no one knows. All three brothers were reunited in New York.',
-        'Once in America, Kurt and Ernst joined the US Army and were sent back to Germany. Family memory says they served as interrogators, and that Kurt may have been one of the Ritchie Boys, the German-speaking soldiers, many of them Jewish refugees, trained in military intelligence at Camp Ritchie in Maryland.',
+        'Kurt and Ernst both joined the US Army. Ernst enlisted in New York on April 24, 1941, months before Pearl Harbor. In November 1943 he was transferred from a field artillery battalion to Camp Ritchie, Maryland, to train in military intelligence. That made him one of the Ritchie Boys: German-speaking soldiers, many of them Jewish refugees, most of whom were sent to Europe to interrogate prisoners and gather intelligence. Family memory says both brothers went back to Germany as interrogators.',
         'The woman Fritz would marry escaped Germany too. She worked as an au pair in London through the bombing before she also reached New York.',
       ],
       context: {
         title: 'From the family',
         paragraphs: [
-          'The letter ends with the arrival in New York. Everything after it on these last cards comes from family memory, not from the letter.',
+          'The letter ends with the arrival in New York. Everything after it on these last cards comes from family memory, not from the letter, except Ernst’s army service.',
+          'Ernst’s service is documented under his Army serial number, 32088054: the National Archives’ World War II Army enlistment records, a March 1943 payroll of Service Battery, 953rd Field Artillery Battalion, and a November 1943 muster roll recording his transfer to the Military Intelligence Training Center at Camp Ritchie (NARA Muster Rolls and Rosters, NAID 85713803). The enlistment record lists him under the name Reed, the surname Fritz also took.',
         ],
+      },
+      figure: {
+        src: ernestPayroll,
+        alt: 'A typed Army payroll page listing privates by name, serial number and enlistment date',
+        caption: 'The March 1943 payroll of Service Battery, 953rd Field Artillery Battalion. Line 18: Pvt. Ernest D. Riesenfeld, serial number 32088054, enlisted April 24, 1941.',
+        creator: 'U.S. War Department, via the Ritchie Boys Wiki',
+        source: 'https://ritchieboys.wiki/wiki/Riesenfeld,_Ernest_D._(32088054)',
+        license: 'Public domain',
+        licenseUrl: publicDomain,
+        diagram: true,
       },
     },
     {
@@ -180,7 +192,7 @@ export default {
       date: 'Afterward',
       steady: true,
       paragraphs: [
-        'In America, Fritz became Fred. He became a successful dentist in New York and a stamp collector. On the road out of Tehran, Strauss had teased him on every rough stretch about whether his postage stamps would survive the trip.[[p02-s12]]',
+        'In America, Fritz Riesenfeld became Fred Reed. He became a successful dentist in New York and a stamp collector. On the road out of Tehran, Strauss had teased him on every rough stretch about whether his postage stamps would survive the trip.[[p02-s12]]',
         'Fred and his wife had two sons. Each son had two children, and they now have children of their own. Every one of them traces back to the winter of 1939, when a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
       ],
     },
