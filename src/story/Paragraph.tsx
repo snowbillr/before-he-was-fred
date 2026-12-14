@@ -1,7 +1,7 @@
-import { Fragment } from 'react'
-import { citationPattern } from './model'
+import { tokenize } from './model'
+import type { SentenceId } from './model'
 
-export type OpenCitation = (id: string, trigger: HTMLButtonElement) => void
+export type OpenCitation = (id: SentenceId, trigger: HTMLButtonElement) => void
 
 export function Paragraph({ text, openLetter, opensDialog = true }: {
   text: string
@@ -9,11 +9,16 @@ export function Paragraph({ text, openLetter, opensDialog = true }: {
   opensDialog?: boolean
 }) {
   return (
-    <p>{text.split(citationPattern).map((part, index) => index % 2 === 0 ? <Fragment key={index}>{part}</Fragment> : (
-      <sup key={index}>
-        <button className="citation" type="button" aria-haspopup={opensDialog ? 'dialog' : undefined} aria-label={`Letter page ${Number(part.slice(1, 3))}, sentence ${Number(part.slice(5))}`}
-          onClick={(event) => openLetter(part, event.currentTarget)}>p. {Number(part.slice(1, 3))}</button>
-      </sup>
-    ))}</p>
+    <p>{tokenize(text).map((token, index) => {
+      if (token.kind === 'text') return token.text
+      const page = Number(token.id.slice(1, 3))
+      return (
+        <sup key={index}>
+          <button className="citation" type="button" aria-haspopup={opensDialog ? 'dialog' : undefined}
+            aria-label={`Letter page ${page}, sentence ${Number(token.id.slice(5))}`}
+            onClick={(event) => openLetter(token.id, event.currentTarget)}>p. {page}</button>
+        </sup>
+      )
+    })}</p>
   )
 }

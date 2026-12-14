@@ -16,7 +16,7 @@ Reference material:
 
 ## 1. Concept
 
-The map is the stage. A full-viewport orthographic globe sits behind everything and moves with the reader. The story is a column of cards that scroll over the map, one card per step (stop or leg). Each card that reaches the middle of the screen becomes the active step: the globe flies to it, a leg's route line draws itself, and a large date in the corner updates. Citations open the original letter in a panel that slides over the map from the right.
+The map is the stage. A full-viewport orthographic globe sits behind everything and moves with the reader. The story is a column of cards that scroll over the map, one card per step (stop or leg). Each card that reaches the middle of the screen becomes the active step: the globe flies to it, a leg's route line draws itself, and a large date in the corner updates. Citations open the original letter in a centered dialog over the dimmed map, the same frame the reader's journal uses.
 
 Tone: a family archive. Warm paper and dark ink, typewritten headings that echo Fritz's typescript, and one red for the route. The typewriter face does the period work, so the colors stay quiet.
 
@@ -31,14 +31,14 @@ Desktop (≥ 1024 px):
 5. **Chapter intro:** a full-height section with one card (`paper` at 85% + backdrop blur, ~36 rem wide, left-aligned with the story column). Kicker "CHAPTER 3" (accent, uppercase, tracked); title (heading face, ~60 px, line-height 1.05); date range (muted); dek paragraph (~18 px, `ink-2`); "SCROLL ↓" hint. The globe shows the chapter overview behind it (see §4).
 6. **Step sections:** one per step, each `min-height: 110vh`, card vertically centered, left padding ~4 rem. The globe's focus point is shifted right of center (`offsetX = 0.18 × width`) so the active place is never under the card.
 7. **Chapter end:** a centered accent button, "Continue: [Next chapter title] →" (heading face, ~20 px, `paper` text on `accent`).
-8. **Letter panel** (`z-50`): see §6.
+8. **Letter and journal dialog** (top layer, modal): see §6.
 9. **Frost overlay** (`z-40`, Chapter 3 only): see §7.
 
 Mobile (< 1024 px):
 
 * The globe is fixed to the top **45vh** of the screen. Step sections get `padding-top: 45vh` and align their card to the bottom, so cards scroll up over the lower part of the screen and the map stays visible above.
 * The date ticker is hidden. The top bar and progress bar stay.
-* The letter panel is full width (a full-screen sheet).
+* Below 640 px the letter and journal dialog is a full-screen sheet.
 * See `08-mobile-stop.png` and `09-mobile-letter.png`.
 
 ## 3. Step cards
@@ -83,13 +83,15 @@ The prototype shows only the first media item per step in its card. Keep cards t
 * Everything visual is derived from the active index: globe view, drawn legs, card opacity, progress bar, date ticker, frost.
 * Deep links (`#/chapter/3/turkali`) should scroll that step's section into the middle band on load.
 
-## 6. Letter panel (citation viewer)
+## 6. Letter dialog (citation viewer)
 
-Covers the right side of the screen and slides in from the right (`translateX(100%) → 0`, 500 ms). Width `min(560px, 100%)`, `paper` background, `line` left border, large shadow, scrolls on its own. The map and story stay visible on the left (see `05-letter-panel.png`).
+The letter opens as a **centered dialog over the dimmed page**, in the same frame (`OverlayFrame`) as the journal: a modal `<dialog>`, width `min(920px, 100vw − 48px)`, height `min(900px, 100dvh − 48px)`, `paper` background, `line` border, 4 px radius, large shadow, and a backdrop of `ink` at 55% over the map and story. It fades and rises in (280 ms; no motion with `prefers-reduced-motion`). The letter is one wide page that scrolls on its own: the scan on top, German and English side by side beneath it. Below 640 px the frame becomes a full-screen sheet. The map and story are no longer visible beside it; they sit dimmed behind it. (`05-letter-panel.png` shows the earlier right-side panel and is kept only for the page contents.)
+
+The frame is shared, so the letter and the journal behave the same way: the close button, Esc, a backdrop click, focus returning to the button that opened it, and the phone sheet. Only one of them is open at a time. A citation clicked inside the journal hands the frame to the letter, which then shows "← Back to the journal" beside the close button; it returns to the same section, entry and scroll position. The cover page's "Read Fritz's letter" link and the finale's "Read the Full Letter" open the full-letter reader in the same dialog.
 
 Contents, top to bottom:
 
-1. "✕ Back to the map" (14 px typewriter, `accent`). Esc should close the panel too.
+1. "✕ Back to the map" ("✕ Close" on the cover; 14 px typewriter, `accent`), plus "← Back to the journal" when the letter was opened from the journal. Esc and a backdrop click close the dialog too.
 2. Header row: `LETTER · PAGE 8 · SENTENCE 28/54` (12 px uppercase `muted`) plus small bordered buttons `‹ Prev`, `Next ›`, `Full page`.
 3. **Scan:** in a 260 px tall frame (dark backing, slight shadow), zoomed 2.2× and panned so the cited sentence is centered (700 ms ease-out pan when the sentence changes). Highlight rectangles: `highlight` fill, `mix-blend-mode: multiply`, 85% opacity, 2 px radius. "Full page" shows the whole page at 1×, with the highlight still visible.
 4. Two columns (one column on narrow screens): **GERMAN (TYPESCRIPT)** in the typewriter face, 15 px, and **ENGLISH** in the body face, 15 px. Each shows the cited sentence highlighted (`highlight` at 55% behind the text, `ink`), with the sentences before and after it dimmed (`muted`, 60% opacity). Clicking a neighboring sentence makes it the current one.
@@ -146,5 +148,5 @@ Drop Merriweather, Inter and JetBrains Mono.
 * **Chapter navigation:** the prototype only shows "Chapter 3 of 6". Add the chapter index (dropdown with steps) and Prev/Next from `design_doc.md` into the top bar's right side, in the same 12 px uppercase typewriter style.
 * **Site landing / journey overview:** use the whole-journey globe view with the six chapters listed as cards.
 * **Transport icons** on legs (§4).
-* **Full-letter reader and image credits page:** use the same panel and card styles.
+* **Full-letter reader and image credits page:** use the same dialog and card styles.
 * **"66" explainer card:** a step-card variant with the context-note style.

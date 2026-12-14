@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { createServer } from 'vite'
-import { filled, isSlug, validateCitations, validateFieldNotes, validateFigure } from './fieldNotes.mjs'
+import { filled, isSlug, validateCitations, validateFigure, validateJournal } from './journal.mjs'
 
 const server = await createServer({ server: { middlewareMode: true, watch: null, ws: false } })
 const issues = []
@@ -11,13 +11,14 @@ try {
   const { citationPattern, isWaterPalette } = await server.ssrLoadModule('/src/story/model.ts')
   const { getCitation } = await server.ssrLoadModule('/src/story/letter.ts')
   const citations = { citationPattern, getCitation }
-  const { sharedFieldNotes } = await server.ssrLoadModule('/src/fieldNotes/index.ts')
-  const fieldNotes = validateFieldNotes(chapters, sharedFieldNotes, citations)
-  issues.push(...fieldNotes.issues)
-  totalReferences += fieldNotes.totalReferences
+  const { journeyEntries } = await server.ssrLoadModule('/src/journal/index.ts')
+  const { sections } = await server.ssrLoadModule('/src/journal/sections.ts')
+  const journal = validateJournal(chapters, journeyEntries, sections, citations)
+  issues.push(...journal.issues)
+  totalReferences += journal.totalReferences
   const dirs = readdirSync(new URL('../src/chapters/', import.meta.url), { withFileTypes: true })
     .filter((entry) => entry.isDirectory()).map((entry) => entry.name)
-  const noteDirs = readdirSync(new URL('../src/fieldNotes/', import.meta.url), { withFileTypes: true })
+  const entryDirs = readdirSync(new URL('../src/journal/entries/', import.meta.url), { withFileTypes: true })
     .filter((entry) => entry.isDirectory()).map((entry) => entry.name)
   const byId = new Set()
   const allowedModes = new Set(['car', 'bus', 'truck', 'sled', 'foot', 'train', 'ferry', 'steamer', 'liner'])
@@ -28,9 +29,9 @@ try {
     const { default: chapter } = await server.ssrLoadModule(`/src/chapters/${dir}/chapter.ts`)
     check(chapter.id === Number(dir), dir, `default export must use id ${Number(dir)}`)
   }
-  for (const dir of noteDirs) {
-    const { default: note } = await server.ssrLoadModule(`/src/fieldNotes/${dir}/note.ts`)
-    check(note.id === dir, `src/fieldNotes/${dir}`, `default export must use id '${dir}'`)
+  for (const dir of entryDirs) {
+    const { default: entry } = await server.ssrLoadModule(`/src/journal/entries/${dir}/entry.ts`)
+    check(entry?.id === dir, `src/journal/entries/${dir}`, `default export must use id '${dir}'`)
   }
   check(chapters.length > 0, 'chapters', 'no chapters discovered')
   for (const chapter of chapters) {
@@ -77,7 +78,7 @@ try {
     console.error(issues.join('\n'))
     process.exitCode = 1
   } else {
-    console.log(`Validated ${chapters.length} chapter(s), ${sharedFieldNotes.length} shared field notes, ${totalSteps} steps and ${totalReferences} citation references.`)
+    console.log(`Validated ${chapters.length} chapter(s), ${journal.entryCount} journal entries, ${totalSteps} steps and ${totalReferences} citation references.`)
   }
 } finally {
   await server.close()

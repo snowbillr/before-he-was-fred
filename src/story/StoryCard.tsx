@@ -1,8 +1,8 @@
 import { FigureView } from './FigureView'
 import { Paragraph } from './Paragraph'
 import type { OpenCitation } from './Paragraph'
-import { fieldNoteKey } from './model'
-import type { Chapter, FieldNoteEntry, FieldNoteRef, Step } from './model'
+import type { JournalEntry } from '../journal/model'
+import type { Chapter, Step } from './model'
 
 const borderEventLabels = {
   crossing: 'Border crossing',
@@ -10,13 +10,14 @@ const borderEventLabels = {
   arrival: 'International arrival',
 }
 
-export function StoryCard({ step, chapter, active, fieldNotes, openLetter, openFieldNote }: {
+export function StoryCard({ step, chapter, active, journalEntries, openLetter, openJournal }: {
   step: Step
   chapter: Chapter
   active: boolean
-  fieldNotes: { ref: FieldNoteRef; entry: FieldNoteEntry }[]
+  /** The entries this step's `journalRefs` point at, in order. */
+  journalEntries: JournalEntry[]
   openLetter: OpenCitation
-  openFieldNote: (ref: FieldNoteRef, entry: FieldNoteEntry, trigger: HTMLButtonElement) => void
+  openJournal: (entry: JournalEntry, trigger: HTMLButtonElement) => void
 }) {
   const approximate = (step.kind === 'stop' ? [step.at] : [...new Set(step.path)])
     .map((id) => chapter.waypoints[id]).filter((waypoint) => waypoint.approximate)
@@ -43,11 +44,11 @@ export function StoryCard({ step, chapter, active, fieldNotes, openLetter, openF
           {step.context.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} />)}
         </aside>
       )}
-      {fieldNotes.length > 0 && (
+      {journalEntries.length > 0 && (
         <div className="story-field-notes">
-          {fieldNotes.map(({ ref, entry }) => (
-            <button key={fieldNoteKey(ref)} type="button" aria-haspopup="dialog"
-              onClick={(event) => openFieldNote(ref, entry, event.currentTarget)}>{entry.title}</button>
+          {journalEntries.map((entry) => (
+            <button key={entry.id} type="button" aria-haspopup="dialog"
+              onClick={(event) => openJournal(entry, event.currentTarget)}><span className="story-field-note-kind">Field Note · </span>{entry.title}</button>
           ))}
         </div>
       )}

@@ -24,9 +24,10 @@ export default {
     mianeh: { label: 'Mianeh', coordinates: [47.7121, 37.4173] },
     tabriz: { label: 'Tabriz', coordinates: [46.2738, 38.0962] },
   },
-  fieldNoteEntries: [
+  journalEntries: [
     {
       id: 'german-jewish-refuge',
+      section: 'notes',
       title: 'German-Jewish Refuge in 1930s Iran',
       paragraphs: [
         'After the Nazis took power in Germany, persecuted German-Jewish scholars and scientists began asking about asylum in Iran, according to Encyclopaedia Iranica’s “Germans in Persia.” A documentary study from the University of Tabriz notes that a number of German-Jewish physicians found work there, even as the Iranian state remained ambivalent about admitting refugees.',
@@ -65,7 +66,7 @@ export default {
           'The map connects known or estimated stops; it does not trace the exact 1939 roads. This chapter is told on pages 1–2. Pages 18–19, from later in the journey, are missing.',
         ],
       },
-      fieldNoteRefs: [{ local: 'german-jewish-refuge' }],
+      journalRefs: ['german-jewish-refuge'],
     },
     {
       id: 'tehran-to-qazvin', kind: 'leg', title: 'Tehran → Qazvin', date: 'Dec 19, 1939', detail: 'evening · about 150 km',
@@ -94,7 +95,7 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:Museum-Rietberg-Z%C3%BCrich-2023.00010.28.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'money-on-the-journey' }],
+      journalRefs: ['food-and-drink', 'money-on-the-journey'],
     },
     {
       id: 'qazvin-to-zanjan', kind: 'leg', title: 'Qazvin → Zanjan', date: 'Night of Dec 19–20, 1939',
@@ -123,7 +124,7 @@ export default {
       paragraphs: [
         'Past Zanjan the terrain grew hilly. Snow-white stretches gave way abruptly to bare ground and back again.[[p02-s04]][[p02-s05]] The girl, who Fritz thought had eaten a big breakfast, became terribly carsick. Fritz was grateful all over again that he was sitting in the back.[[p02-s06]][[p02-s07]]',
       ],
-      fieldNoteRefs: [{ shared: 'food-and-drink' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'taserkand', kind: 'stop', at: 'taserkand', title: 'Taserkand', date: 'Dec 20, 1939 · 10 a.m.',
@@ -137,7 +138,7 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-179.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
+      journalRefs: ['food-and-drink', 'roadside-villages'],
     },
     {
       id: 'taserkand-to-mianeh', kind: 'leg', title: 'Taserkand → Mianeh', date: 'Dec 20, 1939', detail: 'late morning',
@@ -156,14 +157,14 @@ export default {
         title: 'The crossing before Mianeh',
         paragraphs: ['The Qaflankuh range near Mianeh is a plausible match, but Fritz did not name the mountains. The route shows the stop sequence, not a known pass or road alignment.[[p02-s09]]'],
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'mianeh', kind: 'stop', at: 'mianeh', title: 'Mianeh', date: 'Dec 20, 1939 · around noon',
       paragraphs: [
         'Once across the mountains they stopped for lunch, at a place read in the letter as Mianeh.[[p02-s09]] The roast chicken and fried potatoes were both good and cheap.[[p02-s10]]',
       ],
-      fieldNoteRefs: [{ shared: 'food-and-drink' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'mianeh-to-tabriz', kind: 'leg', title: 'Mianeh → Tabriz', date: 'Dec 20, 1939', detail: 'afternoon',
@@ -172,7 +173,7 @@ export default {
         'Fritz and Strauss both sprang up when they spotted their luggage bus outside a lone teahouse, 100 km short of Tabriz by Fritz’s account. The bus had already been on the road four days.[[p02-s10]][[p02-s11]] On every rough stretch Strauss had teased Fritz about whether any of his postage stamps would survive. Seeing the bus was a relief.[[p02-s12]]',
         'The car wound up a high mountain in a seemingly endless series of switchbacks, into the clouds. The chauffeur pointed out where he said two Turkish planes had crashed after the Crown Prince’s wedding.[[p02-s13]]',
       ],
-      fieldNoteRefs: [{ shared: 'april-1939-plane-crashes' }, { shared: 'food-and-drink' }],
+      journalRefs: ['april-1939-plane-crashes', 'food-and-drink'],
     },
     {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 20, 1939 · 6:30 p.m.',
@@ -187,7 +188,7 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_T%C3%A4bris_(T%C3%A4briz)-_Stadtansicht_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-06-043.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }],
+      journalRefs: ['food-and-drink'],
     },
   ],
 } satisfies Chapter

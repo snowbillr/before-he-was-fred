@@ -1,0 +1,33 @@
+import type { ComponentType } from 'react'
+import type { Figure } from '../story/model'
+
+export const SECTION_IDS = ['notes', 'food', 'languages', 'money', 'kit', 'stamps'] as const
+export type SectionId = (typeof SECTION_IDS)[number]
+
+/** A 24×24 stroke-only icon, with optional text such as "oui" or "TL". Used by badge sections (later steps). */
+export interface BadgeIcon { paths: string; label?: string }
+/** Passport stamp art for the Stamps section (later steps). */
+export interface StampArt { country: string; place: string; date: string; ink: string; shape: 'round' | 'oval' | 'rect' }
+
+/**
+ * Every item in the reader's journal, told apart by `section`. Journey-wide entries live in
+ * `src/journal/entries/<id>/entry.ts`; chapter-only ones in that chapter's `journalEntries`.
+ * IDs are unique across both, and a step points at an entry by its plain id (`journalRefs`).
+ */
+export interface JournalEntry {
+  id: string
+  section: SectionId
+  title: string
+  subtitle?: string
+  /** Same rich text as cards: plain text with inline `[[p08-s28]]` citations. */
+  paragraphs: string[]
+  items?: { label: string; paragraphs: string[] }[]
+  figure?: Figure
+  additionalFigures?: Figure[]
+  /** An interactive piece the entry supplies itself, rendered after its paragraphs. */
+  widget?: ComponentType<{ entry: JournalEntry }>
+  /** Badge sections only (food, languages, money, kit); notes have none. */
+  icon?: BadgeIcon
+  /** Stamps only; notes have none. */
+  stamp?: StampArt
+}

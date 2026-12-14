@@ -27,9 +27,10 @@ export default {
     'izmit-gulf': { label: 'Gulf of İzmit rail corridor', coordinates: [29.8000, 40.7650], approximate: true },
     haydarpasa: { label: 'Haydarpaşa Terminal', coordinates: [29.0192, 40.9969] },
   },
-  fieldNoteEntries: [
+  journalEntries: [
     {
       id: 'dental-impression-trays',
+      section: 'notes',
       title: 'Dental Impression Trays',
       paragraphs: [
         'An impression tray (Abdrucklöffel in German) holds soft material against the teeth and gums. When that material sets, it leaves a negative mold of the patient’s mouth. The Science Museum Group records an English lower tray of nickel-plated brass dated 1920–40; the letter doesn’t describe the shape or material of the trays Strauss carried.',
@@ -46,6 +47,7 @@ export default {
     },
     {
       id: 'wandlungen-der-liebe',
+      section: 'notes',
       title: 'Wandlungen der Liebe (André Maurois)',
       paragraphs: [
         'Wandlungen der Liebe is the German title of André Maurois’s novel Climats, published in French by Bernard Grasset in 1928. The bibliography Verbrannte und Verbannte records a 1929 German edition from R. Piper & Co. in Munich. Kate Sturge’s bibliography identifies Karl Stransky as the translator of a later printing.',
@@ -92,7 +94,7 @@ export default {
         creator: 'Mehmet Yıldırım', source: 'https://commons.wikimedia.org/wiki/File:Çobandede_Köprüsü.jpg',
         license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'hasankale', kind: 'stop', at: 'hasankale', title: 'Hasankale (Pasinler)', date: 'Jan 7–8, 1940',
@@ -106,7 +108,7 @@ export default {
         creator: 'D3moll3k', source: 'https://commons.wikimedia.org/wiki/File:HasanKale.jpg',
         license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'hasankale-to-erzurum', kind: 'leg', title: 'Hasankale → Erzurum', date: 'Jan 8, 1940', detail: 'about 35 km',
@@ -115,7 +117,7 @@ export default {
         'In Hasankale the police held back their passports to push them onto a train to Erzurum, even though they had already paid for the sled and had no money to spare.[[p11-s17]][[p11-s18]][[p11-s19]] After a long argument, an official rode along to Erzurum carrying their documents.[[p11-s20]]',
         'Fritz rode with five men. One kept asking the same question in what sounded like French, then decided Fritz could not speak French either. At times the road had been shoveled out between three-meter walls of snow.[[p11-s21]][[p11-s22]][[p11-s23]][[p11-s25]]',
       ],
-      fieldNoteRefs: [{ shared: 'languages-of-the-journey' }],
+      journalRefs: ['languages-of-the-journey'],
     },
     {
       id: 'erzurum', kind: 'stop', at: 'erzurum', title: 'Erzurum', date: 'Jan 8–11, 1940',
@@ -124,7 +126,7 @@ export default {
         'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again: they knew he was in this region, he wrote, and had surely heard of the earthquake. He hoped the cable would reach them quickly and reassure them; the letter does not say whether it did.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
         'Guests asked for dental treatment. Fritz and Strauss gestured that they couldn’t help.[[p12-s32]][[p12-s34]] Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
       ],
-      fieldNoteRefs: [{ local: 'dental-impression-trays' }, { shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'money-on-the-journey' }],
+      journalRefs: ['dental-impression-trays', 'food-and-drink', 'languages-of-the-journey', 'money-on-the-journey'],
     },
     {
       id: 'erzurum-to-landslide', kind: 'leg', title: 'Erzurum → Landslide', date: 'Jan 11–12, 1940', detail: '30 hours in third class',
@@ -138,7 +140,7 @@ export default {
         title: 'An unnamed landslide',
         paragraphs: ['The map places the break roughly 50 km east of Erzincan along the railway, using the distance Fritz gives for the next train ride. He does not name the site.[[p14-s11]]'],
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'landslide-to-erzincan', kind: 'leg', title: 'Landslide → Erzincan', date: 'About Jan 12, 1940',
@@ -161,7 +163,7 @@ export default {
           'Fritz wrote up the transfer and the ruins under a Jan 15 heading. The travel sequence places the visit around the evening of Jan 12; he gives no time of arrival.[[p14-s04]][[p14-s11]]',
         ],
       },
-      fieldNoteRefs: [{ shared: 'erzincan-relief' }],
+      journalRefs: ['erzincan-relief'],
     },
     {
       id: 'erzincan-tents', kind: 'stop', at: 'erzincan', title: 'The tents', date: 'About Jan 12, 1940', steady: true,
@@ -169,7 +171,7 @@ export default {
         'The few relief workers available were caring for the injured, who were housed in tents until they could be moved—tents the bitter cold cut straight through.[[p14-s16]]',
         '“The horror was written on our faces when we got back to the train,” Fritz wrote. “It couldn’t look any worse on a battlefield.”[[p14-s17]][[p14-s18]]',
       ],
-      fieldNoteRefs: [{ shared: 'erzincan-relief' }],
+      journalRefs: ['erzincan-relief'],
     },
     {
       id: 'erzincan-to-cetinkaya', kind: 'leg', title: 'Erzincan → Çetinkaya', date: 'Jan 12–13, 1940',
@@ -177,7 +179,7 @@ export default {
       paragraphs: [
         'Fritz tried to sleep in the luggage net. At four he climbed down, the pattern of the net pressed into his back, and joined the officers for poker and 66 until sunrise.[[p14-s19]][[p14-s20]][[p14-s21]][[p14-s22]]',
       ],
-      fieldNoteRefs: [{ shared: 'sixty-six' }],
+      journalRefs: ['sixty-six'],
     },
     {
       id: 'cetinkaya', kind: 'stop', at: 'cetinkaya', title: 'Çetinkaya', date: 'Jan 13, 1940',
@@ -191,7 +193,7 @@ export default {
         creator: 'Hüseyin Öcal', source: 'https://commons.wikimedia.org/wiki/File:Çetinkaya_1_-_panoramio.jpg',
         license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', modern: true,
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'cetinkaya-to-sivas', kind: 'leg', title: 'Çetinkaya → Sivas', date: 'Jan 13, 1940',
@@ -213,7 +215,7 @@ export default {
         creator: 'Quintucket', source: 'https://commons.wikimedia.org/wiki/File:Sivas_Gar.jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
       },
-      fieldNoteRefs: [{ shared: 'erzincan-relief' }],
+      journalRefs: ['erzincan-relief'],
     },
     {
       id: 'sivas-to-ankara', kind: 'leg', title: 'Sivas → Ankara', date: 'Jan 14–15, 1940',
@@ -233,7 +235,7 @@ export default {
         creator: 'Abu aamir', source: 'https://commons.wikimedia.org/wiki/File:Ankara_Gari.jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'ankara-to-eskisehir', kind: 'leg', title: 'Ankara → Eskişehir', date: 'Jan 15, 1940',
@@ -247,7 +249,7 @@ export default {
       paragraphs: [
         'They went to a teahouse and stocked up on fruit for the last overnight stretch to Istanbul.[[p15-s04]][[p15-s05]]',
       ],
-      fieldNoteRefs: [{ shared: 'food-and-drink' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'eskisehir-to-haydarpasa', kind: 'leg', title: 'Eskişehir → Haydarpaşa', date: 'Jan 15–16, 1940',
@@ -256,7 +258,7 @@ export default {
         'Strauss stretched out asleep on the bench opposite. Fritz planned to keep reading Wandlungen der Liebe because severe pain in his foot would keep him from sleeping—hoping he could finally recover in Istanbul—though exhaustion won for a few hours.[[p15-s06]][[p15-s07]][[p15-s08]][[p15-s12]]',
         'When he opened the window in the dark, mild air came in. Where he had grown used to seeing snowfields, waves from the Sea of Marmara broke against the railway embankment. At sunrise he could see green meadows, boats, and islands dotted with villages.[[p15-s14]][[p15-s15]][[p15-s16]]',
       ],
-      fieldNoteRefs: [{ local: 'wandlungen-der-liebe' }, { shared: 'roadside-villages' }],
+      journalRefs: ['wandlungen-der-liebe'],
     },
     {
       id: 'haydarpasa', kind: 'stop', at: 'haydarpasa', title: 'Haydarpaşa Terminal', date: 'Jan 16, 1940', water: 'marmara',
