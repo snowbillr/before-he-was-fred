@@ -1,12 +1,14 @@
 # Passport: badge inventory
 
-Working inventory for the "passport" feature. Readers collect items as they scroll past the card where each one first appears. The passport collects badges from four shared Field Notes that repeat across many cards: **Food & Drink** (37 card links today), **Languages** (14), **Money** (8) and **Borders & Route** (5). A fifth section, **Kit & Pastimes**, is optional (see the end).
+Working inventory for the "passport" feature. Readers collect items as they scroll past the card where each one first appears. The passport collects badges from four shared Field Notes that repeat across many cards: **Food & Drink** (37 card links today), **Languages** (14), **Money** (8) and **Borders & Route** (5). A fifth section, **Kit & Pastimes**, collects gear and pastimes and takes in five one-off notes.
 
 Decisions so far:
 
 - **Wording:** badge labels use Fritz's words where the card does. Lavash is the agreed exception: the badge says "Lavash", and his "hand towels" appears as the subtitle.
 - **Collecting:** a badge is collected when its first-appearance card **scrolls into the active position**. No click is needed. Clicking an inline icon opens the passport to that badge.
-- **Inline links:** every mention in card text gets the badge icon inline. It is outlined until the badge is collected and filled after.
+- **Inline links ("Accent + icon"):** every mention in card text is a link in bold accent text, followed by the badge icon at full text size, level with the text. Before collection the word is plain ink and the icon is grey.
+- **Where it renders:** the passport is a mode of the existing side drawer (`LetterDrawer`), not a new container. See *Implementation notes*.
+- **Stamps** are illustrations, not reproductions. The section intro says so.
 - **Empty slots:** uncollected badges show as **silhouettes**. Their names are hidden, and only the chapter number shows ("Ch. 3").
 - **Saving progress:** progress is stored in localStorage, with a reset option. The always-visible passport button shows a counter.
 
@@ -101,7 +103,7 @@ Optional: "Galata", the handwritten correction to the typescript's "Pera" (5 · 
 | M8 | Drachma | "Out of Greek money" | 5 · piraeus | — | drachma note |
 | M9 | U.S. dollars | "paid the porters and the motorboat in dollars" | 5 · piraeus | — | dollar note |
 
-The currency converter becomes the header widget of this section.
+The currency converter stays as one shared widget at the top of the Money section, always usable. Opening a currency badge (kran, toman, shahi, lira, drachma, dollars) sets the converter to that currency. The border swap badge sets it to 14 toman → lira, using the swap rate the converter already has (`TOMAN_PER_LIRA_BAZARGAN`). The converter needs an optional `initialCurrency` / `initialAmount` prop for this.
 
 ---
 
@@ -115,7 +117,7 @@ The stamps are illustrations, not reproductions of anything in Fritz's passport.
 | S2 | Turkey: entry, Gürbulak | Dec 23, 1939 | 2 · gurbulak | "Customs listed their money, silver, and collection in their passports" |
 | S3 | Turkey: exit visa and expulsion order, Istanbul | Jan 19, 1940 | 5 · istanbul-deadline | "exit visas—together with an expulsion order" |
 | S4 | Greece: entry, Pythion | Jan 20, 1940 | 5 · pythion | customs seal the trunks |
-| S5 | Greece: exit, Piraeus | Jan 22, 1940 | 5 · piraeus | "Fritz handled the formalities". This is the weakest stamp and the first to cut |
+| S5 | Greece: exit, Piraeus | Jan 22, 1940 | 5 · piraeus | "Fritz handled the formalities" |
 | S6 | Italy: entry, Brindisi | Jan 23, 1940 | 5 · brindisi | "passport and baggage checks" |
 | S7 | Gibraltar: British control | Jan 26, 1940 | 6 · gibraltar | "British authorities came aboard" |
 | S8 | United States: arrival, New York | Feb 1, 1940 | 6 · new-york | the skyline, the manifest |
@@ -124,9 +126,9 @@ The trigger steps already carry `borderEvent` (except S1, S3 and S5).
 
 ---
 
-## 5. Optional section: Kit & Pastimes (19)
+## 5. Kit & Pastimes (19)
 
-This section isn't requested, but it would take in several one-off notes (Sixty-Six, Skat, wool socks, impression trays, *Wandlungen der Liebe*), and the items collect in the same way.
+This section takes in five one-off notes (Sixty-Six, Skat, wool socks, impression trays, *Wandlungen der Liebe*). Their text becomes the badge info, and their buttons come off the cards.
 
 | # | Badge | First seen |
 |---|---|---|
@@ -160,10 +162,12 @@ This section isn't requested, but it would take in several one-off notes (Sixty-
 | Languages | 17 | 1 · 5 · 9 · 0 · 1 · 1 |
 | Money | 9 | 1 · 4 · 1 · 0 · 3 · 0 |
 | Stamps | 8 | 0 · 2 · 0 · 0 · 4 · 2 |
-| *Kit & Pastimes (optional)* | *19* | *3 · 2 · 7 · 5 · 1 · 1* |
-| **Total** | **70** (89 with Kit) | |
+| Kit & Pastimes | 19 | 3 · 2 · 7 · 5 · 1 · 1 |
+| **Total** | **89** | |
 
 ## Card text changes needed (⚠)
+
+The four ⚠ items keep full passport entries. Each needs a phrase in card text so it has an inline link and a step that collects it:
 
 - **2 · khoy-to-maku:** name the supper. One phrase covers F12–F14, e.g. "…took them to supper: bread torn and rolled around cheese, yogurt or mutton-fat porridge 'like a giant cigarette.'" with [[p03-s16]][[p03-s17]].
 - **2 · bazargan:** add the 14-toman-for-7-lira swap after the Iraqi note [[p04-s16]].
@@ -172,4 +176,6 @@ This section isn't requested, but it would take in several one-off notes (Sixty-
 
 - **Inline token:** extend `src/story/Paragraph.tsx` alongside `[[pNN-sNN]]` citations with something like `{{food:doogh|doogh}}`. The token gives the badge id and the visible text.
 - **Data:** one record per badge: `id`, `section`, `label`, `subtitle?` (Fritz's word), `first: { chapter, step }`, `paragraphs` (with citations), `icon`. The four Field Notes lose their per-step `fieldNoteRefs`. Their opening paragraphs become each section's intro in the passport.
+- **Rendering:** add a `{ mode: 'passport'; section; badge? }` view to `DrawerView` in `src/story/LetterDrawer.tsx`, beside `citation`, `full` and `field-note`. That gives the passport the drawer's existing dialog, Esc and focus restore, and its `returnTo` path: a citation opened from a badge's info returns to that badge, as field-note citations already do. The always-visible passport button and the inline icons both call `openDrawer({ mode: 'passport', … })`. Collecting while the drawer is closed only updates the button's counter and shows a brief notification.
+- **What goes away:** the Food & Drink, Languages, Money and Borders & Route notes, plus the five Kit notes, stop being card buttons. Their content moves into passport section intros and badge info. The drawer gains a mode, and the story cards lose most of their Field Note buttons.
 - **Fixed slot order:** sorted by first appearance, so slots fill left to right as the reader travels.
