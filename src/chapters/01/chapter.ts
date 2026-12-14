@@ -15,7 +15,7 @@ export default {
   id: 1,
   title: 'Departure from Tehran',
   date: 'Dec 19–20, 1939',
-  dek: 'At dusk Fritz leaves his parents in Tehran, with much still unsaid. Six days later, a letter to them begins with the story of that goodbye and the snowy drive to Tabriz.',
+  dek: 'At dusk Fritz leaves his parents in Tehran and sets out for New York, overland, in the middle of winter. Before the first evening is out, it has begun to snow.',
   waypoints: {
     tehran: { label: 'Tehran', coordinates: [51.3890, 35.6892] },
     qazvin: { label: 'Qazvin', coordinates: [49.9981, 36.2688] },
@@ -48,6 +48,7 @@ export default {
     {
       id: 'tehran', kind: 'stop', at: 'tehran', title: 'Tehran', date: 'Dec 19, 1939 · 5 p.m.',
       paragraphs: [
+        'Fritz Riesenfeld was 27, a dentist from Berlin and a German Jew who had found refuge in Tehran. In December 1939 he set out for New York, going ahead of his parents, who stayed behind hoping to make the crossing themselves before long.[[p01-s05]] The route ran overland through Iran and Turkey in the dead of winter, and every delay would put at risk what he later called their “timely entry into America.”[[p16-s16]]',
         '“My beloved parents!” Fritz would write on Christmas Day.[[p01-s01]][[p01-s03]] Their farewell six days earlier had come so suddenly that everything he still meant to say “remained stuck in my chest.”[[p01-s06]] He waited nearly two hours in the garage, hoping they might come by once more. He thought back over his two years in Tehran and the loyal friends he had made there. He was also grateful he had been able to get his parents out of what he called “the immediate danger zone” in Nazi Germany.[[p01-s11]]',
         'Fritz was traveling with Strauss, a fellow dentist.[[p01-s22]][[p04-s11]][[p04-s12]] Some of their luggage was already on its way to Tabriz on an earlier bus.[[p02-s11]][[p02-s18]] When an Armenian girl arrived with heaps of luggage, baskets of provisions, and a crowd of siblings and friends, her own traveling companion was already waiting impatiently.[[p01-s12]][[p01-s13]] After a noisy repacking, she sat beside the chauffeur and Fritz squeezed into the middle of the back seat.[[p01-s14]][[p01-s15]] They left Tehran at five, in the twilight, hardly speaking.[[p01-s17]][[p01-s18]]',
       ],
@@ -140,10 +141,11 @@ export default {
       fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
     },
     {
-      id: 'taserkand-to-mianeh', kind: 'leg', title: 'Taserkand → Mianeh', date: 'Dec 20, 1939', detail: 'late morning',
+      id: 'taserkand-to-mianeh', kind: 'leg', title: 'Taserkand → Mianeh', date: 'Dec 20, 1939', detail: 'late morning to lunch',
       path: ['taserkand', 'mianeh'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
       paragraphs: [
         'Before lunch the car made it through a high, heavily snow-covered mountain range. Many other cars had become stuck in the snow.[[p02-s09]]',
+        'Once across the mountains they stopped for lunch at Mianeh.[[p02-s09]] The roast chicken and fried potatoes were both good and cheap.[[p02-s10]]',
       ],
       figure: {
         src: qezelOwzanBridge, alt: 'Engraving of a many-arched bridge over a river, with rocky peaks behind it',
@@ -154,15 +156,8 @@ export default {
       },
       context: {
         title: 'The crossing before Mianeh',
-        paragraphs: ['The Qaflankuh range near Mianeh is a plausible match, but Fritz did not name the mountains. The route shows the stop sequence, not a known pass or road alignment.[[p02-s09]]'],
+        paragraphs: ['The Qaflankuh range near Mianeh is a plausible match, but Fritz did not name the mountains. The route shows the stop sequence, not a known pass or road alignment.[[p02-s09]] The lunch stop is read in the letter as Mianeh.[[p02-s09]]'],
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }],
-    },
-    {
-      id: 'mianeh', kind: 'stop', at: 'mianeh', title: 'Mianeh', date: 'Dec 20, 1939 · around noon',
-      paragraphs: [
-        'Once across the mountains they stopped for lunch, at a place read in the letter as Mianeh.[[p02-s09]] The roast chicken and fried potatoes were both good and cheap.[[p02-s10]]',
-      ],
       fieldNoteRefs: [{ shared: 'food-and-drink' }],
     },
     {
@@ -177,7 +172,7 @@ export default {
     {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 20, 1939 · 6:30 p.m.',
       paragraphs: [
-        'They reached Tabriz at half past six.[[p02-s13]] Over tea, Hamid-Aga, a garage owner recommended by Mr. Fischer, told them a truck was due to leave for Trabzon on Thursday. He would try to get them aboard.[[p02-s14]][[p02-s15]]',
+        'They reached Tabriz at half past six.[[p02-s13]] Over tea, Hamid-Aga, a garage owner recommended by Mr. Fischer, told them a truck was due to leave on Thursday for Trabzon, on Turkey’s Black Sea coast. He would try to get them aboard.[[p02-s14]][[p02-s15]] That became the plan: a truck all the way to the sea.',
         'They took what was supposedly the last room at the Grand Hotel, washed up, and went to the cinema. They slept there and carried on sleeping back at the hotel.[[p02-s16]][[p02-s17]] By morning their luggage had arrived.[[p02-s18]]',
       ],
       figure: {

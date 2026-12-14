@@ -12,7 +12,7 @@ export default {
   id: 4,
   title: 'Through Earthquake Ruins',
   date: 'Jan 7–16, 1940',
-  dek: 'With the pass behind him, Fritz wires home again from Erzurum. The railway west takes him and Strauss through the earthquake ruins of Erzincan and on to the Sea of Marmara.',
+  dek: 'Over the pass at last, they reach the railway, but the line west runs through Erzincan, where an earthquake struck on the very night the snow held them back. The city is in ruins, and the time they have lost is starting to count.',
   waypoints: {
     delal: { label: 'Delal', coordinates: [42.2500, 39.8500], approximate: true },
     horasan: { label: 'Horasan', coordinates: [42.1733, 40.0450] },
@@ -152,13 +152,14 @@ export default {
       id: 'erzincan', kind: 'stop', at: 'erzincan', title: 'Four hours in Erzincan', date: 'About Jan 12, 1940',
       paragraphs: [
         'Their train stopped in Erzincan for four hours. Fritz and Strauss walked through the ruins of what he called a completely destroyed city. It would fill pages, he wrote, to describe what he saw.[[p14-s12]][[p14-s13]]',
-        'What he saw: everything still lay as the earthquake had left it, because the bitter cold made clearing the rubble hard. What he was told: of 18,000 inhabitants, more than 13,000 were dead.[[p14-s15]][[p14-s14]] That is his figure for the city; regional estimates put the toll at about 33,000.',
+        'What he saw: everything still lay as the earthquake had left it, because the bitter cold made clearing the rubble hard. What he was told: of 18,000 inhabitants, more than 13,000 were dead.[[p14-s15]][[p14-s14]]',
       ],
       context: {
         title: 'Where and when',
         paragraphs: [
           'The pin marks today’s Erzincan as an approximate location for the visit, not the footprint of the 1939 city.',
           'Fritz wrote up the transfer and the ruins under a Jan 15 heading. The travel sequence places the visit around the evening of Jan 12; he gives no time of arrival.[[p14-s04]][[p14-s11]]',
+          'The death toll of more than 13,000 is the figure Fritz was given for the city. Regional estimates put the toll at about 33,000.[[p14-s14]]',
         ],
       },
       fieldNoteRefs: [{ shared: 'erzincan-relief' }],
