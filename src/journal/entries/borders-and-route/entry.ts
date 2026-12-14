@@ -1,7 +1,8 @@
-import type { FieldNoteEntry } from '../../story/model'
+import type { JournalEntry } from '../../model'
 
 export default {
   id: 'borders-and-route',
+  section: 'notes',
   title: 'Borders & Route',
   paragraphs: [
     'Fritz’s journey began in Tehran, Iran, and took him through Turkey, Greece, and Italy to the United States. The stop at Gibraltar was a British wartime control stop, not another country crossing.',
@@ -39,4 +40,4 @@ export default {
       ],
     },
   ],
-} satisfies FieldNoteEntry
+} satisfies JournalEntry

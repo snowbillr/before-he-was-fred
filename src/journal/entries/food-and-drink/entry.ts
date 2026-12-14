@@ -1,10 +1,11 @@
-import type { FieldNoteEntry } from '../../story/model'
+import type { JournalEntry } from '../../model'
 import samovar from './samovar.webp'
 import lavash from './lavash.webp'
 import doogh from './doogh.webp'
 
 export default {
   id: 'food-and-drink',
+  section: 'notes',
   title: 'Food & Drink Along the Road',
   paragraphs: [
     'At the Grand Hotel in Qazvin, borscht and tea let Fritz and Strauss save their bread for later. At Taserkand a “tea break” meant hot milk instead. Over tea in Tabriz, Hamid-Aga told them about a truck bound for Trabzon.[[p01-s23]][[p01-s24]][[p02-s08]][[p02-s14]]',
@@ -35,4 +36,4 @@ export default {
       license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
     },
   ],
-} satisfies FieldNoteEntry
+} satisfies JournalEntry

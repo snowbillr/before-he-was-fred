@@ -1,4 +1,4 @@
-import type { FieldNoteEntry } from '../../story/model'
+import type { JournalEntry } from '../../model'
 import { CurrencyConverter } from './CurrencyConverter'
 import iran10RialNote from './iran-10-rial-note.jpg'
 import iran1938Coin from './iran-1938-coin.jpg'
@@ -9,6 +9,7 @@ const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 
 export default {
   id: 'money-on-the-journey',
+  section: 'notes',
   title: 'Money on the Journey',
   paragraphs: [
     'Between Tehran and New York, Fritz’s letter moves through Iranian kran, shahi, and toman, Turkish lira, Greek drachmas, and U.S. dollars. In Iran, a 1931 currency law replaced the older qerān (kran) at face value with the rial, while abolishing traditional names—yet in December 1939 Fritz still priced meals, socks, and transport in kran, shahi, and toman (1 toman = 10 kran/rials = 200 shahi).[[p01-s25]][[p02-s22]][[p03-s03]][[p03-s09]]',
@@ -57,4 +58,4 @@ export default {
       diagram: true,
     },
   ],
-} satisfies FieldNoteEntry
+} satisfies JournalEntry

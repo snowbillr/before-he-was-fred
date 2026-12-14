@@ -1,8 +1,9 @@
-import type { FieldNoteEntry } from '../../story/model'
+import type { JournalEntry } from '../../model'
 import turkishAlphabet from './turkish-alphabet.webp'
 
 export default {
   id: 'languages-of-the-journey',
+  section: 'notes',
   title: 'Languages of the Journey',
   paragraphs: [
     'The letter is in German, but on the road the travelers needed whatever language worked. In Tabriz, Isaac Rabinowitsch interpreted in French when they struggled to understand Hamid-Aga. Fritz also sought out an English-speaking man there; much later, he quoted the English “Istanbul welcomes you!” sign as their train left the city under guard.[[p02-s19]][[p02-s20]][[p02-s26]][[p02-s27]][[p17-s20]][[p17-s21]][[p17-s22]]',
@@ -18,4 +19,4 @@ export default {
     source: 'https://commons.wikimedia.org/wiki/File:Ataturk-September_20,_1928.jpg',
     license: 'PD-Turkey', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Turkey',
   },
-} satisfies FieldNoteEntry
+} satisfies JournalEntry

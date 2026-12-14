@@ -1,8 +1,9 @@
-import type { FieldNoteEntry } from '../../story/model'
+import type { JournalEntry } from '../../model'
 import vulteeV11 from './vultee-v11.png'
 
 export default {
   id: 'april-1939-plane-crashes',
+  section: 'notes',
   title: 'The April 1939 Turkish Plane Crashes',
   paragraphs: [
     'The two Turkish planes came down on Saturday, April 29, 1939, on the return flight from the wedding celebrations of Iranian Crown Prince Mohammad Reza Pahlavi and Princess Fawzia of Egypt. Yeni Asır (May 2, 1939, p. 3) reported that heavy fog enveloped the planes over Tabriz around 10:30 a.m., forcing landings at Tabriz and near a village rendered as Miskin. İkdam (May 7, 1939, p. 3) reported that two airmen died on Iranian territory. May 2 and 7 were the publication dates; the exact impact sites remain unverified.',
@@ -19,4 +20,4 @@ export default {
     license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov-Military',
     diagram: true,
   },
-} satisfies FieldNoteEntry
+} satisfies JournalEntry

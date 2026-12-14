@@ -64,9 +64,10 @@ export default {
     foggia: { label: 'Foggia', coordinates: [15.5431, 41.4622] },
     naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },
   },
-  fieldNoteEntries: [
+  journalEntries: [
     {
       id: 'citta-di-bari',
+      section: 'notes',
       title: 'Città di Bari',
       paragraphs: [
         'The Città di Bari was an Adriatica passenger motorship built in Trieste in 1928. An Adriatica timetable from May 1938 lists it on a route linking Brindisi, Piraeus, Rhodes and Alexandria. That brochure does not establish its January 1940 schedule.',
@@ -96,6 +97,7 @@ export default {
     },
     {
       id: 'egitto',
+      section: 'notes',
       title: 'Egitto',
       paragraphs: [
         'The Egitto was an Adriatica motorship built in 1928 and a sister ship of the Città di Bari. Fritz called it a “3,500-ton luxury steamer,” though the food did not live up to the description. That was his estimate, not an official measurement.[[p20-s07]]',
@@ -143,7 +145,7 @@ export default {
         title: 'Written later in Brooklyn',
         paragraphs: ['Fritz wrote this part on February 21, 1940, filling in his notes from memory after they had reached safety.[[p15-s09]][[p15-s10]]'],
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'istanbul-deadline', kind: 'stop', at: 'istanbul', title: 'The ship won’t wait', date: 'Jan 18–19, 1940',
@@ -153,7 +155,7 @@ export default {
         'The agent went to the harbour to try to hold the Città di Bari, but at 3 p.m. he came back saying the ship could wait no longer. It sailed without them.[[p17-s04]][[p17-s05]] A fingerprint mix-up with another Fritz whose father was also named Wilhelm cost more time until photos proved the other man was bald.[[p17-s06]][[p17-s07]] At 5:30 p.m. they finally had their exit visas—together with an expulsion order to leave Turkey that same day.[[p17-s08]]',
         'Between hearings they had dinner with the Goldenbergs.[[p16-s24]]',
       ],
-      fieldNoteRefs: [{ local: 'citta-di-bari' }, { shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'money-on-the-journey' }],
+      journalRefs: ['citta-di-bari', 'food-and-drink', 'languages-of-the-journey', 'money-on-the-journey'],
     },
     {
       id: 'istanbul-to-pythion', kind: 'leg', title: 'Istanbul → Pythion', date: 'Jan 19–20, 1940', detail: 'From about 10:30 p.m.',
@@ -171,7 +173,7 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }],
+      journalRefs: ['food-and-drink', 'languages-of-the-journey'],
     },
     {
       id: 'pythion', kind: 'stop', at: 'pythion', title: 'Pythion', date: 'Jan 20, 1940',
@@ -180,7 +182,7 @@ export default {
         'The Orient Express ran late, and the Athens train left without them. With the next connection not due for 24 hours, Fritz thought they had missed the Città di Bari a second time and lost their chance to catch the New York liner.[[p17-s24]][[p17-s25]]',
         'Customs made them pay to seal and check their large trunks and stove. They spent the night in the waiting room.[[p17-s26]][[p17-s27]]',
       ],
-      fieldNoteRefs: [{ shared: 'borders-and-route' }, { shared: 'roadside-villages' }],
+      journalRefs: ['borders-and-route'],
     },
     {
       id: 'pythion-to-salonika', kind: 'leg', title: 'Pythion → Alexandroupolis → Salonika', date: 'Jan 21, 1940',
@@ -241,7 +243,7 @@ export default {
         license: 'CC BY-SA 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       },
-      fieldNoteRefs: [{ local: 'egitto' }, { shared: 'money-on-the-journey' }],
+      journalRefs: ['egitto', 'money-on-the-journey'],
     },
     {
       id: 'piraeus-to-brindisi', kind: 'leg', title: 'Piraeus → Corinth Canal → Brindisi', date: 'Jan 22–23, 1940',
@@ -268,14 +270,14 @@ export default {
         title: 'A cut too narrow for the base map',
         paragraphs: ['The line follows the actual canal between its two mouths, though the base map does not show the narrow cut. Elsewhere it shows an approximate sea route, not the ship’s recorded course.', 'Fritz estimated the canal at about 3 km; it is about 6.4 km long.[[p20-s10]]'],
       },
-      fieldNoteRefs: [{ shared: 'borders-and-route' }, { local: 'egitto' }, { shared: 'food-and-drink' }],
+      journalRefs: ['borders-and-route', 'egitto', 'food-and-drink'],
     },
     {
       id: 'brindisi', kind: 'stop', at: 'brindisi', title: 'Brindisi', date: 'Jan 23, 1940',
       paragraphs: [
         'The Egitto docked an hour early, but passport and baggage checks left just ten minutes to catch the 1 p.m. train.[[p20-s12]][[p20-s14]] Strauss got aboard with the small luggage while Fritz tried to check the two trunks. The clerk was at breakfast and the train left without him.[[p20-s15]][[p20-s16]] “So there I sat alone in Brindisi.”[[p20-s17]]',
       ],
-      fieldNoteRefs: [{ shared: 'food-and-drink' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'brindisi-to-naples', kind: 'leg', title: 'Brindisi → Foggia → Naples', date: 'Jan 23–24, 1940',
@@ -304,7 +306,7 @@ export default {
         license: 'CC0 1.0',
         licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
       },
-      fieldNoteRefs: [{ shared: 'conte-di-savoia' }],
+      journalRefs: ['conte-di-savoia'],
     },
   ],
 } satisfies Chapter

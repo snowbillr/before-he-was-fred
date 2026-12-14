@@ -1,14 +1,14 @@
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
-import { sharedFieldNotes } from '../fieldNotes'
+import { journalEntries } from '../journal'
+import { stepJournalEntries } from '../journal/order'
 import { Globe } from './Globe'
-import type { DrawerView } from './LetterDrawer'
+import { OverlayHost } from './OverlayHost'
+import { useOverlay } from './useOverlay'
 import { StoryCard } from './StoryCard'
-import { chapterHref, coverHref, resolveChapterEnd, stepActivationLine, stepFieldNotes, stepScrollBlock } from './model'
+import { chapterHref, coverHref, resolveChapterEnd, stepActivationLine, stepScrollBlock } from './model'
 import type { Chapter } from './model'
 import { stackedLayout, useReducedMotion } from './preferences'
-
-const LetterDrawer = lazy(() => import('./LetterDrawer'))
 
 function jumpTo(root: HTMLElement | null, index: number) {
   const section = root?.querySelector<HTMLElement>(`[data-story-index="${index}"]`)
@@ -32,9 +32,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   hash: string
 }) {
   const [scroll, setScroll] = useState({ hash, index: chapter.steps.findIndex((step) => step.id === target) })
-  const [drawerView, setDrawerView] = useState<DrawerView | null>(null)
-  const [hasOpenedDrawer, setHasOpenedDrawer] = useState(false)
-  const drawerTrigger = useRef<HTMLButtonElement>(null)
+  const overlay = useOverlay()
   const story = useRef<HTMLElement>(null)
   const menu = useRef<HTMLDetailsElement>(null)
   const reduced = useReducedMotion()
@@ -44,15 +42,6 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   const previous = chapters.find((entry) => entry.id === chapter.id - 1)
   const next = chapters.find((entry) => entry.id === chapter.id + 1)
   const chapterEnd = resolveChapterEnd(chapter, chapters)
-  const openDrawer = (view: DrawerView, trigger: HTMLButtonElement) => {
-    drawerTrigger.current = trigger
-    setHasOpenedDrawer(true)
-    setDrawerView(view)
-  }
-  const restoreStoryFocus = useCallback(() => {
-    drawerTrigger.current?.focus({ preventScroll: true })
-    drawerTrigger.current = null
-  }, [])
   const followLink = (event: MouseEvent<HTMLAnchorElement>, index: number, focusCard = false) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     if (event.currentTarget.hash === hash) {
@@ -142,9 +131,9 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
         </section>
         {chapter.steps.map((item, index) => (
           <section key={item.id} className="step-section" data-story-index={index} id={item.id}>
-            <StoryCard step={item} chapter={chapter} active={active === index} fieldNotes={stepFieldNotes(chapter, sharedFieldNotes, item)}
-              openLetter={(sentenceId, trigger) => openDrawer({ mode: 'citation', sentenceId }, trigger)}
-              openFieldNote={(ref, entry, trigger) => openDrawer({ mode: 'field-note', ref, entry }, trigger)} />
+            <StoryCard step={item} chapter={chapter} active={active === index} journalEntries={stepJournalEntries(item, journalEntries)}
+              openLetter={(sentenceId, trigger) => overlay.openLetter({ mode: 'citation', sentenceId }, trigger)}
+              openJournal={(entry, trigger) => overlay.openJournal({ section: entry.section, entryId: entry.id }, trigger)} />
           </section>
         ))}
         <footer className="chapter-end">
@@ -154,16 +143,14 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             <div className="finale-actions">
               <a href={chapterHref(chapterEnd.restartChapter.id)} onClick={(event) => followLink(event, -1)}>Restart the Journey ↺</a>
               <button type="button" className="finale-letter" aria-haspopup="dialog"
-                onClick={(event) => openDrawer({ mode: 'full', key: 'page-1' }, event.currentTarget)}>Read the Full Letter</button>
+                onClick={(event) => overlay.openLetter({ mode: 'full', key: 'page-1' }, event.currentTarget)}>Read the Full Letter</button>
             </div>
           ) : (
             <a href={chapterHref(chapter.id)} onClick={(event) => followLink(event, -1)}>Return to the chapter start ↑</a>
           )}
         </footer>
       </main>
-      {hasOpenedDrawer && <Suspense fallback={null}>
-        <LetterDrawer view={drawerView} select={setDrawerView} restoreStoryFocus={restoreStoryFocus} />
-      </Suspense>}
+      <OverlayHost state={overlay} closeLabel="Back to the map" />
     </>
   )
 }

@@ -1,10 +1,11 @@
-import type { FieldNoteEntry } from '../../story/model'
+import type { JournalEntry } from '../../model'
 import qazvinPlateau from './qazvin-plateau.webp'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 
 export default {
   id: 'roadside-villages',
+  section: 'notes',
   title: 'Vanishing Roadside Villages',
   paragraphs: [
     'Some of Fritz’s stops are easier to place in the story than on a map. He puts his hot-milk stop at “Taserkand,” after Zanjan and before the snowy crossing on the way to Mianeh. “Tazeh Kand” is a possible reading, but several villages share that name. The map pin is an estimate, not an identification, and we don’t know whether the village disappeared, changed names, or still exists.[[p02-s04]][[p02-s08]][[p02-s09]]',
@@ -18,4 +19,4 @@ export default {
     source: 'https://commons.wikimedia.org/wiki/File:ETH-BIB-Abfall_der_Qasviner_Hochebene_beim_Manjil-Pass_zum_Kaspischen_Meer_aus_4000_m_H%C3%B6he-Persienflug_1924-1925-LBS_MH02-02-0116-AL-FL.tif',
     license: 'Public domain', licenseUrl: publicDomain,
   },
-} satisfies FieldNoteEntry
+} satisfies JournalEntry

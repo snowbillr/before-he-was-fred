@@ -1,23 +1,11 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import { FieldNoteBody } from './FieldNoteBody'
+import { useRef, useState } from 'react'
 import { getCitation, letterBook } from './letter'
 import { formatMissingPages } from './letterBook'
 import type { CitationSelection } from './letterBook'
 import { scanCrop, sentenceHighlights } from './letterGeometry'
 import type { LetterPage, Sentence } from './letterGeometry'
-import type { FieldNoteEntry, FieldNoteRef } from './model'
-
-type FieldNoteView = {
-  mode: 'field-note'
-  ref: FieldNoteRef
-  entry: FieldNoteEntry
-  resume?: { scrollTop: number; citationIndex: number }
-}
-
-export type DrawerView =
-  | { mode: 'citation'; sentenceId: string; returnTo?: FieldNoteView }
-  | { mode: 'full'; key: string }
-  | FieldNoteView
+import type { SentenceId } from './model'
+import type { LetterView } from './overlay'
 
 function Scan({ page, scan, sentence, full }: {
   page: LetterPage
@@ -54,59 +42,23 @@ function Scan({ page, scan, sentence, full }: {
   )
 }
 
-export default function LetterDrawer({ view, select, restoreStoryFocus }: {
-  view: DrawerView | null
-  select: (view: DrawerView | null) => void
-  restoreStoryFocus: () => void
+/** Fritz's letter inside the shared overlay frame: one citation, or the page-by-page reader. */
+export default function Letter({ view, navigate }: {
+  view: LetterView
+  navigate: (view: LetterView) => void
 }) {
-  const dialog = useRef<HTMLDialogElement>(null)
-  const closeButton = useRef<HTMLButtonElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const [full, setFull] = useState(false)
   const [selectedSentenceId, setSelectedSentenceId] = useState<string | null>(null)
-  const mode = view?.mode
-  const citation = view?.mode === 'citation' ? getCitation(view.sentenceId) : undefined
-  const returnTo = view?.mode === 'citation' ? view.returnTo : undefined
-  const bookIndex = view?.mode === 'full' ? letterBook.getBookIndex(view.key) : -1
-  const fieldNote = view?.mode === 'field-note' ? view : undefined
-  const resume = fieldNote?.resume
-  const open = Boolean(citation || bookIndex >= 0 || fieldNote)
-  useLayoutEffect(() => {
-    const element = dialog.current
-    if (!element) return
-    if (!open) {
-      if (element.open) {
-        element.close()
-        restoreStoryFocus()
-      }
-      return
-    }
-    const switchingView = element.open
-    if (!switchingView) element.showModal()
-    if (scroller.current) scroller.current.scrollTop = resume?.scrollTop ?? 0
-    const trigger = resume && scroller.current?.querySelectorAll<HTMLButtonElement>('.citation')[resume.citationIndex]
-    const focusTarget = trigger || (switchingView ? element.querySelector<HTMLElement>('#letter-title') : closeButton.current)
-    focusTarget?.focus({ preventScroll: true })
-  }, [mode, open, restoreStoryFocus, resume])
-  const close = () => {
-    setFull(false)
-    setSelectedSentenceId(null)
-    select(null)
-  }
-  const openFieldNoteCitation = (sentenceId: string, trigger: HTMLButtonElement) => {
-    if (!fieldNote || !scroller.current || !getCitation(sentenceId)) return
-    const { scrollTop } = scroller.current
-    const citationIndex = Array.from(scroller.current.querySelectorAll('.citation')).indexOf(trigger)
-    setFull(false)
-    select({ mode: 'citation', sentenceId, returnTo: { ...fieldNote, resume: { scrollTop, citationIndex } } })
-  }
+  const citation = view.mode === 'citation' ? getCitation(view.sentenceId) : undefined
+  const bookIndex = view.mode === 'full' ? letterBook.getBookIndex(view.key) : -1
   const navigateCitation = (sentenceId: string, showScan = false) => {
-    select({ mode: 'citation', sentenceId, returnTo })
+    navigate({ mode: 'citation', sentenceId: sentenceId as SentenceId })
     if (showScan) scroller.current?.scrollTo({ top: 0 })
   }
   const navigateBook = (key: string) => {
     setSelectedSentenceId(null)
-    select({ mode: 'full', key })
+    navigate({ mode: 'full', key })
     scroller.current?.scrollTo({ top: 0 })
   }
   const selectReaderSentence = (id: string | null, showScan = false) => {
@@ -114,25 +66,18 @@ export default function LetterDrawer({ view, select, restoreStoryFocus }: {
     if (id && showScan) scroller.current?.scrollTo({ top: 0 })
   }
   return (
-    <dialog ref={dialog} className="letter" aria-labelledby="letter-title" onCancel={(event) => { event.preventDefault(); close() }}
-      onClick={(event) => { if (event.target === event.currentTarget) close() }}>
-      <div className="letter-inner" ref={scroller}>
-        <div className="drawer-actions">
-          <button type="button" ref={closeButton} className="close-letter" onClick={close}>× Back to the map</button>
-          {returnTo && <button type="button" className="close-letter" onClick={() => select(returnTo)}>← Back to {returnTo.entry.title}</button>}
-        </div>
-        {fieldNote && <FieldNoteBody entry={fieldNote.entry} openLetter={openFieldNoteCitation} />}
-        {citation && <LetterSelection citation={citation} full={full} toggleFull={() => setFull(!full)} navigate={navigateCitation} />}
-        {bookIndex >= 0 && (
-          <FullLetterReader
-            index={bookIndex}
-            selectedSentenceId={selectedSentenceId}
-            selectSentence={selectReaderSentence}
-            navigate={navigateBook}
-          />
-        )}
-      </div>
-    </dialog>
+    <div className="letter" ref={scroller}>
+      {citation && <LetterSelection citation={citation} full={full} toggleFull={() => setFull(!full)} navigate={navigateCitation} />}
+      {bookIndex >= 0 && (
+        <FullLetterReader
+          index={bookIndex}
+          selectedSentenceId={selectedSentenceId}
+          selectSentence={selectReaderSentence}
+          navigate={navigateBook}
+        />
+      )}
+      {!citation && bookIndex < 0 && <h2 id="overlay-title" tabIndex={-1}>This part of the letter isn’t available.</h2>}
+    </div>
   )
 }
 
@@ -146,7 +91,7 @@ function LetterSelection({ citation, full, toggleFull, navigate }: {
   return (
     <>
       <div className="letter-header">
-        <h2 id="letter-title" tabIndex={-1} aria-live="polite">Letter · Page {page.page} · Sentence {index + 1}/{page.sentences.length}</h2>
+        <h2 id="overlay-title" tabIndex={-1} aria-live="polite">Letter · Page {page.page} · Sentence {index + 1}/{page.sentences.length}</h2>
         <div className="letter-controls">
           <button type="button" disabled={!previous} onClick={() => previous && navigate(previous.sentence.id)}>‹ Prev</button>
           <button type="button" disabled={!next} onClick={() => next && navigate(next.sentence.id)}>Next ›</button>
@@ -185,7 +130,7 @@ function FullLetterReader({ index, selectedSentenceId, selectSentence, navigate 
   return (
     <>
       <div className="letter-header">
-        <h2 id="letter-title" tabIndex={-1} aria-live="polite">
+        <h2 id="overlay-title" tabIndex={-1} aria-live="polite">
           {item.kind === 'page'
             ? `Full Letter · Page ${item.page.page} of ${letterBook.totalPageNumber}`
             : `Full Letter · ${formatMissingPages(item.from, item.to)} (Missing)`}

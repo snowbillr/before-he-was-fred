@@ -26,9 +26,10 @@ export default {
     'new-york-bight': { label: 'New York Bight', coordinates: [-73.8, 40.4], approximate: true },
     'new-york': { label: 'New York Harbor', coordinates: [-74.0280, 40.6750], approximate: true },
   },
-  fieldNoteEntries: [
+  journalEntries: [
     {
       id: 'skat',
+      section: 'notes',
       title: 'Skat',
       paragraphs: [
         'Skat is a German trick-taking game for three, played with 32 cards. Players bid to decide who will play alone against the other two. That is a different setup from the two-player Sixty-Six Fritz and Strauss had played on land.',
@@ -71,7 +72,7 @@ export default {
         title: 'An approximate sea route',
         paragraphs: ['The map draws an approximate direct sea line between ports rather than the ship’s logged course.'],
       },
-      fieldNoteRefs: [{ shared: 'conte-di-savoia' }, { local: 'skat' }, { shared: 'food-and-drink' }],
+      journalRefs: ['conte-di-savoia', 'skat', 'food-and-drink'],
     },
     {
       id: 'gibraltar',
@@ -99,7 +100,7 @@ export default {
           'Britain used Gibraltar to control wartime contraband on neutral ships. Fritz writes only that the British authorities came aboard and left again; his account does not say what they checked.[[p20-s32]]',
         ],
       },
-      fieldNoteRefs: [{ shared: 'borders-and-route' }],
+      journalRefs: ['borders-and-route'],
     },
     {
       id: 'the-atlantic',
@@ -117,7 +118,7 @@ export default {
         title: 'An approximate Atlantic track',
         paragraphs: ['The plotted Atlantic track is an approximate great-circle line.'],
       },
-      fieldNoteRefs: [{ shared: 'conte-di-savoia' }, { shared: 'food-and-drink' }],
+      journalRefs: ['conte-di-savoia', 'food-and-drink'],
     },
     {
       id: 'new-york',
@@ -144,7 +145,7 @@ export default {
           'The pin marks the approximate approach to Manhattan described on the last page.[[p20-s38]] The passenger manifest records their arrival on February 1; Fritz, writing on February 21, put it “3 weeks ago.”[[p15-s10]]',
         ],
       },
-      fieldNoteRefs: [{ shared: 'borders-and-route' }, { shared: 'distance' }, { shared: 'conte-di-savoia' }],
+      journalRefs: ['borders-and-route', 'distance', 'conte-di-savoia'],
     },
     {
       id: 'brooklyn',

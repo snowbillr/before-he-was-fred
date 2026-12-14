@@ -1,8 +1,9 @@
-import type { FieldNoteEntry } from '../../story/model'
+import type { JournalEntry } from '../../model'
 import germanJack from './german-jack.png'
 
 export default {
   id: 'sixty-six',
+  section: 'notes',
   title: 'Sixty-Six (66)',
   paragraphs: [
     'Sixty-Six, or Sechsundsechzig, is a Central European trick-taking game for two. Fritz and Strauss played in the freezing inn at Kızıldize, “up to a hundred thousand,” Fritz joked. Later, Fritz played 66 with officers on the overnight train out of Erzincan.[[p05-s09]][[p14-s22]]',
@@ -26,4 +27,4 @@ export default {
     license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
     diagram: true,
   },
-} satisfies FieldNoteEntry
+} satisfies JournalEntry

@@ -1,8 +1,9 @@
-import type { FieldNoteEntry } from '../../story/model'
+import type { JournalEntry } from '../../model'
 import contePassengerManifest from './conte-di-savoia-manifest.jpg'
 
 export default {
   id: 'conte-di-savoia',
+  section: 'notes',
   title: 'Conte di Savoia',
   paragraphs: [
     'On the passenger manifest for the Conte di Savoia, Justin Strauss is on row 11 and Fritz Riesenfeld on row 12. List 18 records them sailing third class from Naples on January 24 and arriving in New York on February 1, 1940. Both men are listed as dentists whose last permanent residence was Teheran, Iran. Strauss’s final destination is recorded as New York, N.Y., and Fritz’s as Brooklyn, N.Y.',
@@ -18,4 +19,4 @@ export default {
     license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov',
     diagram: true,
   },
-} satisfies FieldNoteEntry
+} satisfies JournalEntry

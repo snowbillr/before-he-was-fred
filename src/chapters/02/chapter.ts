@@ -21,9 +21,10 @@ export default {
     dogubayazit: { label: 'Doğubayazıt', coordinates: [44.0839, 39.5461] },
     kizildize: { label: 'Kızıldize', coordinates: [43.8300, 39.6300], approximate: true },
   },
-  fieldNoteEntries: [
+  journalEntries: [
     {
       id: 'patterned-wool-socks',
+      section: 'notes',
       title: 'Patterned Wool Socks of Iranian Azerbaijan',
       paragraphs: [
         'In Khoy’s bazaar, Fritz and Strauss each paid three kran for a pair of thick, colorful wool socks. To Fritz they looked more like slippers.[[p03-s09]]',
@@ -62,7 +63,7 @@ export default {
           'Fritz began his letter on December 25, six days after leaving Tehran, and dated his telegram from Bazargan to the 23rd. The dates between those events are reconstructed from his account.[[p01-s01]][[p01-s04]][[p01-s06]] The lines on the map connect waypoints rather than tracing the exact 1939 roads. Pages 18 and 19 of the letter are missing; this stretch is recorded on pages 2–4.',
         ],
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'money-on-the-journey' }],
+      journalRefs: ['food-and-drink', 'languages-of-the-journey', 'money-on-the-journey'],
     },
     {
       id: 'tabriz-to-khoy', kind: 'leg', title: 'Tabriz → Khoy', date: 'Dec 21–22, 1939', detail: 'evening to about 1 a.m.',
@@ -80,7 +81,7 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'khoy', kind: 'stop', at: 'khoy', title: 'Khoy', date: 'Dec 22, 1939',
@@ -97,7 +98,7 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      fieldNoteRefs: [{ local: 'patterned-wool-socks' }, { shared: 'food-and-drink' }, { shared: 'money-on-the-journey' }],
+      journalRefs: ['patterned-wool-socks', 'food-and-drink', 'money-on-the-journey'],
     },
     {
       id: 'khoy-to-maku', kind: 'leg', title: 'Khoy → Maku', date: 'Dec 22, 1939', detail: '3–11 p.m.',
@@ -115,7 +116,7 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'maku', kind: 'stop', at: 'maku', title: 'Maku', date: 'Dec 22–23, 1939',
@@ -132,7 +133,6 @@ export default {
         license: 'Public domain',
         licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      fieldNoteRefs: [{ shared: 'roadside-villages' }],
     },
     {
       id: 'maku-to-bazargan', kind: 'leg', title: 'Maku → Bazargan', date: 'Dec 23, 1939', detail: 'about 9 a.m.',
@@ -144,7 +144,7 @@ export default {
         title: 'A short four kilometers',
         paragraphs: ['The mapped endpoints are farther apart than four kilometers even in a straight line, so Fritz’s figure cannot be the full Maku–Bazargan distance.[[p03-s33]]'],
       },
-      fieldNoteRefs: [{ shared: 'food-and-drink' }],
+      journalRefs: ['food-and-drink'],
     },
     {
       id: 'bazargan', kind: 'stop', at: 'bazargan', title: 'Bazargan', date: 'Dec 23, 1939',
@@ -167,7 +167,7 @@ export default {
         title: 'An Iraqi banknote',
         paragraphs: ['The denomination of the note the director sold Fritz is unclear in the scan.[[p04-s15]]'],
       },
-      fieldNoteRefs: [{ shared: 'april-1939-plane-crashes' }, { shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }, { shared: 'money-on-the-journey' }],
+      journalRefs: ['april-1939-plane-crashes', 'food-and-drink', 'languages-of-the-journey', 'money-on-the-journey'],
     },
     {
       id: 'border-crossing', kind: 'leg', title: 'Bazargan → Gürbulak', date: 'Dec 23, 1939', detail: 'afternoon',
@@ -180,7 +180,7 @@ export default {
         title: 'The crossing point',
         paragraphs: ['The exact 1939 crossing route is not known. The map joins the two border villages directly.'],
       },
-      fieldNoteRefs: [{ shared: 'borders-and-route' }, { shared: 'food-and-drink' }, { shared: 'roadside-villages' }],
+      journalRefs: ['borders-and-route', 'food-and-drink'],
     },
     {
       id: 'gurbulak', kind: 'stop', at: 'gurbulak', title: 'Gürbulak', date: 'Dec 23, 1939',
@@ -188,7 +188,7 @@ export default {
         'Nobody at Turkish customs spoke Persian or any other language the travelers knew, so Ismael interpreted. Customs listed their money, silver, and collection in their passports because there were no seals.[[p04-s29]][[p04-s30]][[p04-s31]]',
         'The officers took two brand-new tires from Ismael and searched the truck down to the smallest detail. While they waited, Fritz and Strauss walked on the hills and wrote rude words in the fresh snow.[[p04-s32]][[p04-s33]]',
       ],
-      fieldNoteRefs: [{ shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }],
+      journalRefs: ['languages-of-the-journey'],
     },
     {
       id: 'into-the-snow', kind: 'leg', title: 'Gürbulak → Doğubayazıt → Kızıldize', date: 'Dec 23, 1939', detail: 'after dark',
@@ -197,7 +197,7 @@ export default {
         'They drove on at dark to Bayazit, now Doğubayazıt. The restaurant had menus and white tablecloths, but Fritz and Strauss went into the kitchen, peered into the twenty or so pots on the stove, and pointed to what they wanted.[[p04-s34]][[p04-s35]][[p04-s36]]',
         'The snow thickened after supper. Another 25 kilometers brought them to a small village already deep in snow, which Fritz called “Kizildice.”[[p04-s37]][[p04-s38]] They would have to find out whether the trucks could go any farther.',
       ],
-      fieldNoteRefs: [{ shared: 'food-and-drink' }, { shared: 'languages-of-the-journey' }, { shared: 'roadside-villages' }],
+      journalRefs: ['food-and-drink', 'languages-of-the-journey'],
     },
   ],
 } satisfies Chapter

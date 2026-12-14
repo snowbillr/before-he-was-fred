@@ -1,9 +1,10 @@
-import type { FieldNoteEntry } from '../../story/model'
+import type { JournalEntry } from '../../model'
 import earthquakeMap from './earthquakes-in-turkey.webp'
 import vakitFrontPage from './vakit-1939-12-28.jpg'
 
 export default {
   id: 'erzincan-relief',
+  section: 'notes',
   title: 'The 1939 Erzincan Earthquake',
   paragraphs: [
     'The earthquake struck at 1:57 a.m. local time on December 27, 1939. International catalogs such as the USGS list it as 23:57 UTC on December 26; that is the same moment, not a disagreement about the date.',
@@ -63,4 +64,4 @@ export default {
       modern: true, diagram: true,
     },
   ],
-} satisfies FieldNoteEntry
+} satisfies JournalEntry

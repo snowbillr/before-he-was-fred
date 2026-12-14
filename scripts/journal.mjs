@@ -24,10 +24,16 @@ export function validateCitations(paragraph, path, { citationPattern, getCitatio
   return count
 }
 
-export function validateFieldNotes(chapters, sharedNotes, citations) {
+/**
+ * Journal entries (journey-wide and chapter-local) and the steps' `journalRefs`.
+ * `sections` is the section table; an entry's `section` must be one of its ids.
+ */
+export function validateJournal(chapters, journeyEntries, sections, citations) {
   const issues = []
   let totalReferences = 0
   const check = (condition, path, message) => { if (!condition) issues.push(`${path}: ${message}`) }
+  const sectionIds = new Set((sections ?? []).map(({ id }) => id))
+  const known = new Map()
   const checkParagraphs = (paragraphs, path) => {
     if (!Array.isArray(paragraphs) || !paragraphs.length || !paragraphs.every(filled)) {
       check(false, path, 'paragraphs must not be empty')
@@ -36,21 +42,23 @@ export function validateFieldNotes(chapters, sharedNotes, citations) {
     for (const paragraph of paragraphs) totalReferences += validateCitations(paragraph, path, citations, check)
   }
   const checkEntries = (list, label) => {
-    const entries = new Set()
-    if (list === undefined) return entries
+    if (list === undefined) return
     if (!Array.isArray(list)) {
-      check(false, label, 'field note entries must be an array')
-      return entries
+      check(false, label, 'journal entries must be an array')
+      return
     }
     for (const [index, entry] of list.entries()) {
       const id = entry?.id
-      const path = `${label}/field-note/${isSlug(id) ? id : index + 1}`
-      check(isSlug(id), path, 'invalid field note entry id')
+      const path = `${label}/${isSlug(id) ? id : index + 1}`
+      check(isSlug(id), path, 'invalid journal entry id')
       if (isSlug(id)) {
-        check(!entries.has(id), path, 'duplicate field note entry id')
-        entries.add(id)
+        check(!known.has(id), path, `duplicate journal entry id (also in ${known.get(id)}); ids are unique across the journal`)
+        if (!known.has(id)) known.set(id, label)
       }
-      check(filled(entry?.title), path, 'field note title is required')
+      check(sectionIds.has(entry?.section), path, `unknown section ${JSON.stringify(entry?.section)}`)
+      if (entry?.section === 'notes') check(entry.icon === undefined && entry.stamp === undefined, path, 'field notes have no icon or stamp')
+      check(filled(entry?.title), path, 'journal entry title is required')
+      check(entry?.subtitle === undefined || filled(entry.subtitle), path, 'subtitle must not be empty')
       checkParagraphs(entry?.paragraphs, path)
       check(entry?.widget === undefined || typeof entry.widget === 'function', path, 'widget must be a component')
       if (entry?.figure !== undefined) validateFigure(entry.figure, path, check)
@@ -63,7 +71,7 @@ export function validateFieldNotes(chapters, sharedNotes, citations) {
       }
       if (entry?.items === undefined) continue
       if (!Array.isArray(entry.items)) {
-        check(false, path, 'field note items must be an array')
+        check(false, path, 'journal entry items must be an array')
         continue
       }
       for (const [itemIndex, item] of entry.items.entries()) {
@@ -72,34 +80,31 @@ export function validateFieldNotes(chapters, sharedNotes, citations) {
         checkParagraphs(item?.paragraphs, itemPath)
       }
     }
-    return entries
   }
-  const shared = checkEntries(sharedNotes, 'shared')
+  checkEntries(journeyEntries, 'journal')
+  for (const chapter of chapters) checkEntries(chapter.journalEntries, `chapter ${chapter.id}/journal`)
+  const referenced = new Set()
   for (const chapter of chapters) {
-    const local = checkEntries(chapter.fieldNoteEntries, `chapter ${chapter.id}`)
-    for (const id of local) check(!shared.has(id), `chapter ${chapter.id}/field-note/${id}`, 'id is also a shared field note; pick one home')
     for (const step of chapter.steps) {
       const path = `chapter ${chapter.id}/${step.id}`
-      if (step.fieldNoteRefs === undefined) continue
-      if (!Array.isArray(step.fieldNoteRefs)) {
-        check(false, path, 'fieldNoteRefs must be an array')
+      if (step.journalRefs === undefined) continue
+      if (!Array.isArray(step.journalRefs)) {
+        check(false, path, 'journalRefs must be an array of entry ids')
         continue
       }
       const seen = new Set()
-      for (const ref of step.fieldNoteRefs) {
-        const keys = ref && typeof ref === 'object' ? Object.keys(ref) : []
-        const kind = keys.length === 1 ? keys[0] : undefined
-        if ((kind !== 'local' && kind !== 'shared') || !isSlug(ref[kind])) {
-          check(false, path, "invalid field note ref; use { local: 'id' } or { shared: 'id' }")
+      for (const id of step.journalRefs) {
+        if (!isSlug(id)) {
+          check(false, path, `invalid journal ref ${JSON.stringify(id)}; use the entry id, e.g. 'erzincan-relief'`)
           continue
         }
-        const key = `${kind}/${ref[kind]}`
-        check(!seen.has(key), path, `duplicate field note ref ${key}`)
-        seen.add(key)
-        if (kind === 'local') check(local.has(ref.local), path, `unknown field note ${key} (local notes must be defined in this chapter)`)
-        else check(shared.has(ref.shared), path, `unknown field note ${key} (add it under src/fieldNotes/)`)
+        check(!seen.has(id), path, `duplicate journal ref ${id}`)
+        seen.add(id)
+        check(known.has(id), path, `unknown journal entry ${id} (add it under src/journal/entries/ or to a chapter's journalEntries)`)
+        referenced.add(id)
       }
     }
   }
-  return { issues, totalReferences }
+  for (const [id, label] of known) check(referenced.has(id), `${label}/${id}`, 'never referenced; add it to a step\'s journalRefs')
+  return { issues, totalReferences, entryCount: known.size }
 }

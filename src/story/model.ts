@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import type { JournalEntry } from '../journal/model'
 
 export type Coordinate = [longitude: number, latitude: number]
 export type SentenceId = `p${number}-s${number}`
@@ -22,23 +22,6 @@ export interface Figure {
   diagram?: boolean
 }
 
-/**
- * A step points either at a note its own chapter defines (`local`) or at a journey-wide
- * note in `src/fieldNotes/` (`shared`). Chapters never reach into each other's notes.
- */
-export type FieldNoteRef = { local: string } | { shared: string }
-
-export interface FieldNoteEntry {
-  id: string
-  title: string
-  paragraphs: string[]
-  items?: { label: string; paragraphs: string[] }[]
-  /** An interactive piece the note supplies itself, rendered after its paragraphs. */
-  widget?: ComponentType
-  figure?: Figure
-  additionalFigures?: Figure[]
-}
-
 export type Transport = 'car' | 'bus' | 'truck' | 'sled' | 'foot' | 'train' | 'ferry' | 'steamer' | 'liner'
 export const WATER_PALETTES = ['marmara'] as const
 export type WaterPalette = (typeof WATER_PALETTES)[number]
@@ -54,7 +37,8 @@ interface BaseStep {
   paragraphs: string[]
   figure?: Figure
   context?: { title: string; paragraphs: string[] }
-  fieldNoteRefs?: FieldNoteRef[]
+  /** Journal entry ids, in reading order; they render as the card's Field Note buttons. */
+  journalRefs?: string[]
   borderEvent?: { kind: 'crossing' | 'control-stop' | 'arrival'; title: string; detail: string }
   water?: WaterPalette
   steady?: boolean
@@ -73,24 +57,8 @@ export interface Chapter {
   finale?: boolean
   waypoints: Record<string, Waypoint>
   steps: Step[]
-  fieldNoteEntries?: FieldNoteEntry[]
-}
-
-export function fieldNoteKey(ref: FieldNoteRef) {
-  return 'shared' in ref ? `shared/${ref.shared}` : `local/${ref.local}`
-}
-
-export function resolveFieldNote(chapter: Chapter, sharedNotes: FieldNoteEntry[], ref: FieldNoteRef) {
-  return 'shared' in ref
-    ? sharedNotes.find(({ id }) => id === ref.shared)
-    : chapter.fieldNoteEntries?.find(({ id }) => id === ref.local)
-}
-
-export function stepFieldNotes(chapter: Chapter, sharedNotes: FieldNoteEntry[], step: Step) {
-  return (step.fieldNoteRefs ?? []).flatMap((ref) => {
-    const entry = resolveFieldNote(chapter, sharedNotes, ref)
-    return entry ? [{ ref, entry }] : []
-  })
+  /** Journal entries only this chapter uses. IDs are unique across the whole journal. */
+  journalEntries?: JournalEntry[]
 }
 
 export type ChapterEnd =
@@ -106,6 +74,24 @@ export function resolveChapterEnd(chapter: Chapter, chapters: Chapter[]): Chapte
 }
 
 export const citationPattern = /\[\[(p\d{2}-s\d{2})\]\]/g
+
+/**
+ * Rich card text, split into what `Paragraph` renders. Step 3 adds a `mention` token for
+ * `{{entry-id|text}}`; the validator and the journal index read the same tokens.
+ */
+export type Token = { kind: 'text'; text: string } | { kind: 'cite'; id: SentenceId }
+
+export function tokenize(text: string): Token[] {
+  const tokens: Token[] = []
+  let last = 0
+  for (const match of text.matchAll(citationPattern)) {
+    if (match.index > last) tokens.push({ kind: 'text', text: text.slice(last, match.index) })
+    tokens.push({ kind: 'cite', id: match[1] as SentenceId })
+    last = match.index + match[0].length
+  }
+  if (last < text.length) tokens.push({ kind: 'text', text: text.slice(last) })
+  return tokens
+}
 
 export const coverHref = '#/'
 
