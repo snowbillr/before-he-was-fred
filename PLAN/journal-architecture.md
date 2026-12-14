@@ -2,13 +2,15 @@
 
 The journal is the reader's own record of the trip. It's an open booklet with ribbon tabs for six sections: **Field Notes**, **Food & Drink**, **Languages**, **Money**, **Kit & Pastimes**, and **Stamps** (styled as passport pages). Entries fill in as the reader scrolls past the cards where they first appear. Item-level content is in [`passport-inventory.md`](passport-inventory.md).
 
-**The letter stays separate.** It's Fritz's document, it's opened constantly from citations, and it keeps the right-side panel. So the site has exactly two kinds of side content:
+**The letter stays separate.** It's Fritz's document and the journal is the reader's, so they have separate content. They share one presentation, though: both open as a **centered dialog over a dimmed page**, and the right-side panel goes away. Readers learn one behavior, with the same close button, Esc, backdrop click, phone full-screen sheet and back path.
 
-| | Letter panel | Journal |
+| | Letter | Journal |
 |---|---|---|
 | Whose | Fritz's (the source) | the reader's (collected and explained) |
-| Opened by | citations, "Read the Full Letter" | the Journal button, inline mentions, card "Field Note" buttons, the collect notice |
-| Shape | right-side panel, map stays visible | centered two-page spread over a dimmed page (one page at a time on phones) |
+| Opened by | citations, "Read the Full Letter", the journal's "Fritz's letter" link | the Journal button, inline mentions, card "Field Note" buttons, the collect notice |
+| Inside the shared frame | one wide page: scan on top, German and English side by side | two-page spread with section ribbons |
+
+This changes `visual-design.md` §6, which says the map and story stay visible beside the letter panel. They now sit dimmed behind it. That doc gets updated in migration step 1.
 
 ## 1. One content type: `JournalEntry`
 
@@ -117,20 +119,23 @@ type Overlay =
 ```
 
 - A citation inside the journal hands off to the letter: `{ kind: 'letter', view, returnTo: currentJournalView }`. "← Back to the journal" restores the same section, entry and page. This is today's field-note `returnTo` behavior, moved one level up.
-- **`LetterDrawer` loses its field-note mode** and goes back to being only the letter.
-- **Dialog plumbing is shared, not duplicated.** A hook, `useModalDialog({ open, onClose, initialFocus, restoreFocus })`, handles `showModal`/`close`, Esc, backdrop clicks and focus return. `LetterDrawer` and `Journal` both use it; it's pulled out of the current `LetterDrawer` code.
+- **`LetterDrawer` becomes `Letter`.** It loses its field-note mode, so it's only the letter again, and it moves from the side panel into the shared frame.
+- **One frame for both.** An `OverlayFrame` component owns the `<dialog>`: `showModal`/`close`, Esc, backdrop clicks, focus return, the top action row (close, plus "← Back to the journal" when there's a `returnTo`), size, and the phone full-screen sheet. It's pulled out of the current `LetterDrawer` code. `Letter` and `Journal` only render what goes inside it.
+- **The journal links to the letter.** A "Fritz's letter" link in the journal opens the full letter with `returnTo` set to the journal, so Back returns to the same journal page.
 - Both overlays are `lazy()`-loaded, as the letter is now. The icon path data and the entry content load with the journal, not the story.
 
 ## 7. Components
 
 | Component | Responsibility |
 |---|---|
+| `OverlayFrame` | the shared `<dialog>`: open and close, Esc, backdrop, focus, action row, size, phone sheet |
+| `Letter` | the citation view and the full-letter reader, inside the frame (today's `LetterDrawer` content) |
 | `Journal` | booklet frame, ribbons, page turns; one page at a time below 640 px |
 | `SectionPages` | left page: section intro, or the selected entry's `EntryBody`. Right page: icon grid (badge sections), stamp grid (stamps) or contents list (notes), at most 20 slots a page |
 | `EntryBody` | today's `FieldNoteBody`, generalized: subtitle, paragraphs, items, figures, widget |
 | `Badge` / `Stamp` | one SVG renderer each, with three states: collected, silhouette, selected. All icon styling (24 grid, stroke weight, colors) lives here, not in the data |
 | `Mention` | the inline "Accent + icon" link in cards |
-| `JournalButton` | top bar button with the counter |
+| `JournalButton` | top bar button with the counter. It also shows on the cover page, but only once something has been collected |
 | `JournalNotice` | the "Added to your journal" notice. It's an `aria-live` region and doesn't steal focus |
 
 ## 8. Validation and tests
@@ -149,15 +154,16 @@ Unit tests in `story.test.mjs` cover `tokenize`, `buildJournalIndex` (first appe
 
 Each step leaves the site working and is its own PR.
 
-1. **Restructure with no visible change except the booklet.** Add `JournalEntry` and move `src/fieldNotes/*` to `src/journal/entries/*`. Rename `fieldNoteEntries`/`fieldNoteRefs`. Add the tokenizer, the overlay coordinator and `useModalDialog`. Strip the field-note mode out of `LetterDrawer`. Add `Journal` with only the Field Notes section, everything visible.
+1. **Restructure.** Add `JournalEntry` and move `src/fieldNotes/*` to `src/journal/entries/*`. Rename `fieldNoteEntries`/`fieldNoteRefs`. Add the tokenizer, the overlay coordinator and `OverlayFrame`. Move the letter into the centered frame and strip its field-note mode. Add `Journal` with only the Field Notes section, everything visible, plus the "Fritz's letter" link. Update `visual-design.md` §6. Also trim Roadside Villages to a single `journalRefs` entry on its first card (Ch. 1 · taserkand), dropping the other 21.
 2. **Progress.** Add the store, collect on scroll, the top bar button, the notice, and contents lines that fill in.
 3. **Food & Drink.** Add the mention tokens and `Mention`. Split the Food note into 36 entries, add the card text for the porridge, yogurt and "giant cigarette", and draw the Food icons. Retire the Food note.
 4. **Languages, Money, Kit.** Same pattern, plus the converter's initial props and the Bazargan swap text. Kit takes in Sixty-Six, Skat, the wool socks, the impression trays and *Wandlungen der Liebe*.
 5. **Stamps.** Add the `borderEvent` additions and `kind: 'exit'`, the stamp art, and passport styling for the section. Retire Borders & Route.
 6. **Polish.** Phone single-page layout, page-turn motion with reduced-motion fallbacks, reset in the journal, and `CONTRIBUTING-chapters.md` updated to cover mentions, refs and where entries live.
 
-## Open questions
+## Settled questions
 
-- Should the cover page show the Journal button too (read-only, showing progress), or only chapter pages?
-- Should "Read the Full Letter" stay the only way into the full letter, or should the journal get a link to it?
-- Once Food & Drink, Languages and Money become badges, Roadside Villages is the only remaining note linked from many cards (22). It needs its own trim to the first mention plus the named villages. That's independent of this work.
+- **Cover page:** the Journal button shows there once at least one entry is collected. It's hidden for first-time visitors.
+- **The full letter:** the journal links to it ("Fritz's letter"), in addition to the finale's "Read the Full Letter".
+- **Roadside Villages:** linked only from the first card where it comes up. That saves 21 card links, and it happens in step 1.
+- **Letter presentation:** a centered dialog in the same frame as the journal, not a side panel.
