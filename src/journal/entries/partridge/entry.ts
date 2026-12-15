@@ -1,4 +1,7 @@
 import type { JournalEntry } from '../../model'
+// TODO(image): download https://upload.wikimedia.org/wikipedia/commons/8/8e/Alectoris_chukar_hm.jpg
+// resize it to ~1280px wide, save it as ./chukar-1880.webp, then uncomment this import and the figure below.
+// import chukar from './chukar-1880.webp'
 
 export default {
   id: 'partridge',
@@ -8,4 +11,10 @@ export default {
   paragraphs: [
     'In Tabriz, once the deal for the truck was struck, Fritz and Strauss ate “an excellent portion of partridge” at the hotel. It filled them both up, Fritz wrote, “despite our huge appetite.”[[p02-s25]]',
   ],
+  // figure: {
+  //   src: chukar, alt: 'An illustrated plate of a chukar partridge',
+  //   caption: 'The chukar, the partridge native to Iran’s mountains, in an 1880 plate from Hume and Marshall’s Game Birds of India, Burmah and Ceylon. Fritz doesn’t say what kind of partridge the Tabriz hotel served.',
+  //   creator: 'Stanley Wilson, in Hume and Marshall', source: 'https://commons.wikimedia.org/wiki/File:Alectoris_chukar_hm.jpg',
+  //   license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-old',
+  // },
 } satisfies JournalEntry
