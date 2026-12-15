@@ -1,0 +1,27 @@
+import type { JournalEntry } from '../../model'
+import lakeCildirSled from './lake-cildir-sled.jpg'
+
+export default {
+  id: 'winter-horse-sleds',
+  section: 'transport',
+  title: 'Horse sleds',
+  subtitle: 'Atlı kızak',
+  icon: { paths: 'M5.5 7.5h10v6h-10ZM3 16.5h15c2 0 3.5-1.3 3.5-3.3v-1.7M7.5 13.5v3M13.5 13.5v3M8.5 7.5v6M12.5 7.5v6' },
+  paragraphs: [
+    'When the Ford broke down, Fritz and Strauss hired a horse sled in Taşlıçay and transferred luggage from the truck.[[p07-s12]][[p07-s13]] Fritz wrote that the horses gave their best on the way to Eleşkirt.[[p08-s04]] On the January 1 attempt to cross the Tahir Mountains, the horses sank past their knees in the snow.[[p08-s39]] Strauss went ahead in the whiteout, and more than an hour passed before Fritz saw him again.[[p08-s45]][[p08-s48]][[p08-s50]]',
+    'On January 6 the sled carried them downhill toward Delal.[[p10-s35]] The next morning they traveled in a group of four sleds, including one carrying the post.[[p10-s38]][[p10-s39]][[p10-s40]]',
+    'Anadolu Agency uses the Turkish name atlı kızak for horse-drawn sled rides on frozen Lake Çıldır in eastern Anatolia. Those rides offer a modern comparison, not a record of how people traveled the mountain roads in the winter of 1939–40.',
+  ],
+  figure: {
+    src: lakeCildirSled,
+    alt: 'A horse pulling a sled across frozen Lake Çıldır.',
+    caption: 'A horse-drawn sled on frozen Lake Çıldır in 2020, not on Fritz’s January 1940 route.',
+    creator: 'Ringofener',
+    source: 'https://commons.wikimedia.org/wiki/File:Atl%C4%B1_K%C4%B1zak_in_%C3%87%C4%B1ld%C4%B1r_Lake.jpg',
+    license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    modern: true,
+  },
+  sources: [
+    { label: 'Anadolu Agency, “Buzla kaplı gölün vazgeçilmezi: Atlı kızak” (horse sleds on frozen Lake Çıldır)', url: 'https://h.aa.com.tr/tr/yasam/buzla-kapli-golun-vazgecilmezi-atli-kizak/1058548' },
+  ],
+} satisfies JournalEntry

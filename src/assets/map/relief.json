@@ -1,0 +1,16 @@
+{
+  "detail": {
+    "file": "relief-detail.jpg",
+    "west": -10,
+    "south": 30,
+    "east": 56,
+    "north": 48
+  },
+  "wide": {
+    "file": "relief-wide.jpg",
+    "west": -100,
+    "south": 5,
+    "east": 80,
+    "north": 72
+  }
+}

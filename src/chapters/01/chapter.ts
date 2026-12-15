@@ -91,7 +91,7 @@ export default {
     {
       id: 'qazvin', kind: 'stop', at: 'qazvin', title: 'Qazvin', date: 'Dec 19, 1939 · 7:30 p.m.',
       paragraphs: [
-        'Fritz and Strauss stopped for a short rest at the Grand Hotel.[[p01-s21]] Strauss had spent four days there on his way to Tehran and rushed back to its venerable {{radio-set|radio set}}, “without noteworthy success.”[[p01-s22]]',
+        'Fritz and Strauss stopped for a short rest at the Grand Hotel.[[p01-s21]] Strauss had spent four days there on his way to Tehran and rushed back to its venerable radio set, “without noteworthy success.”[[p01-s22]]',
         'Fritz ordered {{borscht|borscht}} and {{tea|tea}} so they could save their bread.[[p01-s23]][[p01-s24]] The hotel charged them 8 {{kran|kran}} for the meager snack, which Fritz put down to how prosperous they looked.[[p01-s25]]',
       ],
       figure: {
@@ -148,7 +148,7 @@ export default {
       id: 'taserkand-to-mianeh', kind: 'leg', title: 'Taserkand → Mianeh', date: 'Dec 20, 1939', detail: 'late morning to lunch',
       path: ['taserkand', 'mianeh'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
       paragraphs: [
-        'Before lunch the car made it through a high, heavily snow-covered mountain range. Many other cars had become stuck in the snow.[[p02-s09]]',
+        'Before lunch the {{hired-car|car}} made it through a high, heavily snow-covered mountain range. Many other cars had become stuck in the snow.[[p02-s09]]',
         'Once across the mountains they stopped for lunch at Mianeh.[[p02-s09]] The {{roast-chicken|roast chicken}} and {{fried-potatoes|fried potatoes}} were both good and cheap.[[p02-s10]]',
       ],
       figure: {
@@ -167,7 +167,7 @@ export default {
       id: 'mianeh-to-tabriz', kind: 'leg', title: 'Mianeh → Tabriz', date: 'Dec 20, 1939', detail: 'afternoon',
       path: ['mianeh', 'tabriz'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
       paragraphs: [
-        'Fritz and Strauss both sprang up when they spotted their luggage bus outside a lone teahouse, 100 km short of Tabriz by Fritz’s account. The bus had already been on the road four days.[[p02-s10]][[p02-s11]] On every rough stretch Strauss had teased Fritz about whether any of his {{postage-stamps|postage stamps}} would survive. Seeing the bus was a relief.[[p02-s12]]',
+        'Fritz and Strauss both sprang up when they spotted their {{buses|luggage bus}} outside a lone teahouse, 100 km short of Tabriz by Fritz’s account. The bus had already been on the road four days.[[p02-s10]][[p02-s11]] On every rough stretch Strauss had teased Fritz about whether any of his postage stamps would survive. Seeing the bus was a relief.[[p02-s12]]',
         'The car wound up a high mountain in a seemingly endless series of switchbacks, into the clouds. The chauffeur pointed out where he said two Turkish planes had crashed after the Crown Prince’s wedding.[[p02-s13]]',
       ],
       journalRefs: ['april-1939-plane-crashes'],
@@ -176,7 +176,7 @@ export default {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 20, 1939 · 6:30 p.m.',
       paragraphs: [
         'They reached Tabriz at half past six.[[p02-s13]] Over {{tea|tea}}, Hamid-Aga, a garage owner recommended by Mr. Fischer, told them a truck was due to leave on Thursday for Trabzon, on Turkey’s Black Sea coast. He would try to get them aboard.[[p02-s14]][[p02-s15]] That became the plan: a truck all the way to the sea.',
-        'They took what was supposedly the last room at the Grand Hotel, washed up, and went to the {{cinema|cinema}}. They slept there and carried on sleeping back at the hotel.[[p02-s16]][[p02-s17]] By morning their luggage had arrived.[[p02-s18]]',
+        'They took what was supposedly the last room at the Grand Hotel, washed up, and went to the cinema. They slept there and carried on sleeping back at the hotel.[[p02-s16]][[p02-s17]] By morning their luggage had arrived.[[p02-s18]]',
       ],
       figure: {
         src: tabrizArch, alt: 'An arched window frames the rooftops and a broad avenue of Tabriz',
