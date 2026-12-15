@@ -350,25 +350,6 @@ html:has(.cover) { scrollbar-gutter: auto; }
 @keyframes count-pulse { from { background: var(--color-highlight); transform: scale(1.2); } to { background: transparent; transform: scale(1); } }
 .cover-journal { margin: 12px 0 0 16px; padding: 12px 4px; font: 1rem/1.25 var(--font-typewriter); text-transform: uppercase; letter-spacing: .12em; }
 /* "Added to your journal": bottom of the story column, never over the top of a card's text. */
-.journal-notice-region { position: fixed; z-index: 25; left: clamp(32px, 4.45vw, 80px); bottom: 24px; width: min(30rem, calc(100vw - 64px)); pointer-events: none; }
-.journal-notice {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 12px 10px 16px;
-  border: 1px solid var(--color-line);
-  border-left: 3px solid var(--color-accent);
-  border-radius: 6px;
-  background: var(--color-paper);
-  box-shadow: 0 10px 28px rgb(28 25 23 / .18);
-  font-size: 15px;
-  line-height: 1.35;
-  pointer-events: auto;
-  animation: notice-in .3s ease-out both;
-}
-.journal-notice p { flex: 1; min-width: 0; }
-.journal-notice-label { font: 11px/1.5 var(--font-typewriter); text-transform: uppercase; letter-spacing: .14em; color: var(--color-accent); margin-right: 4px; }
-.journal-notice button { flex: none; padding: 6px 12px; border-radius: 4px; background: var(--color-accent); color: var(--color-paper); font: 13px var(--font-typewriter); text-transform: uppercase; letter-spacing: .1em; }
 @keyframes notice-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .chapter-menu {
   position: absolute;
@@ -613,18 +594,16 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .journal-contents-blank .journal-contents-entry { min-height: 1.35em; }
 .journal-intro p.journal-progress { font: 12px/1.5 var(--font-typewriter); letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent); margin: -6px 0 14px; }
 .journal-ribbon-count { font-size: 11px; letter-spacing: .06em; opacity: .85; }
-/* Foot of the contents page: the letter link, and the reset tucked away at the right. */
+/* Unread: a small ink-red dot, like a fresh mark in the margin. The words are in sr-only text. */
+.unread-dot { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 1.5px var(--journal-paper, var(--color-paper)); vertical-align: .15em; }
+.journal-contents-entry .unread-dot { margin-left: 8px; }
+.journal-slot button { position: relative; }
+.journal-slot .unread-dot { position: absolute; top: 6px; right: 6px; }
+/* On the red ribbons the dot is paper-coloured. */
+.journal-ribbon .unread-dot { margin-block-start: 8px; vertical-align: middle; background: var(--journal-paper); box-shadow: none; }
+.journal-button .unread-dot { align-self: center; margin-left: -.2em; }
+/* Foot of the contents page: the letter link. */
 .journal-footer { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
-.journal-reset { display: flex; flex-direction: column; align-items: flex-end; margin-left: auto; text-align: right; }
-.journal-reset-open { color: var(--color-muted); font: 12px var(--font-typewriter); letter-spacing: .06em; padding: 6px 0; }
-.journal-reset-open:hover { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
-.journal-reset-confirm { max-width: 22rem; padding: 10px 12px; border: 1px solid rgb(153 27 27 / .45); border-radius: 4px; background: rgb(255 255 255 / .6); text-align: left; }
-.journal-reset-confirm p { font-size: 15px; line-height: 1.45; color: var(--color-ink-2); }
-.journal-reset-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 10px; }
-.journal-reset-actions button { min-height: 36px; padding: 6px 12px; border: 1px solid rgb(68 64 60 / .35); border-radius: 4px; font: 13px var(--font-typewriter); letter-spacing: .04em; }
-.journal-reset-actions .journal-reset-danger { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-paper); }
-.journal-reset-status { font: 12px/1.4 var(--font-typewriter); color: var(--color-ink-2); }
-.journal-reset-status:empty { display: none; }
 /* Phone-only page switches and the section name on the contents page; wider screens show both pages. */
 .journal-to-intro { display: none; }
 .journal-contents-section { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -784,8 +763,6 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 @media (width <= 640px) {
   .topbar { padding-inline: 12px; font-size: 10px; letter-spacing: .12em; }
   .topbar nav { gap: 8px; }
-  .journal-notice-region { left: 12px; right: 12px; bottom: 12px; width: auto; }
-  .journal-notice { padding: 8px 8px 8px 12px; font-size: 14px; }
   .story-card { padding: 23px; }
   .entry-items { grid-template-columns: 1fr; }
   .journal-grid { gap: 8px; }
@@ -804,6 +781,7 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
   }
   .journal-ribbon[aria-current=true] { padding-left: 4px; box-shadow: inset 0 -3px 0 var(--journal-paper); }
   .journal-ribbon-count { font-size: 10px; }
+  .journal-ribbon .unread-dot { margin-block-start: 0; }
   .journal-spread { grid-template-columns: 1fr; border-radius: 0; }
   .journal-page { padding: 16px 18px 26px; box-shadow: none; }
   /* One page at a time: the contents (choosing) or a reading page (an entry, or the section intro). */
