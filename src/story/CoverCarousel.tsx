@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import { ExternalLink } from './ExternalLink'
 import type { Figure } from './model'
 
+/**
+ * Retired from the cover (feedback #62): Fritz's portrait took its place. Kept, with its styles and
+ * `coverFigures.ts`, for the planned gallery of every image on the site (#56).
+ */
 export function CoverCarousel({ figures }: { figures: Figure[] }) {
   const [index, setIndex] = useState(0)
   const [hovering, setHovering] = useState(false)
@@ -46,7 +51,7 @@ export function CoverCarousel({ figures }: { figures: Figure[] }) {
             {figures.map((image, slide) => (
               <div className="cover-caption" inert={slide !== index} key={slide}>
                 {image.caption}
-                <small>{image.creator} · <a href={image.source}>Source</a> · <a href={image.licenseUrl}>{image.license}</a></small>
+                <small>{image.creator} · <ExternalLink href={image.source}>Source</ExternalLink> · <ExternalLink href={image.licenseUrl}>{image.license}</ExternalLink></small>
               </div>
             ))}
           </figcaption>
