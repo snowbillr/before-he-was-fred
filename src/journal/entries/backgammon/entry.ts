@@ -2,7 +2,7 @@ import type { JournalEntry } from '../../model'
 
 export default {
   id: 'backgammon',
-  section: 'kit',
+  section: 'games',
   title: 'Backgammon',
   subtitle: '“Puff”',
   icon: { paths: 'M3 4.5h18v15H3ZM12 4.5v15M4.5 4.5l1.5 5.5 1.5-5.5M8 4.5l1.5 5.5 1.5-5.5M13 19.5l1.5-5.5 1.5 5.5M16.5 19.5l1.5-5.5 1.5 5.5' },

@@ -107,7 +107,7 @@ export default function Journal({ view, navigate, openLetter }: {
   const page = Math.min(Math.max(view.page ?? selectedPage, 0), pageCount - 1)
   const slots = isGrid ? entries.slice(page * SLOTS_PER_PAGE, (page + 1) * SLOTS_PER_PAGE) : entries
   const pageView = isGrid ? { page } : {}
-  const contentsName = section.layout === 'stamps' ? 'Stamps' : isGrid ? 'Badges' : 'Contents'
+  const contentsName = section.layout === 'stamps' ? 'Passport' : isGrid ? 'Badges' : 'Contents'
   const introName = SectionWidget ? 'Introduction and converter' : 'Introduction'
   const open = (entryId: string) => navigate({ section: section.id, entryId, ...pageView })
   const toContents = () => navigate({ section: section.id, ...pageView })

@@ -2,7 +2,7 @@ import type { JournalEntry } from '../../model'
 
 export default {
   id: 'poker',
-  section: 'kit',
+  section: 'games',
   title: 'Poker',
   icon: { paths: 'M12 3c3 3 6.5 5 6.5 8a3 3 0 0 1-5.4 1.8L14 17h-4l.9-4.2A3 3 0 0 1 5.5 11c0-3 3.5-5 6.5-8ZM8 20.5h8' },
   paragraphs: [

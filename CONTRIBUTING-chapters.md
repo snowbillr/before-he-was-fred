@@ -21,13 +21,15 @@ Chapter 3 is the first consumer of the production story components. Build the ot
 
 ## The journal
 
-The reader's journal is a booklet that opens in the same dialog as the letter. It has six sections, defined once in [`src/journal/sections.ts`](src/journal/sections.ts) (order, ribbon label, intro text, layout and any section widget):
+The reader's journal is a booklet that opens in the same dialog as the letter. It has seven sections, defined once in [`src/journal/sections.ts`](src/journal/sections.ts) (order, ribbon label, intro text, layout and any section widget):
 
 | Section | `section` | Right page | Each entry needs |
 | --- | --- | --- | --- |
 | Field Notes | `'notes'` | contents list | no `icon`, no `stamp` |
-| Food & Drink, Languages, Money, Kit & Pastimes | `'food'`, `'languages'`, `'money'`, `'kit'` | badge grid, 4 a row, 20 a page | an `icon` |
-| Stamps | `'stamps'` | stamp grid styled as passport pages | `stamp` art, no `icon` |
+| Getting There, Food & Drink, Languages, Money, Games | `'transport'`, `'food'`, `'languages'`, `'money'`, `'games'` | badge grid, 4 a row, 20 a page | an `icon` |
+| Passport | `'stamps'` | stamp grid styled as passport pages | `stamp` art, no `icon` |
+
+Getting There holds every vehicle the letter describes (the hired car, buses, the Chevrolet and Ford trucks, horse sleds, the horses, trains, the Orient Express, the Bosphorus ferry, the Piraeus motorboat and Corinth tug) and the three ships (Città di Bari, Egitto, Conte di Savoia). Games holds the games Fritz and Strauss played (Sixty-Six, playing cards, backgammon, poker, Skat). The Passport section keeps the internal id `'stamps'`; only its label and title say Passport.
 
 Every item is one type, `JournalEntry` in [`src/journal/model.ts`](src/journal/model.ts): an `id`, a `section`, a `title`, non-empty `paragraphs`, and optionally a `subtitle` (Fritz's own word, e.g. `“Dukh”`), ordered `items` (each a `label` and non-empty `paragraphs`), one `figure` plus `additionalFigures`, a `widget` (see below), and `sources` (a list of `{ label, url }` linking the outside sources behind the text; they open in a new tab). Every Field Note that draws on anything beyond the letter lists its sources. Set `timeline: true` and give each item a `date` to draw the items as a dated vertical timeline instead of numbered boxes. Paragraphs use the same rich text as cards: `[[p08-s28]]` citations and `{{id|text}}` mentions. Use the same figure attribution and rights fields as for story cards; journal figures are not part of the cover gallery. Keep the essential story on the card even when the journal is closed.
 
@@ -42,9 +44,9 @@ Entry IDs are lowercase and hyphenated, and **unique across the whole journal** 
 
 Every entry must be pointed at from at least one card, or it could never be collected. There are three ways, all plain data in `chapter.ts`:
 
-1. **Inline mentions** in card text: `{{doogh|doogh}}` or `{{lavash|“hand towels.”}}`, written `{{entry-id|visible text}}`. They render in the "Accent + icon" style: the words in bold accent, followed by the entry's badge at text size. Before the reader has collected the entry the words are plain ink and the badge is grey. Selecting one opens the journal at that entry. Use mentions for badges, where the item is a word in Fritz's text; they also work inside journal paragraphs (a Money badge can mention a Kit one), where they link only once the target is collected. Mentions sit happily beside citations: `…a dish of {{pilaf|pilaf}}.[[p03-s20]]`.
+1. **Inline mentions** in card text: `{{doogh|doogh}}` or `{{lavash|“hand towels.”}}`, written `{{entry-id|visible text}}`. They render in the "Accent + icon" style: the words in bold accent, followed by the entry's badge at text size. Before the reader has collected the entry the words are plain ink and the badge is grey. Selecting one opens the journal at that entry. Use mentions for badges, where the item is a word in Fritz's text; they also work inside journal paragraphs (a Games badge can mention another), where they link only once the target is collected. Mentions sit happily beside citations: `…a dish of {{pilaf|pilaf}}.[[p03-s20]]`.
 2. **`journalRefs`** on a step, for entries that aren't one word in the text: `journalRefs: ['erzincan-relief']`, in reading order, without repeats. Each renders as a "Field Note · <title>" button on the card. Link a note from the first card where it comes up rather than from every card that touches the topic.
-3. **`borderEvent.stamp`** for stamps. A step where the travelers meet a frontier formality carries `borderEvent: { kind, title, detail, stamp }`. `kind` is `'exit'`, `'crossing'`, `'control-stop'` or `'arrival'` and sets the banner's label (`'exit'` is for leaving a country without crossing into the next on the same card, as at Bazargan, Istanbul and Piraeus). `stamp` names a Stamps entry; the whole banner becomes that stamp's link. Every stamp must be named by a banner.
+3. **`borderEvent.stamp`** for stamps. A step where the travelers meet a frontier formality carries `borderEvent: { kind, title, detail, stamp }`. `kind` is `'exit'`, `'crossing'`, `'control-stop'` or `'arrival'` and sets the banner's label (`'exit'` is for leaving a country without crossing into the next on the same card, as at Bazargan, Istanbul and Piraeus). `stamp` names a Passport entry; the whole banner becomes that stamp's link. Every stamp must be named by a banner.
 
 ### Collecting and order
 
@@ -53,7 +55,7 @@ Readers **collect** entries as they read: an entry is added when the first card 
 ### Badge icons and stamp art
 
 - **Icons** (`icon: { paths, label? }`) are path data on a **24 × 24 grid**, stroke only: no fills, no colors, no stroke widths. [`Badge.tsx`](src/journal/Badge.tsx) owns the stroke (1.6, round caps and joins) and the `.badge` styles own the colors and the collected, silhouette and selected states, so every badge draws alike. Keep shapes inside roughly 3–21 so the round caps aren't clipped, and keep them simple enough to read at 1.2 em inline. `label` is optional short text drawn under the icon (`'oui'`, `'TL'`, `'kran'`); when you use it, leave the bottom quarter of the grid free.
-- **Stamps** (`stamp: { country, place, date, ink, shape, mark? }`) hold only words, ink and outline. `shape` is `'round'`, `'oval'` or `'rect'`; `ink` is a dark `#rrggbb` so the text stays legible on the sage page; `mark` is an optional word such as `'EXIT'` or `'ENTRY'`. [`Stamp.tsx`](src/journal/Stamp.tsx) does the layout, type size, tilt and ink texture. Stamps are illustrations, not reproductions of Fritz's passport, and the Stamps intro says so.
+- **Stamps** (`stamp: { country, place, date, ink, shape, mark? }`) hold only words, ink and outline. `shape` is `'round'`, `'oval'` or `'rect'`; `ink` is a dark `#rrggbb` so the text stays legible on the sage page; `mark` is an optional word such as `'EXIT'` or `'ENTRY'`. [`Stamp.tsx`](src/journal/Stamp.tsx) does the layout, type size, tilt and ink texture. Stamps are illustrations, not reproductions of Fritz's passport, and the Passport intro says so.
 
 ### Widgets
 
@@ -70,7 +72,7 @@ The Distance entry (`src/journal/entries/distance/`) is measured from every chap
 - the title, a paragraph, a subtitle, an item label or a figure's attribution is empty, or `widget` isn't a component
 - `converter` is set outside Money, names an unknown currency or a negative amount
 - a citation doesn't resolve, a mention names an unknown entry or has no visible text, or a stray `[[`, `]]`, `{{` or `}}` is left after tokenizing
-- a `journalRefs` id is unknown or repeated, a `borderEvent` has an unknown `kind`, no title or detail, or a `stamp` that isn't a Stamps entry
+- a `journalRefs` id is unknown or repeated, a `borderEvent` has an unknown `kind`, no title or detail, or a `stamp` that isn't a Passport (`'stamps'`) entry
 - an entry is never pointed at (a stamp must be named by a banner)
 
 ## Checking your work

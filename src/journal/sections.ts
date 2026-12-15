@@ -34,6 +34,16 @@ export const sections: JournalSection[] = [
     layout: 'contents',
   },
   {
+    id: 'transport',
+    label: 'Getting There',
+    title: 'Getting There',
+    intro: [
+      'Everything that carried Fritz and Strauss from Tehran to New York: a hired car, crowded buses, a Chevrolet and a Ford truck in the snow, horse sleds and the horses that pulled them, slow trains and the Orient Express, a Bosphorus ferry, the Adriatic motorship they missed and the one they caught, and the Conte di Savoia.',
+      'Each badge is added when you reach the card where it first comes up; until then its slot shows only a silhouette and the chapter.',
+    ],
+    layout: 'icons',
+  },
+  {
     id: 'food',
     label: 'Food & Drink',
     title: 'Food & Drink',
@@ -65,23 +75,22 @@ export const sections: JournalSection[] = [
     widget: MoneyConverter,
   },
   {
-    id: 'kit',
-    label: 'Kit & Pastimes',
-    title: 'Kit & Pastimes',
+    id: 'games',
+    label: 'Games',
+    title: 'Games',
     intro: [
-      'What the travelers carried, wore, lost and passed the time with: mountain boots and galoshes, Strauss’s pocketknife, a photo album that closed a customs search, cards in a freezing inn and Skat on the liner.',
-      'Each badge is added when you reach the card where it first comes up; until then its slot shows only a silhouette and the chapter.',
+      'How Fritz and Strauss passed the waiting: Sixty-Six in a freezing inn, cards and backgammon while the road stayed closed, poker with officers on a night train and, at last, on the liner, the Skat they had been waiting for.',
+      'Each badge is added when you reach the card where that game first comes up; until then its slot shows only a silhouette and the chapter.',
     ],
     layout: 'icons',
   },
   {
     id: 'stamps',
-    label: 'Stamps',
-    title: 'Stamps',
+    label: 'Passport',
+    title: 'Passport',
     intro: [
       'One stamp for each frontier on the way from Tehran to New York: leaving Iran at Bazargan, into Turkey at Gürbulak and out of it at Istanbul, into Greece at Pythion and out at Piraeus, into Italy at Brindisi, the British control at Gibraltar and the arrival in New York. Gibraltar was a wartime control stop, not another country crossing.',
       'These stamps are illustrations, not reproductions of anything in Fritz’s passport. The letter never describes a border stamp. The one place it says a border post wrote something into their passports is Gürbulak, where Turkish customs entered their money, silver and collection because there were no seals.',
-      'Each stamp is added when you reach the card with its border banner; selecting the banner opens the stamp here.',
     ],
     layout: 'stamps',
   },

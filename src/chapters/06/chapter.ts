@@ -35,7 +35,7 @@ export default {
       path: ['naples', 'mediterranean-sea', 'gibraltar'],
       transport: { label: 'SS Conte di Savoia (Italian Line)', modes: ['liner'] },
       paragraphs: [
-        'At noon sharp on January 24, the Conte di Savoia sailed out of Naples with Fritz, Strauss, and their belongings.[[p20-s13]][[p20-s24]] They had made the connection. The water slammed against their “extremely poor outside cabin,” but at least they had it to themselves.[[p20-s25]][[p20-s26]]',
+        'At noon sharp on January 24, the {{conte-di-savoia|Conte di Savoia}} sailed out of Naples with Fritz, Strauss, and their belongings.[[p20-s13]][[p20-s24]] They had made the connection. The water slammed against their “extremely poor outside cabin,” but at least they had it to themselves.[[p20-s25]][[p20-s26]]',
         'The days settled into meals and cards. Most passengers were emigrants coming out of Germany.[[p20-s27]] Fritz and Strauss shared a table with three Hungarians and spent time with older couples from southern Germany. At last they had enough players for the game of {{skat|Skat}} they’d been waiting for.[[p20-s28]][[p20-s29]]',
       ],
       figure: {
@@ -51,7 +51,6 @@ export default {
         title: 'An approximate sea route',
         paragraphs: ['The map draws an approximate direct sea line between ports rather than the ship’s logged course.'],
       },
-      journalRefs: ['conte-di-savoia'],
     },
     {
       id: 'gibraltar',
@@ -96,7 +95,6 @@ export default {
         title: 'An approximate Atlantic track',
         paragraphs: ['The plotted Atlantic track is an approximate great-circle line.'],
       },
-      journalRefs: ['conte-di-savoia'],
     },
     {
       id: 'new-york',
@@ -123,7 +121,7 @@ export default {
           'The pin marks the approximate approach to Manhattan described on the last page.[[p20-s38]] The passenger manifest records their arrival on February 1; Fritz, writing on February 21, put it “3 weeks ago.”[[p15-s10]]',
         ],
       },
-      journalRefs: ['distance', 'conte-di-savoia'],
+      journalRefs: ['distance'],
     },
     {
       id: 'brooklyn',
@@ -196,7 +194,7 @@ export default {
       steady: true,
       paragraphs: [
         'In March 1945, Fritz petitioned for citizenship as “Fritz Liebman Riesenfeld, also known as Fred Liebman Reed,” and asked the court to make the new name his own. He listed himself as stateless, once of Germany. The dental surgeon of 1940 was by then a dental student, starting over. That August he took the oath of allegiance.',
-        'Fritz Riesenfeld had become Fred Reed. He went on to be a successful dentist in New York and a renowned philatelist. On the road out of Tehran, Strauss had teased him on every rough stretch about whether his {{postage-stamps|postage stamps}} would survive the trip.[[p02-s12]]',
+        'Fritz Riesenfeld had become Fred Reed. He went on to be a successful dentist in New York and a renowned philatelist. On the road out of Tehran, Strauss had teased him on every rough stretch about whether his postage stamps would survive the trip.[[p02-s12]]',
         'Fred and Lottie had two sons and four grandchildren, and today there are great-grandchildren too. Every one of them traces back to the winter of 1939, when a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
       ],
       figure: {
