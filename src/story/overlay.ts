@@ -15,7 +15,8 @@ export type JournalView = {
   resume?: JournalResume
 }
 export type JournalResume = { scroll: { left: number; right: number; spread: number }; citationIndex?: number }
-export type LetterView = { mode: 'citation'; sentenceId: SentenceId } | { mode: 'full'; key: string }
+/** `citation` shows one or more cited sentences (a run of adjacent citations), highlighted together. */
+export type LetterView = { mode: 'citation'; sentenceIds: SentenceId[] } | { mode: 'full'; key: string }
 export type Overlay =
   | { kind: 'letter'; view: LetterView; returnTo?: JournalView }
   | { kind: 'journal'; view: JournalView }

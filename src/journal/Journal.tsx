@@ -176,9 +176,10 @@ export default function Journal({ view, navigate, openLetter }: {
     }
     return { section: section.id, entryId: selected?.id, ...pageView, ...(pane === 'intro' ? { pane: 'intro' as const } : {}), resume: resumeAt }
   }
-  const citeFromEntry = (sentenceId: SentenceId, trigger: HTMLButtonElement) => {
+  const citeFromEntry = (sentenceIds: SentenceId[], trigger: HTMLButtonElement) => {
+    // One button per run of citations, so this index finds the same button on the way back.
     const citationIndex = Array.from(left.current?.querySelectorAll('.citation') ?? []).indexOf(trigger)
-    openLetter({ mode: 'citation', sentenceId }, here(citationIndex))
+    openLetter({ mode: 'citation', sentenceIds }, here(citationIndex))
   }
 
   return (
