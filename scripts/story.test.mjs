@@ -8,6 +8,7 @@ import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
 import { chapterHref, citationPattern, coverHref, isCoverHash, isWaterPalette, mentionedIds, parseChapterHash, resolveChapterEnd, stepActivationLine, stepScrollBlock, tokenize } from '../src/story/model.ts'
 import { overlayReducer } from '../src/story/overlay.ts'
+import { journalPane, journalTurn } from '../src/journal/turn.ts'
 import { buildJournalIndex, mergeJournalEntries, stepJournalEntries, stepReferences } from '../src/journal/order.ts'
 import { CPI_U, DEFAULT_PRESET, LETTER_PRESETS, TOMAN_PER_LIRA_BAZARGAN, convertCurrency, converterStart, formatCompactNumber, formatModernUsd, formatUsd, isCurrencyCode } from '../src/journal/money/currency.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
@@ -128,7 +129,7 @@ test('tokenize reads {{entry-id|text}} mentions beside citations and leaves malf
 })
 
 test('one overlay at a time: a citation from the journal returns to the same journal view', () => {
-  const journal = { section: 'notes', entryId: 'erzincan-relief', resume: { scrollTop: 420, citationIndex: 3 } }
+  const journal = { section: 'notes', entryId: 'erzincan-relief', resume: { scroll: { left: 420, right: 0, spread: 0 }, citationIndex: 3 } }
   let state = overlayReducer(null, { type: 'open-journal', view: { section: 'notes', entryId: 'erzincan-relief' } })
   assert.deepEqual(state, { kind: 'journal', view: { section: 'notes', entryId: 'erzincan-relief' } })
   state = overlayReducer(state, { type: 'open-letter', view: { mode: 'citation', sentenceId: 'p11-s02' }, returnTo: journal })
@@ -153,6 +154,45 @@ test('opening one overlay replaces the other, and back without a journal closes'
     { kind: 'journal', view: { section: 'notes', entryId: 'distance' } })
   assert.equal(overlayReducer(journal, { type: 'navigate', view: { mode: 'full', key: 'page-2' } }), journal, 'a letter view cannot navigate the journal')
   assert.equal(overlayReducer(null, { type: 'navigate', view: { section: 'notes' } }), null)
+})
+
+test('back from the letter restores a phone reader’s page, intro pane and spread scroll, and closing forgets them', () => {
+  // A phone scrolls the spread, not the pages; the intro is its own pane; the letter link has no citation.
+  const fromIntro = { section: 'money', page: 0, pane: 'intro', resume: { scroll: { left: 0, right: 0, spread: 640 } } }
+  let state = overlayReducer({ kind: 'journal', view: { section: 'money', pane: 'intro' } },
+    { type: 'open-letter', view: { mode: 'full', key: 'page-1' }, returnTo: fromIntro })
+  state = overlayReducer(state, { type: 'navigate', view: { mode: 'full', key: 'page-4' } })
+  state = overlayReducer(state, { type: 'back' })
+  assert.deepEqual(state, { kind: 'journal', view: fromIntro })
+  assert.equal(state.view.resume.citationIndex, undefined, 'no citation: focus returns to the letter link')
+  // Moving on inside the journal drops the resume point, so a later remount starts fresh.
+  state = overlayReducer(state, { type: 'navigate', view: { section: 'money', entryId: 'kran', page: 0 } })
+  assert.deepEqual(state, { kind: 'journal', view: { section: 'money', entryId: 'kran', page: 0 } })
+  const grid = { section: 'food', entryId: 'doogh', page: 1, resume: { scroll: { left: 120, right: 0, spread: 0 }, citationIndex: 0 } }
+  state = overlayReducer(state, { type: 'open-letter', view: { mode: 'citation', sentenceId: 'p03-s16' }, returnTo: grid })
+  assert.equal(overlayReducer(state, { type: 'close' }), null, 'closing the letter closes the journal too')
+  assert.deepEqual(overlayReducer(state, { type: 'back' }).view, grid, 'the grid page comes back with the entry')
+})
+
+test('the journal’s phone pane and page turns: spread for sections, grid for pages, a slide between phone pages', () => {
+  assert.equal(journalPane({}), 'contents')
+  assert.equal(journalPane({ pane: 'intro' }), 'intro')
+  assert.equal(journalPane({ entryId: 'kran', pane: 'intro' }), 'entry', 'an open entry wins over the intro')
+  assert.equal(journalPane({ entryId: 'gone' }, false), 'contents', 'an entry that is not in the section shows the contents')
+  const ORDER = ['notes', 'food', 'languages', 'money', 'kit', 'stamps']
+  const at = (section, page, pane, entryId) => ({ section, page, pane, entryId })
+  assert.equal(journalTurn(undefined, at('food', 0, 'contents'), false, ORDER), null, 'opening the journal does not turn a page')
+  assert.deepEqual(journalTurn(at('food', 0, 'contents'), at('money', 0, 'contents'), false, ORDER), { target: 'spread', direction: 1 })
+  assert.deepEqual(journalTurn(at('stamps', 0, 'contents'), at('notes', 0, 'contents'), true, ORDER), { target: 'spread', direction: -1 })
+  assert.deepEqual(journalTurn(at('food', 0, 'contents'), at('food', 1, 'contents'), false, ORDER), { target: 'grid', direction: 1 })
+  assert.deepEqual(journalTurn(at('food', 1, 'contents'), at('food', 0, 'contents'), true, ORDER), { target: 'grid', direction: -1 })
+  assert.deepEqual(journalTurn(at('food', 1, 'entry', 'tea'), at('food', 1, 'entry', 'doogh'), false, ORDER), { target: 'left', direction: 1 })
+  assert.equal(journalTurn(at('food', 0, 'entry', 'tea'), at('food', 0, 'entry', 'doogh'), true, ORDER), null, 'a phone has no left page beside the grid')
+  assert.deepEqual(journalTurn(at('food', 0, 'contents'), at('food', 0, 'entry', 'tea'), true, ORDER), { target: 'pane', direction: 1 })
+  assert.deepEqual(journalTurn(at('money', 0, 'contents'), at('money', 0, 'intro'), true, ORDER), { target: 'pane', direction: 1 })
+  assert.deepEqual(journalTurn(at('food', 1, 'entry', 'tea'), at('food', 1, 'contents'), true, ORDER), { target: 'pane', direction: -1 })
+  assert.equal(journalTurn(at('money', 0, 'contents'), at('money', 0, 'intro'), false, ORDER), null, 'wide screens show the intro already')
+  assert.equal(journalTurn(at('food', 0, 'entry', 'tea'), at('food', 1, 'entry', 'tea'), true, ORDER), null, 'a phone reading page hides the grid')
 })
 
 const indexIds = ({ order, firstSeen, collectsAt }) => ({
@@ -515,7 +555,7 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     const food = journalIndex.order.get('food')
     const kebabPage = Math.floor(food.findIndex(({ id }) => id === 'kebab') / 20)
     const grid = renderToStaticMarkup(createElement(Journal, { view: { section: 'food' } }))
-    assert.match(grid, /<h2 id="journal-contents-title" class="journal-contents-title">Badges<\/h2>/)
+    assert.match(grid, /<h2 id="journal-contents-title" class="journal-contents-title"><span class="journal-contents-section">Food &amp; Drink · <\/span>Badges<\/h2>/)
     assert.equal((grid.match(/class="journal-slot( journal-slot-blank)?"/g) ?? []).length, 20, 'twenty slots on the first page')
     assert.equal((grid.match(/data-state="silhouette"/g) ?? []).length, 18)
     assert.ok(grid.includes('Page 1 of 2'))
@@ -1464,6 +1504,38 @@ test('currency converter computes exact Iranian units, Bazargan swap, official 1
       ['istanbul-fine', 25, 'lira'],
     ],
   )
+})
+
+test('on phones the intro and converter stay reachable with nothing found, and reset only shows once something is', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { default: Journal } = await server.ssrLoadModule('/src/journal/Journal.tsx')
+    const { collect, resetJournal } = await server.ssrLoadModule('/src/journal/progress.ts')
+    resetJournal()
+    const contents = renderToStaticMarkup(createElement(Journal, { view: { section: 'money' } }))
+    assert.match(contents, /data-pane="contents"/)
+    assert.match(contents, /<button type="button" class="journal-to-intro"><span>Introduction and converter<\/span><span class="journal-to-intro-progress">0 of 9 found<\/span>/)
+    assert.doesNotMatch(contents, /Reset journal/, 'nothing to reset')
+    assert.match(contents, /Fritz’s letter/)
+    const intro = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', pane: 'intro' } }))
+    assert.match(intro, /data-pane="intro"/)
+    assert.match(intro, /<button type="button" class="journal-back">← Badges<\/button>[\s\S]+<h2 id="overlay-title" tabindex="-1">Money<\/h2>[\s\S]+Currency Converter/)
+    const notes = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
+    assert.match(notes, /class="journal-to-intro"><span>Introduction<\/span>/)
+    assert.match(notes, /class="journal-back">← Contents</)
+    collect(['kran'], { announce: false })
+    const found = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', entryId: 'kran' } }))
+    assert.match(found, /data-pane="entry"/)
+    assert.match(found, /<button type="button" class="journal-reset-open">Reset journal…<\/button><p class="journal-reset-status" role="status" tabindex="-1"><\/p>/)
+    assert.match(found, /aria-label="Badges"/, 'the grid is named for screen readers')
+    assert.match(found, /Kran<\/span><span class="journal-slot-chapter" aria-hidden="true">Ch\. 1<\/span><span class="sr-only">, chapter 1<\/span>/)
+    const food = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', page: 1 } }))
+    assert.match(food, /aria-label="Badges, page 2 of 2"/)
+    assert.match(food, /<span aria-live="polite">Page 2 of 2<\/span>/)
+    resetJournal()
+  } finally {
+    await server.close()
+  }
 })
 
 test('the Money section keeps the converter on its left page, preset by the open badge', async () => {
