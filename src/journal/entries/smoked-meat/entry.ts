@@ -1,5 +1,4 @@
 import type { JournalEntry } from '../../model'
-import cetinkaya from './cetinkaya.jpg'
 
 export default {
   id: 'smoked-meat',
@@ -9,10 +8,4 @@ export default {
   paragraphs: [
     'At five in the afternoon their train reached Çetinkaya, where the line divides, and they had to change.[[p14-s23]][[p14-s24]] “For the first time since Erzurum” there was a chance to buy bread, smoked meat, {{biscuits|biscuits}}, {{peanuts|peanuts}} and {{figs|figs}}, “which we did not let slip.”[[p14-s25]]',
   ],
-  figure: {
-    src: cetinkaya, alt: 'Çetinkaya beyond open fields, with low hills behind it',
-    caption: 'Çetinkaya in 2006. At the junction here Fritz and Strauss bought bread, smoked meat, biscuits, peanuts and figs.',
-    creator: 'Hüseyin Öcal', source: 'https://commons.wikimedia.org/wiki/File:%C3%87etinkaya_1_-_panoramio.jpg',
-    license: 'CC BY 3.0', licenseUrl: 'https://creativecommons.org/licenses/by/3.0/', modern: true,
-  },
 } satisfies JournalEntry
