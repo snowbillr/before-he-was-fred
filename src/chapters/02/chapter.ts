@@ -4,7 +4,6 @@ import julfaRoadPhoto from './julfa-road.jpg'
 import kebabPhoto from './kebab-cook.jpg'
 import makuEngraving from './maku.jpg'
 import tabrizPhoto from './tabriz.jpg'
-import teahousePhoto from './teahouse.jpg'
 
 export default {
   id: 2,
@@ -83,15 +82,6 @@ export default {
         'At three they left in an ancient bus loaded mostly with junk. There were only seven people. On the mountain climbs it wheezed along in first gear “slower than a pedestrian,” stopping every two kilometers, Fritz recalled, to top up the boiling radiator.[[p03-s10]][[p03-s11]][[p03-s12]] At dusk they stopped in a small village, where they drank tea in what Fritz called a “picturesque opium den” and dug a few {{pistachios|pistachios}} out of their bag.[[p03-s13]][[p03-s14]]',
         'About ten kilometers before Maku, they found the Chevrolet waiting, and the two men took them to supper in what Fritz called a dive: flatbread, {{yogurt|yogurt}}, and a porridge of flour, sugar, and {{mutton-fat-porridge|mutton fat}}.[[p03-s15]][[p03-s16]] They tore off pieces of bread, added cheese, yogurt or porridge with their fingers, and rolled each one up {{giant-cigarette|“like a giant cigarette.”}}[[p03-s17]] Fritz and Strauss did not ride in the truck until the next morning.[[p03-s31]] Fritz thought the roads were worse than German dirt tracks, but the mountains stood out so sharply in the moonlight that he found the ride delightful all the same.[[p03-s21]][[p03-s22]][[p03-s23]]',
       ],
-      figure: {
-        src: teahousePhoto,
-        alt: 'People sit at an outdoor Iranian teahouse in the shade of trees.',
-        caption: 'An Iranian teahouse photographed in 1933–34. It is not the roadside stop that Fritz described.',
-        creator: 'Annemarie Schwarzenbach · Swiss National Library',
-        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-179.jpg',
-        license: 'Public domain',
-        licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
-      },
     },
     {
       id: 'maku', kind: 'stop', at: 'maku', title: 'Maku', date: 'Dec 22–23, 1939',

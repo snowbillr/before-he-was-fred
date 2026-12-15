@@ -1,8 +1,6 @@
 import type { Chapter } from '../../story/model'
 import agriTopography from './agri-topography.png'
 import eleskirtPhoto from './eleskirt.jpg'
-import tahirJan1Schematic from './tahir-jan1-schematic.svg'
-import tahirJan6Schematic from './tahir-jan6-schematic.svg'
 
 export default {
   id: 3,
@@ -126,16 +124,6 @@ export default {
       id: 'tahir-whiteout', kind: 'leg', title: 'Below the Tahir Crest', date: 'Jan 1, 1940', detail: 'turned back',
       path: ['turkali', 'tahir-turnaround', 'turkali'], transport: { label: 'Three horse sleds, then on foot', modes: ['sled', 'foot'] },
       steady: true,
-      figure: {
-        src: tahirJan1Schematic,
-        alt: 'Not-to-scale schematic of January 1: the sleds left Türkali, turned back short of the Tahir crest in a whiteout, and retreated 6 km; Tahir and Delal beyond the crest were not reached.',
-        caption: 'Not-to-scale schematic of the January 1 attempt, drawn from Fritz’s letter (pp. 8–9). The distance is Fritz’s; the turnaround point is approximate, and no exact elevation or GPS trace is claimed.',
-        creator: 'Before He Was Fred (schematic from Fritz’s letter)',
-        source: 'https://github.com/snowbillr/before-he-was-fred',
-        license: 'CC0 1.0',
-        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-        diagram: true,
-      },
       paragraphs: [
         'After a few hundred meters every track disappeared in deep snow. The men walked ahead to feel for the road—knee-deep meant they were still on it—while sharp ice crystals whipped into their faces. For hours they fought upward step by step, sweating despite the cold.[[p08-s30]][[p08-s31]][[p08-s32]][[p08-s33]][[p08-s34]][[p08-s36]]',
         'Short of the ridge, around a bend, the storm knocked Fritz flat.[[p08-s37]][[p08-s38]] The horses stood stuck past their knees. “It was the end. We could not see 5 m ahead.” The storm howled, the children cried from the covered sled, and drivers and travelers alike were crusted in ice from head to foot.[[p08-s39]][[p08-s40]][[p08-s41]][[p08-s42]][[p08-s43]][[p08-s44]]',
@@ -164,16 +152,6 @@ export default {
     {
       id: 'tahir-crossing', kind: 'leg', title: 'Türkali → Tahir Pass → Tahir → Delal', date: 'Jan 6, 1940', detail: '6 a.m. – 8:30 p.m.',
       path: ['turkali', 'tahir-pass', 'tahir', 'delal'], transport: { label: 'On foot, then by horse sled', modes: ['foot', 'sled'] },
-      figure: {
-        src: tahirJan6Schematic,
-        alt: 'Not-to-scale schematic of January 6: from Türkali at 6 a.m. past the January 1 turnaround to the Tahir crest after two hours, Tahir at 10 a.m. (18 km), and Delal about 20 km further at about 8:30 p.m.',
-        caption: 'Not-to-scale schematic of the January 6 crossing, drawn from Fritz’s letter (pp. 9–10). Distances and times are Fritz’s; no exact elevation or GPS trace is claimed.',
-        creator: 'Before He Was Fred (schematic from Fritz’s letter)',
-        source: 'https://github.com/snowbillr/before-he-was-fred',
-        license: 'CC0 1.0',
-        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-        diagram: true,
-      },
       paragraphs: [
         'Fritz was awake from 1 a.m. listening for wind. At 4:30 he watched the stars fade and went to wake the driver; they set out at 6 a.m.[[p10-s04]][[p10-s07]][[p10-s08]][[p10-s09]] Walking behind the luggage sled in clear sun, they passed the scene of the disaster, reached the pass of the Tahir Mountains after two hours, and walked two hours along the heights.[[p10-s10]][[p10-s11]][[p10-s14]]',
         'Riding the luggage downhill, the sled slid and tipped Fritz into the snow while Strauss told a story and did not notice his audience crawling out 50 m behind.[[p10-s16]][[p10-s17]] By 10 a.m. they had covered the 18 km to Tahir, where villagers crowded the “Doctor” until Strauss ceremoniously opened his pocketknife.[[p10-s20]][[p10-s23]][[p10-s24]]',

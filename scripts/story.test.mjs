@@ -1227,7 +1227,7 @@ test('mobile leg labels stay inside the pinned map and endpoints paint after mid
   assert.ok(harborIndex > bightIndex, 'expected New York Harbor endpoint pin to paint after mid-route New York Bight pin')
 })
 
-test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 turnaround from the Jan 6 crest, and keeps the inline schematic out of the cover', async () => {
+test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 turnaround from the Jan 6 crest, and carries no inline schematic (feedback #14)', async () => {
   const chapters = await loadAllChapters()
   const ch3 = chapters.find((chapter) => chapter.id === 3)
   assert.deepEqual(parseChapterHash('#/chapter/3/failed-crossing'), { chapter: 3, step: 'failed-crossing' })
@@ -1273,9 +1273,7 @@ test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 t
     assert.equal(ch3.steps.some((step) => step.journalRefs?.includes(retired)), false)
   }
   const diagrams = ch3.steps.flatMap(({ figure }) => figure?.diagram ? [figure] : [])
-  assert.ok(diagrams.length > 0, 'Tahir schematic is inline on a story card')
-  const cover = chapterFigures(chapters)
-  assert.equal(diagrams.some((figure) => cover.includes(figure)), false, 'inline schematic must not enter the cover carousel')
+  assert.equal(diagrams.length, 0, 'Tahir schematics are no longer shown on the crossing cards')
 })
 
 test('Chapter 3 cards carry the truck, sled, storm and cold-feet story without field note drawers', async () => {
@@ -1404,7 +1402,8 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   const sivas = ch4.steps.find((step) => step.id === 'sivas')
   assert.match(sivas.paragraphs[0], /−28 °C/)
   assert.match(sivas.paragraphs[1], /14-year-old boy/)
-  assert.match(sivas.figure.caption, /not a photograph of the relief trains/)
+  assert.doesNotMatch(sivas.figure.caption, /not a photograph of the relief trains/)
+  assert.match(sivas.figure.caption, /arrived here at 9 p\.m\. on January 13/)
 
   const dossier = journalEntries.find(({ id }) => id === 'erzincan-relief')
   assert.ok(chapters.every((chapter) => !chapter.journalEntries?.some(({ id }) => id === 'erzincan-relief')), 'defined once, as a journey-wide entry')
@@ -1693,6 +1692,26 @@ test('Languages, Money, Getting There and Games: badges collected in journey ord
   assert.match(bazargan, /\{\{border-swap\|gave him 14 toman for 7 lira\}\}\.\[\[p04-s16\]\]/)
   assert.deepEqual(entry('border-swap').converter, { currency: 'toman', amount: 14 })
   assert.ok(journalEntries.filter(({ section }) => section === 'money').every(({ converter }) => isCurrencyCode(converter?.currency)))
+})
+
+test('no photograph appears twice across story cards and journal entries (feedback #11)', async () => {
+  const { chapters, journalEntries } = await loadStory()
+  const seen = new Map()
+  const add = (figure, where) => {
+    if (!figure || figure.diagram) return
+    for (const key of [figure.source, figure.src]) {
+      assert.equal(seen.has(key), false, `${where} repeats a photograph already used at ${seen.get(key)}: ${key}`)
+      seen.set(key, where)
+    }
+  }
+  for (const chapter of chapters) for (const step of chapter.steps) {
+    add(step.figure, `chapter ${chapter.id}/${step.id}`)
+    for (const figure of step.additionalFigures ?? []) add(figure, `chapter ${chapter.id}/${step.id}`)
+  }
+  for (const entry of journalEntries) {
+    add(entry.figure, `journal/${entry.id}`)
+    for (const figure of entry.additionalFigures ?? []) add(figure, `journal/${entry.id}`)
+  }
 })
 
 test('the relief layer inverts the chapter map projection exactly like d3', () => {
