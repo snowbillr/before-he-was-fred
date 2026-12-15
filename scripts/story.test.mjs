@@ -13,7 +13,7 @@ import { buildJournalIndex, mergeJournalEntries, stepJournalEntries, stepReferen
 import { CPI_U, DEFAULT_PRESET, LETTER_PRESETS, TOMAN_PER_LIRA_BAZARGAN, convertCurrency, converterStart, formatCompactNumber, formatModernUsd, formatUsd, isCurrencyCode } from '../src/journal/money/currency.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
-import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
+import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, orthographicInvert, stepPoints } from '../src/story/mapGeometry.ts'
 import { validateJournal } from './journal.mjs'
 import { summarizeRouteDistances } from '../src/story/routeDistances.ts'
 
@@ -1665,4 +1665,28 @@ test('Languages, Money and Kit & Pastimes: badges collected in journey order, wi
   assert.match(bazargan, /\{\{border-swap\|gave him 14 toman for 7 lira\}\}\.\[\[p04-s16\]\]/)
   assert.deepEqual(entry('border-swap').converter, { currency: 'toman', amount: 14 })
   assert.ok(journalEntries.filter(({ section }) => section === 'money').every(({ converter }) => isCurrencyCode(converter?.currency)))
+})
+
+test('the relief layer inverts the chapter map projection exactly like d3', () => {
+  const views = [
+    { center: [51.4, 35.7], scale: 2400, offset: [900, 420] },
+    { center: [-30, 41], scale: 700, offset: [760, 460] },
+    { center: [29, 41], scale: 60000, offset: [-1200, 3000] },
+  ]
+  for (const view of views) {
+    const projection = geoOrthographic().rotate([-view.center[0], -view.center[1]]).scale(view.scale).translate(view.offset)
+    const invert = orthographicInvert(view)
+    for (let x = 0; x <= 1440; x += 180) {
+      for (let y = 0; y <= 900; y += 150) {
+        const ours = invert(x, y)
+        const [rx, ry] = view.offset
+        const onGlobe = Math.hypot(x - rx, y - ry) < view.scale
+        assert.equal(Boolean(ours), onGlobe)
+        if (!ours) continue
+        const expected = projection.invert([x, y])
+        assert.ok(Math.abs(ours[0] - expected[0]) < 1e-6 && Math.abs(ours[1] - expected[1]) < 1e-6,
+          `(${x}, ${y}) -> ${ours} vs ${expected}`)
+      }
+    }
+  }
 })
