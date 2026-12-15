@@ -10,7 +10,7 @@ export default {
   id: 4,
   title: 'Through Earthquake Ruins',
   date: 'Jan 7–16, 1940',
-  dek: 'Over the pass at last, they reach the railway, but the line west runs through Erzincan, where an earthquake struck on the very night the snow held them back. The city is in ruins, and the time they have lost is starting to count.',
+  dek: 'Over the pass at last, they reach the railway, but the line west runs through Erzincan, where an earthquake struck on the very night the snow held them back. The city is in ruins, and every new delay now threatens the journey itself.',
   waypoints: {
     delal: { label: 'Delal', coordinates: [42.2500, 39.8500], approximate: true },
     horasan: { label: 'Horasan', coordinates: [42.1733, 40.0450] },
@@ -75,7 +75,8 @@ export default {
       path: ['hasankale', 'erzurum'], transport: { label: 'Horse sled', modes: ['sled'] },
       paragraphs: [
         'In Hasankale the police held back their passports to push them onto a train to Erzurum, even though they had already paid for the sled and had no money to spare.[[p11-s17]][[p11-s18]][[p11-s19]] After a long argument, an official rode along to Erzurum carrying their documents.[[p11-s20]]',
-        'Fritz rode with five men. One kept asking the same question in what sounded like {{french|French}}, then decided Fritz could not speak French either. At times the road had been shoveled out between three-meter walls of snow.[[p11-s21]][[p11-s22]][[p11-s23]][[p11-s25]]',
+        'Their own sled was full, so Fritz rode in another with five men.[[p11-s21]] One of them kept trying to talk to him. When he realized Fritz did not understand, he shouted at him in what were presumably meant to be {{french|French}} sounds: “Avéh vous arrivéh.”[[p11-s22]] Fritz could think of nothing sensible to say. The man repeated his question five times, his face ever more strained, then turned to the others and declared with contempt that Fritz couldn’t speak French either.[[p11-s23]]',
+        'The 35 km to Erzurum crossed a difficult mountain range. At times the road had been laboriously shoveled out between three-meter walls of snow.[[p11-s24]][[p11-s25]]',
       ],
     },
     {
@@ -111,7 +112,7 @@ export default {
       id: 'erzincan', kind: 'stop', at: 'erzincan', title: 'Four hours in Erzincan', date: 'About Jan 12, 1940',
       paragraphs: [
         'Their train stopped in Erzincan for four hours. Fritz and Strauss walked through the ruins of what he called a completely destroyed city. It would fill pages, he wrote, to describe what he saw.[[p14-s12]][[p14-s13]]',
-        'What he saw: everything still lay as the earthquake had left it, because the bitter cold made clearing the rubble hard. What he was told: of 18,000 inhabitants, more than 13,000 were dead.[[p14-s15]][[p14-s14]]',
+        'He wrote just enough to give a sense of it. Everything still lay as the earthquake had left it, because the bitter cold made clearing the rubble hard. He was told that of 18,000 inhabitants, more than 13,000 were dead.[[p14-s15]][[p14-s14]]',
       ],
       context: {
         title: 'Where and when',
@@ -155,7 +156,7 @@ export default {
       id: 'cetinkaya-to-sivas', kind: 'leg', title: 'Çetinkaya → Sivas', date: 'Jan 13, 1940',
       path: ['cetinkaya', 'sivas'], transport: { label: 'Connecting train', modes: ['train'] },
       paragraphs: [
-        'On the Sivas train, Fritz noticed that the {{knitted-gloves|lined knitted gloves}} Gerd had given him were gone. They reached Sivas at nine that night and were told to expect the Ankara connection at two in the morning.[[p14-s26]][[p14-s27]][[p14-s30]]',
+        'On the Sivas train, Fritz noticed that the {{knitted-gloves|lined knitted gloves}} someone had given him more than two years before were gone. They reached Sivas at nine that night and were told to expect the Ankara connection at two in the morning.[[p14-s26]][[p14-s27]][[p14-s30]]',
       ],
     },
     {
@@ -226,7 +227,7 @@ export default {
       },
       context: {
         title: 'The surviving letter',
-        paragraphs: ['Fritz wrote up the Marmara arrival and its aftermath in Brooklyn, using notes and memory.[[p15-s09]][[p15-s10]] Pages 18–19 are missing from the surviving letter. That gap falls later, on the journey through Greece.'],
+        paragraphs: ['Fritz wrote up the Marmara arrival and its aftermath in Brooklyn, using notes and memory.[[p15-s09]][[p15-s10]]'],
       },
     },
   ],

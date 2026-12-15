@@ -160,8 +160,8 @@ export default {
       date: 'The 1940s',
       steady: true,
       paragraphs: [
-        'Fritz’s mother knew the Plauts, a Jewish family in Brooklyn, and they helped bring the whole family to America. When Fritz applied for citizenship, Julius Plaut of St. Nicholas Avenue, Brooklyn, swore as his witness that he had known him since March 1, 1940. Each of them took a different road. His parents came by way of Shanghai, where Fritz’s thoughts had gone on New Year’s Eve in the snow. His brother Kurt, who would later go by Curt Reed, came through Cuba. How his brother Ernst made it, no one knows. All three brothers were reunited in New York.',
-        'Kurt and Ernst both joined the US Army, and both trained at Camp Ritchie, Maryland. Ernst enlisted in New York on April 24, 1941, months before Pearl Harbor. In November 1943 he was transferred from a field artillery battalion to Camp Ritchie to train in military intelligence. Kurt enlisted in New York on June 22, 1943, and trained there in Class 14, from December 2, 1943, to January 31, 1944. That made both brothers Ritchie Boys: German-speaking soldiers, many of them Jewish refugees, most of whom were sent to Europe to interrogate prisoners and gather intelligence. Family memory says both brothers went back to Germany as interrogators. Kurt was discharged on November 11, 1945.',
+        'Fritz’s mother knew the Plauts, a Jewish family in Brooklyn, and with their help the whole family made it to America, though not together. His parents came by way of Shanghai. His brother Curt, later Curt Reed, came through Cuba. The letter does not record how his brother Ernst got there. In the end all three brothers were reunited in New York. The tie to the Plauts lasted: when Fritz applied for citizenship, Julius Plaut of St. Nicholas Avenue, Brooklyn, swore as his witness that he had known him since March 1, 1940.',
+        'Curt and Ernst both joined the US Army, and both trained at Camp Ritchie, Maryland. Ernst enlisted in New York on April 24, 1941, months before Pearl Harbor. In November 1943 he was transferred from a field artillery battalion to Camp Ritchie to train in military intelligence. Curt enlisted in New York on June 22, 1943, and trained there in Class 14, from December 2, 1943, to January 31, 1944. That made both brothers Ritchie Boys: German-speaking soldiers, many of them Jewish refugees, most of whom were sent to Europe to interrogate prisoners and gather intelligence. Family memory says both brothers went back to Germany as interrogators. Curt was discharged on November 11, 1945.',
         'Lottie Altmeyer, the woman who would become his wife and the mother of his sons, had escaped Germany too. She worked as an au pair in London through the bombing before she reached New York, and the two met there, a world away from Tehran.',
       ],
       context: {
@@ -169,7 +169,7 @@ export default {
         paragraphs: [
           'The letter ends with the arrival in New York. Everything after it on these last cards comes from family memory, not from the letter, except the brothers’ army service.',
           'Ernst’s service is documented under his Army serial number, 32088054: the National Archives’ World War II Army enlistment records, a March 1943 payroll of Service Battery, 953rd Field Artillery Battalion, and a November 1943 muster roll recording his transfer to the Military Intelligence Training Center at Camp Ritchie (NARA Muster Rolls and Rosters, NAID 85713803). The enlistment record lists him under the name Reed, the surname Fritz also took.',
-          'Kurt’s service is recorded under his Army serial number, 32972895, in the Ritchie Boys Wiki, which lists him as Private Curt Reed, born Kurt Riesenfeld in Germany (1918–2011): enlisted at New York City on June 22, 1943; Camp Ritchie Class 14 (December 2, 1943 – January 31, 1944), Section 5B; discharged November 11, 1945.',
+          'Curt’s service is recorded under his Army serial number, 32972895, in the Ritchie Boys Wiki, which lists him as Private Curt Reed, born in Germany (1918–2011): enlisted at New York City on June 22, 1943; Camp Ritchie Class 14 (December 2, 1943 – January 31, 1944), Section 5B; discharged November 11, 1945.',
         ],
         sources: [
           { label: 'Ritchie Boys Wiki: Ernest D. Riesenfeld', url: 'https://ritchieboys.wiki/wiki/Riesenfeld,_Ernest_D._(32088054)' },
@@ -196,8 +196,8 @@ export default {
       steady: true,
       paragraphs: [
         'In March 1945, Fritz petitioned for citizenship as “Fritz Liebman Riesenfeld, also known as Fred Liebman Reed,” and asked the court to make the new name his own. He listed himself as stateless, once of Germany. The dental surgeon of 1940 was by then a dental student, starting over. That August he took the oath of allegiance.',
-        'Fritz Riesenfeld had become Fred Reed. He went on to be a successful dentist in New York and a stamp collector. On the road out of Tehran, Strauss had teased him on every rough stretch about whether his {{postage-stamps|postage stamps}} would survive the trip.[[p02-s12]]',
-        'Fred and Lottie had two sons. Each son had two children, and they now have children of their own. Every one of them traces back to the winter of 1939, when a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
+        'Fritz Riesenfeld had become Fred Reed. He went on to be a successful dentist in New York and a renowned philatelist. On the road out of Tehran, Strauss had teased him on every rough stretch about whether his {{postage-stamps|postage stamps}} would survive the trip.[[p02-s12]]',
+        'Fred and Lottie had two sons and four grandchildren, and today there are great-grandchildren too. Every one of them traces back to the winter of 1939, when a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
       ],
       figure: {
         src: fredPetition,
