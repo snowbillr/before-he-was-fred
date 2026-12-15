@@ -12,7 +12,7 @@ export default {
   ],
   figure: {
     src: sucukStrings, alt: 'Long strings of small, dark, dry sausages hanging in a shop window, with wrapped slabs of cured meat between them',
-    caption: 'Strings of sucuk, the dry, spiced Turkish sausage, hanging in a shop in Turkey, with wrapped slabs of pastırma between them. Modern photograph, resized. Fritz doesn’t name his sausages; sucuk is the likeliest kind.',
+    caption: 'Strings of sucuk, the dry, spiced Turkish sausage, hanging in a shop in Turkey, with wrapped slabs of pastırma between them. Modern photograph, resized. Fritz doesn’t name his sausages.',
     creator: 'Cacar60', source: 'https://commons.wikimedia.org/wiki/File:Turkish_sausage_%22Sucuk%22_and_Turkish_Pastrami.jpg',
     license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
   },
