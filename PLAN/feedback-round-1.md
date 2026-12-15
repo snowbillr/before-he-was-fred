@@ -94,6 +94,7 @@ Ground rule for every image item: never delete an image file from the repo, only
 - #58 Toast: remove the toast. Show an "unread" marker on newly unlocked entries in the journal and on the header's Journal link. Entries still unlock as the reader scrolls to them.
 - #60 Scrolling letter: one continuous scroll through every page, each with its translation, plus jump-to-page links. Build it after calibration so the highlights carry over.
 - #56 Unused pictures: a gallery page of every image found, with captions and sources, linked from the cover or the journal. Nothing is deleted from the repo.
+- #12 Shanghai: not his parents. The letter is written to his parents, who were still in Tehran, and the same sentence toasts Aunt Lottchen. The card keeps "the loved ones in Shanghai", unnamed, and notes that the family's own road later ran through Shanghai.
 - #30 Curt: the afterword commit (#48) is wrong. It is Curt everywhere, with no "Kurt (Curt Reed)".
 
 ## Proposed PR sequence
