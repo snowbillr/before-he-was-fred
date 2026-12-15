@@ -1,5 +1,4 @@
 import type { Chapter } from '../../story/model'
-import tehranCaravan from './tehran-caravan.webp'
 import snowyRoad from './snowy-road.webp'
 import qazvinHotel from './qazvin-hotel.webp'
 import winterUplands from './winter-uplands.webp'
@@ -58,13 +57,6 @@ export default {
         '“My beloved parents!” Fritz would write in {{german|German}} on Christmas Day.[[p01-s01]][[p01-s03]] Their farewell six days earlier had come so suddenly that everything he still meant to say “remained stuck in my chest.”[[p01-s06]] He waited nearly two hours in the garage, hoping they might come by once more. He thought back over his two years in Tehran and the loyal friends he had made there. He was also grateful he had been able to get his parents out of what he called “the immediate danger zone” in Nazi Germany.[[p01-s11]]',
         'Fritz was traveling with Justin Strauss, a fellow dentist.[[p01-s22]][[p04-s11]][[p04-s12]] Some of their luggage was already on its way to Tabriz on an earlier bus.[[p02-s11]][[p02-s18]] By then everyone was impatient to be off, and one passenger was still missing. At a quarter to five an Armenian girl finally arrived, with heaps of luggage, baskets of provisions, and a crowd of siblings and friends. Even the young man traveling with her had been waiting “full of impatience.”[[p01-s11]][[p01-s12]][[p01-s13]] After a noisy repacking, she sat beside the chauffeur and Fritz squeezed into the middle of the back seat.[[p01-s14]][[p01-s15]] They left Tehran at five, in the twilight, hardly speaking.[[p01-s17]][[p01-s18]]',
       ],
-      figure: {
-        src: tehranCaravan, alt: 'A long line of camels and riders on open ground outside Tehran',
-        caption: 'A caravan on the old track from Tehran toward Varamin, 1935. Camels still carried freight as motor travel expanded.',
-        creator: schwarzenbach,
-        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_Teheran-_Kamelkarawane_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-07-018.jpg',
-        license: 'Public domain', licenseUrl: publicDomain,
-      },
       context: {
         title: 'Reading the route from the letter',
         paragraphs: [
