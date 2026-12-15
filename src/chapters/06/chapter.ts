@@ -171,6 +171,10 @@ export default {
           'Ernst’s service is documented under his Army serial number, 32088054: the National Archives’ World War II Army enlistment records, a March 1943 payroll of Service Battery, 953rd Field Artillery Battalion, and a November 1943 muster roll recording his transfer to the Military Intelligence Training Center at Camp Ritchie (NARA Muster Rolls and Rosters, NAID 85713803). The enlistment record lists him under the name Reed, the surname Fritz also took.',
           'Kurt’s service is recorded under his Army serial number, 32972895, in the Ritchie Boys Wiki, which lists him as Private Curt Reed, born Kurt Riesenfeld in Germany (1918–2011): enlisted at New York City on June 22, 1943; Camp Ritchie Class 14 (December 2, 1943 – January 31, 1944), Section 5B; discharged November 11, 1945.',
         ],
+        sources: [
+          { label: 'Ritchie Boys Wiki: Ernest D. Riesenfeld', url: 'https://ritchieboys.wiki/wiki/Riesenfeld,_Ernest_D._(32088054)' },
+          { label: 'Ritchie Boys Wiki: Curt Reed', url: 'https://ritchieboys.wiki/index.php?title=Reed,_Curt_(32972895)' },
+        ],
       },
       figure: {
         src: ernestPayroll,

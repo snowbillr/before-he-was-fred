@@ -467,6 +467,8 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .context h3, .approximate { font: 11px/1.5 var(--font-typewriter); color: var(--color-ink-2); }
 .context h3 { text-transform: uppercase; letter-spacing: .13em; margin-bottom: 5px; }
 .context p { font-size: 15px; line-height: 1.6; }
+.context .context-sources { font: 11px/1.5 var(--font-typewriter); margin-top: 12px; }
+.context-sources a { text-decoration: underline; text-underline-offset: 2px; }
 .story-field-notes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .story-field-notes button {
   padding: 8px 11px;

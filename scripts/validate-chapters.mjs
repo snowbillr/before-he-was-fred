@@ -72,6 +72,10 @@ try {
       for (const paragraph of [...step.paragraphs, ...(step.context?.paragraphs ?? [])]) {
         totalReferences += validateCitations(paragraph, path, citations, check)
       }
+      for (const source of step.context?.sources ?? []) {
+        check(filled(source.label), path, 'context sources need a label')
+        check(/^https:\/\//.test(source.url ?? ''), path, `context source ${source.label} needs an https URL`)
+      }
     }
   }
   if (issues.length) {
