@@ -85,6 +85,17 @@ Ground rule for every image item: never delete an image file from the repo, only
 61. Show passport stamps on the relevant story cards too.
 62. Cover: replace "From the archive" with Fritz's photo and signature, cropped from the Declaration of Intention in `public/documents/fritz-riesenfeld-naturalization-papers.pdf`.
 
+## Added after the first pass
+63. Chapter 6 › Fred: give the closing section more weight. When the reader reaches it, the card rises large and centred in the middle of the screen, with Fritz's photo at the top (the same crop as #62).
+64. Bug, Journal › Money: selecting a currency adds its section above the converter instead of replacing the one already there. Clicking back and forth between currencies stacks several sections on the left page. Fix it so only the selected currency's section shows.
+
+## Decisions on the discussion items
+- #54 Citations: calibrate the scans first (#55), then merge same-page citations into one link that highlights every cited sentence.
+- #58 Toast: remove the toast. Show an "unread" marker on newly unlocked entries in the journal and on the header's Journal link. Entries still unlock as the reader scrolls to them.
+- #60 Scrolling letter: one continuous scroll through every page, each with its translation, plus jump-to-page links. Build it after calibration so the highlights carry over.
+- #56 Unused pictures: a gallery page of every image found, with captions and sources, linked from the cover or the journal. Nothing is deleted from the repo.
+- #30 Curt: the afterword commit (#48) is wrong. It is Curt everywhere, with no "Kurt (Curt Reed)".
+
 ## Proposed PR sequence
 | PR | Scope | Items |
 |---|---|---|
@@ -93,8 +104,10 @@ Ground rule for every image item: never delete an image file from the repo, only
 | C | Field notes: sources and links, rewrites, earthquake timeline | 34, 36–41 |
 | D | Journal restructure: drop Kit & Pastimes and cinema, add Games and Transportation, Passport rename, Turkish | 8, 45–51 |
 | E | Food & drink images and calf's head | 43–44 |
-| F | Journal behaviour: reset button, deselect, toast and unread | 52–53, 58 |
-| G | Small functional: new-tab links, stamps on cards, cover signature | 59, 61–62 |
+| F | Journal behaviour: reset button, deselect, toast and unread, currency bug | 52–53, 58, 64 |
+| G | Small functional: new-tab links, stamps on cards, cover signature, Fred finale | 59, 61–63 |
 | H | Letter: calibrate pages, then consolidated citations, then scrolling reader | 55, 54, 60 |
 | I | Map backgrounds | 57 |
-| J | Image gallery or collage | 56 |
+| J | Image gallery | 56 |
+
+Each PR is done by its own agent session and checked by the orchestrating session before it is put up for review. A, C, D and E edit different files and can run in parallel. B follows A, because both edit the chapter files. F follows D, because both touch the journal. H runs as three PRs in sequence.
