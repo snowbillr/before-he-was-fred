@@ -1,4 +1,5 @@
 import type { JournalEntry } from '../../model'
+import driedFigs from './dried-figs.webp'
 
 export default {
   id: 'figs',
@@ -8,4 +9,10 @@ export default {
   paragraphs: [
     'Figs rounded out the shopping at Çetinkaya, after bread, smoked meat, biscuits and peanuts.[[p14-s25]]',
   ],
+  figure: {
+    src: driedFigs, alt: 'A tray of halved dried figs, green and purple skins around red, seedy centers',
+    caption: 'Dried figs. Modern photograph, resized; it shows the fruit in general, not the figs bought at Çetinkaya.',
+    creator: 'Wyatt Tyrone Smith', source: 'https://commons.wikimedia.org/wiki/File:Dried_figs.jpg',
+    license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
+  },
 } satisfies JournalEntry
