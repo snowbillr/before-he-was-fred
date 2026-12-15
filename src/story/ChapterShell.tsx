@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { journalEntries, journalIndex } from '../journal'
 import { JournalButton } from '../journal/JournalButton'
-import { JournalNotice } from '../journal/JournalNotice'
 import { stepJournalEntries, stepKey } from '../journal/order'
 import type { JournalEntry } from '../journal/model'
 import { collect } from '../journal/progress'
@@ -39,7 +38,6 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   const overlay = useOverlay()
   const story = useRef<HTMLElement>(null)
   const menu = useRef<HTMLDetailsElement>(null)
-  const journalButton = useRef<HTMLButtonElement>(null)
   const reduced = useReducedMotion()
   const targetIndex = chapter.steps.findIndex((step) => step.id === target)
   const active = scroll.hash === hash ? scroll.index : targetIndex
@@ -58,9 +56,9 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
     }
   }
 
-  // A card's Field Note button or inline mention always opens its entry, and collects it quietly.
+  // A card's Field Note button or inline mention always opens its entry, collecting it if need be.
   const openEntry = (entry: JournalEntry, trigger: HTMLElement) => {
-    collect([entry.id], { announce: false })
+    collect([entry.id])
     overlay.openJournal({ section: entry.section, entryId: entry.id }, trigger)
   }
 
@@ -133,7 +131,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             </div>
           </details>
           {next && <a className="chapter-neighbor" href={chapterHref(next.id)} aria-label={`Next chapter: ${next.title}`}>→</a>}
-          <JournalButton ref={journalButton} onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, trigger)} />
+          <JournalButton onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, trigger)} />
         </nav>
       </header>
       <p className="sr-only" aria-live="polite" aria-atomic="true">{step ? `${step.title}, ${step.date}` : chapter.title}</p>
@@ -174,11 +172,6 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
           )}
         </footer>
       </main>
-      <JournalNotice onView={(entryId) => {
-        // The notice is gone once the journal opens, so focus comes back to the Journal button.
-        const entry = journalEntries.find(({ id }) => id === entryId)
-        if (entry && journalButton.current) overlay.openJournal({ section: entry.section, entryId }, journalButton.current)
-      }} />
       <OverlayHost state={overlay} closeLabel="Back to the map" />
     </>
   )

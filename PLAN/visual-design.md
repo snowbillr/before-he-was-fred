@@ -102,7 +102,7 @@ The journal fills the same dialog, wider (`min(1180px, 100vw − 48px)`): an ope
 
 * **Phones (≤ 640 px):** one page at a time in the full-screen sheet. The ribbons become a 3 × 2 grid of tabs. The contents page shows first, with an "Introduction" button (plus "and converter" in Money); a reading page has "← Badges" (or Contents, Stamps) back.
 * **Page turns:** a new section slides the spread in (14 px, from the side of its ribbon); a new grid page swings in from the spine (a small `rotateY`); a phone page switch slides 28 px (forward into reading, back to the contents); a new entry beside the grid fades the left page. 280 ms, `cubic-bezier(.2, .7, .3, 1)`; the fade is 180 ms. With `prefers-reduced-motion`, every turn is a 160 ms opacity fade with no movement.
-* **Reset:** "Reset journal…" in small muted type at the foot of the contents page, opposite "Fritz's letter →". It opens an inline confirm (accent-bordered box, "Keep my journal" focused, "Reset journal" in solid accent).
+* **Unread:** a 7px accent dot (paper-coloured on the red ribbons) on a newly found badge, stamp or contents line, on its section ribbon and beside the header's Journal count, until the entry is opened. Screen readers hear ", unread" / ", n unread". (The "Reset journal…" control was removed in feedback round 1.)
 
 The full-letter reader, missing-pages placeholder (pp. 18–19) and calibration rules are defined in `design_doc.md`. Highlight geometry must come from the real per-page calibration, not the prototype's guessed values.
 

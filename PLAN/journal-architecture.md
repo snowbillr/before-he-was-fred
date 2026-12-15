@@ -9,7 +9,7 @@ The journal is the reader's own record of the trip. It's an open booklet with ri
 | | Letter | Journal |
 |---|---|---|
 | Whose | Fritz's (the source) | the reader's (collected and explained) |
-| Opened by | citations, "Read the Full Letter", the journal's "Fritz's letter" link | the Journal button, inline mentions, card "Field Note" buttons, the collect notice |
+| Opened by | citations, "Read the Full Letter", the journal's "Fritz's letter" link | the Journal button, inline mentions, card "Field Note" buttons |
 | Inside the shared frame | one wide page: scan on top, German and English side by side | two-page spread with section ribbons |
 
 This changes `visual-design.md` §6, which says the map and story stay visible beside the letter panel. They now sit dimmed behind it. That doc gets updated in migration step 1.
@@ -55,7 +55,7 @@ src/journal/
   model.ts  sections.ts  index.ts          // types, section table, discovery
   entries/<id>/entry.ts                     // journey-wide entries, images alongside
   progress.ts                               // collected-set store (§5)
-  Journal.tsx  EntryBody.tsx  Badge.tsx  Stamp.tsx  JournalNotice.tsx
+  Journal.tsx  EntryBody.tsx  Badge.tsx  Stamp.tsx
 ```
 
 - **Journey-wide entries:** `src/journal/entries/<id>/entry.ts`, discovered with `import.meta.glob`, the folder name equal to the `id`. Every badge and stamp, and today's shared Field Notes, live here. The currency converter moves with Money into `src/journal/entries/money/` (or wherever the Money section intro lives; see §4).
@@ -105,7 +105,8 @@ Each section intro is plain data in `sections.ts`. The Money section's intro car
 `src/journal/progress.ts` is a store built on `useSyncExternalStore`, like `preferences.ts`:
 
 - **Storage:** a set of collected ids in `localStorage` under a versioned key (`bhwf.journal.v1`). It parses tolerantly: unknown ids are dropped and bad JSON resets to empty. It syncs across tabs through the `storage` event.
-- **API:** `useCollected()`, `collect(ids)`, `useRecentlyCollected()` (for the notice), `resetJournal()`. Two small additions from step 2: `collect(ids, { announce: false })` collects quietly (a card's Field Note button, so the notice doesn't pop up behind the dialog), and `dismissRecent()` lets the notice clear the batch it showed. `createProgressStore(known, storage)` is exported so the store is unit-tested with a fake or throwing storage.
+- **Feedback round 1:** the notice and the reset control are gone. Collected entries are unread until opened: `useUnread()`, `markRead(id)` (the journal calls it whenever it shows an entry), stored under `bhwf.journal.read.v1`; when that key has never been written, everything already collected counts as read. `resetJournal()` stays on the store for the tests only.
+- **API (before round 1):** `useCollected()`, `collect(ids)`, `useRecentlyCollected()` (for the notice), `resetJournal()`. Two small additions from step 2: `collect(ids, { announce: false })` collects quietly (a card's Field Note button, so the notice doesn't pop up behind the dialog), and `dismissRecent()` lets the notice clear the batch it showed. `createProgressStore(known, storage)` is exported so the store is unit-tested with a fake or throwing storage.
 - **Trigger:** `ChapterShell` already computes the active step. One effect calls `collect(index.collectsAt.get(`${chapter.id}/${step.id}`))` whenever it changes. Steps the reader skips with the chapter menu or a deep link aren't collected. Steps passed by scrolling are.
 - **Field Notes collect too.** A note appears in the contents once its card has been passed. Earlier ones show as blank lines marked "Ch. 4". The card button always opens the note, collected or not, and opening it also collects it.
 

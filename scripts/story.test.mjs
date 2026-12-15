@@ -374,10 +374,10 @@ test('stored journal progress parses tolerantly and drops ids the journal no lon
   }
 })
 
-test('the progress store collects once, announces batches, and falls back to memory when storage throws', async () => {
+test('the progress store collects once, tracks unread, and falls back to memory when storage throws', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
-    const { PROGRESS_KEY, createProgressStore } = await server.ssrLoadModule('/src/journal/progress.ts')
+    const { PROGRESS_KEY, READ_KEY, createProgressStore } = await server.ssrLoadModule('/src/journal/progress.ts')
     const known = new Set(['a', 'b', 'c'])
     const saved = new Map([[PROGRESS_KEY, '["c","stale"]']])
     const storage = { getItem: (key) => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value), removeItem: (key) => saved.delete(key) }
@@ -385,33 +385,46 @@ test('the progress store collects once, announces batches, and falls back to mem
     let changes = 0
     store.subscribe(() => changes++)
     assert.deepEqual([...store.getCollected()], ['c'])
+    assert.equal(store.getUnread().size, 0, 'entries collected before unread markers existed count as read')
+    assert.equal(saved.get(READ_KEY), '["c"]', 'and that is stored, so it is decided once')
     const before = store.getCollected()
+    const unreadBefore = store.getUnread()
     store.collect(['c', 'unknown'])
     store.collect(undefined)
+    store.markRead('c')
+    store.markRead('a')
     assert.equal(changes, 0, 'nothing new, no change')
     assert.equal(store.getCollected(), before, 'the snapshot keeps its identity')
+    assert.equal(store.getUnread(), unreadBefore, 'so does the unread snapshot')
     store.collect(['a'])
     store.collect(['b', 'a'])
     assert.deepEqual([...store.getCollected()], ['c', 'a', 'b'])
-    assert.equal(saved.get(PROGRESS_KEY), '["c","a","b"]')
-    assert.deepEqual(store.getRecent().ids, ['a', 'b'], 'batches gather until the notice closes')
-    store.dismissRecent()
-    assert.equal(store.getRecent(), null)
-    store.resetJournal()
-    assert.equal(store.getCollected().size, 0)
-    assert.equal(saved.has(PROGRESS_KEY), false)
-    store.collect(['b'], { announce: false })
-    assert.equal(store.getRecent(), null, 'opening a note directly collects it quietly')
-    saved.set(PROGRESS_KEY, '["a"]')
+    assert.equal(saved.get(PROGRESS_KEY), '["c","a","b"]', 'the collected format is unchanged')
+    assert.deepEqual([...store.getUnread()], ['a', 'b'], 'newly collected entries are unread')
+    store.markRead('a')
+    assert.deepEqual([...store.getUnread()], ['b'])
+    assert.equal(saved.get(READ_KEY), '["c","a"]')
+    saved.set(PROGRESS_KEY, '["a","b"]')
     store.reload()
-    assert.deepEqual([...store.getCollected()], ['a'], 'another tab’s change is picked up')
+    assert.deepEqual([...store.getCollected()], ['a', 'b'], 'another tab’s change is picked up')
+    assert.deepEqual([...store.getUnread()], ['b'])
+
+    const fresh = new Map()
+    const freshStorage = { getItem: (key) => fresh.get(key) ?? null, setItem: (key, value) => fresh.set(key, value), removeItem: (key) => fresh.delete(key) }
+    const newReader = createProgressStore(known, () => freshStorage)
+    newReader.collect(['a'])
+    assert.deepEqual([...newReader.getUnread()], ['a'], 'a new reader’s first entry is unread')
+    assert.deepEqual([...createProgressStore(known, () => freshStorage).getUnread()], ['a'], 'and stays unread after a reload')
 
     const blocked = createProgressStore(known, () => { throw new Error('SecurityError') })
     assert.equal(blocked.getCollected().size, 0)
     blocked.collect(['a', 'b'])
     assert.deepEqual([...blocked.getCollected()], ['a', 'b'])
+    assert.deepEqual([...blocked.getUnread()], ['a', 'b'])
+    blocked.markRead('b')
     blocked.reload()
     assert.deepEqual([...blocked.getCollected()], ['a', 'b'], 'progress survives in memory')
+    assert.deepEqual([...blocked.getUnread()], ['a'])
   } finally {
     await server.close()
   }
@@ -514,7 +527,7 @@ test('a card’s Field Note button opens the journal at that entry, which render
     assert.ok(!blank.includes(`>${entry.title}<`))
     assert.match(blank, new RegExp(`0 of ${noteCount} found`))
 
-    collect([entry.id], { announce: false })
+    collect([entry.id])
     const open = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes', entryId: entry.id } }))
     assert.match(open, /data-pane="entry"/)
     assert.ok(open.includes(`<h2 id="overlay-title" tabindex="-1">${entry.title}</h2>`))
@@ -550,7 +563,7 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     const before = renderToStaticMarkup(createElement(StoryCard, props))
     assert.match(before, /<span role="button" tabindex="0" class="mention" data-collected="false" aria-haspopup="dialog" title="Open Kebab in your journal"><span class="mention-tail">kebab<svg class="badge badge-inline" data-state="silhouette"/)
     assert.equal(before.includes('{{'), false)
-    collect(['kebab', 'doogh'], { announce: false })
+    collect(['kebab', 'doogh'])
     const after = renderToStaticMarkup(createElement(StoryCard, props))
     assert.match(after, /class="mention" data-collected="true"[^>]*><span class="mention-tail">doogh<svg class="badge badge-inline" data-state="collected"/)
     assert.doesNotMatch(renderToStaticMarkup(createElement(StoryCard, { ...props, openMention: undefined })), /role="button"[^>]*class="mention"/, 'no handler, no link')
@@ -570,8 +583,11 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
 
     const open = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', entryId: 'doogh' } }))
     assert.equal(kebabPage, 0)
-    assert.match(open, /data-entry="doogh" aria-current="true"><svg class="badge" data-state="selected"/)
-    assert.match(open, /data-entry="kebab"><svg class="badge" data-state="collected"/)
+    assert.match(open, /data-entry="doogh" aria-current="true"[^>]*><svg class="badge" data-state="selected"/)
+    assert.match(open, /data-entry="kebab" data-unread="true"><svg class="badge" data-state="collected"/)
+    // Newly found and not yet opened: a dot on the badge (with words) and on the section ribbon.
+    assert.match(open, /Kebab<\/span>[\s\S]*?<span class="unread-dot"><span class="sr-only">, unread<\/span><\/span><\/button>/)
+    assert.match(open, /Food &amp; Drink <span class="journal-ribbon-count" aria-hidden="true">2\/36<\/span><span class="unread-dot" aria-hidden="true"><\/span><span class="sr-only">, 2 of 36 found, 2 unread<\/span>/)
     assert.match(open, /<svg class="badge entry-badge" data-state="collected"[\s\S]+<h2 id="overlay-title" tabindex="-1">Doogh<\/h2>/)
     assert.match(open, /“Dukh”/)
     assert.match(open, /aria-current="true">Food &amp; Drink <span class="journal-ribbon-count" aria-hidden="true">2\/36<\/span>/)
@@ -583,7 +599,7 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     // Multi-word mentions keep only their last word with the badge.
     const ch2 = renderToStaticMarkup(createElement(StoryCard, { ...props, step: chapter.steps.find(({ id }) => id === 'tabriz-to-khoy') }))
     assert.match(ch2, /title="Open Lavash in your journal">“hand <span class="mention-tail">towels\.”<svg/)
-    collect(journalEntries.map(({ id }) => id), { announce: false })
+    collect(journalEntries.map(({ id }) => id))
     const full = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', entryId: 'liners-menus' } }))
     assert.ok(full.includes('Page 2 of 2'), 'the page holding the selected badge opens')
     assert.equal((full.match(/data-state="silhouette"/g) ?? []).length, 0)
@@ -674,10 +690,10 @@ test('a border banner opens the journal at its stamp, which the Passport grid sh
     assert.equal((blank.match(/<svg class="stamp" data-state="silhouette"/g) ?? []).length, 8)
     assert.doesNotMatch(blank, /<text/, 'silhouettes carry no words')
 
-    collect(['iran-exit', 'greece-exit'], { announce: false })
+    collect(['iran-exit', 'greece-exit'])
     const open = renderToStaticMarkup(createElement(Journal, { view: { section: 'stamps', entryId: 'greece-exit' } }))
-    assert.match(open, /data-entry="greece-exit" aria-current="true"><svg class="stamp" data-state="selected" data-shape="oval"[^>]*aria-hidden="true"/)
-    assert.match(open, /data-entry="iran-exit"><svg class="stamp" data-state="collected" data-shape="round"/)
+    assert.match(open, /data-entry="greece-exit" aria-current="true"[^>]*><svg class="stamp" data-state="selected" data-shape="oval"[^>]*aria-hidden="true"/)
+    assert.match(open, /data-entry="iran-exit"[^>]*><svg class="stamp" data-state="collected" data-shape="round"/)
     assert.equal((open.match(/data-state="silhouette"/g) ?? []).length, 6)
     assert.match(open, /<svg class="stamp entry-stamp" data-state="collected" data-shape="oval"[^>]*role="img" aria-label="GREECE EXIT stamp: PIRAEUS, 22 JAN 1940"/)
     assert.match(open, /<h2 id="overlay-title" tabindex="-1">Greece: exit, Piraeus<\/h2>/)
@@ -1526,7 +1542,7 @@ test('currency converter computes exact Iranian units, Bazargan swap, official 1
   )
 })
 
-test('on phones the intro and converter stay reachable with nothing found, and reset only shows once something is', async () => {
+test('on phones the intro and converter stay reachable with nothing found; the journal has no reset control', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { default: Journal } = await server.ssrLoadModule('/src/journal/Journal.tsx')
@@ -1535,7 +1551,6 @@ test('on phones the intro and converter stay reachable with nothing found, and r
     const contents = renderToStaticMarkup(createElement(Journal, { view: { section: 'money' } }))
     assert.match(contents, /data-pane="contents"/)
     assert.match(contents, /<button type="button" class="journal-to-intro"><span>Introduction and converter<\/span><span class="journal-to-intro-progress">0 of 9 found<\/span>/)
-    assert.doesNotMatch(contents, /Reset journal/, 'nothing to reset')
     assert.match(contents, /Fritz’s letter/)
     const intro = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', pane: 'intro' } }))
     assert.match(intro, /data-pane="intro"/)
@@ -1543,10 +1558,10 @@ test('on phones the intro and converter stay reachable with nothing found, and r
     const notes = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
     assert.match(notes, /class="journal-to-intro"><span>Introduction<\/span>/)
     assert.match(notes, /class="journal-back">← Contents</)
-    collect(['kran'], { announce: false })
+    collect(['kran'])
     const found = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', entryId: 'kran' } }))
     assert.match(found, /data-pane="entry"/)
-    assert.match(found, /<button type="button" class="journal-reset-open">Reset journal…<\/button><p class="journal-reset-status" role="status" tabindex="-1"><\/p>/)
+    assert.doesNotMatch(found, /Reset journal|journal-reset/)
     assert.match(found, /aria-label="Badges"/, 'the grid is named for screen readers')
     assert.match(found, /Kran<\/span><span class="journal-slot-chapter" aria-hidden="true">Ch\. 1<\/span><span class="sr-only">, chapter 1<\/span>/)
     const food = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', page: 1 } }))
@@ -1575,7 +1590,7 @@ test('the Money section keeps the converter on its left page, preset by the open
     assert.ok(intro.includes('aria-live="polite"'))
     assert.match(intro, /aria-pressed="true"><span>Tabriz–Trabzon deal<\/span>/)
     for (const text of ['1,300 kran · 26,000 shahi', '65.00 Turkish lira', '$76.47', '~$1,836', 'CUUR0000SA0']) assert.ok(intro.includes(text), text)
-    collect(journalEntries.filter(({ section }) => section === 'money').map(({ id }) => id), { announce: false })
+    collect(journalEntries.filter(({ section }) => section === 'money').map(({ id }) => id))
     // The border swap: 14 toman, and the Bazargan line shows the 7 lira it bought.
     const swap = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', entryId: 'border-swap' } }))
     assert.match(swap, /<h2 id="overlay-title" tabindex="-1">The border swap<\/h2>/)
