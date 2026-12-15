@@ -1,4 +1,5 @@
 import type { JournalEntry } from '../../model'
+import teaServer from './tea-server.webp'
 
 export default {
   id: 'tea',
@@ -9,4 +10,11 @@ export default {
     'Tea runs through the whole letter. Fritz ordered it with borscht in Qazvin, and in Tabriz the garage owner Hamid-Aga explained the plan for a truck to Trabzon “over tea.”[[p01-s23]][[p02-s14]]',
     'At a supper stop on the night bus to Khoy they “drank tea in vast quantities”; the bill counted nine glasses.[[p02-s35]][[p03-s03]] On New Year’s Eve in Eleşkirt, tea was all Fritz had to drink Aunt Lottchen’s health.[[p08-s16]] Road workers in Tahir served it with flatbread and honey, and at the Çetinkaya junction they “drank plenty of tea” before the Sivas train.[[p10-s30]][[p14-s26]]',
   ],
+  figure: {
+    src: teaServer, alt: 'A man in white holds a tray of small glasses beside a counter with a samovar and teapots',
+    caption: 'A server with a tray of glasses at an open-air refreshment stall in Persia, 1933–34, with a samovar on the counter behind him. The archive catalogs it as an outdoor coffee bar. Not a place Fritz stopped.',
+    creator: 'Annemarie Schwarzenbach / Swiss National Library',
+    source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-176.jpg',
+    license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+  },
 } satisfies JournalEntry

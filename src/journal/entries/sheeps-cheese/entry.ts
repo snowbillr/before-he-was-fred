@@ -1,4 +1,5 @@
 import type { JournalEntry } from '../../model'
+import lighvanCheese from './lighvan-cheese.webp'
 
 export default {
   id: 'sheeps-cheese',
@@ -9,4 +10,10 @@ export default {
     'At a supper stop halfway from Tabriz to Khoy, with their provisions run out, they ordered bread and cheese.[[p02-s34]][[p02-s36]] They got {{lavash|“hand towels”}} of the best quality and sheep’s cheese, which they “really relished,” along with the last two pickled cucumbers.[[p02-s37]][[p03-s01]][[p03-s02]]',
     'Bread and cheese with tea became a standby. They “stuffed our bellies full” with it again at Maku before their first ride in the Chevrolet.[[p03-s31]]',
   ],
+  figure: {
+    src: lighvanCheese, alt: 'Blocks of white cheese in brine in rows of plastic tubs',
+    caption: 'Lighvan cheese, a white sheep’s-milk cheese from the village of Lighvan near Tabriz, in brine. Modern photograph, resized. Fritz doesn’t say what kind of sheep’s cheese he ate.',
+    creator: 'Fars News Agency', source: 'https://commons.wikimedia.org/wiki/File:Lighvan_cheese_1.jpg',
+    license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', modern: true,
+  },
 } satisfies JournalEntry

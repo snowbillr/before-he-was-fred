@@ -1,4 +1,5 @@
 import type { JournalEntry } from '../../model'
+import chelow from './chelow-tahdig.webp'
 
 export default {
   id: 'pilaf',
@@ -10,4 +11,10 @@ export default {
     'Abdil’s lunch in Bazargan was excellent, Fritz wrote, “consisting for the last time of genuine Iranian pilaf,” with roast chicken, potatoes, flatbread and grapes. They ate it squatting on a mat.[[p04-s23]][[p04-s26]]',
     'Fritz typed the word “Pillow.”[[p04-s26]]',
   ],
+  figure: {
+    src: chelow, alt: 'A mound of long-grain Persian rice with its golden crust, tahdig, beside it',
+    caption: 'Persian rice (chelow) with tahdig, the crisp crust from the bottom of the pot. Modern photograph, resized; it shows Iranian rice cooking in general, not Abdil’s pilaf.',
+    creator: 'Roozitaa', source: 'https://commons.wikimedia.org/wiki/File:Chelow_With_tadig.jpg',
+    license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', modern: true,
+  },
 } satisfies JournalEntry
