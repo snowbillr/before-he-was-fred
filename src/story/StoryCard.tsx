@@ -53,6 +53,11 @@ export function StoryCard({ step, chapter, active, journalEntries, stamp, openLe
         <aside className="context">
           <h3>{step.context.title}</h3>
           {step.context.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} openMention={openMention} />)}
+          {step.context.sources && step.context.sources.length > 0 && (
+            <p className="context-sources">Sources: {step.context.sources.map(({ label, url }, index) => (
+              <span key={url}>{index > 0 && ' · '}<a href={url}>{label}</a></span>
+            ))}</p>
+          )}
         </aside>
       )}
       {journalEntries.length > 0 && (

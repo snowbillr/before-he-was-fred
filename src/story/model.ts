@@ -49,7 +49,7 @@ interface BaseStep {
   date: string
   paragraphs: string[]
   figure?: Figure
-  context?: { title: string; paragraphs: string[] }
+  context?: { title: string; paragraphs: string[]; sources?: { label: string; url: string }[] }
   /** Journal entry ids, in reading order; they render as the card's Field Note buttons. */
   journalRefs?: string[]
   borderEvent?: BorderEvent
