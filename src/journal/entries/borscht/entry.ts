@@ -11,7 +11,7 @@ export default {
     'The hotel charged them 8 kran for what Fritz called “this meager snack,” which he put down to the prosperous impression they made.[[p01-s25]]',
   ],
   figure: {
-    src: borscht, alt: 'A bowl of red beet borscht',
+    src: borscht, alt: 'A bowl of red borscht with shredded cabbage and a spoonful of sour cream',
     caption: 'A bowl of borscht, the beet soup of Russian and Ukrainian cooking. Modern photograph, resized; not the Grand Hotel’s.',
     creator: 'Loyna', source: 'https://commons.wikimedia.org/wiki/File:Borscht_(%D0%91%D0%BE%D1%80%D1%89).jpg',
     license: 'CC BY-SA 2.5', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/', modern: true,
