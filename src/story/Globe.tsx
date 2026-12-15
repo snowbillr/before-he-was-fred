@@ -138,11 +138,14 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
   // Half resolution while the globe flies between steps; the relief is soft, and it keeps
   // each frame cheap. Full resolution once it settles.
   const landPath = atlas ? draw(atlas.land) ?? '' : ''
+  const reliefOpacity = width > 0 ? reliefStrength(view.scale, width) : 0
+  // Skip the per-pixel work entirely at town zooms, where the relief is faded out.
+  const reliefVisible = reliefOpacity > 0
   useLayoutEffect(() => {
-    if (relief && landPath && reliefCanvas.current && width > 0) {
+    if (relief && landPath && reliefVisible && reliefCanvas.current && width > 0) {
       drawRelief(reliefCanvas.current, relief, view, width, height, moving ? 0.5 : 1, landPath)
     }
-  }, [relief, landPath, view, width, height, moving])
+  }, [relief, landPath, view, width, height, moving, reliefVisible])
 
   return (
     <div ref={map} className="map" data-water={step?.water} data-steady={steady ? 'true' : undefined} aria-hidden="true">
@@ -163,8 +166,8 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
           <path className="map-river" d={draw(atlas.rivers) ?? ''} />
         </>}
       </svg>}
-      <canvas ref={reliefCanvas} className="map-relief" hidden={!relief || !landPath || width === 0}
-        style={{ opacity: reliefStrength(view.scale, width) }} />
+      <canvas ref={reliefCanvas} className="map-relief" hidden={!relief || !landPath || !reliefVisible}
+        style={{ opacity: reliefOpacity }} />
       {width > 0 && <svg className="map-overlay" width={width} height={height}>
         {atlas && <path className="map-border" d={draw(atlas.borders) ?? ''} />}
         <path className="journey-route" d={line(journey)} />

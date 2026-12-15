@@ -169,11 +169,13 @@ export function drawRelief(canvas: HTMLCanvasElement, relief: Relief, view: MapV
 }
 
 /**
- * How strongly to blend the relief, from the span of longitude the map shows. Zoomed in to a
- * town, the 1/30-degree source stretches into soft blobs, so it fades to a hint there.
+ * How strongly to blend the relief, from the span of longitude the map shows. The source is
+ * 1/30 degree per pixel, so zoomed in to a town it would stretch into blotches that read as
+ * stained paper rather than terrain: full strength at regional views (12 degrees or more
+ * across), fading out completely by 4 degrees, where the coast, rivers and lakes carry the map.
  */
 export function reliefStrength(scale: number, width: number) {
   const span = width / (scale * radians)
-  const t = Math.min(1, Math.max(0, Math.log(16 / span) / Math.log(16 / 2.5)))
-  return 0.85 - t * 0.6
+  const t = Math.min(1, Math.max(0, Math.log(span / 4) / Math.log(12 / 4)))
+  return 0.85 * t
 }
