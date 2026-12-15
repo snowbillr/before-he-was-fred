@@ -176,7 +176,7 @@ export default {
       ],
       figure: {
         src: sivasPhoto, alt: 'An illuminated station building with a preserved steam locomotive out front',
-        caption: 'Sivas station in 2012. Fritz and Strauss waited here through the night of January 13–14 for the Ankara connection.',
+        caption: 'Sivas station in 2012. Fritz and Strauss arrived here at 9 p.m. on January 13 and waited in the station for the 2 a.m. connection to Ankara.',
         creator: 'Quintucket', source: 'https://commons.wikimedia.org/wiki/File:Sivas_Gar.jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
       },

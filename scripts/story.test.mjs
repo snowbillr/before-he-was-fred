@@ -1389,6 +1389,7 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   assert.match(sivas.paragraphs[0], /−28 °C/)
   assert.match(sivas.paragraphs[1], /14-year-old boy/)
   assert.doesNotMatch(sivas.figure.caption, /not a photograph of the relief trains/)
+  assert.match(sivas.figure.caption, /arrived here at 9 p\.m\. on January 13/)
 
   const dossier = journalEntries.find(({ id }) => id === 'erzincan-relief')
   assert.ok(chapters.every((chapter) => !chapter.journalEntries?.some(({ id }) => id === 'erzincan-relief')), 'defined once, as a journey-wide entry')
