@@ -1,5 +1,4 @@
 import type { JournalEntry } from '../../model'
-import teahouse from './teahouse.jpg'
 
 export default {
   id: 'tea',
@@ -10,10 +9,4 @@ export default {
     'Tea runs through the whole letter. Fritz ordered it with borscht in Qazvin, and in Tabriz the garage owner Hamid-Aga explained the plan for a truck to Trabzon “over tea.”[[p01-s23]][[p02-s14]]',
     'At a supper stop on the night bus to Khoy they “drank tea in vast quantities”; the bill counted nine glasses.[[p02-s35]][[p03-s03]] On New Year’s Eve in Eleşkirt, tea was all Fritz had to drink Aunt Lottchen’s health.[[p08-s16]] Road workers in Tahir served it with flatbread and honey, and at the Çetinkaya junction they “drank plenty of tea” before the Sivas train.[[p10-s30]][[p14-s26]]',
   ],
-  figure: {
-    src: teahouse, alt: 'People sit at an outdoor Iranian teahouse in the shade of trees',
-    caption: 'An Iranian teahouse photographed in 1933–34. The location is unspecified; it is not one of the stops Fritz described.',
-    creator: 'Annemarie Schwarzenbach / Swiss National Library', source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-179.jpg',
-    license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
-  },
 } satisfies JournalEntry
