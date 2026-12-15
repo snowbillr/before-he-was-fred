@@ -1,7 +1,6 @@
 import type { Chapter } from '../../story/model'
 import snowyRoad from './snowy-road.webp'
 import qazvinHotel from './qazvin-hotel.webp'
-import winterUplands from './winter-uplands.webp'
 import roadsideTeahouse from './roadside-teahouse.webp'
 import qezelOwzanBridge from './qezel-owzan-bridge.webp'
 import tabrizArch from './tabriz-arch.webp'
@@ -100,13 +99,6 @@ export default {
       paragraphs: [
         'They drove on through the falling snow and reached Zanjan around midnight.[[p01-s26]]',
       ],
-      figure: {
-        src: winterUplands, alt: 'Snow lies in broad patches on the floor of a valley below bare mountain ridges',
-        caption: 'An Iranian mountain landscape in 1935. The location is unspecified; the photograph illustrates the winter terrain.',
-        creator: schwarzenbach,
-        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Berglandschaft_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-05-138.jpg',
-        license: 'Public domain', licenseUrl: publicDomain,
-      },
     },
     {
       id: 'zanjan', kind: 'stop', at: 'zanjan', title: 'Zanjan', date: 'Dec 19–20, 1939 · around midnight',
