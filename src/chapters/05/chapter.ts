@@ -1,9 +1,6 @@
 import type { Chapter } from '../../story/model'
 import alexandroupolisStation from './alexandroupolis-station.jpg'
-import cittaDiBari from './citta-di-bari.png'
-import cittaDiBariTripoli from './citta-di-bari-tripoli.png'
 import corinthCanal from './corinth-canal.jpg'
-import egitto from './egitto.jpg'
 import galataBridge from './galata-bridge.jpg'
 import naplesVesuvius from './naples-vesuvius.jpg'
 import piraeusHarbour from './piraeus-harbour.jpg'
@@ -64,62 +61,12 @@ export default {
     foggia: { label: 'Foggia', coordinates: [15.5431, 41.4622] },
     naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },
   },
-  journalEntries: [
-    {
-      id: 'citta-di-bari',
-      section: 'notes',
-      title: 'Città di Bari',
-      paragraphs: [
-        'The Città di Bari was an Adriatica passenger motorship built in Trieste in 1928. An Adriatica timetable from May 1938 lists it on a route linking Brindisi, Piraeus, Rhodes and Alexandria. That brochure does not establish its January 1940 schedule.',
-        'Fritz and Strauss had booked the ship from Istanbul to Naples, but it sailed while they waited for their exit papers. They hoped to catch it at Piraeus, where their travel office expected it to call. Instead, they exchanged their tickets and boarded the Egitto there.[[p16-s20]][[p17-s05]][[p17-s11]][[p20-s03]][[p20-s07]]',
-        'The Città di Bari was lost in a dockside fire and explosion at Tripoli on May 3, 1941. It was not the earlier ship of the same name torpedoed off Paxos in 1917.',
-      ],
-      figure: {
-        src: cittaDiBari,
-        alt: 'Broadside portrait of the passenger ship Città di Bari.',
-        caption: 'Città di Bari on a retouched postcard, dated between 1928 and 1940 by the file record. This does not show the sailing Fritz and Strauss missed.',
-        creator: 'Unknown photographer; Navi e Armatori, image 10399',
-        source: 'https://commons.wikimedia.org/wiki/File:MN_Citt%C3%A0_di_Bari1.PNG',
-        license: 'PD-Italy, PD-1996', licenseUrl: 'https://commons.wikimedia.org/wiki/File:MN_Citt%C3%A0_di_Bari1.PNG#Licensing',
-        diagram: true,
-      },
-      additionalFigures: [
-        {
-          src: cittaDiBariTripoli,
-          alt: 'A cloud of smoke billowing above the port of Tripoli.',
-          caption: 'The Città di Bari explosion in Tripoli on May 3, 1941, more than a year after the ship sailed from Istanbul without Fritz and Strauss.',
-          creator: 'Luigi Dionisi; Cronologia, Luigi Dionisi biography',
-          source: 'https://commons.wikimedia.org/wiki/File:Esplosione_CdBari.PNG',
-          license: 'PD-Italy, PD-1996', licenseUrl: 'https://commons.wikimedia.org/wiki/File:Esplosione_CdBari.PNG#Licensing',
-          diagram: true,
-        },
-      ],
-    },
-    {
-      id: 'egitto',
-      section: 'notes',
-      title: 'Egitto',
-      paragraphs: [
-        'The Egitto was an Adriatica motorship built in 1928 and a sister ship of the Città di Bari. Fritz called it a “3,500-ton luxury steamer,” though the food did not live up to the description. That was his estimate, not an official measurement.[[p20-s07]]',
-        'From Fritz’s account, the Egitto sailed from Piraeus around noon on January 22, 1940, and a tug pulled it through the Corinth Canal. It was due in Brindisi at noon on January 23 and arrived an hour early. Those dates and times come from the letter, not a confirmed Adriatica timetable.[[p20-s01]][[p20-s10]][[p20-s12]][[p20-s14]]',
-      ],
-      figure: {
-        src: egitto,
-        alt: 'Side view of the passenger ship Egitto.',
-        caption: 'Egitto on a postcard, dated between 1928 and 1940 by the file record. This is not a view of Fritz and Strauss’s crossing.',
-        creator: 'Unknown photographer; Navi e Armatori, image 10401',
-        source: 'https://it.wikipedia.org/wiki/File:MN_Egitto1.jpg',
-        license: 'PD-Italia', licenseUrl: 'https://it.wikipedia.org/wiki/Template:PD-Italia',
-        diagram: true,
-      },
-    },
-  ],
   steps: [
     {
       id: 'haydarpasa-to-galata', kind: 'leg', title: 'Haydarpaşa → Galata', date: 'Jan 16, 1940', detail: 'After 7 a.m.',
       path: ['haydarpasa', 'galata'], transport: { label: 'Ferry across the Bosphorus', modes: ['ferry'] },
       paragraphs: [
-        '“Over there, in the rain, lay Europe.”[[p15-s20]] On the ferry, Fritz and Strauss said goodbye to the continent that had given them refuge for nearly three years. Twenty minutes later they landed at Galata.[[p15-s21]]',
+        '“Over there, in the rain, lay Europe.”[[p15-s20]] On the {{bosphorus-ferry|ferry}}, Fritz and Strauss said goodbye to the continent that had given them refuge for nearly three years. Twenty minutes later they landed at Galata.[[p15-s21]]',
       ],
       context: {
         title: 'Galata or Pera',
@@ -138,8 +85,8 @@ export default {
     {
       id: 'istanbul', kind: 'stop', at: 'istanbul', title: 'Istanbul', date: 'Jan 16–17, 1940',
       paragraphs: [
-        'Fritz hobbled beside Strauss into a cheap room and then a {{turkish-bath|Turkish bath}}.[[p15-s23]][[p15-s24]] His foot looked bad—Strauss tried once more to open it without success—and every step hurt even in a wide rubber galosh worn over two thick Tabriz socks.[[p15-s27]][[p15-s28]][[p15-s29]] After a sleepless night of pain, they went to the university clinic’s surgical department, where a surgeon opened a deep abscess and sent Fritz back with bandages and orders to stay off his feet.[[p15-s34]][[p15-s35]][[p15-s36]]',
-        'Mr. Goldenberg, whose sister had recommended them to him, helped with money and arranged passage to Naples on the Italian ship Città di Bari.[[p15-s31]][[p15-s32]][[p15-s38]][[p16-s20]] The plan was to arrive on the very day the Conte di Savoia sailed for New York; Goldenberg had already reserved their berths on the liner by telegram.[[p15-s39]] Fritz had to cancel the next evening’s dinner plans.[[p15-s33]][[p15-s37]] While Fritz rested, Strauss went to the police to register—and came back with a long face.[[p15-s37]][[p15-s40]]',
+        'Fritz hobbled beside Strauss into a cheap room and then a Turkish bath.[[p15-s23]][[p15-s24]] His foot looked bad—Strauss tried once more to open it without success—and every step hurt even in a wide rubber galosh worn over two thick Tabriz socks.[[p15-s27]][[p15-s28]][[p15-s29]] After a sleepless night of pain, they went to the university clinic’s surgical department, where a surgeon opened a deep abscess and sent Fritz back with bandages and orders to stay off his feet.[[p15-s34]][[p15-s35]][[p15-s36]]',
+        'Mr. Goldenberg, whose sister had recommended them to him, helped with money and arranged passage to Naples on the Italian ship {{citta-di-bari|Città di Bari}}.[[p15-s31]][[p15-s32]][[p15-s38]][[p16-s20]] The plan was to arrive on the very day the Conte di Savoia sailed for New York; Goldenberg had already reserved their berths on the liner by telegram.[[p15-s39]] Fritz had to cancel the next evening’s dinner plans.[[p15-s33]][[p15-s37]] While Fritz rested, Strauss went to the police to register—and came back with a long face.[[p15-s37]][[p15-s40]]',
       ],
       context: {
         title: 'Written later in Brooklyn',
@@ -155,14 +102,13 @@ export default {
         'The agent went to the harbour to try to hold the Città di Bari, but at 3 p.m. he came back saying the ship could wait no longer. It sailed without them.[[p17-s04]][[p17-s05]] A fingerprint mix-up with another Fritz whose father was also named Wilhelm cost more time until photos proved the other man was bald.[[p17-s06]][[p17-s07]] At 5:30 p.m. they finally had their exit visas—together with an expulsion order to leave Turkey that same day.[[p17-s08]]',
         'Between hearings they had dinner with the Goldenbergs.[[p16-s24]]',
       ],
-      journalRefs: ['citta-di-bari'],
     },
     {
       id: 'istanbul-to-pythion', kind: 'leg', title: 'Istanbul → Pythion', date: 'Jan 19–20, 1940', detail: 'From about 10:30 p.m.',
       path: ['sirkeci', 'pythion'], transport: { label: 'Orient Express under police escort', modes: ['train'] },
       paragraphs: [
         'Fritz proposed racing to Athens by night train to catch the Città di Bari when it called at Piraeus two days later.[[p17-s09]][[p17-s11]] Under police guard they bought tickets and brought their luggage to the station, where the railway police held them for four hours—shoving them onto a bench when they protested—and refused to let Fritz phone Goldenberg. They did let them order food from the station restaurateur.[[p17-s12]][[p17-s13]][[p17-s14]][[p17-s15]][[p17-s16]]',
-        'Around 10:30 p.m. they were escorted to the Orient Express and placed in a compartment with a policeman. Fritz spoke with a German-speaking railway official, after which they were allowed to put their cases in the corridor.[[p17-s17]][[p17-s18]][[p17-s19]][[p17-s20]] As the train pulled out, a big, colourful poster read “Istanbul welcomes you!” Fritz wrote that they had a different idea of welcome.[[p17-s21]][[p17-s22]] The escort left in the morning, one station before they reached Pythion in Greece.[[p17-s23]]',
+        'Around 10:30 p.m. they were escorted to the {{orient-express|Orient Express}} and placed in a compartment with a policeman. Fritz spoke with a German-speaking railway official, after which they were allowed to put their cases in the corridor.[[p17-s17]][[p17-s18]][[p17-s19]][[p17-s20]] As the train pulled out, a big, colourful poster read “Istanbul welcomes you!” Fritz wrote that they had a different idea of welcome.[[p17-s21]][[p17-s22]] The escort left in the morning, one station before they reached Pythion in Greece.[[p17-s23]]',
       ],
       figure: {
         src: simplonOrientMap,
@@ -231,7 +177,7 @@ export default {
       id: 'piraeus', kind: 'stop', at: 'piraeus', title: 'Piraeus', date: 'Jan 22, 1940, around noon',
       borderEvent: { kind: 'exit', title: 'Leaving Greece', detail: 'Fritz handled the formalities', stamp: 'greece-exit' },
       paragraphs: [
-        'When the letter resumes, Fritz and Strauss have learned that a ship for Brindisi is due to leave at noon.[[p20-s01]] Because it belonged to the same shipping line as the Città di Bari, Strauss exchanged their tickets at the harbour while Fritz handled the formalities.[[p20-s02]][[p20-s03]] Out of {{drachma|Greek money}}, Fritz paid the porters and the motorboat in {{dollars|dollars}}. Exhausted, they reached the Egitto—a sister ship of the one they had missed—at the last second.[[p20-s04]][[p20-s05]][[p20-s07]]',
+        'When the letter resumes, Fritz and Strauss have learned that a ship for Brindisi is due to leave at noon.[[p20-s01]] Because it belonged to the same shipping line as the Città di Bari, Strauss exchanged their tickets at the harbour while Fritz handled the formalities.[[p20-s02]][[p20-s03]] Out of {{drachma|Greek money}}, Fritz paid the porters and the {{motorboat-and-tug|motorboat}} in {{dollars|dollars}}. Exhausted, they reached the {{egitto|Egitto}}—a sister ship of the one they had missed—at the last second.[[p20-s04]][[p20-s05]][[p20-s07]]',
       ],
       figure: {
         src: piraeusHarbour,
@@ -242,7 +188,6 @@ export default {
         license: 'CC BY-SA 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       },
-      journalRefs: ['egitto'],
     },
     {
       id: 'piraeus-to-brindisi', kind: 'leg', title: 'Piraeus → Corinth Canal → Brindisi', date: 'Jan 22–23, 1940',
@@ -254,7 +199,7 @@ export default {
       ],
       transport: { label: 'Motor ship Egitto', modes: ['steamer'] },
       paragraphs: [
-        'Famished, they ordered {{coffee|coffee}} and {{rolls|rolls}} aboard the Egitto.[[p20-s08]] By late afternoon a small tug was pulling the Egitto through the narrow Corinth Canal, which Fritz called “a marvel of engineering.”[[p20-s10]] Beyond the canal they reached open sea. The ship was due in Brindisi at noon the next day, with a 1 p.m. train to Naples. There was still hope of catching the Conte di Savoia on the 24th.[[p20-s11]][[p20-s12]][[p20-s13]]',
+        'Famished, they ordered {{coffee|coffee}} and {{rolls|rolls}} aboard the {{egitto|Egitto}}.[[p20-s08]] By late afternoon a small {{motorboat-and-tug|tug}} was pulling the Egitto through the narrow Corinth Canal, which Fritz called “a marvel of engineering.”[[p20-s10]] Beyond the canal they reached open sea. The ship was due in Brindisi at noon the next day, with a 1 p.m. train to Naples. There was still hope of catching the Conte di Savoia on the 24th.[[p20-s11]][[p20-s12]][[p20-s13]]',
       ],
       figure: {
         src: corinthCanal,
@@ -269,7 +214,6 @@ export default {
         title: 'A cut too narrow for the base map',
         paragraphs: ['The line follows the actual canal between its two mouths, though the base map does not show the narrow cut. Elsewhere it shows an approximate sea route, not the ship’s recorded course.', 'Fritz estimated the canal at about 3 km; it is about 6.4 km long.[[p20-s10]]'],
       },
-      journalRefs: ['egitto'],
     },
     {
       id: 'brindisi', kind: 'stop', at: 'brindisi', title: 'Brindisi', date: 'Jan 23, 1940',
@@ -293,7 +237,7 @@ export default {
       id: 'naples', kind: 'stop', at: 'naples', title: 'Naples', date: 'Jan 24, 1940, morning',
       paragraphs: [
         'Together again, they walked through the streets of Naples.[[p20-s19]][[p20-s20]] At the main post office Fritz tried to telephone Berlin. He had been looking forward to the call the whole trip, and was very disappointed when the official told him Germany was not accepting calls from abroad.[[p20-s21]][[p20-s22]]',
-        'At nine they went to the shipping company in time to see the Conte di Savoia come in—the New York liner they had feared losing since Istanbul.[[p20-s23]]',
+        'At nine they went to the shipping company in time to see the {{conte-di-savoia|Conte di Savoia}} come in—the New York liner they had feared losing since Istanbul.[[p20-s23]]',
       ],
       figure: {
         src: naplesVesuvius,
@@ -304,7 +248,6 @@ export default {
         license: 'CC0 1.0',
         licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
       },
-      journalRefs: ['conte-di-savoia'],
     },
   ],
 } satisfies Chapter

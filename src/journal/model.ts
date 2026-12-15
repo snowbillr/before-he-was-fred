@@ -2,7 +2,7 @@ import type { ComponentType } from 'react'
 import type { Figure } from '../story/model'
 import type { CurrencyCode } from './money/currency'
 
-export const SECTION_IDS = ['notes', 'food', 'languages', 'money', 'kit', 'stamps'] as const
+export const SECTION_IDS = ['notes', 'transport', 'food', 'languages', 'money', 'games', 'stamps'] as const
 export type SectionId = (typeof SECTION_IDS)[number]
 
 /** A 24×24 stroke-only icon, with optional text such as "oui" or "TL". Used by badge sections (later steps). */
@@ -32,7 +32,7 @@ export interface JournalEntry {
   additionalFigures?: Figure[]
   /** An interactive piece the entry supplies itself, rendered after its paragraphs. */
   widget?: ComponentType<{ entry: JournalEntry }>
-  /** Badge sections only (food, languages, money, kit); notes have none. */
+  /** Badge sections only (transport, food, languages, money, games); notes have none. */
   icon?: BadgeIcon
   /**
    * Money badges only: what the section's currency converter shows while this entry is open. A

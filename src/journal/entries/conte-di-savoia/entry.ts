@@ -3,8 +3,9 @@ import contePassengerManifest from './conte-di-savoia-manifest.jpg'
 
 export default {
   id: 'conte-di-savoia',
-  section: 'notes',
+  section: 'transport',
   title: 'Conte di Savoia',
+  icon: { paths: 'M2.5 11h19l-3 5h-13ZM4.5 11V8h15v3M8 8V4.5h2.5V8M13.5 8V4.5H16V8M7 13.5h.01M10.5 13.5h.01M14 13.5h.01', label: 'Savoia' },
   paragraphs: [
     'On the passenger manifest for the Conte di Savoia, Justin Strauss is on row 11 and Fritz Riesenfeld on row 12. List 18 records them sailing third class from Naples on January 24 and arriving in New York on February 1, 1940. Both men are listed as dentists whose last permanent residence was Teheran, Iran. Strauss’s final destination is recorded as New York, N.Y., and Fritz’s as Brooklyn, N.Y.',
     'The Conte di Savoia and its running mate Rex served the Italian Line’s express route between Genoa and New York. After war broke out in September 1939, the Conte di Savoia kept sailing with neutrality markings on its sides. Fritz recalled that most of their fellow passengers were emigrants coming from Germany.[[p20-s27]]',
