@@ -1,4 +1,5 @@
 import type { JournalEntry } from '../../model'
+import konyaMarket from './konya-market-1915.webp'
 
 export default {
   id: 'fruit',
@@ -8,4 +9,10 @@ export default {
   paragraphs: [
     'During a two-hour stop at Eskişehir they went into a teahouse and then stocked up on fruit for the last night on the train to Istanbul.[[p15-s04]][[p15-s05]]',
   ],
+  figure: {
+    src: konyaMarket, alt: 'A crowded open-air produce market under wooden sheds, with heaps of fruit and vegetables on the ground and a domed mosque behind',
+    caption: 'Produce sellers in the market before a mosque in Konya, central Anatolia, from an Underwood & Underwood stereograph published about 1915 (one half shown, cropped). A Turkish market of the period, not the Eskişehir stop.',
+    creator: 'Underwood & Underwood / Library of Congress', source: 'https://www.loc.gov/item/2009632272/',
+    license: 'Public domain', licenseUrl: 'https://www.loc.gov/rr/print/195_copr.html',
+  },
 } satisfies JournalEntry
