@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { journalEntries, journalIndex } from '../journal'
 import { JournalButton } from '../journal/JournalButton'
-import { JournalNotice } from '../journal/JournalNotice'
 import { stepJournalEntries, stepKey } from '../journal/order'
 import type { JournalEntry } from '../journal/model'
 import { collect } from '../journal/progress'
@@ -39,7 +38,6 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   const overlay = useOverlay()
   const story = useRef<HTMLElement>(null)
   const menu = useRef<HTMLDetailsElement>(null)
-  const journalButton = useRef<HTMLButtonElement>(null)
   const reduced = useReducedMotion()
   const targetIndex = chapter.steps.findIndex((step) => step.id === target)
   const active = scroll.hash === hash ? scroll.index : targetIndex
@@ -47,6 +45,9 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   const previous = chapters.find((entry) => entry.id === chapter.id - 1)
   const next = chapters.find((entry) => entry.id === chapter.id + 1)
   const chapterEnd = resolveChapterEnd(chapter, chapters)
+  // The journey's last card (Fred) closes the story: it takes the centre of the screen.
+  const finaleIndex = chapter.finale ? chapter.steps.length - 1 : -1
+  const finaleActive = finaleIndex >= 0 && active === finaleIndex
   const followLink = (event: MouseEvent<HTMLAnchorElement>, index: number, focusCard = false) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     if (event.currentTarget.hash === hash) {
@@ -58,9 +59,9 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
     }
   }
 
-  // A card's Field Note button or inline mention always opens its entry, and collects it quietly.
+  // A card's Field Note button or inline mention always opens its entry, collecting it if need be.
   const openEntry = (entry: JournalEntry, trigger: HTMLElement) => {
-    collect([entry.id], { announce: false })
+    collect([entry.id])
     overlay.openJournal({ section: entry.section, entryId: entry.id }, trigger)
   }
 
@@ -111,6 +112,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   return (
     <>
       <Globe chapter={chapter} active={active} reduced={reduced} />
+      {finaleIndex >= 0 && <div className="finale-veil" data-visible={finaleActive} aria-hidden="true" />}
       <header className="topbar">
         <div className="progress"><span style={{ width: `${((active + 1) / chapter.steps.length) * 100}%` }} /></div>
         <a className="site-name" href={coverHref} aria-label="Before He Was Fred — cover page">Before He Was Fred</a>
@@ -133,7 +135,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             </div>
           </details>
           {next && <a className="chapter-neighbor" href={chapterHref(next.id)} aria-label={`Next chapter: ${next.title}`}>→</a>}
-          <JournalButton ref={journalButton} onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, trigger)} />
+          <JournalButton onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, trigger)} />
         </nav>
       </header>
       <p className="sr-only" aria-live="polite" aria-atomic="true">{step ? `${step.title}, ${step.date}` : chapter.title}</p>
@@ -149,9 +151,12 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
           </article>
         </section>
         {chapter.steps.map((item, index) => (
-          <section key={item.id} className="step-section" data-story-index={index} id={item.id}>
+          <section key={item.id} className={index === finaleIndex ? 'step-section finale-section' : 'step-section'} data-story-index={index} id={item.id}>
             <StoryCard step={item} chapter={chapter} active={active === index} journalEntries={stepJournalEntries(item, journalEntries)}
               stamp={journalEntries.find(({ id }) => id === item.borderEvent?.stamp)}
+              collectedStamps={(journalIndex.collectsAt.get(stepKey(chapter.id, item.id)) ?? []).flatMap((id) =>
+                journalEntries.filter((entry) => entry.id === id && entry.section === 'stamps' && entry.stamp))}
+              finale={index === finaleIndex}
               openLetter={(sentenceId, trigger) => overlay.openLetter({ mode: 'citation', sentenceId }, trigger)}
               openJournal={openEntry}
               openMention={(entryId, trigger) => {
@@ -174,11 +179,6 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
           )}
         </footer>
       </main>
-      <JournalNotice onView={(entryId) => {
-        // The notice is gone once the journal opens, so focus comes back to the Journal button.
-        const entry = journalEntries.find(({ id }) => id === entryId)
-        if (entry && journalButton.current) overlay.openJournal({ section: entry.section, entryId }, journalButton.current)
-      }} />
       <OverlayHost state={overlay} closeLabel="Back to the map" />
     </>
   )

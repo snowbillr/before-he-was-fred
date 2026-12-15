@@ -1,16 +1,14 @@
-import { useLayoutEffect, useMemo, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { JournalButton } from '../journal/JournalButton'
 import { useCollected } from '../journal/progress'
-import { CoverCarousel } from './CoverCarousel'
 import { CoverMap } from './CoverMap'
-import { chapterFigures } from './coverFigures'
+import { FritzPortrait } from './FritzPortrait'
 import { chapterHref } from './model'
 import { OverlayHost } from './OverlayHost'
 import { useOverlay } from './useOverlay'
 import type { Chapter } from './model'
 
 export function CoverPage({ chapters }: { chapters: Chapter[] }) {
-  const figures = useMemo(() => chapterFigures(chapters), [chapters])
   const overlay = useOverlay()
   const collectedAny = useCollected().size > 0
   // Once shown, the Journal button stays for this visit, so a reset inside the journal doesn't
@@ -35,7 +33,7 @@ export function CoverPage({ chapters }: { chapters: Chapter[] }) {
           onClick={(event) => overlay.openLetter({ mode: 'full', key: 'page-1' }, event.currentTarget)}>Read Fritz’s letter</button>
         {showJournal && <JournalButton className="cover-journal" onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, trigger)} />}
       </header>
-      {figures.length > 0 && <CoverCarousel figures={figures} />}
+      <FritzPortrait className="cover-portrait" />
       <OverlayHost state={overlay} closeLabel="Close" />
     </main>
   )

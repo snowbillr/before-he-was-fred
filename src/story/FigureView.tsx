@@ -1,3 +1,4 @@
+import { ExternalLink } from './ExternalLink'
 import type { Figure } from './model'
 
 export function FigureView({ figure }: { figure: Figure }) {
@@ -6,7 +7,7 @@ export function FigureView({ figure }: { figure: Figure }) {
       <div>{figure.modern && !figure.diagram && <span>Today</span>}<img src={figure.src} alt={figure.alt} loading="lazy" /></div>
       <figcaption>
         {figure.caption}
-        <small>{figure.creator} · <a href={figure.source}>Source</a> · <a href={figure.licenseUrl}>{figure.license}</a></small>
+        <small>{figure.creator} · <ExternalLink href={figure.source}>Source</ExternalLink> · <ExternalLink href={figure.licenseUrl}>{figure.license}</ExternalLink></small>
       </figcaption>
     </figure>
   )

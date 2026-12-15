@@ -13,7 +13,7 @@ import { buildJournalIndex, mergeJournalEntries, stepJournalEntries, stepReferen
 import { CPI_U, DEFAULT_PRESET, LETTER_PRESETS, TOMAN_PER_LIRA_BAZARGAN, convertCurrency, converterStart, formatCompactNumber, formatModernUsd, formatUsd, isCurrencyCode } from '../src/journal/money/currency.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
-import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, stepPoints } from '../src/story/mapGeometry.ts'
+import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, orthographicInvert, stepPoints } from '../src/story/mapGeometry.ts'
 import { validateJournal } from './journal.mjs'
 import { summarizeRouteDistances } from '../src/story/routeDistances.ts'
 
@@ -179,7 +179,7 @@ test('the journal’s phone pane and page turns: spread for sections, grid for p
   assert.equal(journalPane({ pane: 'intro' }), 'intro')
   assert.equal(journalPane({ entryId: 'kran', pane: 'intro' }), 'entry', 'an open entry wins over the intro')
   assert.equal(journalPane({ entryId: 'gone' }, false), 'contents', 'an entry that is not in the section shows the contents')
-  const ORDER = ['notes', 'food', 'languages', 'money', 'kit', 'stamps']
+  const ORDER = ['notes', 'transport', 'food', 'languages', 'money', 'games', 'stamps']
   const at = (section, page, pane, entryId) => ({ section, page, pane, entryId })
   assert.equal(journalTurn(undefined, at('food', 0, 'contents'), false, ORDER), null, 'opening the journal does not turn a page')
   assert.deepEqual(journalTurn(at('food', 0, 'contents'), at('money', 0, 'contents'), false, ORDER), { target: 'spread', direction: 1 })
@@ -374,10 +374,10 @@ test('stored journal progress parses tolerantly and drops ids the journal no lon
   }
 })
 
-test('the progress store collects once, announces batches, and falls back to memory when storage throws', async () => {
+test('the progress store collects once, tracks unread, and falls back to memory when storage throws', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
-    const { PROGRESS_KEY, createProgressStore } = await server.ssrLoadModule('/src/journal/progress.ts')
+    const { PROGRESS_KEY, READ_KEY, createProgressStore } = await server.ssrLoadModule('/src/journal/progress.ts')
     const known = new Set(['a', 'b', 'c'])
     const saved = new Map([[PROGRESS_KEY, '["c","stale"]']])
     const storage = { getItem: (key) => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value), removeItem: (key) => saved.delete(key) }
@@ -385,33 +385,46 @@ test('the progress store collects once, announces batches, and falls back to mem
     let changes = 0
     store.subscribe(() => changes++)
     assert.deepEqual([...store.getCollected()], ['c'])
+    assert.equal(store.getUnread().size, 0, 'entries collected before unread markers existed count as read')
+    assert.equal(saved.get(READ_KEY), '["c"]', 'and that is stored, so it is decided once')
     const before = store.getCollected()
+    const unreadBefore = store.getUnread()
     store.collect(['c', 'unknown'])
     store.collect(undefined)
+    store.markRead('c')
+    store.markRead('a')
     assert.equal(changes, 0, 'nothing new, no change')
     assert.equal(store.getCollected(), before, 'the snapshot keeps its identity')
+    assert.equal(store.getUnread(), unreadBefore, 'so does the unread snapshot')
     store.collect(['a'])
     store.collect(['b', 'a'])
     assert.deepEqual([...store.getCollected()], ['c', 'a', 'b'])
-    assert.equal(saved.get(PROGRESS_KEY), '["c","a","b"]')
-    assert.deepEqual(store.getRecent().ids, ['a', 'b'], 'batches gather until the notice closes')
-    store.dismissRecent()
-    assert.equal(store.getRecent(), null)
-    store.resetJournal()
-    assert.equal(store.getCollected().size, 0)
-    assert.equal(saved.has(PROGRESS_KEY), false)
-    store.collect(['b'], { announce: false })
-    assert.equal(store.getRecent(), null, 'opening a note directly collects it quietly')
-    saved.set(PROGRESS_KEY, '["a"]')
+    assert.equal(saved.get(PROGRESS_KEY), '["c","a","b"]', 'the collected format is unchanged')
+    assert.deepEqual([...store.getUnread()], ['a', 'b'], 'newly collected entries are unread')
+    store.markRead('a')
+    assert.deepEqual([...store.getUnread()], ['b'])
+    assert.equal(saved.get(READ_KEY), '["c","a"]')
+    saved.set(PROGRESS_KEY, '["a","b"]')
     store.reload()
-    assert.deepEqual([...store.getCollected()], ['a'], 'another tab’s change is picked up')
+    assert.deepEqual([...store.getCollected()], ['a', 'b'], 'another tab’s change is picked up')
+    assert.deepEqual([...store.getUnread()], ['b'])
+
+    const fresh = new Map()
+    const freshStorage = { getItem: (key) => fresh.get(key) ?? null, setItem: (key, value) => fresh.set(key, value), removeItem: (key) => fresh.delete(key) }
+    const newReader = createProgressStore(known, () => freshStorage)
+    newReader.collect(['a'])
+    assert.deepEqual([...newReader.getUnread()], ['a'], 'a new reader’s first entry is unread')
+    assert.deepEqual([...createProgressStore(known, () => freshStorage).getUnread()], ['a'], 'and stays unread after a reload')
 
     const blocked = createProgressStore(known, () => { throw new Error('SecurityError') })
     assert.equal(blocked.getCollected().size, 0)
     blocked.collect(['a', 'b'])
     assert.deepEqual([...blocked.getCollected()], ['a', 'b'])
+    assert.deepEqual([...blocked.getUnread()], ['a', 'b'])
+    blocked.markRead('b')
     blocked.reload()
     assert.deepEqual([...blocked.getCollected()], ['a', 'b'], 'progress survives in memory')
+    assert.deepEqual([...blocked.getUnread()], ['a'])
   } finally {
     await server.close()
   }
@@ -444,7 +457,7 @@ test('Food & Drink: 36 badges collected from inline mentions in journey order, a
   assert.ok(chapters.every((chapter) => chapter.steps.every((step) => !step.journalRefs?.includes('food-and-drink'))))
   assert.deepEqual(food.slice(0, 5).map(({ id }) => id), ['borscht', 'tea', 'hot-milk', 'roast-chicken', 'fried-potatoes'])
   assert.equal(food.at(-1).id, 'liners-menus')
-  assert.deepEqual(collectsAt.get('1/qazvin'), ['radio-set', 'borscht', 'tea', 'kran'], 'mentions are collected in reading order, across sections')
+  assert.deepEqual(collectsAt.get('1/qazvin'), ['borscht', 'tea', 'kran'], 'mentions are collected in reading order, across sections')
   assert.deepEqual(collectsAt.get('2/khoy-to-maku'), ['pistachios', 'yogurt', 'mutton-fat-porridge', 'giant-cigarette'])
   assert.deepEqual(collectsAt.get('4/cetinkaya'), ['smoked-meat', 'biscuits', 'peanuts', 'figs'])
   // Later mentions link to the badge but don't move where it is collected.
@@ -514,7 +527,7 @@ test('a card’s Field Note button opens the journal at that entry, which render
     assert.ok(!blank.includes(`>${entry.title}<`))
     assert.match(blank, new RegExp(`0 of ${noteCount} found`))
 
-    collect([entry.id], { announce: false })
+    collect([entry.id])
     const open = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes', entryId: entry.id } }))
     assert.match(open, /data-pane="entry"/)
     assert.ok(open.includes(`<h2 id="overlay-title" tabindex="-1">${entry.title}</h2>`))
@@ -550,7 +563,7 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     const before = renderToStaticMarkup(createElement(StoryCard, props))
     assert.match(before, /<span role="button" tabindex="0" class="mention" data-collected="false" aria-haspopup="dialog" title="Open Kebab in your journal"><span class="mention-tail">kebab<svg class="badge badge-inline" data-state="silhouette"/)
     assert.equal(before.includes('{{'), false)
-    collect(['kebab', 'doogh'], { announce: false })
+    collect(['kebab', 'doogh'])
     const after = renderToStaticMarkup(createElement(StoryCard, props))
     assert.match(after, /class="mention" data-collected="true"[^>]*><span class="mention-tail">doogh<svg class="badge badge-inline" data-state="collected"/)
     assert.doesNotMatch(renderToStaticMarkup(createElement(StoryCard, { ...props, openMention: undefined })), /role="button"[^>]*class="mention"/, 'no handler, no link')
@@ -570,8 +583,11 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
 
     const open = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', entryId: 'doogh' } }))
     assert.equal(kebabPage, 0)
-    assert.match(open, /data-entry="doogh" aria-current="true"><svg class="badge" data-state="selected"/)
-    assert.match(open, /data-entry="kebab"><svg class="badge" data-state="collected"/)
+    assert.match(open, /data-entry="doogh" aria-current="true"[^>]*><svg class="badge" data-state="selected"/)
+    assert.match(open, /data-entry="kebab" data-unread="true"><svg class="badge" data-state="collected"/)
+    // Newly found and not yet opened: a dot on the badge (with words) and on the section ribbon.
+    assert.match(open, /Kebab<\/span>[\s\S]*?<span class="unread-dot"><span class="sr-only">, unread<\/span><\/span><\/button>/)
+    assert.match(open, /Food &amp; Drink <span class="journal-ribbon-count" aria-hidden="true">2\/36<\/span><span class="unread-dot" aria-hidden="true"><\/span><span class="sr-only">, 2 of 36 found, 2 unread<\/span>/)
     assert.match(open, /<svg class="badge entry-badge" data-state="collected"[\s\S]+<h2 id="overlay-title" tabindex="-1">Doogh<\/h2>/)
     assert.match(open, /“Dukh”/)
     assert.match(open, /aria-current="true">Food &amp; Drink <span class="journal-ribbon-count" aria-hidden="true">2\/36<\/span>/)
@@ -583,7 +599,7 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     // Multi-word mentions keep only their last word with the badge.
     const ch2 = renderToStaticMarkup(createElement(StoryCard, { ...props, step: chapter.steps.find(({ id }) => id === 'tabriz-to-khoy') }))
     assert.match(ch2, /title="Open Lavash in your journal">“hand <span class="mention-tail">towels\.”<svg/)
-    collect(journalEntries.map(({ id }) => id), { announce: false })
+    collect(journalEntries.map(({ id }) => id))
     const full = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', entryId: 'liners-menus' } }))
     assert.ok(full.includes('Page 2 of 2'), 'the page holding the selected badge opens')
     assert.equal((full.match(/data-state="silhouette"/g) ?? []).length, 0)
@@ -638,7 +654,7 @@ test('eight border banners link and collect their stamps, three of them new exit
   }
 })
 
-test('a border banner opens the journal at its stamp, which the Stamps grid shows among silhouettes', async () => {
+test('a border banner opens the journal at its stamp, which the Passport grid shows among silhouettes', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
@@ -668,20 +684,20 @@ test('a border banner opens the journal at its stamp, which the Stamps grid show
 
     const blank = renderToStaticMarkup(createElement(Journal, { view: { section: 'stamps' } }))
     assert.match(blank, /data-layout="stamps"/)
-    assert.match(blank, /<h2 id="journal-contents-title" class="journal-contents-title">Stamps<\/h2>/)
+    assert.match(blank, /<h2 id="journal-contents-title" class="journal-contents-title">Passport<\/h2>/)
     assert.match(blank, /illustrations, not reproductions of anything in Fritz’s passport/)
     assert.match(blank, /Gürbulak/)
     assert.equal((blank.match(/<svg class="stamp" data-state="silhouette"/g) ?? []).length, 8)
     assert.doesNotMatch(blank, /<text/, 'silhouettes carry no words')
 
-    collect(['iran-exit', 'greece-exit'], { announce: false })
+    collect(['iran-exit', 'greece-exit'])
     const open = renderToStaticMarkup(createElement(Journal, { view: { section: 'stamps', entryId: 'greece-exit' } }))
-    assert.match(open, /data-entry="greece-exit" aria-current="true"><svg class="stamp" data-state="selected" data-shape="oval"[^>]*aria-hidden="true"/)
-    assert.match(open, /data-entry="iran-exit"><svg class="stamp" data-state="collected" data-shape="round"/)
+    assert.match(open, /data-entry="greece-exit" aria-current="true"[^>]*><svg class="stamp" data-state="selected" data-shape="oval"[^>]*aria-hidden="true"/)
+    assert.match(open, /data-entry="iran-exit"[^>]*><svg class="stamp" data-state="collected" data-shape="round"/)
     assert.equal((open.match(/data-state="silhouette"/g) ?? []).length, 6)
     assert.match(open, /<svg class="stamp entry-stamp" data-state="collected" data-shape="oval"[^>]*role="img" aria-label="GREECE EXIT stamp: PIRAEUS, 22 JAN 1940"/)
     assert.match(open, /<h2 id="overlay-title" tabindex="-1">Greece: exit, Piraeus<\/h2>/)
-    assert.match(open, /aria-current="true">Stamps <span class="journal-ribbon-count" aria-hidden="true">2\/8<\/span>/)
+    assert.match(open, /aria-current="true">Passport <span class="journal-ribbon-count" aria-hidden="true">2\/8<\/span>/)
     resetJournal()
 
     // The stamp's words are real SVG text, and every shape renders them.
@@ -861,7 +877,7 @@ test('Istanbul opens on treatment and Goldenberg before the deadline at the same
   assert.equal(departure.id, 'istanbul-to-pythion')
 
   assert.equal(chapter.journalEntries?.some(({ id }) => id === 'istanbul-deadline') ?? false, false, 'istanbul-deadline is folded into the card')
-  assert.deepEqual(deadline.journalRefs, ['citta-di-bari'])
+  assert.equal(deadline.journalRefs, undefined, 'the ships are Getting There badges, mentioned in the text')
   assert.match(arrival.context.paragraphs.join(' '), /notes from memory/)
   const deadlineText = deadline.paragraphs.join(' ')
   assert.match(deadlineText, /24-hour registration deadline.*more than 14 days/)
@@ -881,7 +897,7 @@ test('Chapter 4–5 cards carry the passport escort, foot-injury thread, and Egi
   assert.match(prose(4, 'erzurum-to-landslide'), /galoshes.*Dar-tschy/)
   assert.match(prose(4, 'eskisehir-to-haydarpasa'), /severe pain in his foot.*keep him from sleeping/)
   assert.match(prose(5, 'istanbul'), /rubber galosh.*university clinic.*deep abscess/)
-  assert.match(prose(5, 'piraeus'), /same shipping line as the Città di Bari.*Egitto—a sister ship/)
+  assert.match(prose(5, 'piraeus'), /same shipping line as the Città di Bari.*Egitto(\}\})?—a sister ship/)
 })
 
 test('Piraeus keeps its noon-ship entry point and the story marks the missing pages immediately before it', async () => {
@@ -986,8 +1002,22 @@ test('the telephone sentence lands on its three measured lines on page 8', () =>
 })
 
 test('an uncalibrated page never draws a guessed highlight', () => {
-  const uncalibrated = page('09')
+  const { calibration: _, ...uncalibrated } = page('09')
   assert.deepEqual(sentenceHighlights(uncalibrated, uncalibrated.sentences[0]), [])
+})
+
+test('every scanned page is calibrated and every sentence highlights inside its scan', () => {
+  for (const letterPage of allCanonicalPages()) {
+    const { calibration } = letterPage
+    assert.ok(calibration, `page ${letterPage.page} has no calibration`)
+    for (const sentence of letterPage.sentences) {
+      const highlights = sentenceHighlights(letterPage, sentence)
+      assert.ok(highlights.length > 0, `${sentence.id} draws no highlight`)
+      for (const { bounds: [left, top, right, bottom] } of highlights) {
+        assert.ok(left >= 0 && right <= calibration.width && top >= 0 && bottom <= calibration.height, `${sentence.id} leaves the scan`)
+      }
+    }
+  }
 })
 
 test('the scan crop contains both lines of a sentence that wraps across the page', () => {
@@ -1068,7 +1098,7 @@ test('full-letter book orders all canonical surviving pages with a missing pp. 1
   assert.deepEqual(startOf20?.missingGap, { from: 18, to: 19 })
   assert.equal(mid8?.missingGap, undefined)
   assert.ok(sentenceHighlights(mid8.page, mid8.sentence).length > 0)
-  assert.deepEqual(sentenceHighlights(startOf20.page, startOf20.sentence), [])
+  assert.ok(sentenceHighlights(startOf20.page, startOf20.sentence).length > 0)
 })
 
 test('overview pins and endpoint labels follow actual first and last story-step waypoints across all six chapters', async () => {
@@ -1213,7 +1243,7 @@ test('mobile leg labels stay inside the pinned map and endpoints paint after mid
   assert.ok(harborIndex > bightIndex, 'expected New York Harbor endpoint pin to paint after mid-route New York Bight pin')
 })
 
-test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 turnaround from the Jan 6 crest, and keeps the inline schematic out of the cover', async () => {
+test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 turnaround from the Jan 6 crest, and carries no inline schematic (feedback #14)', async () => {
   const chapters = await loadAllChapters()
   const ch3 = chapters.find((chapter) => chapter.id === 3)
   assert.deepEqual(parseChapterHash('#/chapter/3/failed-crossing'), { chapter: 3, step: 'failed-crossing' })
@@ -1259,9 +1289,7 @@ test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 t
     assert.equal(ch3.steps.some((step) => step.journalRefs?.includes(retired)), false)
   }
   const diagrams = ch3.steps.flatMap(({ figure }) => figure?.diagram ? [figure] : [])
-  assert.ok(diagrams.length > 0, 'Tahir schematic is inline on a story card')
-  const cover = chapterFigures(chapters)
-  assert.equal(diagrams.some((figure) => cover.includes(figure)), false, 'inline schematic must not enter the cover carousel')
+  assert.equal(diagrams.length, 0, 'Tahir schematics are no longer shown on the crossing cards')
 })
 
 test('Chapter 3 cards carry the truck, sled, storm and cold-feet story without field note drawers', async () => {
@@ -1390,7 +1418,8 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   const sivas = ch4.steps.find((step) => step.id === 'sivas')
   assert.match(sivas.paragraphs[0], /−28 °C/)
   assert.match(sivas.paragraphs[1], /14-year-old boy/)
-  assert.match(sivas.figure.caption, /not a photograph of the relief trains/)
+  assert.doesNotMatch(sivas.figure.caption, /not a photograph of the relief trains/)
+  assert.match(sivas.figure.caption, /arrived here at 9 p\.m\. on January 13/)
 
   const dossier = journalEntries.find(({ id }) => id === 'erzincan-relief')
   assert.ok(chapters.every((chapter) => !chapter.journalEntries?.some(({ id }) => id === 'erzincan-relief')), 'defined once, as a journey-wide entry')
@@ -1422,13 +1451,13 @@ test('the new cultural and ship cards resolve to their journal entries', async (
     [4, 'erzincan-to-cetinkaya', []],
     [4, 'erzurum', []],
     [4, 'eskisehir-to-haydarpasa', []],
-    [5, 'istanbul-deadline', ['citta-di-bari']],
-    [5, 'piraeus', ['egitto']],
-    [5, 'piraeus-to-brindisi', ['egitto']],
-    [5, 'naples', ['conte-di-savoia']],
-    [6, 'naples-to-gibraltar', ['conte-di-savoia']],
-    [6, 'the-atlantic', ['conte-di-savoia']],
-    [6, 'new-york', ['distance', 'conte-di-savoia']],
+    [5, 'istanbul-deadline', []],
+    [5, 'piraeus', []],
+    [5, 'piraeus-to-brindisi', []],
+    [5, 'naples', []],
+    [6, 'naples-to-gibraltar', []],
+    [6, 'the-atlantic', []],
+    [6, 'new-york', ['distance']],
   ]
   const byChapter = new Map(chapters.map((chapter) => [chapter.id, chapter]))
   for (const [chapterId, stepId, ids] of expectations) {
@@ -1436,8 +1465,12 @@ test('the new cultural and ship cards resolve to their journal entries', async (
     assert.deepEqual(stepJournalEntries(step, journalEntries).map(({ id }) => id), ids, stepId)
   }
 
-  const maurois = journalEntries.find(({ id }) => id === 'wandlungen-der-liebe')
-  assert.ok(maurois.paragraphs[1].includes('[[p15-s07]]'), 'cites Fritz naming the book, not Strauss sleeping')
+  // The ships moved from Field Notes to Getting There with their content, and are collected by mentions.
+  const { firstSeen } = buildJournalIndex(chapters, journalEntries)
+  for (const id of ['citta-di-bari', 'egitto', 'conte-di-savoia']) assert.equal(journalEntries.find((entry) => entry.id === id).section, 'transport', id)
+  assert.deepEqual(firstSeen.get('citta-di-bari'), { chapter: 5, step: 'istanbul' })
+  assert.deepEqual(firstSeen.get('egitto'), { chapter: 5, step: 'piraeus' })
+  assert.deepEqual(firstSeen.get('conte-di-savoia'), { chapter: 5, step: 'naples' })
   const citta = journalEntries.find(({ id }) => id === 'citta-di-bari')
   assert.ok(citta.paragraphs[1].includes('[[p20-s03]]'), 'cites the ticket exchange, not the luggage transfer')
   assert.match(citta.figure.source, /MN_Citt%C3%A0_di_Bari1\.PNG$/)
@@ -1509,7 +1542,7 @@ test('currency converter computes exact Iranian units, Bazargan swap, official 1
   )
 })
 
-test('on phones the intro and converter stay reachable with nothing found, and reset only shows once something is', async () => {
+test('on phones the intro and converter stay reachable with nothing found; the journal has no reset control', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { default: Journal } = await server.ssrLoadModule('/src/journal/Journal.tsx')
@@ -1518,7 +1551,6 @@ test('on phones the intro and converter stay reachable with nothing found, and r
     const contents = renderToStaticMarkup(createElement(Journal, { view: { section: 'money' } }))
     assert.match(contents, /data-pane="contents"/)
     assert.match(contents, /<button type="button" class="journal-to-intro"><span>Introduction and converter<\/span><span class="journal-to-intro-progress">0 of 9 found<\/span>/)
-    assert.doesNotMatch(contents, /Reset journal/, 'nothing to reset')
     assert.match(contents, /Fritz’s letter/)
     const intro = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', pane: 'intro' } }))
     assert.match(intro, /data-pane="intro"/)
@@ -1526,10 +1558,10 @@ test('on phones the intro and converter stay reachable with nothing found, and r
     const notes = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
     assert.match(notes, /class="journal-to-intro"><span>Introduction<\/span>/)
     assert.match(notes, /class="journal-back">← Contents</)
-    collect(['kran'], { announce: false })
+    collect(['kran'])
     const found = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', entryId: 'kran' } }))
     assert.match(found, /data-pane="entry"/)
-    assert.match(found, /<button type="button" class="journal-reset-open">Reset journal…<\/button><p class="journal-reset-status" role="status" tabindex="-1"><\/p>/)
+    assert.doesNotMatch(found, /Reset journal|journal-reset/)
     assert.match(found, /aria-label="Badges"/, 'the grid is named for screen readers')
     assert.match(found, /Kran<\/span><span class="journal-slot-chapter" aria-hidden="true">Ch\. 1<\/span><span class="sr-only">, chapter 1<\/span>/)
     const food = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', page: 1 } }))
@@ -1558,7 +1590,7 @@ test('the Money section keeps the converter on its left page, preset by the open
     assert.ok(intro.includes('aria-live="polite"'))
     assert.match(intro, /aria-pressed="true"><span>Tabriz–Trabzon deal<\/span>/)
     for (const text of ['1,300 kran · 26,000 shahi', '65.00 Turkish lira', '$76.47', '~$1,836', 'CUUR0000SA0']) assert.ok(intro.includes(text), text)
-    collect(journalEntries.filter(({ section }) => section === 'money').map(({ id }) => id), { announce: false })
+    collect(journalEntries.filter(({ section }) => section === 'money').map(({ id }) => id))
     // The border swap: 14 toman, and the Bazargan line shows the 7 lira it bought.
     const swap = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', entryId: 'border-swap' } }))
     assert.match(swap, /<h2 id="overlay-title" tabindex="-1">The border swap<\/h2>/)
@@ -1579,7 +1611,7 @@ test('the Money section keeps the converter on its left page, preset by the open
     assert.match(turkish, /Turkish, 1–10[\s\S]+<span lang="tr">dokuz<\/span>/, 'the Turkish badge carries its counting card')
     assert.doesNotMatch(turkish, /Currency Converter/)
     // Other sections have no widget.
-    assert.doesNotMatch(renderToStaticMarkup(createElement(Journal, { view: { section: 'kit' } })), /Currency Converter/)
+    assert.doesNotMatch(renderToStaticMarkup(createElement(Journal, { view: { section: 'games' } })), /Currency Converter/)
     resetJournal()
   } finally {
     await server.close()
@@ -1613,47 +1645,57 @@ test('converter presets are validated: Money badges only, known currencies, amou
   assert.deepEqual(food, ['journal/coin: only Money badges preset the currency converter'])
 })
 
-test('Languages, Money and Kit & Pastimes: badges collected in journey order, with the old notes retired', async () => {
+test('Languages, Money, Getting There and Games: badges collected in journey order; Kit & Pastimes is gone', async () => {
   const { chapters, journalEntries } = await loadStory()
   const { order, firstSeen, collectsAt } = buildJournalIndex(chapters, journalEntries)
   const ids = (section) => order.get(section).map(({ id }) => id)
   assert.deepEqual(ids('languages'), ['german', 'french', 'english', 'persian', 'turkish'], 'one badge per language actually spoken')
   assert.deepEqual(ids('money'), ['kran', 'toman', 'shahi', 'iraqi-banknote', 'border-swap', 'turkish-lira', 'lira-fine', 'drachma', 'dollars'])
-  assert.deepEqual(ids('kit'), ['radio-set', 'postage-stamps', 'cinema', 'patterned-wool-socks', 'photo-albums', 'sixty-six', 'mountain-boots',
-    'ski-cap-and-gloves', 'backgammon', 'gramophone', 'pocketknife', 'multi-tool', 'dental-impression-trays', 'galoshes', 'poker',
-    'knitted-gloves', 'wandlungen-der-liebe', 'turkish-bath', 'skat'])
-  for (const section of ['languages', 'money', 'kit']) {
+  assert.deepEqual(ids('transport'), ['hired-car', 'buses', 'chevrolet-truck', 'ford-truck', 'winter-horse-sleds', 'horses', 'trains',
+    'bosphorus-ferry', 'citta-di-bari', 'orient-express', 'motorboat-and-tug', 'egitto', 'conte-di-savoia'])
+  assert.deepEqual(ids('games'), ['sixty-six', 'playing-cards', 'backgammon', 'poker', 'skat'])
+  for (const section of ['transport', 'languages', 'money', 'games']) {
     assert.ok(order.get(section).every(({ icon }) => typeof icon?.paths === 'string' && /^M[\d.]/.test(icon.paths)), `every ${section} badge draws an icon`)
   }
-  // Slots per chapter, as in the inventory's totals.
+  // Slots per chapter.
   const perChapter = (section) => [1, 2, 3, 4, 5, 6].map((chapter) => order.get(section).filter(({ id }) => firstSeen.get(id).chapter === chapter).length)
   assert.deepEqual(perChapter('languages'), [1, 3, 1, 0, 0, 0])
   assert.deepEqual(perChapter('money'), [1, 4, 1, 0, 3, 0])
-  assert.deepEqual(perChapter('kit'), [3, 2, 7, 5, 1, 1])
+  assert.deepEqual(perChapter('transport'), [2, 1, 3, 1, 6, 0])
+  assert.deepEqual(perChapter('games'), [0, 0, 3, 1, 0, 1])
   // One card collects across sections, in reading order.
-  assert.deepEqual(collectsAt.get('2/bazargan'), ['iran-exit', 'persian', 'photo-albums', 'iraqi-banknote', 'border-swap', 'samovar', 'pilaf', 'grapes'])
+  assert.deepEqual(collectsAt.get('2/bazargan'), ['iran-exit', 'persian', 'iraqi-banknote', 'border-swap', 'samovar', 'pilaf', 'grapes'])
   // Later mentions link without moving where a badge is collected.
   assert.deepEqual(firstSeen.get('french'), { chapter: 2, step: 'tabriz' })
   assert.deepEqual(firstSeen.get('sixty-six'), { chapter: 3, step: 'kizildize' })
-  assert.deepEqual(firstSeen.get('postage-stamps'), { chapter: 1, step: 'mianeh-to-tabriz' })
-  // The retired Field Notes and their card buttons are gone; the kit notes live on as badges.
-  for (const id of ['languages-of-the-journey', 'money-on-the-journey']) assert.equal(journalEntries.some((entry) => entry.id === id), false, id)
-  const retired = ['languages-of-the-journey', 'money-on-the-journey', 'sixty-six', 'skat', 'patterned-wool-socks', 'dental-impression-trays', 'wandlungen-der-liebe']
-  assert.ok(chapters.every((chapter) => chapter.steps.every((step) => !(step.journalRefs ?? []).some((id) => retired.includes(id)))))
+  assert.deepEqual(firstSeen.get('chevrolet-truck'), { chapter: 2, step: 'tabriz' })
+  assert.deepEqual(firstSeen.get('ford-truck'), { chapter: 3, step: 'kizildize' })
+  // Kit & Pastimes and the cinema are gone, and so are their mentions; the story keeps the plain words.
+  const retired = ['cinema', 'radio-set', 'postage-stamps', 'patterned-wool-socks', 'photo-albums', 'mountain-boots', 'ski-cap-and-gloves',
+    'gramophone', 'pocketknife', 'multi-tool', 'dental-impression-trays', 'galoshes', 'knitted-gloves', 'wandlungen-der-liebe', 'turkish-bath']
+  for (const id of retired) assert.equal(journalEntries.some((entry) => entry.id === id), false, id)
+  const text = JSON.stringify(chapters)
+  for (const id of retired) assert.doesNotMatch(text, new RegExp(`\\{\\{${id}\\|`), id)
+  assert.match(text, /went to the cinema\./)
   assert.ok(chapters.every((chapter) => (chapter.journalEntries ?? []).every(({ section }) => section === 'notes')))
+  // The impression trays' photograph moved onto the Erzurum card.
+  const erzurum = chapters.find(({ id }) => id === 4).steps.find(({ id }) => id === 'erzurum')
+  assert.match(erzurum.figure.src, /dental-impression-tray/)
   const entry = (id) => journalEntries.find((item) => item.id === id)
-  for (const id of ['sixty-six', 'skat', 'patterned-wool-socks', 'dental-impression-trays', 'wandlungen-der-liebe']) {
-    assert.equal(entry(id).section, 'kit', id)
-    assert.ok(entry(id).figure, `${id} keeps its picture`)
+  for (const id of ['sixty-six', 'skat']) {
+    assert.equal(entry(id).section, 'games', id)
+    assert.doesNotMatch(entry(id).figure.src, /german-jack/, `${id} no longer uses the Unter drawing`)
   }
   assert.deepEqual(entry('sixty-six').items.map(({ label }) => label), ['The deck', 'The goal'])
-  assert.ok(entry('wandlungen-der-liebe').paragraphs[1].includes('[[p15-s07]]'), 'cites Fritz naming the book')
+  assert.ok(entry('skat').paragraphs[1].includes('[[p20-s29]]'), 'cites the long-awaited Skat game')
   // The old notes' pictures moved onto the matching badges.
   assert.match(entry('toman').figure.src, /iran-10-rial-note/)
   assert.match(entry('kran').figure.src, /iran-1938-coin/)
   assert.match(entry('turkish-lira').figure.src, /turkey-1-lira-note/)
   assert.match(entry('drachma').figure.src, /greece-1935-drachma/)
-  assert.match(entry('turkish').figure.src, /turkish-alphabet/)
+  // Turkish keeps its counting card but no picture.
+  assert.equal(entry('turkish').figure, undefined)
+  assert.doesNotMatch(entry('turkish').paragraphs.join(' '), /neither the list/)
   // German and Persian gather their later moments; Turkish carries the 1–10 counting card.
   assert.deepEqual(firstSeen.get('german'), { chapter: 1, step: 'tehran' })
   assert.deepEqual(firstSeen.get('persian'), { chapter: 2, step: 'bazargan' })
@@ -1665,4 +1707,62 @@ test('Languages, Money and Kit & Pastimes: badges collected in journey order, wi
   assert.match(bazargan, /\{\{border-swap\|gave him 14 toman for 7 lira\}\}\.\[\[p04-s16\]\]/)
   assert.deepEqual(entry('border-swap').converter, { currency: 'toman', amount: 14 })
   assert.ok(journalEntries.filter(({ section }) => section === 'money').every(({ converter }) => isCurrencyCode(converter?.currency)))
+})
+
+test('no photograph appears twice across story cards and journal entries (feedback #11)', async () => {
+  const { chapters, journalEntries } = await loadStory()
+  const seen = new Map()
+  const add = (figure, where) => {
+    if (!figure || figure.diagram) return
+    for (const key of [figure.source, figure.src]) {
+      assert.equal(seen.has(key), false, `${where} repeats a photograph already used at ${seen.get(key)}: ${key}`)
+      seen.set(key, where)
+    }
+  }
+  for (const chapter of chapters) for (const step of chapter.steps) {
+    add(step.figure, `chapter ${chapter.id}/${step.id}`)
+    for (const figure of step.additionalFigures ?? []) add(figure, `chapter ${chapter.id}/${step.id}`)
+  }
+  for (const entry of journalEntries) {
+    add(entry.figure, `journal/${entry.id}`)
+    for (const figure of entry.additionalFigures ?? []) add(figure, `journal/${entry.id}`)
+  }
+})
+
+test('the relief layer inverts the chapter map projection exactly like d3', () => {
+  const views = [
+    { center: [51.4, 35.7], scale: 2400, offset: [900, 420] },
+    { center: [-30, 41], scale: 700, offset: [760, 460] },
+    { center: [29, 41], scale: 60000, offset: [-1200, 3000] },
+  ]
+  for (const view of views) {
+    const projection = geoOrthographic().rotate([-view.center[0], -view.center[1]]).scale(view.scale).translate(view.offset)
+    const invert = orthographicInvert(view)
+    for (let x = 0; x <= 1440; x += 180) {
+      for (let y = 0; y <= 900; y += 150) {
+        const ours = invert(x, y)
+        const [rx, ry] = view.offset
+        const onGlobe = Math.hypot(x - rx, y - ry) < view.scale
+        assert.equal(Boolean(ours), onGlobe)
+        if (!ours) continue
+        const expected = projection.invert([x, y])
+        assert.ok(Math.abs(ours[0] - expected[0]) < 1e-6 && Math.abs(ours[1] - expected[1]) < 1e-6,
+          `(${x}, ${y}) -> ${ours} vs ${expected}`)
+      }
+    }
+  }
+})
+
+test('every link that leaves the site opens in a new tab; site navigation stays in the same tab', () => {
+  const files = readdirSync(new URL('../src', import.meta.url), { recursive: true }).filter((file) => file.endsWith('.tsx'))
+  for (const file of files) {
+    const source = readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8')
+    for (const [anchor] of source.matchAll(/<a\b[^>]*>/g)) {
+      if (/href=\{(chapterHref|coverHref)\b/.test(anchor)) {
+        assert.doesNotMatch(anchor, /target=/, `${file}: internal link ${anchor}`)
+      } else {
+        assert.match(anchor, /target="_blank" rel="noopener noreferrer"/, `${file}: external link ${anchor}`)
+      }
+    }
+  }
 })

@@ -1,10 +1,12 @@
 import type { Chapter } from '../../story/model'
 import ankaraPhoto from './ankara-station.jpg'
 import cetinkayaPhoto from './cetinkaya.jpg'
-import cobandedePhoto from './cobandede-bridge.jpg'
+import dentalTrayPhoto from './dental-impression-tray.jpg'
 import hasankalePhoto from './hasankale-castle.jpg'
+import horasanPhoto from './horasan-narrow-gauge.jpg'
 import haydarpasaPhoto from './haydarpasa-station.jpg'
 import sivasPhoto from './sivas-station.jpg'
+import mauroisPortrait from './andre-maurois.jpg'
 
 export default {
   id: 4,
@@ -42,6 +44,12 @@ export default {
         title: 'Two railways at Erzurum',
         paragraphs: ['The line Fritz describes here was the old Russian-built narrow-gauge railway from the east. The new line they would take west from Erzurum was standard gauge.'],
       },
+      figure: {
+        src: horasanPhoto, alt: 'A small narrow-gauge steam tank locomotive outside an arched stone engine shed, with curving track in the foreground',
+        caption: 'A 750 mm narrow-gauge locomotive at the Horasan depot in 1956. This is the line Fritz describes as crossing Asia Minor from Erzurum to the Russian border: the Russian army built it from Sarıkamış to Erzurum in 1916. The standard-gauge line from the west, which Fritz and Strauss would take out of Erzurum, was completed only in 1939.',
+        creator: 'Alan Swale', source: 'https://commons.wikimedia.org/wiki/File:33958_at_Horasan.jpg',
+        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
     },
     {
       id: 'horasan-to-hasankale', kind: 'leg', title: 'Horasan → Hasankale', date: 'Jan 7, 1940',
@@ -50,12 +58,6 @@ export default {
         'The headwind cut through blankets and clothes.[[p10-s46]] When Fritz’s feet threatened to freeze stiff again, he pulled off his mountain boots and could no longer get them back on, hobbling on top of them into a village teahouse.[[p11-s02]] Inside there was warmth, tea and dry flatbread, though the warmth made their vermin “extremely lively” again.[[p11-s03]][[p11-s04]]',
         'They lost sight of the caravan. The last 16 km felt like 60. They reached Hasankale around six that evening, after eleven and a half hours of actual travel from Delal.[[p11-s05]][[p11-s06]][[p11-s09]]',
       ],
-      figure: {
-        src: cobandedePhoto, alt: 'A many-arched stone bridge spans the Aras beneath a rocky hillside',
-        caption: 'Çobandede Bridge over the Aras near Köprüköy, photographed in 2013. It stands in the corridor between Horasan and Hasankale, but the letter does not say the sleds crossed it.',
-        creator: 'Mehmet Yıldırım', source: 'https://commons.wikimedia.org/wiki/File:Çobandede_Köprüsü.jpg',
-        license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
-      },
     },
     {
       id: 'hasankale', kind: 'stop', at: 'hasankale', title: 'Hasankale (Pasinler)', date: 'Jan 7–8, 1940',
@@ -84,14 +86,20 @@ export default {
       paragraphs: [
         'The “Palast Hotel” gave them an expensive, cold room. A German-speaking officer phoned the station and heard that a train would leave that evening.[[p11-s27]][[p11-s32]][[p11-s33]] They had {{cocoa|cocoa}} and {{cake|cake}} that evening.[[p11-s38]] That night a French-speaking policeman questioned them for over an hour and asked what they had done in Japan.[[p12-s01]][[p12-s02]][[p12-s05]][[p12-s06]]',
         'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again: they knew he was in this region, he wrote, and had surely heard of the earthquake. He hoped the cable would reach them quickly and reassure them; the letter does not say whether it did.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
-        'Guests asked for dental treatment. Fritz and Strauss gestured that they couldn’t help.[[p12-s32]][[p12-s34]] Strauss brought out a few {{dental-impression-trays|impression trays}} to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
+        'Guests asked for dental treatment. Fritz and Strauss gestured that they couldn’t help.[[p12-s32]][[p12-s34]] Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
       ],
+      figure: {
+        src: dentalTrayPhoto, alt: 'Two horseshoe-shaped metal impression trays with short handles, one with holes in the bowl.',
+        caption: 'Historic lower impression trays of unknown date and provenance. A tray holds soft material against the teeth and gums to take a mold of the mouth. These are not Strauss’s trays. Resized from the original photograph.',
+        creator: 'Dentina54', source: 'https://commons.wikimedia.org/wiki/File:ZM_historische_Instrumente_(7).jpg',
+        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
     },
     {
       id: 'erzurum-to-landslide', kind: 'leg', title: 'Erzurum → Landslide', date: 'Jan 11–12, 1940', detail: '30 hours in third class',
       path: ['erzurum', 'landslide'], transport: { label: 'Third-class train', modes: ['train'] },
       paragraphs: [
-        'The train pulled out at nine. It stuck in snow after 20 km and again barely 10 km later. At a small station they went to sleep without food or water.[[p13-s24]][[p13-s27]][[p13-s29]][[p13-s30]][[p13-s32]][[p13-s33]] At dawn Fritz hobbled to the village in his {{galoshes|galoshes}} and found bread, {{spicy-sausages|spicy hard sausages}} that seemed to be made of felt, and a hot red cinnamon-tasting drink he called {{dar-tschy|Dar-tschy}}.[[p13-s35]][[p13-s36]]',
+        'The {{trains|train}} pulled out at nine. It stuck in snow after 20 km and again barely 10 km later. At a small station they went to sleep without food or water.[[p13-s24]][[p13-s27]][[p13-s29]][[p13-s30]][[p13-s32]][[p13-s33]] At dawn Fritz hobbled to the village in his galoshes and found bread, {{spicy-sausages|spicy hard sausages}} that seemed to be made of felt, and a hot red cinnamon-tasting drink he called {{dar-tschy|Dar-tschy}}.[[p13-s35]][[p13-s36]]',
         'At 1:15 p.m. on Jan 12, Fritz wrote that they had spent 30 hours on the train and had been standing for two hours at a landslide a little over 150 km from Erzurum. About 30 workers were blasting the last rock from a buried stretch of track some 50 m long.[[p12-s18]][[p12-s19]][[p12-s21]][[p12-s23]][[p12-s24]]',
         'He expected the line to be passable in two or three hours. Later he added that it was supposed to be clear in ten minutes; they had just been down to the {{river-water|river to drink}}, using his shaving-water heater as a cup.[[p12-s25]][[p14-s02]][[p14-s03]]',
       ],
@@ -156,7 +164,7 @@ export default {
       id: 'cetinkaya-to-sivas', kind: 'leg', title: 'Çetinkaya → Sivas', date: 'Jan 13, 1940',
       path: ['cetinkaya', 'sivas'], transport: { label: 'Connecting train', modes: ['train'] },
       paragraphs: [
-        'On the Sivas train, Fritz noticed that the {{knitted-gloves|lined knitted gloves}} someone had given him more than two years before were gone. They reached Sivas at nine that night and were told to expect the Ankara connection at two in the morning.[[p14-s26]][[p14-s27]][[p14-s30]]',
+        'On the Sivas train, Fritz noticed that the lined knitted gloves someone had given him more than two years before were gone. They reached Sivas at nine that night and were told to expect the Ankara connection at two in the morning.[[p14-s26]][[p14-s27]][[p14-s30]]',
       ],
     },
     {
@@ -168,7 +176,7 @@ export default {
       ],
       figure: {
         src: sivasPhoto, alt: 'An illuminated station building with a preserved steam locomotive out front',
-        caption: 'Sivas station in 2012. This is not a photograph of the relief trains Fritz describes, and the locomotive on display is not one of them.',
+        caption: 'Sivas station in 2012. Fritz and Strauss arrived here at 9 p.m. on January 13 and waited in the station for the 2 a.m. connection to Ankara.',
         creator: 'Quintucket', source: 'https://commons.wikimedia.org/wiki/File:Sivas_Gar.jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
       },
@@ -210,9 +218,22 @@ export default {
       id: 'eskisehir-to-haydarpasa', kind: 'leg', title: 'Eskişehir → Haydarpaşa', date: 'Jan 15–16, 1940',
       path: ['eskisehir', 'izmit-gulf', 'haydarpasa'], transport: { label: 'Overnight train', modes: ['train'] }, water: 'marmara',
       paragraphs: [
-        'Strauss stretched out asleep on the bench opposite. Fritz planned to keep reading {{wandlungen-der-liebe|Wandlungen der Liebe}} because severe pain in his foot would keep him from sleeping—hoping he could finally recover in Istanbul—though exhaustion won for a few hours.[[p15-s06]][[p15-s07]][[p15-s08]][[p15-s12]]',
+        'Strauss stretched out asleep on the bench opposite. Fritz planned to keep reading Wandlungen der Liebe because severe pain in his foot would keep him from sleeping—hoping he could finally recover in Istanbul—though exhaustion won for a few hours.[[p15-s06]][[p15-s07]][[p15-s08]][[p15-s12]]',
         'When he opened the window in the dark, mild air came in. Where he had grown used to seeing snowfields, waves from the Sea of Marmara broke against the railway embankment. At sunrise he could see green meadows, boats, and islands dotted with villages.[[p15-s14]][[p15-s15]][[p15-s16]]',
       ],
+      figure: {
+        src: mauroisPortrait, alt: 'Portrait photograph of André Maurois in Munich’s Hofgarten',
+        caption: 'André Maurois, the author of Wandlungen der Liebe, in Munich’s Hofgarten. The photograph is undated and is not contemporary with Fritz’s journey. No rights-cleared image of the book’s cover could be found.',
+        creator: 'Barbara Niggl Radloff', source: 'https://commons.wikimedia.org/wiki/File:FM-2019-1-5-9-71--Niggl-Radloff-B-Andre-Maurois-ONLINE.jpg',
+        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
+      context: {
+        title: 'The book on the night train',
+        paragraphs: [
+          'Wandlungen der Liebe (“Transformations of Love”) is the German title of Climats, a novel about love and marriage by the French writer André Maurois. Bernard Grasset published it in Paris in 1928. A German translation followed in 1929 from R. Piper & Co. in Munich, and an English one, Whatever Gods May Be, the same year. Fritz names the book but not the printing he carried.[[p15-s07]]',
+          'Maurois had been elected to the Académie française in 1938. He was born Émile Herzog, the son of a Jewish textile manufacturer. On a Turkish night train, a German Jew on his way to America was reading him in German. Within a year, after the fall of France, Maurois too left for the United States.',
+        ],
+      },
     },
     {
       id: 'haydarpasa', kind: 'stop', at: 'haydarpasa', title: 'Haydarpaşa Terminal', date: 'Jan 16, 1940', water: 'marmara',

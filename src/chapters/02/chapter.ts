@@ -4,7 +4,6 @@ import julfaRoadPhoto from './julfa-road.jpg'
 import kebabPhoto from './kebab-cook.jpg'
 import makuEngraving from './maku.jpg'
 import tabrizPhoto from './tabriz.jpg'
-import teahousePhoto from './teahouse.jpg'
 
 export default {
   id: 2,
@@ -25,7 +24,7 @@ export default {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 21, 1939',
       paragraphs: [
         'At the garage in Tabriz, Fritz changed out of the shoes that had been hurting his feet.[[p02-s18]] He and Strauss spoke again with the garage owner, Hamid-Aga, but they could barely understand one another. Hamid-Aga took them to the pharmacy opposite, where an older man interpreted in {{french|French}}.[[p02-s14]][[p02-s19]][[p02-s20]] When Strauss mentioned that they were Jewish emigrants, the pharmacist told them he was a Lithuanian Jew and helped them, Fritz wrote, “in a touching way.” His name was Isaac Rabinowitsch.[[p02-s21]][[p02-s27]]',
-        'With Rabinowitsch’s help, Fritz and Strauss made a deal in the bazaar with Abdil, the manager of a transport firm.[[p02-s22]][[p03-s04]] They agreed on 130 {{toman|toman}} for a ride to Trabzon in a 1½-ton Chevrolet with room for three.[[p02-s22]][[p02-s23]] Their luggage went straight onto the truck. Fritz and Strauss would take the bus as far as Bazargan while Abdil rode in the Chevrolet.[[p02-s24]] They shared a serving of {{partridge|partridge}} at the hotel and later asked for an {{english|English-speaking man}} at the bazaar.[[p02-s25]][[p02-s26]]',
+        'With Rabinowitsch’s help, Fritz and Strauss made a deal in the bazaar with Abdil, the manager of a transport firm.[[p02-s22]][[p03-s04]] They agreed on 130 {{toman|toman}} for a ride to Trabzon in a {{chevrolet-truck|1½-ton Chevrolet}} with room for three.[[p02-s22]][[p02-s23]] Their luggage went straight onto the truck. Fritz and Strauss would take the bus as far as Bazargan while Abdil rode in the Chevrolet.[[p02-s24]] They shared a serving of {{partridge|partridge}} at the hotel and later asked for an {{english|English-speaking man}} at the bazaar.[[p02-s25]][[p02-s26]]',
       ],
       figure: {
         src: tabrizPhoto,
@@ -64,7 +63,7 @@ export default {
       id: 'khoy', kind: 'stop', at: 'khoy', title: 'Khoy', date: 'Dec 22, 1939',
       paragraphs: [
         'At one in the morning they reached Khoy.[[p03-s05]] They pounded on the Esplanade hotel door for ten minutes without stirring anyone inside. The noise brought a policeman, who helped them make more of it until the door opened.[[p03-s06]][[p03-s07]] Given the hotel’s best two-bed room, they shared one bed and slept well.[[p03-s08]]',
-        'Next morning in the bazaar they each paid three kran for {{patterned-wool-socks|thick, colorful wool socks}} that looked more like slippers. For lunch they had {{kebab|kebab}} and {{doogh|doogh}}, a tart yogurt drink.[[p03-s09]][[p03-s10]]',
+        'Next morning in the bazaar they each paid three kran for thick, colorful wool socks that looked more like slippers. For lunch they had {{kebab|kebab}} and {{doogh|doogh}}, a tart yogurt drink.[[p03-s09]][[p03-s10]]',
       ],
       figure: {
         src: kebabPhoto,
@@ -83,15 +82,6 @@ export default {
         'At three they left in an ancient bus loaded mostly with junk. There were only seven people. On the mountain climbs it wheezed along in first gear “slower than a pedestrian,” stopping every two kilometers, Fritz recalled, to top up the boiling radiator.[[p03-s10]][[p03-s11]][[p03-s12]] At dusk they stopped in a small village, where they drank tea in what Fritz called a “picturesque opium den” and dug a few {{pistachios|pistachios}} out of their bag.[[p03-s13]][[p03-s14]]',
         'About ten kilometers before Maku, they found the Chevrolet waiting, and the two men took them to supper in what Fritz called a dive: flatbread, {{yogurt|yogurt}}, and a porridge of flour, sugar, and {{mutton-fat-porridge|mutton fat}}.[[p03-s15]][[p03-s16]] They tore off pieces of bread, added cheese, yogurt or porridge with their fingers, and rolled each one up {{giant-cigarette|“like a giant cigarette.”}}[[p03-s17]] Fritz and Strauss did not ride in the truck until the next morning.[[p03-s31]] Fritz thought the roads were worse than German dirt tracks, but the mountains stood out so sharply in the moonlight that he found the ride delightful all the same.[[p03-s21]][[p03-s22]][[p03-s23]]',
       ],
-      figure: {
-        src: teahousePhoto,
-        alt: 'People sit at an outdoor Iranian teahouse in the shade of trees.',
-        caption: 'An Iranian teahouse photographed in 1933–34. It is not the roadside stop that Fritz described.',
-        creator: 'Annemarie Schwarzenbach · Swiss National Library',
-        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-179.jpg',
-        license: 'Public domain',
-        licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
-      },
     },
     {
       id: 'maku', kind: 'stop', at: 'maku', title: 'Maku', date: 'Dec 22–23, 1939',
@@ -124,7 +114,7 @@ export default {
       id: 'bazargan', kind: 'stop', at: 'bazargan', title: 'Bazargan', date: 'Dec 23, 1939',
       borderEvent: { kind: 'exit', title: 'Leaving Iran', detail: 'Iranian customs at Bazargan', stamp: 'iran-exit' },
       paragraphs: [
-        'Before they reached Iranian customs, Ismael, their driver, had warned Fritz and Strauss that the customs director had two teeth that were causing him terrible pain. Fritz worried what kind of mood he would be in.[[p03-s04]][[p04-s02]][[p04-s03]] Fritz greeted the director with {{persian|“Salam aleikum.”}}[[p04-s05]] The director spoke to him in {{french|French}}, and while an assistant searched their bags, he asked the two dentists for help. Fritz and Strauss examined him and suggested what he could do at home; they had no instruments or medicine with them.[[p04-s06]][[p04-s11]][[p04-s12]] They looked through Strauss’s {{photo-albums|photo album}} together. When Fritz’s album came out, the director told his assistant to close the bags.[[p04-s13]][[p04-s14]] He sold Fritz an {{iraqi-banknote|Iraqi banknote}} for ten toman.[[p04-s15]] Following his example, the assistant brought out Turkish money, and Fritz {{border-swap|gave him 14 toman for 7 lira}}.[[p04-s16]]',
+        'Before they reached Iranian customs, Ismael, their driver, had warned Fritz and Strauss that the customs director had two teeth that were causing him terrible pain. Fritz worried what kind of mood he would be in.[[p03-s04]][[p04-s02]][[p04-s03]] Fritz greeted the director with {{persian|“Salam aleikum.”}}[[p04-s05]] The director spoke to him in {{french|French}}, and while an assistant searched their bags, he asked the two dentists for help. Fritz and Strauss examined him and suggested what he could do at home; they had no instruments or medicine with them.[[p04-s06]][[p04-s11]][[p04-s12]] They looked through Strauss’s photo album together. When Fritz’s album came out, the director told his assistant to close the bags.[[p04-s13]][[p04-s14]] He sold Fritz an {{iraqi-banknote|Iraqi banknote}} for ten toman.[[p04-s15]] Following his example, the assistant brought out Turkish money, and Fritz {{border-swap|gave him 14 toman for 7 lira}}.[[p04-s16]]',
         'The director said the view of Ararat had been beautiful the day before. Now the summit was hidden in a “black, impenetrable wall of fog,” and Fritz joked about looking in vain for Noah’s Ark.[[p04-s19]][[p04-s20]] On the road to Tabriz, their chauffeur had pointed out a mountain where he said two Turkish planes had crashed after the crown prince’s wedding.[[p02-s13]] Fritz identified the wreckage at Bazargan as the remains of those planes. After saying goodbye to the director, Fritz and Strauss walked among the wreckage, which was awaiting collection by the Turks.[[p04-s21]]',
         'In the village Fritz sent a telegram to his parents in Tehran.[[p04-s22]] Writing to them at Christmas, he called himself an old fool for forgetting to use it to congratulate them on their 28th wedding anniversary.[[p01-s04]] Then Abdil, the transport manager, took them to his two-room mud house. Among its few furnishings was a {{samovar|samovar}}. They ate {{pilaf|pilaf}}, roast chicken, potatoes, flatbread, and {{grapes|grapes}} sitting on a mat.[[p04-s23]][[p04-s25]][[p04-s26]]',
       ],

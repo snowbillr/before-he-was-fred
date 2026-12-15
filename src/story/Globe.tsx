@@ -1,10 +1,11 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo'
 import { journey } from './journey'
 import { frameMap, layoutMapPlaces, stepPoints } from './mapGeometry'
 import type { MapView } from './mapGeometry'
 import type { Chapter, Coordinate, Transport } from './model'
 import { useStackedLayout } from './preferences'
+import { drawRelief, reliefStrength, useRelief } from './relief'
 import { useAtlas } from './useAtlas'
 
 const graticule = geoGraticule10()
@@ -36,8 +37,9 @@ function useAnimatedView(target: MapView, reduced: boolean) {
           from.offset[1] + (target.offset[1] - from.offset[1]) * tEased,
         ],
       }
-      current.current = next
-      setView(next)
+      // The last frame is the target itself, so callers can tell the flight has landed.
+      current.current = t < 1 ? next : target
+      setView(current.current)
       if (t < 1) frame = requestAnimationFrame(update)
     }
     frame = requestAnimationFrame(update)
@@ -105,6 +107,9 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
   const map = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
   const atlas = useAtlas()
+  const relief = useRelief()
+  const reliefCanvas = useRef<HTMLCanvasElement>(null)
+  const landId = `map-land-${useId().replace(/[^\w-]/g, '')}`
   useEffect(() => {
     if (!map.current) return
     const observer = new ResizeObserver(([entry]) => {
@@ -128,13 +133,42 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
   const draw = geoPath(projection)
   const line = (coordinates: Coordinate[]) => draw({ type: 'LineString', coordinates }) ?? ''
   const places = layoutMapPlaces({ chapter, active, view, width, height })
+  const moving = view !== target
+
+  // Half resolution while the globe flies between steps; the relief is soft, and it keeps
+  // each frame cheap. Full resolution once it settles.
+  const landPath = atlas ? draw(atlas.land) ?? '' : ''
+  const reliefOpacity = width > 0 ? reliefStrength(view.scale, width) : 0
+  // Skip the per-pixel work entirely at town zooms, where the relief is faded out.
+  const reliefVisible = reliefOpacity > 0
+  useLayoutEffect(() => {
+    if (relief && landPath && reliefVisible && reliefCanvas.current && width > 0) {
+      drawRelief(reliefCanvas.current, relief, view, width, height, moving ? 0.5 : 1, landPath)
+    }
+  }, [relief, landPath, view, width, height, moving, reliefVisible])
 
   return (
     <div ref={map} className="map" data-water={step?.water} data-steady={steady ? 'true' : undefined} aria-hidden="true">
-      {width > 0 && <svg width={width} height={height}>
+      {width > 0 && <svg className="map-base" width={width} height={height}>
         <path className="map-sea" d={draw({ type: 'Sphere' }) ?? ''} />
         <path className="map-graticule" d={draw(graticule) ?? ''} />
-        {atlas && <path className="map-land" d={draw(atlas.land) ?? ''} />}
+        {atlas && <>
+          <defs><path id={landId} d={landPath} /></defs>
+          {/* Engraved water lines: concentric strokes of the coastline, each cut back by the sea. */}
+          {[3, 2, 1].map((ring) => (
+            <g key={ring} className={`map-ripple map-ripple-${ring}`}>
+              <use href={`#${landId}`} className="map-ripple-line" />
+              <use href={`#${landId}`} className="map-ripple-gap" />
+            </g>
+          ))}
+          <use href={`#${landId}`} className="map-land" />
+          <path className="map-lake" d={draw(atlas.lakes) ?? ''} />
+          <path className="map-river" d={draw(atlas.rivers) ?? ''} />
+        </>}
+      </svg>}
+      <canvas ref={reliefCanvas} className="map-relief" hidden={!relief || !landPath || !reliefVisible}
+        style={{ opacity: reliefOpacity }} />
+      {width > 0 && <svg className="map-overlay" width={width} height={height}>
         {atlas && <path className="map-border" d={draw(atlas.borders) ?? ''} />}
         <path className="journey-route" d={line(journey)} />
         {chapter.steps.map((item, i) => item.kind === 'leg' && (active === -1 || i < active) &&

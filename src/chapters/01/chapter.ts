@@ -1,8 +1,6 @@
 import type { Chapter } from '../../story/model'
-import tehranCaravan from './tehran-caravan.webp'
 import snowyRoad from './snowy-road.webp'
 import qazvinHotel from './qazvin-hotel.webp'
-import winterUplands from './winter-uplands.webp'
 import roadsideTeahouse from './roadside-teahouse.webp'
 import qezelOwzanBridge from './qezel-owzan-bridge.webp'
 import tabrizArch from './tabriz-arch.webp'
@@ -57,13 +55,6 @@ export default {
         '“My beloved parents!” Fritz would write in {{german|German}} on Christmas Day.[[p01-s01]][[p01-s03]] Their farewell six days earlier had come so suddenly that everything he still meant to say “remained stuck in my chest.”[[p01-s06]] He waited nearly two hours in the garage, hoping they might come by once more. He thought back over his two years in Tehran and the loyal friends he had made there. He was also grateful he had been able to get his parents out of what he called “the immediate danger zone” in Nazi Germany.[[p01-s11]]',
         'Fritz was traveling with Justin Strauss, a fellow dentist.[[p01-s22]][[p04-s11]][[p04-s12]] Some of their luggage was already on its way to Tabriz on an earlier bus.[[p02-s11]][[p02-s18]] By then everyone was impatient to be off, and one passenger was still missing. At a quarter to five an Armenian girl finally arrived, with heaps of luggage, baskets of provisions, and a crowd of siblings and friends. Even the young man traveling with her had been waiting “full of impatience.”[[p01-s11]][[p01-s12]][[p01-s13]] After a noisy repacking, she sat beside the chauffeur and Fritz squeezed into the middle of the back seat.[[p01-s14]][[p01-s15]] They left Tehran at five, in the twilight, hardly speaking.[[p01-s17]][[p01-s18]]',
       ],
-      figure: {
-        src: tehranCaravan, alt: 'A long line of camels and riders on open ground outside Tehran',
-        caption: 'A caravan on the old track from Tehran toward Varamin, 1935. Camels still carried freight as motor travel expanded.',
-        creator: schwarzenbach,
-        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_Teheran-_Kamelkarawane_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-07-018.jpg',
-        license: 'Public domain', licenseUrl: publicDomain,
-      },
       context: {
         title: 'Reading the route from the letter',
         paragraphs: [
@@ -90,7 +81,7 @@ export default {
     {
       id: 'qazvin', kind: 'stop', at: 'qazvin', title: 'Qazvin', date: 'Dec 19, 1939 · 7:30 p.m.',
       paragraphs: [
-        'Fritz and Strauss stopped for a short rest at the Grand Hotel.[[p01-s21]] Strauss had spent four days there on his way to Tehran and rushed back to its venerable {{radio-set|radio set}}, “without noteworthy success.”[[p01-s22]]',
+        'Fritz and Strauss stopped for a short rest at the Grand Hotel.[[p01-s21]] Strauss had spent four days there on his way to Tehran and rushed back to its venerable radio set, “without noteworthy success.”[[p01-s22]]',
         'Fritz ordered {{borscht|borscht}} and {{tea|tea}} so they could save their bread.[[p01-s23]][[p01-s24]] The hotel charged them 8 {{kran|kran}} for the meager snack, which Fritz put down to how prosperous they looked.[[p01-s25]]',
       ],
       figure: {
@@ -107,13 +98,6 @@ export default {
       paragraphs: [
         'They drove on through the falling snow and reached Zanjan around midnight.[[p01-s26]]',
       ],
-      figure: {
-        src: winterUplands, alt: 'Snow lies in broad patches on the floor of a valley below bare mountain ridges',
-        caption: 'An Iranian mountain landscape in 1935. The location is unspecified; the photograph illustrates the winter terrain.',
-        creator: schwarzenbach,
-        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Berglandschaft_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-05-138.jpg',
-        license: 'Public domain', licenseUrl: publicDomain,
-      },
     },
     {
       id: 'zanjan', kind: 'stop', at: 'zanjan', title: 'Zanjan', date: 'Dec 19–20, 1939 · around midnight',
@@ -147,7 +131,7 @@ export default {
       id: 'taserkand-to-mianeh', kind: 'leg', title: 'Taserkand → Mianeh', date: 'Dec 20, 1939', detail: 'late morning to lunch',
       path: ['taserkand', 'mianeh'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
       paragraphs: [
-        'Before lunch the car made it through a high, heavily snow-covered mountain range. Many other cars had become stuck in the snow.[[p02-s09]]',
+        'Before lunch the {{hired-car|car}} made it through a high, heavily snow-covered mountain range. Many other cars had become stuck in the snow.[[p02-s09]]',
         'Once across the mountains they stopped for lunch at Mianeh.[[p02-s09]] The {{roast-chicken|roast chicken}} and {{fried-potatoes|fried potatoes}} were both good and cheap.[[p02-s10]]',
       ],
       figure: {
@@ -166,7 +150,7 @@ export default {
       id: 'mianeh-to-tabriz', kind: 'leg', title: 'Mianeh → Tabriz', date: 'Dec 20, 1939', detail: 'afternoon',
       path: ['mianeh', 'tabriz'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
       paragraphs: [
-        'Fritz and Strauss both sprang up when they spotted their luggage bus outside a lone teahouse, 100 km short of Tabriz by Fritz’s account. The bus had already been on the road four days.[[p02-s10]][[p02-s11]] On every rough stretch Strauss had teased Fritz about whether any of his {{postage-stamps|postage stamps}} would survive. Seeing the bus was a relief.[[p02-s12]]',
+        'Fritz and Strauss both sprang up when they spotted their {{buses|luggage bus}} outside a lone teahouse, 100 km short of Tabriz by Fritz’s account. The bus had already been on the road four days.[[p02-s10]][[p02-s11]] On every rough stretch Strauss had teased Fritz about whether any of his postage stamps would survive. Seeing the bus was a relief.[[p02-s12]]',
         'The car wound up a high mountain in a seemingly endless series of switchbacks, into the clouds. The chauffeur pointed out where he said two Turkish planes had crashed after the Crown Prince’s wedding.[[p02-s13]]',
       ],
       journalRefs: ['april-1939-plane-crashes'],
@@ -175,7 +159,7 @@ export default {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 20, 1939 · 6:30 p.m.',
       paragraphs: [
         'They reached Tabriz at half past six.[[p02-s13]] Over {{tea|tea}}, Hamid-Aga, a garage owner recommended by Mr. Fischer, told them a truck was due to leave on Thursday for Trabzon, on Turkey’s Black Sea coast. He would try to get them aboard.[[p02-s14]][[p02-s15]] That became the plan: a truck all the way to the sea.',
-        'They took what was supposedly the last room at the Grand Hotel, washed up, and went to the {{cinema|cinema}}. They slept there and carried on sleeping back at the hotel.[[p02-s16]][[p02-s17]] By morning their luggage had arrived.[[p02-s18]]',
+        'They took what was supposedly the last room at the Grand Hotel, washed up, and went to the cinema. They slept there and carried on sleeping back at the hotel.[[p02-s16]][[p02-s17]] By morning their luggage had arrived.[[p02-s18]]',
       ],
       figure: {
         src: tabrizArch, alt: 'An arched window frames the rooftops and a broad avenue of Tabriz',

@@ -7,8 +7,7 @@ import { Badge } from './Badge'
 import type { BadgeState } from './Badge'
 import { EntryBody } from './EntryBody'
 import { journalEntries, journalIndex } from './index'
-import { JournalReset } from './JournalReset'
-import { resetJournal, useCollected } from './progress'
+import { markRead, useCollected, useUnread } from './progress'
 import type { JournalEntry } from './model'
 import { getSection, sections, SLOTS_PER_PAGE } from './sections'
 import { Stamp } from './Stamp'
@@ -20,6 +19,11 @@ const sectionOrder = sections.map(({ id }) => id)
 /** Matches the CSS breakpoint where the journal shows one page at a time. */
 const phone = () => typeof window !== 'undefined' && window.matchMedia('(width <= 640px)').matches
 const noCitation = () => {}
+
+/** The unread marker on a contents row, badge or stamp: a dot, with words for screen readers. */
+function UnreadDot() {
+  return <span className="unread-dot"><span className="sr-only">, unread</span></span>
+}
 
 /** A grid slot's picture: the entry's stamp or badge, in the given state. */
 function SlotArt({ entry, state }: { entry: JournalEntry; state: BadgeState }) {
@@ -92,10 +96,15 @@ export default function Journal({ view, navigate, openLetter }: {
   const entries = order.get(section.id) ?? []
   const selected = entries.find((entry) => entry.id === view.entryId)
   const collected = useCollected()
+  const unread = useUnread()
   const found = (id: string) => collected.has(id)
   const progressOf = (id: typeof section.id) => {
     const list = order.get(id) ?? []
-    return { found: list.filter((entry) => found(entry.id)).length, total: list.length }
+    return {
+      found: list.filter((entry) => found(entry.id)).length,
+      unread: list.filter((entry) => unread.has(entry.id)).length,
+      total: list.length,
+    }
   }
   const progress = progressOf(section.id)
   const SectionWidget = section.widget
@@ -107,14 +116,23 @@ export default function Journal({ view, navigate, openLetter }: {
   const page = Math.min(Math.max(view.page ?? selectedPage, 0), pageCount - 1)
   const slots = isGrid ? entries.slice(page * SLOTS_PER_PAGE, (page + 1) * SLOTS_PER_PAGE) : entries
   const pageView = isGrid ? { page } : {}
-  const contentsName = section.layout === 'stamps' ? 'Stamps' : isGrid ? 'Badges' : 'Contents'
+  const contentsName = section.layout === 'stamps' ? 'Passport' : isGrid ? 'Badges' : 'Contents'
   const introName = SectionWidget ? 'Introduction and converter' : 'Introduction'
-  const open = (entryId: string) => navigate({ section: section.id, entryId, ...pageView })
+  // Choosing the entry that's already open closes it, back to the section's intro.
+  const open = (entryId: string) => navigate(entryId === selected?.id
+    ? { section: section.id, ...pageView, pane: 'intro' }
+    : { section: section.id, entryId, ...pageView })
   const toContents = () => navigate({ section: section.id, ...pageView })
   const turnTo = (next: number) => {
     if (next < 0 || next >= pageCount) return
     navigate({ section: section.id, entryId: selected?.id, page: next, ...(pane === 'intro' ? { pane: 'intro' as const } : {}) })
   }
+
+  // Showing an entry, whether chosen here or from a mention in the story, marks it read.
+  const selectedId = selected?.id
+  useEffect(() => {
+    if (selectedId) markRead(selectedId)
+  }, [selectedId])
 
   useLayoutEffect(() => {
     const previous = shown.current
@@ -167,12 +185,13 @@ export default function Journal({ view, navigate, openLetter }: {
     <div className="journal" data-pane={pane} data-layout={section.layout}>
       <nav className="journal-ribbons" aria-label="Journal sections">
         {sections.map((item) => {
-          const { found: count, total } = progressOf(item.id)
+          const { found: count, unread: fresh, total } = progressOf(item.id)
           return (
             <button key={item.id} type="button" className="journal-ribbon" aria-current={item.id === section.id ? 'true' : undefined}
               onClick={() => navigate({ section: item.id })}>
               {item.label} <span className="journal-ribbon-count" aria-hidden="true">{count}/{total}</span>
-              <span className="sr-only">, {count} of {total} found</span>
+              {fresh > 0 && <span className="unread-dot" aria-hidden="true" />}
+              <span className="sr-only">, {count} of {total} found{fresh > 0 ? `, ${fresh} unread` : ''}</span>
             </button>
           )
         })}
@@ -198,7 +217,8 @@ export default function Journal({ view, navigate, openLetter }: {
               {section.intro.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={noCitation} opensDialog={false} />)}
             </div>
           )}
-          {SectionWidget && <SectionWidget key={selected?.id ?? 'intro'} entry={selected} />}
+          {/* Keyed apart from the entry above: a shared key made React keep every old entry (#64). */}
+          {SectionWidget && <SectionWidget key={`widget-${selected?.id ?? 'intro'}`} entry={selected} />}
         </section>
         <section className="journal-page journal-right" ref={right} aria-labelledby="journal-contents-title">
           <h2 id="journal-contents-title" className="journal-contents-title">
@@ -228,11 +248,13 @@ export default function Journal({ view, navigate, openLetter }: {
                   const current = entry.id === selected?.id
                   return (
                     <li key={entry.id} className="journal-slot">
-                      <button type="button" data-entry={entry.id} aria-current={current ? 'true' : undefined} onClick={() => open(entry.id)}>
+                      <button type="button" data-entry={entry.id} aria-current={current ? 'true' : undefined} onClick={() => open(entry.id)}
+                        data-unread={unread.has(entry.id) || undefined}>
                         <SlotArt entry={entry} state={current ? 'selected' : 'collected'} />
                         <span className="journal-slot-label">{entry.title}</span>
                         {chapter}
                         {seen && <span className="sr-only">, chapter {seen.chapter}</span>}
+                        {unread.has(entry.id) && <UnreadDot />}
                       </button>
                     </li>
                   )
@@ -265,8 +287,8 @@ export default function Journal({ view, navigate, openLetter }: {
               return (
                 <li key={entry.id}>
                   <button type="button" data-entry={entry.id} aria-current={entry.id === selected?.id ? 'true' : undefined}
-                    onClick={() => open(entry.id)}>
-                    <span className="journal-contents-entry">{entry.title}</span>
+                    onClick={() => open(entry.id)} data-unread={unread.has(entry.id) || undefined}>
+                    <span className="journal-contents-entry">{entry.title}{unread.has(entry.id) && <UnreadDot />}</span>
                     {seen && <span className="journal-contents-chapter">Ch. {seen.chapter}</span>}
                   </button>
                 </li>
@@ -280,11 +302,6 @@ export default function Journal({ view, navigate, openLetter }: {
                 Fritz’s letter →
               </button>
             </p>
-            <JournalReset count={collected.size} onReset={() => {
-              resetJournal()
-              // Nothing is found any more, so the open entry closes; the reader stays in this section.
-              navigate({ section: section.id, ...pageView })
-            }} />
           </div>
         </section>
       </div>
