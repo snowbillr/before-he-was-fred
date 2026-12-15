@@ -1704,3 +1704,17 @@ test('the relief layer inverts the chapter map projection exactly like d3', () =
     }
   }
 })
+
+test('every link that leaves the site opens in a new tab; site navigation stays in the same tab', () => {
+  const files = readdirSync(new URL('../src', import.meta.url), { recursive: true }).filter((file) => file.endsWith('.tsx'))
+  for (const file of files) {
+    const source = readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8')
+    for (const [anchor] of source.matchAll(/<a\b[^>]*>/g)) {
+      if (/href=\{(chapterHref|coverHref)\b/.test(anchor)) {
+        assert.doesNotMatch(anchor, /target=/, `${file}: internal link ${anchor}`)
+      } else {
+        assert.match(anchor, /target="_blank" rel="noopener noreferrer"/, `${file}: external link ${anchor}`)
+      }
+    }
+  }
+})

@@ -195,6 +195,21 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .cover-caption:not([inert]) { animation: cover-slide-in 350ms ease-out both; }
 .cover-figure small { display: block; margin-top: 6px; font: 10px/1.35 var(--font-typewriter); }
 .cover-figure a { text-decoration: underline; }
+/* The cover's print: Fritz's photograph and signature from his 1940 Declaration of Intention. */
+.cover-portrait {
+  width: min(70%, 15rem);
+  margin: 0 7vw clamp(26px, 5vh, 48px) auto;
+  padding: 12px;
+  rotate: 2deg;
+  border: 1px solid var(--color-map-border);
+  background: var(--color-paper);
+  box-shadow: 0 10px 24px #493b2629, 1px 2px 4px #493b2622;
+  color: var(--color-ink-2);
+}
+.cover-portrait img { display: block; width: 100%; height: auto; }
+.cover-portrait figcaption { margin-top: 8px; font-size: .875rem; line-height: 1.3; }
+.cover-portrait small { display: block; margin-top: 6px; font: 10px/1.35 var(--font-typewriter); }
+.cover-portrait a { text-decoration: underline; }
 @media (max-width: 680px) {
   .cover-map-label { font-size: 28px; }
   .cover-map svg g:last-child .cover-map-label {
@@ -214,6 +229,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
   .cover h1 { font-size: clamp(3rem, min(7.5vw, 8svh), 4.5rem); }
   .cover-dek { margin-inline: auto; }
   .cover-carousel { width: min(85%, 22rem); margin: 0 0 clamp(24px, 4svh, 48px); }
+  .cover-portrait { width: min(60%, 15rem); margin: 0 0 clamp(24px, 4svh, 48px); }
   .cover-carousel-image { height: clamp(8rem, calc(28svh - 5.5rem), 15rem); }
   @media (orientation: landscape) {
     .cover-map svg { height: 180%; }
@@ -230,6 +246,15 @@ html:has(.cover) { scrollbar-gutter: auto; }
     .cover-carousel-image { min-width: 0; height: clamp(7rem, 15svh, 10rem); background: none; }
     .cover-carousel-image img { width: auto; }
     .cover-figure figcaption { margin: 0; }
+    .cover-portrait {
+      display: grid;
+      grid-template-columns: clamp(7rem, 18svh, 10rem) min(60%, 16rem);
+      align-items: center;
+      gap: .75rem;
+      width: auto;
+      margin-bottom: 24px;
+    }
+    .cover-portrait figcaption { margin: 0; }
   }
 }
 @media (min-width: 1100px) and (min-height: 700px) and (min-height: 35em) and (min-aspect-ratio: 7/5) {
@@ -272,6 +297,8 @@ html:has(.cover) { scrollbar-gutter: auto; }
   .cover-carousel-image { height: auto; min-height: 0; }
   .cover-carousel-image img { position: absolute; inset: 0; }
   .cover-figure figcaption { font-size: clamp(.8125rem, 1.65vh, .875rem); }
+  .cover-portrait { grid-area: 2 / 2; width: clamp(13rem, 22vw, 18rem); margin: 0; rotate: 3deg; }
+  .cover-portrait figcaption { font-size: clamp(.8125rem, 1.65vh, .875rem); }
 }
 
 .map { position: fixed; inset: 0; overflow: hidden; background: var(--color-map-sea); transition: background-color 900ms ease; }
@@ -456,6 +483,34 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .border-event-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .border-event-stamp { display: inline-block; margin-top: 8px; padding-top: 6px; border-top: 1px dotted #ac6559; color: var(--color-accent); font: 12px/1.35 var(--font-typewriter); letter-spacing: .06em; }
 .border-event-stamp::after { content: " →"; }
+
+/* A card's Passport stamps, pressed onto its top-right corner as the journal draws them. The
+   card's heading keeps clear of them; each stamp opens itself in the journal. */
+.story-card { position: relative; }
+.card-stamps {
+  position: absolute;
+  z-index: 1;
+  top: -24px;
+  right: -20px;
+  display: flex;
+  flex-direction: row-reverse;
+  pointer-events: none;
+}
+.card-stamp {
+  width: 120px;
+  margin-left: -40px;
+  padding: 0;
+  rotate: -8deg;
+  pointer-events: auto;
+  mix-blend-mode: multiply;
+  opacity: .92;
+  transition: opacity 200ms, scale 200ms;
+}
+.card-stamp:nth-child(2) { rotate: 6deg; translate: 0 10px; }
+.card-stamp:hover { opacity: 1; scale: 1.05; }
+.card-stamp:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 50%; }
+.story-card[data-stamped] .kicker, .story-card[data-stamped] h2 { padding-right: 84px; }
+.story-card:not(.active) .card-stamp { opacity: .75; }
 .narrative { margin-top: 18px; font-size: 17px; line-height: 1.75; }
 .narrative p + p, .context p + p { margin-top: 16px; }
 .citation { display: inline-block; padding: 3px 4px; font: bold 11px/1 var(--font-typewriter); color: var(--color-accent); white-space: nowrap; }
@@ -769,17 +824,74 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
   padding: 8px 10px;
 }
 
+/* The journey's last card (Fred): when the reader reaches it, the map dims behind a paper veil
+   and the card rises, large and centred, with Fritz's 1940 portrait at its head. */
+.finale-veil {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, rgb(253 251 247 / .82), rgb(240 233 220 / .94));
+  opacity: 0;
+  transition: opacity 1200ms ease;
+}
+.finale-veil[data-visible=true] { opacity: 1; }
+body:has(.finale-veil[data-visible=true]) .date-ticker { opacity: 0; transition: opacity 600ms; }
+.finale-section { justify-content: center; padding-inline: 24px; }
+.story-card.finale {
+  max-width: 40rem;
+  padding: clamp(28px, 4vw, 48px);
+  text-align: left;
+  background: rgb(253 251 247 / .97);
+  box-shadow: 0 30px 80px rgb(28 25 23 / .22), 0 2px 6px rgb(28 25 23 / .08);
+}
+.story-card.finale h2 { font-size: clamp(34px, 5vw, 52px); text-align: center; }
+.story-card.finale .kicker { text-align: center; }
+.finale-portrait { width: min(15rem, 62%); margin: 0 auto 26px; rotate: -1.5deg; }
+.finale-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 8px;
+  border: 1px solid var(--color-map-border);
+  background: var(--color-paper);
+  box-shadow: 0 10px 24px #493b2633, 1px 2px 4px #493b2622;
+}
+.finale-portrait figcaption { margin-top: 10px; color: var(--color-ink-2); font-size: 13px; line-height: 1.35; text-align: center; rotate: 1.5deg; }
+.finale-portrait small { display: block; margin-top: 4px; font: 10px/1.35 var(--font-typewriter); text-transform: uppercase; }
+.finale-portrait a { text-decoration: underline; }
+/* Side-by-side layout: the card waits unseen until the reader reaches it, then rises into place.
+   Stacked layouts keep it in view as it scrolls up under the map; there it lifts once active. */
+@media (prefers-reduced-motion: no-preference) and (width >= 1024px) {
+  .story-card.finale { transition: opacity 1100ms ease, translate 1300ms cubic-bezier(.2, .7, .2, 1), scale 1300ms cubic-bezier(.2, .7, .2, 1); }
+  .story-card.finale:not(.active) { opacity: 0; translate: 0 56px; scale: .96; }
+  .story-card.finale .finale-portrait { transition: opacity 1000ms ease 450ms, translate 1200ms cubic-bezier(.2, .7, .2, 1) 450ms; }
+  .story-card.finale:not(.active) .finale-portrait { opacity: 0; translate: 0 18px; }
+}
+@media (prefers-reduced-motion: no-preference) and (width < 1024px) {
+  .story-card.finale { transition: translate 900ms cubic-bezier(.2, .7, .2, 1), box-shadow 900ms ease; }
+  .story-card.finale.active { translate: 0 -6px; box-shadow: 0 34px 90px rgb(28 25 23 / .28), 0 2px 6px rgb(28 25 23 / .08); }
+}
+
 @media (width < 1024px) {
   /* Keep the map pinned above the story so cards scroll beneath it instead of covering it. */
   :root { --map-height: 32svh; }
   .map { z-index: 15; bottom: auto; height: var(--map-height); width: 100%; border-bottom: 1px solid var(--color-line); box-shadow: 0 6px 18px rgb(28 25 23 / .14); }
   .date-ticker { display: none; }
-  /* Cards follow one another closely; the scroll margin lands a jumped-to card just below the map. */
+  /* Cards follow one another closely; the scroll margin lands a jumped-to card just below the map,
+     with its section’s top just past the activation line (map bottom less the 12px padding),
+     so a deep-linked card is the active one rather than the card before it. */
   .story { padding-top: var(--map-height); }
-  .step-section { min-height: 0; padding: 12px 16px; scroll-margin-top: var(--map-height); align-items: flex-start; justify-content: center; }
+  .step-section { min-height: 0; padding: 12px 16px; scroll-margin-top: calc(var(--map-height) - 14px); align-items: flex-start; justify-content: center; }
   .intro { min-height: calc(100svh - var(--map-height)); padding-top: 16px; }
   .story-card { opacity: 1; }
+  /* Inside the corner: the pinned map would hide anything above the card's top edge. */
+  .card-stamps { top: 4px; right: 4px; }
   .chapter-end { min-height: 62svh; align-items: end; padding-bottom: 14svh; }
+  /* The veil covers the pinned map too; the Fred card centres in the space below it. */
+  .finale-veil { z-index: 16; bottom: auto; height: var(--map-height); }
+  /* Same top padding as every other card: the activation line is measured from it. */
+  .finale-section { padding-bottom: 24px; }
 }
 @media (width <= 640px) {
   .topbar { padding-inline: 12px; font-size: 10px; letter-spacing: .12em; }
@@ -787,6 +899,8 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
   .journal-notice-region { left: 12px; right: 12px; bottom: 12px; width: auto; }
   .journal-notice { padding: 8px 8px 8px 12px; font-size: 14px; }
   .story-card { padding: 23px; }
+  .card-stamp { width: 88px; margin-left: -30px; }
+  .story-card[data-stamped] .kicker, .story-card[data-stamped] h2 { padding-right: 62px; }
   .entry-items { grid-template-columns: 1fr; }
   .journal-grid { gap: 8px; }
   .journal-slot .badge { width: 34px; height: 34px; }

@@ -1,4 +1,7 @@
+import { Stamp } from '../journal/Stamp'
+import { ExternalLink } from './ExternalLink'
 import { FigureView } from './FigureView'
+import { FritzPortrait } from './FritzPortrait'
 import { Paragraph } from './Paragraph'
 import type { OpenCitation } from './Paragraph'
 import type { OpenMention } from '../journal/Mention'
@@ -12,7 +15,7 @@ const borderEventLabels: Record<BorderEvent['kind'], string> = {
   arrival: 'International arrival',
 }
 
-export function StoryCard({ step, chapter, active, journalEntries, stamp, openLetter, openJournal, openMention }: {
+export function StoryCard({ step, chapter, active, journalEntries, stamp, collectedStamps = [], finale = false, openLetter, openJournal, openMention }: {
   step: Step
   chapter: Chapter
   active: boolean
@@ -20,6 +23,10 @@ export function StoryCard({ step, chapter, active, journalEntries, stamp, openLe
   journalEntries: JournalEntry[]
   /** The Stamps entry the border banner names (`borderEvent.stamp`); the banner links to it. */
   stamp?: JournalEntry
+  /** The Passport stamps this card collects (its banner's, or a mention's): drawn pressed onto its corner. */
+  collectedStamps?: JournalEntry[]
+  /** The journey's last card: it rises centred over the dimmed map, with Fritz's portrait on top. */
+  finale?: boolean
   openLetter: OpenCitation
   openJournal: (entry: JournalEntry, trigger: HTMLButtonElement) => void
   /** Opens the journal at an inline `{{id|text}}` mention's entry. */
@@ -29,10 +36,23 @@ export function StoryCard({ step, chapter, active, journalEntries, stamp, openLe
     .map((id) => chapter.waypoints[id]).filter((waypoint) => waypoint.approximate)
 
   return (
-    <article className={`story-card ${active ? 'active' : ''}`.trim()} aria-labelledby={`title-${step.id}`} tabIndex={-1}>
+    <article className={['story-card', active && 'active', finale && 'finale'].filter(Boolean).join(' ')}
+      data-stamped={collectedStamps.length > 0 || undefined} aria-labelledby={`title-${step.id}`} tabIndex={-1}>
+      {finale && <FritzPortrait className="finale-portrait" />}
       <p className="kicker">{step.kind === 'stop' ? 'Stop' : 'On the road'} · {step.date}{step.kind === 'leg' && step.detail ? ` · ${step.detail}` : ''}</p>
       <h2 id={`title-${step.id}`}>{step.title}</h2>
       {step.kind === 'leg' && <p className="transport">{step.transport.label}</p>}
+      {collectedStamps.length > 0 && (
+        <div className="card-stamps">
+          {collectedStamps.map((entry) => entry.stamp && (
+            <button key={entry.id} type="button" className="card-stamp" aria-haspopup="dialog"
+              aria-label={`Stamp: ${entry.title}. Open it in the journal`}
+              onClick={(event) => openJournal(entry, event.currentTarget)}>
+              <Stamp art={entry.stamp} decorative />
+            </button>
+          ))}
+        </div>
+      )}
       {step.borderEvent && (
         <aside className="border-event" data-kind={step.borderEvent.kind}>
           {stamp ? (
@@ -55,7 +75,7 @@ export function StoryCard({ step, chapter, active, journalEntries, stamp, openLe
           {step.context.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} openMention={openMention} />)}
           {step.context.sources && step.context.sources.length > 0 && (
             <p className="context-sources">Sources: {step.context.sources.map(({ label, url }, index) => (
-              <span key={url}>{index > 0 && ' · '}<a href={url}>{label}</a></span>
+              <span key={url}>{index > 0 && ' · '}<ExternalLink href={url}>{label}</ExternalLink></span>
             ))}</p>
           )}
         </aside>

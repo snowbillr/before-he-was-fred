@@ -47,6 +47,9 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   const previous = chapters.find((entry) => entry.id === chapter.id - 1)
   const next = chapters.find((entry) => entry.id === chapter.id + 1)
   const chapterEnd = resolveChapterEnd(chapter, chapters)
+  // The journey's last card (Fred) closes the story: it takes the centre of the screen.
+  const finaleIndex = chapter.finale ? chapter.steps.length - 1 : -1
+  const finaleActive = finaleIndex >= 0 && active === finaleIndex
   const followLink = (event: MouseEvent<HTMLAnchorElement>, index: number, focusCard = false) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     if (event.currentTarget.hash === hash) {
@@ -111,6 +114,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   return (
     <>
       <Globe chapter={chapter} active={active} reduced={reduced} />
+      {finaleIndex >= 0 && <div className="finale-veil" data-visible={finaleActive} aria-hidden="true" />}
       <header className="topbar">
         <div className="progress"><span style={{ width: `${((active + 1) / chapter.steps.length) * 100}%` }} /></div>
         <a className="site-name" href={coverHref} aria-label="Before He Was Fred — cover page">Before He Was Fred</a>
@@ -149,9 +153,12 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
           </article>
         </section>
         {chapter.steps.map((item, index) => (
-          <section key={item.id} className="step-section" data-story-index={index} id={item.id}>
+          <section key={item.id} className={index === finaleIndex ? 'step-section finale-section' : 'step-section'} data-story-index={index} id={item.id}>
             <StoryCard step={item} chapter={chapter} active={active === index} journalEntries={stepJournalEntries(item, journalEntries)}
               stamp={journalEntries.find(({ id }) => id === item.borderEvent?.stamp)}
+              collectedStamps={(journalIndex.collectsAt.get(stepKey(chapter.id, item.id)) ?? []).flatMap((id) =>
+                journalEntries.filter((entry) => entry.id === id && entry.section === 'stamps' && entry.stamp))}
+              finale={index === finaleIndex}
               openLetter={(sentenceId, trigger) => overlay.openLetter({ mode: 'citation', sentenceId }, trigger)}
               openJournal={openEntry}
               openMention={(entryId, trigger) => {
