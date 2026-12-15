@@ -986,8 +986,22 @@ test('the telephone sentence lands on its three measured lines on page 8', () =>
 })
 
 test('an uncalibrated page never draws a guessed highlight', () => {
-  const uncalibrated = page('09')
+  const { calibration: _, ...uncalibrated } = page('09')
   assert.deepEqual(sentenceHighlights(uncalibrated, uncalibrated.sentences[0]), [])
+})
+
+test('every scanned page is calibrated and every sentence highlights inside its scan', () => {
+  for (const letterPage of allCanonicalPages()) {
+    const { calibration } = letterPage
+    assert.ok(calibration, `page ${letterPage.page} has no calibration`)
+    for (const sentence of letterPage.sentences) {
+      const highlights = sentenceHighlights(letterPage, sentence)
+      assert.ok(highlights.length > 0, `${sentence.id} draws no highlight`)
+      for (const { bounds: [left, top, right, bottom] } of highlights) {
+        assert.ok(left >= 0 && right <= calibration.width && top >= 0 && bottom <= calibration.height, `${sentence.id} leaves the scan`)
+      }
+    }
+  }
 })
 
 test('the scan crop contains both lines of a sentence that wraps across the page', () => {
@@ -1068,7 +1082,7 @@ test('full-letter book orders all canonical surviving pages with a missing pp. 1
   assert.deepEqual(startOf20?.missingGap, { from: 18, to: 19 })
   assert.equal(mid8?.missingGap, undefined)
   assert.ok(sentenceHighlights(mid8.page, mid8.sentence).length > 0)
-  assert.deepEqual(sentenceHighlights(startOf20.page, startOf20.sentence), [])
+  assert.ok(sentenceHighlights(startOf20.page, startOf20.sentence).length > 0)
 })
 
 test('overview pins and endpoint labels follow actual first and last story-step waypoints across all six chapters', async () => {

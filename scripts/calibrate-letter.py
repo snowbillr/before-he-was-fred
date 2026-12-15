@@ -21,14 +21,21 @@ Method (numpy + Pillow only):
   6. Columns: along each row, the ink profile is matched against the
      transcription's pattern of letters and spaces to find the x of column 0
      and the character pitch. A smooth page-wide model regularises the search.
-  7. Each row becomes a `rowAnchors` entry [line, left, centerY, charPitch,
+  7. Rows listed in HINTS take a centre line read off the scan by hand instead
+     (page 9's dateline row, page 20's curled bottom corner); their columns are
+     still fitted automatically.
+  8. Each row becomes a `rowAnchors` entry [line, left, centerY, charPitch,
      skewPerColumn] (centerY taken at column 0).
 
 Usage:
   python3 scripts/calibrate-letter.py            # every page without a manual calibration
   python3 scripts/calibrate-letter.py 3 7        # only these pages
   python3 scripts/calibrate-letter.py --all      # also refit pages listed in KEEP
-  python3 scripts/calibrate-letter.py --debug DIR 3   # also write overlay PNGs to DIR
+  python3 scripts/calibrate-letter.py --debug DIR 3   # also write character-box PNGs to DIR
+  python3 scripts/calibrate-letter.py --dry --rows 3  # print detected rows, write nothing
+
+Check the result with scripts/check-letter-calibration.py (numbers) and
+scripts/letter-overlay.py (every sentence's highlight drawn over its scan).
 """
 import json
 import re
