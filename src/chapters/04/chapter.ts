@@ -156,7 +156,7 @@ export default {
       id: 'cetinkaya-to-sivas', kind: 'leg', title: 'Çetinkaya → Sivas', date: 'Jan 13, 1940',
       path: ['cetinkaya', 'sivas'], transport: { label: 'Connecting train', modes: ['train'] },
       paragraphs: [
-        'On the Sivas train, Fritz noticed that the {{knitted-gloves|lined knitted gloves}} he had been given more than two years before, around the time he came to Tehran, were gone. They reached Sivas at nine that night and were told to expect the Ankara connection at two in the morning.[[p14-s26]][[p14-s27]][[p14-s30]]',
+        'On the Sivas train, Fritz noticed that the {{knitted-gloves|lined knitted gloves}} someone had given him more than two years before were gone. They reached Sivas at nine that night and were told to expect the Ankara connection at two in the morning.[[p14-s26]][[p14-s27]][[p14-s30]]',
       ],
     },
     {
