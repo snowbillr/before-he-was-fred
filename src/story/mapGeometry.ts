@@ -26,6 +26,33 @@ export function coverMapProjection() {
     .clipExtent([[0, 0], coverMapSize])
 }
 
+/**
+ * The inverse of the chapter map's projection,
+ * `geoOrthographic().rotate([-center[0], -center[1]]).scale(scale).translate(offset)`,
+ * without d3's per-call overhead: the relief layer calls it for a grid of points every frame.
+ * Returns undefined for points off the globe.
+ */
+export function orthographicInvert(view: MapView) {
+  const [lon0, lat0] = view.center
+  const [tx, ty] = view.offset
+  const radians = Math.PI / 180
+  // The rotation's phi is -lat0, so undoing it rotates by +lat0 about the y axis.
+  const cosPhi = Math.cos(lat0 * radians)
+  const sinPhi = -Math.sin(lat0 * radians)
+  return (x: number, y: number): Coordinate | undefined => {
+    const px = (x - tx) / view.scale
+    const py = (ty - y) / view.scale
+    const rho2 = px * px + py * py
+    if (rho2 >= 1) return undefined
+    // A point on the visible hemisphere in the rotated frame, then the inverse rotation.
+    const depth = Math.sqrt(1 - rho2)
+    let lon = Math.atan2(px, depth * cosPhi + py * sinPhi) / radians + lon0
+    if (lon > 180) lon -= 360
+    else if (lon < -180) lon += 360
+    return [lon, Math.asin(Math.max(-1, Math.min(1, py * cosPhi - depth * sinPhi))) / radians]
+  }
+}
+
 export function frameMap(points: Coordinate[], width: number, height: number, overview: boolean, stacked: boolean): MapView {
   const center = geoCentroid({ type: 'MultiPoint', coordinates: points })
   const projection = geoOrthographic().rotate([-center[0], -center[1]]).scale(1).translate([0, 0])
