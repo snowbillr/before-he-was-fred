@@ -11,7 +11,7 @@ export default {
     'In the letter he calls them “your pistachios, Junilein.”[[p03-s14]]',
   ],
   figure: {
-    src: pistachios, alt: 'A heap of roasted pistachio nuts in their split shells',
+    src: pistachios, alt: 'Pistachio nuts in their split shells, filling a box with patterned inner walls',
     caption: 'Pistachio nuts from Iran. Modern photograph, resized; not the ones from Fritz’s briefcase.',
     creator: 'Amin', source: 'https://commons.wikimedia.org/wiki/File:Pistachio_nuts_from_Iran.jpg',
     license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
