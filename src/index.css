@@ -663,6 +663,19 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .entry-items li::marker, .entry-items h3 { font: bold 14px/1.4 var(--font-typewriter); color: var(--color-accent); }
 .entry-items h3 { display: inline; }
 .entry-items h3 + p { margin-top: 6px; }
+.entry-timeline { position: relative; margin: 22px 0 0; padding: 0 0 0 26px; list-style: none; }
+.entry-timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; border-left: 2px solid rgb(153 27 27 / .35); }
+.entry-timeline li { position: relative; padding-bottom: 18px; }
+.entry-timeline li:last-child { padding-bottom: 0; }
+.entry-timeline li::before { content: ''; position: absolute; left: -26px; top: 4px; width: 14px; height: 14px; border: 2px solid var(--color-accent); border-radius: 50%; background: var(--color-paper, #f5efe3); }
+.entry-timeline-date { font: bold 12px/1.4 var(--font-typewriter); letter-spacing: .08em; text-transform: uppercase; color: var(--color-accent); }
+.entry-timeline h3 { margin-top: 2px; font-size: 17px; line-height: 1.35; font-weight: bold; }
+.entry-timeline h3 + p { margin-top: 4px; }
+.entry-sources { margin-top: 22px; padding-top: 12px; border-top: 1px dotted rgb(68 64 60 / .35); }
+.entry-sources h3 { font: bold 12px/1.4 var(--font-typewriter); letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-2); }
+.entry-sources ul { margin-top: 6px; padding-left: 18px; list-style: disc; font-size: 14px; line-height: 1.5; }
+.entry-sources li + li { margin-top: 4px; }
+.entry-sources a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .letter-header { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 9px; margin-bottom: 10px; }
 .letter-header h2, .translations h3 { color: var(--color-ink-2); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 .letter-controls { display: flex; gap: 5px; }

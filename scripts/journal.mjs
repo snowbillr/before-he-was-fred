@@ -116,6 +116,13 @@ export function validateJournal(chapters, journeyEntries, sections, citations) {
           for (const [figureIndex, figure] of figures.entries()) validateFigure(figure, `${path}/additional figure ${figureIndex + 1}`, check)
         }
       }
+      if (entry?.sources !== undefined) {
+        const valid = Array.isArray(entry.sources) && entry.sources.length > 0 &&
+          entry.sources.every((source) => filled(source?.label) && https.test(source?.url ?? ''))
+        check(valid, path, 'sources must be a non-empty list of { label, url } with https links')
+      }
+      check(entry?.timeline === undefined || typeof entry.timeline === 'boolean', path, 'timeline must be a boolean')
+      if (entry?.timeline) check(Array.isArray(entry.items) && entry.items.length > 0 && entry.items.every((item) => filled(item?.date)), path, 'a timeline needs items, each with a date')
       if (entry?.items === undefined) continue
       if (!Array.isArray(entry.items)) {
         check(false, path, 'journal entry items must be an array')
@@ -124,6 +131,7 @@ export function validateJournal(chapters, journeyEntries, sections, citations) {
       for (const [itemIndex, item] of entry.items.entries()) {
         const itemPath = `${path}/item ${itemIndex + 1}`
         check(filled(item?.label), itemPath, 'ordered item label is required')
+        check(item?.date === undefined || filled(item.date), itemPath, 'item date must not be empty')
         checkParagraphs(item?.paragraphs, itemPath)
       }
     }

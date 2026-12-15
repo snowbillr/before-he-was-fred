@@ -30,8 +30,8 @@ export default {
       section: 'notes',
       title: 'German-Jewish Refuge in 1930s Iran',
       paragraphs: [
-        'After the Nazis took power in Germany, persecuted German-Jewish scholars and scientists began asking about asylum in Iran, according to Encyclopaedia Iranica’s “Germans in Persia.” A documentary study from the University of Tabriz notes that a number of German-Jewish physicians found work there, even as the Iranian state remained ambivalent about admitting refugees.',
-        'In an interview with The Zekelman Holocaust Center, historian Atina Grossmann describes a separate family case; a photograph accompanying the interview shows her parents in the Iranian desert in 1939. This was before the arrival of Polish refugees in Iran later in the war.',
+        'After the Nazis took power in Germany, a considerable number of persecuted German-Jewish scholars and scientists began asking about asylum in Iran, according to Encyclopaedia Iranica’s “Germans in Persia.” A documentary study in the University of Tabriz’s history journal follows the Iranian government’s recruitment of German-Jewish physicians under Reza Shah, and shows how bureaucratic, political and legal obstacles held that effort back.',
+        'Historian Atina Grossmann’s own parents were among the German-Jewish refugees in Iran; a photograph accompanying her interview with the Zekelman Holocaust Center shows them in the Iranian desert in 1939. These refugees came before the Polish refugees who reached Iran later in the war.',
         'Fritz’s letter gives one family’s account. He was grateful to have gotten his parents out of the “immediate danger zone,” and he hoped they would be comfortable in Tehran until they could make their own crossing.[[p01-s11]][[p01-s05]] On the road, Strauss described himself and Fritz as Jewish emigrants.[[p02-s21]] Iran provided refuge for some people, but that does not mean admission was open or that Fritz held any particular asylum status.',
       ],
       figure: {
@@ -43,6 +43,11 @@ export default {
         license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov',
         modern: true,
       },
+      sources: [
+        { label: 'Encyclopaedia Iranica, “Germany ix. Germans in Persia”', url: 'https://www.iranicaonline.org/articles/germany-ix/' },
+        { label: '“German Jewish Physicians in Iran During Reza Shah Era: A Documentary Examination of Migration and Employment,” Iranian Islamic Period History (University of Tabriz)', url: 'https://tuhistory.tabrizu.ac.ir/article_20966.html?lang=en' },
+        { label: 'Zekelman Holocaust Center, “Q&A with Atina Grossmann on Jewish Refugees in India and Iran”', url: 'https://holocaustcenter.org/qa-with-atina-grossmann-on-jewish-refugees-in-india-and-iran/' },
+      ],
     },
   ],
   steps: [

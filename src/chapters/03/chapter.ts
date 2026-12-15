@@ -40,6 +40,9 @@ export default {
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
         modern: true,
       },
+      sources: [
+        { label: 'Anadolu Agency, “Buzla kaplı gölün vazgeçilmezi: Atlı kızak” (horse sleds on frozen Lake Çıldır)', url: 'https://h.aa.com.tr/tr/yasam/buzla-kapli-golun-vazgecilmezi-atli-kizak/1058548' },
+      ],
     },
     {
       id: 'tahir-mountains',
@@ -58,6 +61,10 @@ export default {
         license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
         modern: true,
       },
+      sources: [
+        { label: 'Serhat Development Agency (SERKA), Ağrı Turizm Keşif Rehberi (2012), PDF', url: 'https://www.serka.gov.tr/assets/upload/dosyalar/agri-turizm-kesif-rehberi.pdf' },
+        { label: 'Türkiye Kültür Portalı, Tahir Geçidi Şehitliği (culture inventory, Ağrı)', url: 'https://kulturportali.gov.tr/turkiye/agri/kulturenvanteri/tahir-gecidi-sehitligi' },
+      ],
     },
   ],
   steps: [
