@@ -47,7 +47,26 @@ KEEP = {8}
 # Per-page hints for scans the automatic search gets wrong.
 #   rowShift: {line: [dx, dy]} nudges applied after fitting (pixels).
 #   paper: [x0, y0, x1, y1] restricts the search to this box.
-HINTS: dict[int, dict] = {}
+#   rows: {line: [x1, y1, x2, y2]} the row's centre line, read off the scan by hand,
+#         for rows the automatic search can't follow (columns are still fitted).
+HINTS: dict[int, dict] = {
+    # Page 9: "chen sehen." and the Delal dateline share a row that tilts less than its neighbours.
+    9: {'rows': {'53': [150, 821, 600, 811]}},
+    # Page 20's bottom corner curls up: the last lines climb ~40 px from left to right.
+    20: {'rows': {
+        '46': [40, 783, 700, 820],
+        '47': [40, 795, 700, 835],
+        '48': [40, 813, 700, 850],
+        '49': [40, 830, 700, 868],
+        '50': [40, 845, 700, 885],
+        '51': [40, 862, 700, 898],
+        '52': [40, 878, 700, 915],
+        '53': [40, 895, 700, 932],
+        '54': [40, 910, 700, 950],
+        '55': [40, 925, 700, 963],
+        '56': [40, 942, 700, 980],
+    }},
+}
 
 
 def ink_text(text: str) -> str:
@@ -419,6 +438,9 @@ def calibrate(page_no, debug_dir=None, verbose=True):
         corr[i] = (float(a * k), float(b * k), float(xm))
 
     def row_y(i):
+        if str(i) in hints.get('rows', {}):
+            x1, y1, x2, y2 = hints['rows'][str(i)]
+            return lambda x: y1 + (y2 - y1) * (x - x1) / (x2 - x1)
         a, b, xm = corr[i]
         return lambda x: float(Y(i, [x])[0]) + a + b * (x - xm)
 
@@ -476,7 +498,7 @@ def calibrate(page_no, debug_dir=None, verbose=True):
         a, b, s = final[int(i)]
         final[int(i)] = (a + dx, b, s)
         ca_, cb_, xm = corr[int(i)]
-        corr[int(i)] = (ca_ + dy, cb_, xm)
+        corr[int(i)] = (ca_ + dy, cb_, xm)  # not combined with 'rows'
 
     anchors = []
     bows = []
