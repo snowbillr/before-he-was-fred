@@ -6,7 +6,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
-import { chapterHref, citationPattern, coverHref, isCoverHash, isWaterPalette, mentionedIds, parseChapterHash, resolveChapterEnd, stepActivationLine, stepScrollBlock, tokenize } from '../src/story/model.ts'
+import { chapterHref, citationDescription, citationLabel, citationPages, citationPattern, groupCitations, coverHref, isCoverHash, isWaterPalette, mentionedIds, parseChapterHash, resolveChapterEnd, stepActivationLine, stepScrollBlock, tokenize } from '../src/story/model.ts'
 import { overlayReducer } from '../src/story/overlay.ts'
 import { journalPane, journalTurn } from '../src/journal/turn.ts'
 import { buildJournalIndex, mergeJournalEntries, stepJournalEntries, stepReferences } from '../src/journal/order.ts'
@@ -105,6 +105,36 @@ test('tokenize splits card text into text and citation tokens', () => {
   assert.deepEqual(tokenize('[[p01-s02]]'), [{ kind: 'cite', id: 'p01-s02' }])
 })
 
+test('groupCitations merges a run of adjacent citations into one link, and only adjacent ones', () => {
+  assert.deepEqual(groupCitations(tokenize('The trip.[[p02-s11]][[p02-s18]] Then.[[p03-s01]]')), [
+    { kind: 'text', text: 'The trip.' },
+    { kind: 'cites', ids: ['p02-s11', 'p02-s18'] },
+    { kind: 'text', text: ' Then.' },
+    { kind: 'cites', ids: ['p03-s01'] },
+  ])
+  // Any text between them, even a space, keeps them apart.
+  assert.deepEqual(groupCitations(tokenize('[[p01-s01]] [[p01-s02]]')).map(({ kind }) => kind), ['cites', 'text', 'cites'])
+  // A mention breaks a run too.
+  assert.deepEqual(groupCitations(tokenize('[[p01-s01]]{{doogh|doogh}}[[p01-s02]]')).map(({ kind }) => kind), ['cites', 'mention', 'cites'])
+  assert.deepEqual(groupCitations(tokenize('Plain.')), [{ kind: 'text', text: 'Plain.' }])
+  assert.deepEqual(groupCitations([]), [])
+})
+
+test('a citation group is labelled by its pages, and named by its sentences', () => {
+  assert.equal(citationLabel(['p02-s11']), 'p. 2')
+  assert.equal(citationLabel(['p02-s11', 'p02-s18']), 'p. 2')
+  assert.equal(citationLabel(['p14-s48', 'p14-s49', 'p15-s01', 'p15-s02']), 'pp. 14–15')
+  assert.equal(citationLabel(['p01-s22', 'p04-s11', 'p04-s12']), 'pp. 1, 4')
+  assert.equal(citationLabel(['p10-s35', 'p09-s53']), 'pp. 9–10', 'pages sort ascending')
+  assert.equal(citationLabel(['p16-s20', 'p17-s05', 'p20-s03']), 'pp. 16, 17, 20')
+  assert.deepEqual(citationPages(['p10-s35', 'p09-s53', 'p10-s36']), [9, 10])
+  assert.equal(citationDescription(['p08-s28']), 'Letter page 8, sentence 28')
+  assert.equal(citationDescription(['p02-s11', 'p02-s18']), 'Letter page 2, sentences 11 and 18')
+  assert.equal(citationDescription(['p01-s11', 'p01-s12', 'p01-s13']), 'Letter page 1, sentences 11–13')
+  assert.equal(citationDescription(['p14-s48', 'p14-s49', 'p15-s01']),
+    'Letter pages 14–15: page 14, sentences 48–49; page 15, sentence 1')
+})
+
 test('tokenize reads {{entry-id|text}} mentions beside citations and leaves malformed ones as text', () => {
   assert.deepEqual(tokenize('They drank {{doogh|doogh}}, a yogurt drink.[[p03-s10]]'), [
     { kind: 'text', text: 'They drank ' },
@@ -132,9 +162,9 @@ test('one overlay at a time: a citation from the journal returns to the same jou
   const journal = { section: 'notes', entryId: 'erzincan-relief', resume: { scroll: { left: 420, right: 0, spread: 0 }, citationIndex: 3 } }
   let state = overlayReducer(null, { type: 'open-journal', view: { section: 'notes', entryId: 'erzincan-relief' } })
   assert.deepEqual(state, { kind: 'journal', view: { section: 'notes', entryId: 'erzincan-relief' } })
-  state = overlayReducer(state, { type: 'open-letter', view: { mode: 'citation', sentenceId: 'p11-s02' }, returnTo: journal })
-  assert.deepEqual(state, { kind: 'letter', view: { mode: 'citation', sentenceId: 'p11-s02' }, returnTo: journal })
-  state = overlayReducer(state, { type: 'navigate', view: { mode: 'citation', sentenceId: 'p11-s03' } })
+  state = overlayReducer(state, { type: 'open-letter', view: { mode: 'citation', sentenceIds: ['p11-s02'] }, returnTo: journal })
+  assert.deepEqual(state, { kind: 'letter', view: { mode: 'citation', sentenceIds: ['p11-s02'] }, returnTo: journal })
+  state = overlayReducer(state, { type: 'navigate', view: { mode: 'citation', sentenceIds: ['p11-s03'] } })
   assert.equal(state.returnTo, journal, 'moving within the letter keeps the way back')
   state = overlayReducer(state, { type: 'back' })
   assert.deepEqual(state, { kind: 'journal', view: journal }, 'back restores section, entry and position')
@@ -147,8 +177,8 @@ test('opening one overlay replaces the other, and back without a journal closes'
   assert.equal('returnTo' in letter, false)
   const journal = overlayReducer(letter, { type: 'open-journal', view: { section: 'notes' } })
   assert.deepEqual(journal, { kind: 'journal', view: { section: 'notes' } })
-  assert.deepEqual(overlayReducer(journal, { type: 'open-letter', view: { mode: 'citation', sentenceId: 'p01-s01' } }),
-    { kind: 'letter', view: { mode: 'citation', sentenceId: 'p01-s01' } })
+  assert.deepEqual(overlayReducer(journal, { type: 'open-letter', view: { mode: 'citation', sentenceIds: ['p01-s01'] } }),
+    { kind: 'letter', view: { mode: 'citation', sentenceIds: ['p01-s01'] } })
   assert.equal(overlayReducer(letter, { type: 'back' }), null)
   assert.deepEqual(overlayReducer(journal, { type: 'navigate', view: { section: 'notes', entryId: 'distance' } }),
     { kind: 'journal', view: { section: 'notes', entryId: 'distance' } })
@@ -169,7 +199,7 @@ test('back from the letter restores a phone reader’s page, intro pane and spre
   state = overlayReducer(state, { type: 'navigate', view: { section: 'money', entryId: 'kran', page: 0 } })
   assert.deepEqual(state, { kind: 'journal', view: { section: 'money', entryId: 'kran', page: 0 } })
   const grid = { section: 'food', entryId: 'doogh', page: 1, resume: { scroll: { left: 120, right: 0, spread: 0 }, citationIndex: 0 } }
-  state = overlayReducer(state, { type: 'open-letter', view: { mode: 'citation', sentenceId: 'p03-s16' }, returnTo: grid })
+  state = overlayReducer(state, { type: 'open-letter', view: { mode: 'citation', sentenceIds: ['p03-s16'] }, returnTo: grid })
   assert.equal(overlayReducer(state, { type: 'close' }), null, 'closing the letter closes the journal too')
   assert.deepEqual(overlayReducer(state, { type: 'back' }).view, grid, 'the grid page comes back with the entry')
 })
@@ -512,6 +542,11 @@ test('a card’s Field Note button opens the journal at that entry, which render
     const [entry] = entries
     const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, journalEntries: entries }))
     const body = renderToStaticMarkup(createElement(EntryBody, { entry }))
+    const tehran = chapters[0].steps.find(({ id }) => id === 'tehran')
+    const tehranCard = renderToStaticMarkup(createElement(StoryCard, { chapter: chapters[0], step: tehran, journalEntries: [] }))
+    assert.ok(tehranCard.includes('aria-label="Letter page 2, sentences 11 and 18">p. 2</button>'), 'one link for [[p02-s11]][[p02-s18]]')
+    assert.ok(tehranCard.includes('aria-label="Letter pages 1, 4: page 1, sentence 22; page 4, sentences 11–12">pp. 1, 4</button>'))
+    assert.doesNotMatch(tehranCard, /<\/sup><sup>/, 'no two citation links side by side')
     assert.ok(card.includes(`aria-haspopup="dialog"><span class="story-field-note-kind">Field Note · </span>${entry.title}</button>`))
     assert.ok(body.includes(`<h2 id="overlay-title" tabindex="-1">${entry.title}</h2>`))
     assert.match(body, /vakit-1939-12-28\.jpg[\s\S]+PD-Turkey/)
@@ -1089,6 +1124,29 @@ test('full-letter book orders all canonical surviving pages with a missing pp. 1
       assert.ok(sentence.de.trim().length > 0, `empty de for ${sentence.id}`)
       assert.ok(sentence.en.trim().length > 0, `empty en for ${sentence.id}`)
     }
+  }
+
+  // A citation group: cited sentences by page, in letter order, with the sentences around them.
+  const span = book.getCitationGroup(['p15-s01', 'p14-s49', 'p14-s48', 'p99-s01'])
+  assert.deepEqual(span.map(({ page }) => page.page), [14, 15])
+  assert.deepEqual(span[0].sentences.map(({ id }) => id), ['p14-s48', 'p14-s49'])
+  assert.deepEqual(span[0].indexes, [47, 48])
+  assert.equal(span[0].previous.sentence.id, 'p14-s47')
+  assert.equal(span[0].next.sentence.id, 'p15-s01')
+  assert.equal(span[1].previous.sentence.id, 'p14-s49')
+  assert.equal(span[1].next.sentence.id, 'p15-s02')
+  const apart = book.getCitationGroup(['p02-s11', 'p02-s18'])
+  assert.equal(apart.length, 1)
+  assert.deepEqual(apart[0].indexes, [10, 17])
+  assert.equal(apart[0].next.sentence.id, 'p02-s19')
+  assert.deepEqual(book.getCitationGroup(['p17-s37', 'p20-s01']).map(({ missingGap }) => missingGap), [{ from: 18, to: 19 }, { from: 18, to: 19 }])
+  assert.equal(book.getCitationGroup(['p99-s01']), undefined)
+  // One crop fits every cited sentence.
+  const [two] = apart
+  const highlights = two.sentences.flatMap((sentence) => sentenceHighlights(two.page, sentence))
+  const crop = scanCrop(two.page.calibration.width, two.page.calibration.height, highlights)
+  for (const { bounds: [left, top, right, bottom] } of highlights) {
+    assert.ok(left >= crop.left - 1 && right <= crop.left + crop.width + 1 && top >= crop.top - 1 && bottom <= crop.top + crop.height + 1)
   }
 
   const endOf17 = book.getCitation('p17-s37')

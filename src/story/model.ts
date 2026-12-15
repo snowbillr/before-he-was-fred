@@ -117,6 +117,55 @@ export function tokenize(text: string): Token[] {
   return tokens
 }
 
+/** A run of citations with no text between them, rendered as one letter link. */
+export type CitationGroupToken = { kind: 'cites'; ids: SentenceId[] }
+export type GroupedToken = Exclude<Token, { kind: 'cite' }> | CitationGroupToken
+
+/** Merges adjacent `cite` tokens (`[[a]][[b]]`, nothing between them) into one `cites` token. */
+export function groupCitations(tokens: Token[]): GroupedToken[] {
+  const grouped: GroupedToken[] = []
+  for (const token of tokens) {
+    const last = grouped.at(-1)
+    if (token.kind !== 'cite') grouped.push(token)
+    else if (last?.kind === 'cites') last.ids.push(token.id)
+    else grouped.push({ kind: 'cites', ids: [token.id] })
+  }
+  return grouped
+}
+
+export const citationPage = (id: SentenceId) => Number(id.slice(1, 3))
+const citationSentence = (id: SentenceId) => Number(id.slice(5))
+
+/** The distinct letter pages a citation group cites, in ascending order. */
+export function citationPages(ids: SentenceId[]) {
+  return [...new Set(ids.map(citationPage))].sort((a, b) => a - b)
+}
+
+/** "1–3" for consecutive numbers, else "4, 9"; a range needs at least two. */
+function formatNumbers(numbers: number[]) {
+  const consecutive = numbers.every((number, index) => index === 0 || number === numbers[index - 1] + 1)
+  return consecutive && numbers.length > 1 ? `${numbers[0]}–${numbers.at(-1)}` : numbers.join(', ')
+}
+
+/** The link text for a citation group: "p. 2", "pp. 14–15" or "pp. 4, 9". */
+export function citationLabel(ids: SentenceId[]) {
+  const pages = citationPages(ids)
+  return pages.length === 1 ? `p. ${pages[0]}` : `pp. ${formatNumbers(pages)}`
+}
+
+/** The accessible name: "Letter page 2, sentences 11 and 18" or "Letter pages 14–15: page 14, sentences 48–49; page 15, sentence 1". */
+export function citationDescription(ids: SentenceId[]) {
+  const pages = citationPages(ids)
+  const sentences = (page: number) => {
+    const numbers = [...new Set(ids.filter((id) => citationPage(id) === page).map(citationSentence))].sort((a, b) => a - b)
+    if (numbers.length === 1) return `sentence ${numbers[0]}`
+    const list = numbers.length === 2 && numbers[1] !== numbers[0] + 1 ? `${numbers[0]} and ${numbers[1]}` : formatNumbers(numbers)
+    return `sentences ${list}`
+  }
+  if (pages.length === 1) return `Letter page ${pages[0]}, ${sentences(pages[0])}`
+  return `Letter pages ${formatNumbers(pages)}: ${pages.map((page) => `page ${page}, ${sentences(page)}`).join('; ')}`
+}
+
 /** The journal entry ids a piece of text mentions, in order (repeats kept). */
 export function mentionedIds(text: string): string[] {
   return tokenize(text).flatMap((token) => token.kind === 'mention' ? [token.entryId] : [])

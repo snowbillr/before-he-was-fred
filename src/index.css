@@ -758,6 +758,12 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .other-sentence:hover, .reader-sentence:hover { text-decoration: underline; }
 .reader-sentence { display: block; width: 100%; text-align: start; color: var(--color-ink); font-size: 16px; line-height: 1.52; margin-bottom: 10px; }
 .german .reader-sentence { font-size: 14px; }
+.citation-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 10px; font: 11px/1 var(--font-typewriter); color: var(--color-ink-2); }
+.citation-pages span { margin-right: 3px; text-transform: uppercase; letter-spacing: .08em; }
+.citation-pages button { font: inherit; border: 1px solid var(--color-line); border-radius: 3px; padding: 6px 8px; background: var(--color-paper); }
+.citation-pages button[aria-current=page] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-paper); }
+.citation-pages .citation-pages-next { margin-left: auto; border-color: var(--color-accent); color: var(--color-accent); font-weight: bold; }
+.sentence-gap { color: var(--color-muted); letter-spacing: .2em; }
 .letter-pages { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
 .letter-pages button {
   font: 11px/1 var(--font-typewriter);
