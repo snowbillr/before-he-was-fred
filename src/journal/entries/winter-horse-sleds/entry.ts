@@ -21,4 +21,7 @@ export default {
     license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     modern: true,
   },
+  sources: [
+    { label: 'Anadolu Agency, “Buzla kaplı gölün vazgeçilmezi: Atlı kızak” (horse sleds on frozen Lake Çıldır)', url: 'https://h.aa.com.tr/tr/yasam/buzla-kapli-golun-vazgecilmezi-atli-kizak/1058548' },
+  ],
 } satisfies JournalEntry

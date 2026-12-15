@@ -30,8 +30,8 @@ export default {
       section: 'notes',
       title: 'German-Jewish Refuge in 1930s Iran',
       paragraphs: [
-        'After the Nazis took power in Germany, persecuted German-Jewish scholars and scientists began asking about asylum in Iran, according to Encyclopaedia Iranica’s “Germans in Persia.” A documentary study from the University of Tabriz notes that a number of German-Jewish physicians found work there, even as the Iranian state remained ambivalent about admitting refugees.',
-        'In an interview with The Zekelman Holocaust Center, historian Atina Grossmann describes a separate family case; a photograph accompanying the interview shows her parents in the Iranian desert in 1939. This was before the arrival of Polish refugees in Iran later in the war.',
+        'After the Nazis took power in Germany, a considerable number of persecuted German-Jewish scholars and scientists began asking about asylum in Iran, according to Encyclopaedia Iranica’s “Germans in Persia.” A documentary study in the University of Tabriz’s history journal follows the Iranian government’s recruitment of German-Jewish physicians under Reza Shah, and shows how bureaucratic, political and legal obstacles held that effort back.',
+        'Historian Atina Grossmann’s own parents were among the German-Jewish refugees in Iran; a photograph accompanying her interview with the Zekelman Holocaust Center shows them in the Iranian desert in 1939. These refugees came before the Polish refugees who reached Iran later in the war.',
         'Fritz’s letter gives one family’s account. He was grateful to have gotten his parents out of the “immediate danger zone,” and he hoped they would be comfortable in Tehran until they could make their own crossing.[[p01-s11]][[p01-s05]] On the road, Strauss described himself and Fritz as Jewish emigrants.[[p02-s21]] Iran provided refuge for some people, but that does not mean admission was open or that Fritz held any particular asylum status.',
       ],
       figure: {
@@ -43,6 +43,11 @@ export default {
         license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov',
         modern: true,
       },
+      sources: [
+        { label: 'Encyclopaedia Iranica, “Germany ix. Germans in Persia”', url: 'https://www.iranicaonline.org/articles/germany-ix/' },
+        { label: '“German Jewish Physicians in Iran During Reza Shah Era: A Documentary Examination of Migration and Employment,” Iranian Islamic Period History (University of Tabriz)', url: 'https://tuhistory.tabrizu.ac.ir/article_20966.html?lang=en' },
+        { label: 'Zekelman Holocaust Center, “Q&A with Atina Grossmann on Jewish Refugees in India and Iran”', url: 'https://holocaustcenter.org/qa-with-atina-grossmann-on-jewish-refugees-in-india-and-iran/' },
+      ],
     },
   ],
   steps: [
@@ -51,7 +56,7 @@ export default {
       paragraphs: [
         'Fritz Riesenfeld was 27, a dentist from Berlin and a German Jew who had found refuge in Tehran. In December 1939 he set out for New York, going ahead of his parents, who stayed behind hoping to make the crossing themselves before long.[[p01-s05]] The route ran overland through Iran and Turkey in the dead of winter, and every delay would put at risk what he later called their “timely entry into America.”[[p16-s16]]',
         '“My beloved parents!” Fritz would write in {{german|German}} on Christmas Day.[[p01-s01]][[p01-s03]] Their farewell six days earlier had come so suddenly that everything he still meant to say “remained stuck in my chest.”[[p01-s06]] He waited nearly two hours in the garage, hoping they might come by once more. He thought back over his two years in Tehran and the loyal friends he had made there. He was also grateful he had been able to get his parents out of what he called “the immediate danger zone” in Nazi Germany.[[p01-s11]]',
-        'Fritz was traveling with Strauss, a fellow dentist.[[p01-s22]][[p04-s11]][[p04-s12]] Some of their luggage was already on its way to Tabriz on an earlier bus.[[p02-s11]][[p02-s18]] When an Armenian girl arrived with heaps of luggage, baskets of provisions, and a crowd of siblings and friends, her own traveling companion was already waiting impatiently.[[p01-s12]][[p01-s13]] After a noisy repacking, she sat beside the chauffeur and Fritz squeezed into the middle of the back seat.[[p01-s14]][[p01-s15]] They left Tehran at five, in the twilight, hardly speaking.[[p01-s17]][[p01-s18]]',
+        'Fritz was traveling with Justin Strauss, a fellow dentist.[[p01-s22]][[p04-s11]][[p04-s12]] Some of their luggage was already on its way to Tabriz on an earlier bus.[[p02-s11]][[p02-s18]] By then everyone was impatient to be off, and one passenger was still missing. At a quarter to five an Armenian girl finally arrived, with heaps of luggage, baskets of provisions, and a crowd of siblings and friends. Even the young man traveling with her had been waiting “full of impatience.”[[p01-s11]][[p01-s12]][[p01-s13]] After a noisy repacking, she sat beside the chauffeur and Fritz squeezed into the middle of the back seat.[[p01-s14]][[p01-s15]] They left Tehran at five, in the twilight, hardly speaking.[[p01-s17]][[p01-s18]]',
       ],
       figure: {
         src: tehranCaravan, alt: 'A long line of camels and riders on open ground outside Tehran',
@@ -64,7 +69,7 @@ export default {
         title: 'Reading the route from the letter',
         paragraphs: [
           'Fritz dated the letter December 25 and put the farewell six days earlier, which places their departure on December 19.[[p01-s01]][[p01-s06]]',
-          'The map connects known or estimated stops; it does not trace the exact 1939 roads. This chapter is told on pages 1–2. Pages 18–19, from later in the journey, are missing.',
+          'The map connects known or estimated stops; it does not trace the exact 1939 roads.',
         ],
       },
       journalRefs: ['german-jewish-refuge'],
@@ -115,7 +120,7 @@ export default {
       id: 'zanjan', kind: 'stop', at: 'zanjan', title: 'Zanjan', date: 'Dec 19–20, 1939 · around midnight',
       paragraphs: [
         'Exhausted, they asked for a room at what Fritz called the town’s only hotel. Most doors were locked, and the key was nowhere to be found.[[p01-s27]][[p01-s28]] Once the other two travelers were settled, a door was forced open for Fritz and Strauss. It revealed just one bed, which suited them in the bitter cold.[[p01-s29]][[p01-s30]]',
-        'The young man came back to complain that his window had no glass. Fritz and Strauss murmured their deepest regrets: they could hardly fit two more people into their bed.[[p01-s31]][[p02-s01]][[p02-s02]] They slept well anyway. In the morning, the suspicious flutter of the “so-called curtains” made Fritz suspect their room was no better.[[p02-s03]]',
+        'The young man traveling with the girl came back to complain that his window had no glass. Fritz and Strauss murmured their deepest regrets: they could hardly fit two more people into their bed.[[p01-s31]][[p02-s01]][[p02-s02]] They slept well anyway. In the morning, the suspicious flutter of the “so-called curtains” made Fritz suspect their room was no better.[[p02-s03]]',
       ],
     },
     {

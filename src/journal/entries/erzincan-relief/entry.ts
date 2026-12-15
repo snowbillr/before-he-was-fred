@@ -1,5 +1,4 @@
 import type { JournalEntry } from '../../model'
-import earthquakeMap from './earthquakes-in-turkey.webp'
 import vakitFrontPage from './vakit-1939-12-28.jpg'
 
 export default {
@@ -10,36 +9,42 @@ export default {
     'The earthquake struck at 1:57 a.m. local time on December 27, 1939. International catalogs such as the USGS list it as 23:57 UTC on December 26; that is the same moment, not a disagreement about the date.',
     'Fritz was not there. He passed through the city about sixteen days later, and only in hindsight did he write that without their delays they would have landed “right in the middle of the earthquake.”[[p07-s03]][[p07-s04]]',
   ],
+  timeline: true,
   items: [
     {
-      label: 'Dec 27, 1939 · The regional toll',
+      date: 'Dec 27, 1939',
+      label: 'The earthquake',
       paragraphs: [
-        'The USGS lists a magnitude of 7.8 (surface-wave scale) and 32,700 deaths. A 2022 study in the Royal Society’s Notes and Records gives close to 33,000 dead, 100,000 injured and 250,000 left homeless across the region. It estimates that the quake ruptured roughly 360 km of the North Anatolian Fault at the surface.',
+        'The USGS lists a magnitude of 7.8 and 32,700 deaths. A 2022 study in the Royal Society’s Notes and Records gives close to 33,000 dead, 100,000 injured and 250,000 left homeless across the region. It estimates that the quake ruptured roughly 360 km of the North Anatolian Fault at the surface.',
       ],
     },
     {
-      label: 'Dec 28 · First reports',
+      date: 'Dec 28, 1939',
+      label: 'First reports',
       paragraphs: [
         'Istanbul’s Vakit led its front page with: “A bitter blow of nature: We have lost hundreds of our compatriots to the earthquake! Erzincan has become a ruin. The loss of life there could not be determined with certainty.” Those first figures were far below the final count.',
       ],
     },
     {
-      label: 'About Jan 12, 1940 · What Fritz saw in Erzincan',
+      date: 'About Jan 12, 1940',
+      label: 'Fritz in Erzincan',
       paragraphs: [
         'During a four-hour stop he walked through the ruins of a city he called completely destroyed. Nothing had been cleared because of the bitter cold, and the few relief workers were caring for the injured in tents the cold got into.[[p14-s12]][[p14-s13]][[p14-s15]][[p14-s16]]',
         'He reported more than 13,000 dead out of 18,000 inhabitants.[[p14-s14]] That is the figure he gives for the city, not an official count, and it should not be compared directly with the regional totals above.',
       ],
     },
     {
-      label: 'Jan 13 · What Fritz saw in Sivas',
+      date: 'Jan 13, 1940',
+      label: 'Fritz in Sivas',
       paragraphs: [
         'In the station police office he met a 14-year-old boy from Erzincan who had lost his parents and three brothers. The tracks were full of freight trains fitted out as makeshift hospitals for the injured from the earthquake zone.[[p14-s35]][[p14-s36]]',
       ],
     },
     {
-      label: 'Afterward · Rebuilding',
+      date: 'July 1944',
+      label: 'Rebuilding',
       paragraphs: [
-        'The Royal Society study documents Turkey’s request for information about earthquake-resistant concrete construction developed in California. In July 1944, Turkey adopted Law 4623, which established measures to take before and after earthquakes.',
+        'The Royal Society study documents Turkey’s request for information about earthquake-resistant concrete construction developed in California. In July 1944, Turkey adopted Law 4623, which set out measures to take before and after earthquakes.',
         'Erzincan was rebuilt after the earthquake. The map pin marks today’s city as an approximate location for Fritz’s visit, not the footprint of the 1939 town or its station.',
       ],
     },
@@ -53,15 +58,11 @@ export default {
     license: 'PD-Turkey', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Turkey',
     diagram: true,
   },
-  additionalFigures: [
-    {
-      src: earthquakeMap,
-      alt: 'Map of Turkey and neighboring areas showing earthquake locations, magnitudes and depths from 1900 to 2020.',
-      caption: 'Earthquakes in Turkey, 1900–2020. This modern map shows the wider seismic setting, not the damage or Fritz’s route in 1939. Rendered from the original SVG.',
-      creator: 'Phoenix7777',
-      source: 'https://commons.wikimedia.org/wiki/File:Map_of_earthquakes_in_Turkey_1900-2020.svg',
-      license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-      modern: true, diagram: true,
-    },
+  sources: [
+    { label: 'USGS, Historic Earthquakes: Erzincan, Turkey, 1939 December 26 23:57 UTC (archived page)', url: 'https://webarchive.library.unt.edu/web/20090509190328/http://earthquake.usgs.gov/regional/world/events/1939_12_26.php' },
+    { label: 'Tanfer Emin Tunç and Gökhan Tunç, “Transferring Technical Knowledge to Turkey: American Engineers, Scientific Experts, and the Erzincan Earthquake of 1939,” Notes and Records 76, no. 3 (2022): 387–406', url: 'https://doi.org/10.1098/rsnr.2020.0054' },
+    { label: 'Vakit (Istanbul), December 28, 1939, front page (Wikimedia Commons)', url: 'https://commons.wikimedia.org/wiki/File:Vakit_1939_birincikanun_28.pdf' },
+    { label: 'Resmî Gazete no. 5763 (July 22, 1944): Law 4623 on measures before and after earthquakes', url: 'https://www.resmigazete.gov.tr/arsiv/5763.pdf' },
+    { label: 'Institution of Structural Engineers / EEFIT, Erzincan, Turkey field report: the city rebuilt after 1939', url: 'https://www.istructe.org/IStructE/media/Public/Resources/report-eefit-erzincan-turkey-20190812.pdf' },
   ],
 } satisfies JournalEntry

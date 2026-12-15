@@ -4,7 +4,7 @@ export default {
   id: 'calfs-head',
   section: 'food',
   title: 'Calf’s head',
-  icon: { paths: 'M7 7.5h10l-1 5.5-1.4 6a3 3 0 0 1-2.9 2.3h-1.4A3 3 0 0 1 7.4 19L6 13ZM7 8.5C5 8.5 3.5 7.5 3 5.8c1.6-.3 3.1 0 4 1.2M17 8.5c2 0 3.5-1 4-2.7-1.6-.3-3.1 0-4 1.2M9.5 11.5h.01M14.5 11.5h.01M11 18h.01M13 18h.01' },
+  icon: { paths: 'M12 4.5c2.8 0 4.8 1.8 4.8 4.5 0 1.6-.6 3-1.3 4.3.8.7 1.3 1.7 1.3 2.9 0 2.1-1.7 3.8-3.8 3.8h-2c-2.1 0-3.8-1.7-3.8-3.8 0-1.2.5-2.2 1.3-2.9-.7-1.3-1.3-2.7-1.3-4.3 0-2.7 2-4.5 4.8-4.5ZM7.4 7.8C5.8 8.4 4.1 8 3 6.6c1.5-1 3.2-1.2 4.6-.5M16.6 7.8c1.6.6 3.3.2 4.4-1.2-1.5-1-3.2-1.2-4.6-.5M9.8 10h.01M14.2 10h.01M10.6 16.8h.01M13.4 16.8h.01M9.7 5.2 9 3.5M14.3 5.2l.7-1.7' },
   paragraphs: [
     'In snowbound Türkali, their travel companion, who lived somewhat more comfortably, invited them to eat.[[p09-s24]][[p09-s25]] A calf was slaughtered in the overcrowded room, and after hours of waiting the skinned head was served, lightly roasted, with bad flatbread and cheese.[[p09-s26]][[p09-s27]]',
     'Their host snipped off scraps of meat with a pocketknife, which they ate “with hunger and disgust”; the provisions they had bought in Karaköse were running out.[[p09-s28]]',

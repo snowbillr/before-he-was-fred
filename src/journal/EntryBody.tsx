@@ -7,7 +7,7 @@ import type { JournalEntry } from './model'
 import { getSection } from './sections'
 import { Stamp } from './Stamp'
 
-/** One journal entry: kicker, badge or stamp, title, subtitle, paragraphs, widget, items and figures. */
+/** One journal entry: kicker, badge or stamp, title, subtitle, paragraphs, widget, items (boxes or a timeline), figures and sources. */
 export function EntryBody({ entry, openLetter, openMention, titleId = 'overlay-title' }: {
   entry: JournalEntry
   openLetter: OpenCitation
@@ -30,7 +30,17 @@ export function EntryBody({ entry, openLetter, openMention, titleId = 'overlay-t
       {entry.subtitle && <p className="entry-subtitle">{entry.subtitle}</p>}
       <div className="entry-copy">{entry.paragraphs.map(paragraph)}</div>
       {Widget && <Widget entry={entry} />}
-      {entry.items && entry.items.length > 0 && (
+      {entry.items && entry.items.length > 0 && (entry.timeline ? (
+        <ol className="entry-timeline">
+          {entry.items.map((item, index) => (
+            <li key={index} className="entry-copy">
+              {item.date && <p className="entry-timeline-date">{item.date}</p>}
+              <h3>{item.label}</h3>
+              {item.paragraphs.map(paragraph)}
+            </li>
+          ))}
+        </ol>
+      ) : (
         <ol className="entry-items">
           {entry.items.map((item, index) => (
             <li key={index} className="entry-copy">
@@ -39,9 +49,19 @@ export function EntryBody({ entry, openLetter, openMention, titleId = 'overlay-t
             </li>
           ))}
         </ol>
-      )}
+      ))}
       {entry.figure && <FigureView figure={entry.figure} />}
       {entry.additionalFigures?.map((figure) => <FigureView key={figure.src} figure={figure} />)}
+      {entry.sources && entry.sources.length > 0 && (
+        <section className="entry-sources" aria-label="Sources">
+          <h3>Sources</h3>
+          <ul>
+            {entry.sources.map((source) => (
+              <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   )
 }

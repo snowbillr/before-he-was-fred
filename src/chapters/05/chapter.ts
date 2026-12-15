@@ -11,7 +11,7 @@ export default {
   id: 5,
   title: 'The Race to Naples',
   date: 'Jan 16–24, 1940',
-  dek: 'Fritz and Strauss reach Istanbul safely and arrange passage to Naples. Then their ship sails while they wait for permission to leave Turkey, putting their berth on the New York liner in doubt.',
+  dek: 'Fritz and Strauss reach Istanbul safely and arrange passage to Naples. Then their ship sails while they wait for permission to leave Turkey, putting their passage on the New York liner in doubt.',
   waypoints: {
     haydarpasa: { label: 'Haydarpaşa Terminal', coordinates: [29.0192, 40.9969] },
     galata: { label: 'Galata', coordinates: [28.9744, 41.0225] },
@@ -66,7 +66,7 @@ export default {
       id: 'haydarpasa-to-galata', kind: 'leg', title: 'Haydarpaşa → Galata', date: 'Jan 16, 1940', detail: 'After 7 a.m.',
       path: ['haydarpasa', 'galata'], transport: { label: 'Ferry across the Bosphorus', modes: ['ferry'] },
       paragraphs: [
-        '“Over there, in the rain, lay Europe.”[[p15-s20]] On the {{bosphorus-ferry|ferry}}, Fritz and Strauss said goodbye to the continent that had given them refuge for nearly three years. Twenty minutes later they landed at Galata.[[p15-s21]]',
+        '“Over there, in the rain, lay Europe.”[[p15-s20]] On the {{bosphorus-ferry|ferry}}, Fritz and Strauss said goodbye to the continent that had granted them asylum for nearly three years. Twenty minutes later they landed at Galata.[[p15-s21]]',
       ],
       context: {
         title: 'Galata or Pera',
@@ -86,7 +86,7 @@ export default {
       id: 'istanbul', kind: 'stop', at: 'istanbul', title: 'Istanbul', date: 'Jan 16–17, 1940',
       paragraphs: [
         'Fritz hobbled beside Strauss into a cheap room and then a Turkish bath.[[p15-s23]][[p15-s24]] His foot looked bad—Strauss tried once more to open it without success—and every step hurt even in a wide rubber galosh worn over two thick Tabriz socks.[[p15-s27]][[p15-s28]][[p15-s29]] After a sleepless night of pain, they went to the university clinic’s surgical department, where a surgeon opened a deep abscess and sent Fritz back with bandages and orders to stay off his feet.[[p15-s34]][[p15-s35]][[p15-s36]]',
-        'Mr. Goldenberg, whose sister had recommended them to him, helped with money and arranged passage to Naples on the Italian ship {{citta-di-bari|Città di Bari}}.[[p15-s31]][[p15-s32]][[p15-s38]][[p16-s20]] The plan was to arrive on the very day the Conte di Savoia sailed for New York; Goldenberg had already reserved their berths on the liner by telegram.[[p15-s39]] Fritz had to cancel the next evening’s dinner plans.[[p15-s33]][[p15-s37]] While Fritz rested, Strauss went to the police to register—and came back with a long face.[[p15-s37]][[p15-s40]]',
+        'Mr. Goldenberg, whose sister had recommended them to him, helped with money and arranged passage to Naples on the Italian ship {{citta-di-bari|Città di Bari}}.[[p15-s31]][[p15-s32]][[p15-s38]][[p16-s20]] The plan was to arrive on the very day the Conte di Savoia sailed for New York; Goldenberg had already reserved their passage on the liner by telegram.[[p15-s39]] Fritz had to cancel the next evening’s dinner plans.[[p15-s33]][[p15-s37]] While Fritz rested, Strauss went to the police to register—and came back with a long face.[[p15-s37]][[p15-s40]]',
       ],
       context: {
         title: 'Written later in Brooklyn',
@@ -157,11 +157,11 @@ export default {
       paragraphs: [
         'At 10 p.m. in Salonika, now Thessaloniki, the compartment filled up. They spent a cramped night in their seats.[[p17-s33]] Past Thebes the next morning, they looked down towards Athens, with Piraeus and the “truly blue Mediterranean” behind it. [[p17-s35]] They rode straight on to Piraeus to ask about the next ship. The Conte di Savoia would sail from Naples in two days.[[p17-s36]][[p20-s13]]',
         'Here, at the bottom of page 17, the letter breaks off mid-sentence: “At half past 11 we arrived and…”[[p17-s37]]',
-        'Pages 18 and 19 have never been found.',
+        'The next two pages, 18 and 19, did not survive with the rest of the letter.',
       ],
       context: {
         title: 'Arriving at Piraeus',
-        paragraphs: ['Fritz names Piraeus, not the station. The map reconstructs the arrival at Agios Dionysios, the historical terminus for trains from Salonika. The base map’s simplified coastline makes the last stretch look like it crosses water, but the station and tracks were on land.'],
+        paragraphs: ['Fritz names Piraeus, not the station. The map reconstructs the arrival at Agios Dionysios, the historical terminus for trains from Salonika.'],
       },
       figure: {
         src: salonikaLane,

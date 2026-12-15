@@ -25,7 +25,7 @@ export default {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 21, 1939',
       paragraphs: [
         'At the garage in Tabriz, Fritz changed out of the shoes that had been hurting his feet.[[p02-s18]] He and Strauss spoke again with the garage owner, Hamid-Aga, but they could barely understand one another. Hamid-Aga took them to the pharmacy opposite, where an older man interpreted in {{french|French}}.[[p02-s14]][[p02-s19]][[p02-s20]] When Strauss mentioned that they were Jewish emigrants, the pharmacist told them he was a Lithuanian Jew and helped them, Fritz wrote, “in a touching way.” His name was Isaac Rabinowitsch.[[p02-s21]][[p02-s27]]',
-        'With Rabinowitsch’s help, Fritz and Strauss made a deal in the bazaar with Abdil, the manager of a transport firm Fritz does not name.[[p02-s22]][[p03-s04]] They agreed on 130 {{toman|toman}} for a ride to Trabzon in a {{chevrolet-truck|1½-ton Chevrolet}} with room for three.[[p02-s22]][[p02-s23]] Their luggage went straight onto the truck. Fritz and Strauss would take the bus as far as Bazargan while Abdil rode in the Chevrolet.[[p02-s24]] They shared a serving of {{partridge|partridge}} at the hotel and later asked for an {{english|English-speaking man}} at the bazaar.[[p02-s25]][[p02-s26]]',
+        'With Rabinowitsch’s help, Fritz and Strauss made a deal in the bazaar with Abdil, the manager of a transport firm.[[p02-s22]][[p03-s04]] They agreed on 130 {{toman|toman}} for a ride to Trabzon in a {{chevrolet-truck|1½-ton Chevrolet}} with room for three.[[p02-s22]][[p02-s23]] Their luggage went straight onto the truck. Fritz and Strauss would take the bus as far as Bazargan while Abdil rode in the Chevrolet.[[p02-s24]] They shared a serving of {{partridge|partridge}} at the hotel and later asked for an {{english|English-speaking man}} at the bazaar.[[p02-s25]][[p02-s26]]',
       ],
       figure: {
         src: tabrizPhoto,
@@ -39,7 +39,7 @@ export default {
       context: {
         title: 'Dating the journey',
         paragraphs: [
-          'Fritz began his letter on December 25, six days after leaving Tehran, and dated his telegram from Bazargan to the 23rd. The dates between those events are reconstructed from his account.[[p01-s01]][[p01-s04]][[p01-s06]] The lines on the map connect waypoints rather than tracing the exact 1939 roads. Pages 18 and 19 of the letter are missing; this stretch is recorded on pages 2–4.',
+          'Fritz began his letter on December 25, six days after leaving Tehran, and dated his telegram from Bazargan to the 23rd. The dates between those events are reconstructed from his account.[[p01-s01]][[p01-s04]][[p01-s06]] The lines on the map connect waypoints rather than tracing the exact 1939 roads.',
         ],
       },
     },

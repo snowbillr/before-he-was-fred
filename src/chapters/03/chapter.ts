@@ -38,6 +38,10 @@ export default {
         license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
         modern: true,
       },
+      sources: [
+        { label: 'Serhat Development Agency (SERKA), Ağrı Turizm Keşif Rehberi (2012), PDF', url: 'https://www.serka.gov.tr/assets/upload/dosyalar/agri-turizm-kesif-rehberi.pdf' },
+        { label: 'Türkiye Kültür Portalı, Tahir Geçidi Şehitliği (culture inventory, Ağrı)', url: 'https://kulturportali.gov.tr/turkiye/agri/kulturenvanteri/tahir-gecidi-sehitligi' },
+      ],
     },
   ],
   steps: [
@@ -99,7 +103,7 @@ export default {
     {
       id: 'eleskirt', kind: 'stop', at: 'eleskirt', title: 'Eleşkirt', date: 'Dec 31, 1939 – Jan 1, 1940',
       paragraphs: [
-        'After 35 km they ate {{roast-mutton|roast mutton}}, “the only edible thing.”[[p08-s10]][[p08-s11]] On New Year’s Eve in Eleşkirt, Fritz’s thoughts went to his loved ones in Shanghai. All he had for a toast to Aunt Lottchen was {{tea|tea}}.[[p08-s16]]',
+        'After 35 km they ate {{roast-mutton|roast mutton}}, “the only edible thing.”[[p08-s10]][[p08-s11]] On New Year’s Eve in Eleşkirt, Fritz’s thoughts went to “the loved ones in Shanghai,” family he does not name; the Riesenfelds’ own road to America would later run through Shanghai. All he had for a toast to Aunt Lottchen was {{tea|tea}}.[[p08-s16]]',
         'At 5 a.m. a faint “Prosit Neujahr, Fritz” woke him.[[p08-s19]] Strauss had barely slept: water had been dripping onto his bed all night.[[p08-s20]]',
       ],
       figure: {
@@ -142,8 +146,8 @@ export default {
       id: 'turkali-retreat', kind: 'stop', at: 'turkali', title: 'Retreat to Türkali', date: 'Jan 1, 1940',
       steady: true,
       paragraphs: [
-        'Trying to lead the horses back past the sleds, one fell and rolled 3 m down the slope; the father fired twice into the air and the shots died in the storm.[[p08-s53]][[p09-s02]][[p09-s03]] They dug a side path to pull the horse back up.[[p09-s04]]',
-        'With their last strength they turned the children’s sled around and left the two luggage sleds on the mountain after more than two hours in the storm.[[p09-s05]][[p09-s06]] Their outward track had long blown over, and the 6 km back to Türkali stretched endlessly. When they rode the horses for a while, they soon froze stiff from sitting still.[[p09-s07]][[p09-s08]][[p09-s09]]',
+        '“Moving forward was out of the question.” Trying to lead the horses back past the sleds, one fell and rolled 3 m down the slope, and every attempt to pull it up only sent it deeper.[[p08-s52]][[p08-s53]][[p08-s54]] “The situation was desperate.” The father crawled out from under the sled’s cover and fired his revolver twice into the air; “the bang died away in the storm.”[[p09-s01]][[p09-s02]][[p09-s03]] They dug a side path to get the horse back up.[[p09-s04]]',
+        'With their last strength they turned the children’s sled around and started back, “after we had been up there in this hell for over 2 hours.” The two luggage sleds stayed on the mountain.[[p09-s05]][[p09-s06]] Their outward track had long blown over, and the 6 km back to Türkali stretched endlessly. When they rode the horses for a while, they soon froze stiff from sitting still.[[p09-s07]][[p09-s08]][[p09-s09]]',
         'The first house they reached was the gendarmerie. They had their ice crusts scraped off and undressed completely. Fritz poured the water out of his shoes and wrung out his trousers and socks. In many places the wet had inflamed his skin, and drying off hurt badly.[[p09-s10]][[p09-s11]][[p09-s12]][[p09-s13]] The gendarmes made {{coffee|coffee}} and tea and brought bread.[[p09-s14]]',
       ],
     },
