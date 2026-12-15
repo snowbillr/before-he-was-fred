@@ -12,8 +12,8 @@ export default {
     'Fritz typed the word “Pillow.”[[p04-s26]]',
   ],
   figure: {
-    src: chelow, alt: 'A mound of long-grain Persian rice with its golden crust, tahdig, beside it',
-    caption: 'Persian rice (chelow) with tahdig, the crisp crust from the bottom of the pot. Modern photograph, resized; it shows Iranian rice cooking in general, not Abdil’s pilaf.',
+    src: chelow, alt: 'A mound of white long-grain rice topped with saffron rice, ringed by golden slices of crisp potato',
+    caption: 'Persian steamed rice (chelow) topped with saffron rice and ringed with potato tahdig, the crisp layer from the bottom of the pot. Modern photograph, resized; it shows Iranian rice cooking in general, not Abdil’s pilaf.',
     creator: 'Roozitaa', source: 'https://commons.wikimedia.org/wiki/File:Chelow_With_tadig.jpg',
     license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', modern: true,
   },
