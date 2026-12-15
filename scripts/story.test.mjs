@@ -501,7 +501,10 @@ test('a card’s Field Note button opens the journal at that entry, which render
     const body = renderToStaticMarkup(createElement(EntryBody, { entry }))
     assert.ok(card.includes(`aria-haspopup="dialog"><span class="story-field-note-kind">Field Note · </span>${entry.title}</button>`))
     assert.ok(body.includes(`<h2 id="overlay-title" tabindex="-1">${entry.title}</h2>`))
-    assert.match(body, /vakit-1939-12-28\.jpg[\s\S]+PD-Turkey[\s\S]+earthquakes-in-turkey\.webp/)
+    assert.match(body, /vakit-1939-12-28\.jpg[\s\S]+PD-Turkey/)
+    assert.ok(!body.includes('earthquakes-in-turkey'), 'the modern seismic map is no longer shown')
+    assert.match(body, /<ol class="entry-timeline">[\s\S]+<p class="entry-timeline-date">Dec 27, 1939<\/p>/)
+    assert.match(body, /<section class="entry-sources"[\s\S]+href="https:\/\/doi\.org\/10\.1098\/rsnr\.2020\.0054" target="_blank" rel="noopener noreferrer"/)
 
     // Nothing found yet: every contents line is blank but for its chapter, and none is a link.
     const blank = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
@@ -1403,9 +1406,9 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   for (const fact of ['1:57 a.m.', '23:57 UTC', '32,700', '33,000', 'more than 13,000', 'tents', 'freight trains']) {
     assert.ok(dossierText.includes(fact), `dossier should mention ${fact}`)
   }
-  const [seismicMap] = dossier.additionalFigures
-  assert.equal(seismicMap.diagram, true, 'the cleared seismic map is displayed uncropped')
-  assert.equal(chapterFigures(chapters).some((figure) => figure.src === seismicMap.src), false, 'field note map stays out of the cover')
+  assert.equal(dossier.timeline, true, 'the dossier is drawn as a dated timeline')
+  assert.ok(dossier.items.every((item) => item.date), 'every timeline item has a date')
+  assert.equal(dossier.additionalFigures, undefined, 'the modern seismic map is no longer shown')
   assert.match(ch3.steps.find(({ id }) => id === 'taslicay').context.title, /^That same night, to the west/)
 })
 

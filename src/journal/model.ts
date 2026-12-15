@@ -27,7 +27,12 @@ export interface JournalEntry {
   subtitle?: string
   /** Same rich text as cards: plain text with inline `[[p08-s28]]` citations. */
   paragraphs: string[]
-  items?: { label: string; paragraphs: string[] }[]
+  /** Ordered items; `date` is shown on the timeline when the entry sets `timeline`. */
+  items?: { label: string; date?: string; paragraphs: string[] }[]
+  /** Draws `items` as a dated vertical timeline instead of numbered boxes. */
+  timeline?: boolean
+  /** Outside sources behind the entry's text (archives, articles, interviews), linked in a list. */
+  sources?: { label: string; url: string }[]
   figure?: Figure
   additionalFigures?: Figure[]
   /** An interactive piece the entry supplies itself, rendered after its paragraphs. */
