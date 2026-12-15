@@ -1,4 +1,5 @@
 import type { JournalEntry } from '../../model'
+import qazvinHotel from './qazvin-hotel.webp'
 
 export default {
   id: 'borscht',
@@ -9,4 +10,10 @@ export default {
     'On the first evening out of Tehran, at the Grand Hotel in Qazvin, Fritz ordered borscht and {{tea|tea}} so that he and Strauss could keep their sandwiches for later.[[p01-s23]][[p01-s24]]',
     'The hotel charged them 8 kran for what Fritz called “this meager snack,” which he put down to the prosperous impression they made.[[p01-s25]]',
   ],
+  figure: {
+    src: qazvinHotel, alt: 'A two-story hotel with arched openings and a columned porch, viewed above trees',
+    caption: 'A hotel in Qazvin photographed between 1880 and 1896. The archive does not identify it as the Grand Hotel where Fritz ordered borscht.',
+    creator: 'Antoin Sevruguin / Museum Rietberg', source: 'https://commons.wikimedia.org/wiki/File:Museum-Rietberg-Z%C3%BCrich-2023.00010.28.jpg',
+    license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+  },
 } satisfies JournalEntry
