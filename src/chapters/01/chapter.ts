@@ -72,7 +72,7 @@ export default {
       ],
       figure: {
         src: snowyRoad, alt: 'A straight road between snow-covered fields, with mountains faintly visible ahead',
-        caption: 'A snowy Iranian road photographed in 1933–34, possibly near Hamadan. It illustrates winter conditions, not the road Fritz took to Qazvin.',
+        caption: 'A snowy Iranian road photographed in 1933–34, possibly near Hamadan: a straight road between snow-covered fields, with mountains ahead.',
         creator: schwarzenbach,
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_Hamadan-_Landstrasse_(Lokalisierung_unsicher)_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-001.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
@@ -86,7 +86,7 @@ export default {
       ],
       figure: {
         src: qazvinHotel, alt: 'A two-story hotel with arched openings and a columned porch, viewed above trees',
-        caption: 'A hotel in Qazvin photographed between 1880 and 1896. The archive does not identify it as the Grand Hotel where Fritz and Strauss stopped.',
+        caption: 'A hotel in Qazvin photographed between 1880 and 1896. Qazvin was the travelers’ first stop on the road from Tehran.',
         creator: 'Antoin Sevruguin / Museum Rietberg',
         source: 'https://commons.wikimedia.org/wiki/File:Museum-Rietberg-Z%C3%BCrich-2023.00010.28.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
@@ -120,7 +120,7 @@ export default {
       ],
       figure: {
         src: roadsideTeahouse, alt: 'People gathered in the shade of trees at an outdoor teahouse',
-        caption: 'An Iranian teahouse photographed in 1933–34. The location is unspecified and is not known to be Taserkand.',
+        caption: 'A roadside teahouse in Persia, photographed in 1933–34.',
         creator: schwarzenbach,
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-179.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
@@ -136,7 +136,7 @@ export default {
       ],
       figure: {
         src: qezelOwzanBridge, alt: 'Engraving of a many-arched bridge over a river, with rocky peaks behind it',
-        caption: 'The Maiden’s Bridge over the Qezel Owzan near Mianeh, drawn in 1840. Fritz does not say which route they took through the mountains.',
+        caption: 'The Maiden’s Bridge over the Qezel Owzan near Mianeh, drawn in 1840. The bridge carried the old road between Zanjan and Mianeh over the river.',
         creator: 'Eugène Flandin',
         source: 'https://commons.wikimedia.org/wiki/File:Kizil_Hauzen_Bridge_by_Eug%C3%A8ne_Flandin.jpg',
         license: 'Public domain', licenseUrl: publicDomain,

@@ -15,7 +15,7 @@ export default {
   figure: {
     src: cittaDiBari,
     alt: 'Broadside portrait of the passenger ship Città di Bari.',
-    caption: 'Città di Bari on a retouched postcard, dated between 1928 and 1940 by the file record. This does not show the sailing Fritz and Strauss missed.',
+    caption: 'Città di Bari on a retouched postcard, dated between 1928 and 1940 by the file record.',
     creator: 'Unknown photographer; Navi e Armatori, image 10399',
     source: 'https://commons.wikimedia.org/wiki/File:MN_Citt%C3%A0_di_Bari1.PNG',
     license: 'PD-Italy, PD-1996', licenseUrl: 'https://commons.wikimedia.org/wiki/File:MN_Citt%C3%A0_di_Bari1.PNG#Licensing',

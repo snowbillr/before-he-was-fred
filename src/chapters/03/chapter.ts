@@ -30,7 +30,7 @@ export default {
       figure: {
         src: agriTopography,
         alt: 'A relief map of Ağrı province showing mountains and valleys.',
-        caption: 'A modern relief map of Ağrı province (2022). It shows the regional terrain, not the precise alignment of Fritz’s route.',
+        caption: 'A modern relief map of Ağrı province (2022). It shows the mountains and plains of the province the travelers crossed.',
         creator: 'Tschubby and GrandEscogriffe',
         source: 'https://commons.wikimedia.org/wiki/File:A%C4%9Fr%C4%B1_topographic_location_map.png',
         license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',

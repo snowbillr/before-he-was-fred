@@ -30,7 +30,7 @@ export default {
   ],
   figure: {
     src: skatJacks, alt: 'Drawing of four playing cards fanned out: the jacks of clubs, spades, hearts and diamonds, each marked B.',
-    caption: 'The four jacks, Skat’s highest trumps, from club down to diamond, marked B for Bube as on German French-suited cards. An illustration drawn for this site, not a card from the liner’s game.',
+    caption: 'The four jacks, Skat’s highest trumps, from club down to diamond, marked B for Bube as on German French-suited cards. An illustration drawn for this site.',
     creator: 'Before He Was Fred (illustration)', source: 'https://github.com/snowbillr/before-he-was-fred',
     license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', diagram: true,
   },

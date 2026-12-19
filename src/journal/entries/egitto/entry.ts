@@ -13,7 +13,7 @@ export default {
   figure: {
     src: egitto,
     alt: 'Side view of the passenger ship Egitto.',
-    caption: 'Egitto on a postcard, dated between 1928 and 1940 by the file record. This is not a view of Fritz and Strauss’s crossing.',
+    caption: 'Egitto on a postcard, dated between 1928 and 1940 by the file record.',
     creator: 'Unknown photographer; Navi e Armatori, image 10401',
     source: 'https://it.wikipedia.org/wiki/File:MN_Egitto1.jpg',
     license: 'PD-Italia', licenseUrl: 'https://it.wikipedia.org/wiki/Template:PD-Italia',

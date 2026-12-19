@@ -15,7 +15,7 @@ export default {
   ],
   // figure: {
   //   src: persianTruck, alt: 'A truck carrying passengers on a bare country road in Persia',
-  //   caption: 'A truck carrying passengers on a bare country road in Persia, 1935. Location not recorded.',
+  //   caption: 'A truck carrying passengers on a bare country road in Persia, 1935.',
   //   creator: 'Annemarie Schwarzenbach / Swiss National Library',
   //   source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_(Lokalisierung_unsicher)_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-07-183.jpg',
   //   license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
