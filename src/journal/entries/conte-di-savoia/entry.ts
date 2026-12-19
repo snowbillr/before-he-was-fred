@@ -1,8 +1,6 @@
 import type { JournalEntry } from '../../model'
 import contePassengerManifest from './conte-di-savoia-manifest.jpg'
-// TODO(image): download https://upload.wikimedia.org/wikipedia/commons/3/36/%C2%ABConte_Di_Savoia%C2%BB_durante_le_sue_prove_in_mare.JPG
-// resize it to ~1280px wide, save it as ./conte-di-savoia-1932.webp, then uncomment this import and the additionalFigures below.
-// import conteSeaTrials from './conte-di-savoia-1932.webp'
+import conteSeaTrials from './conte-di-savoia-1932.webp'
 
 export default {
   id: 'conte-di-savoia',
@@ -23,10 +21,10 @@ export default {
     license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov',
     diagram: true,
   },
-  // additionalFigures: [{
-  //   src: conteSeaTrials, alt: 'The liner Conte di Savoia at sea, with its two funnels',
-  //   caption: 'The Conte di Savoia, the liner that carried Fritz and Strauss to New York, on its sea trials in the Gulf of Trieste, 1932.',
-  //   creator: 'Unknown photographer', source: 'https://commons.wikimedia.org/wiki/File:%C2%ABConte_Di_Savoia%C2%BB_durante_le_sue_prove_in_mare.JPG',
-  //   license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/File:%C2%ABConte_Di_Savoia%C2%BB_durante_le_sue_prove_in_mare.JPG',
-  // }],
+  additionalFigures: [{
+    src: conteSeaTrials, alt: 'The liner Conte di Savoia at sea, smoke rising from its two funnels',
+    caption: 'The Conte di Savoia, the liner that carried Fritz and Strauss to New York, on its sea trials in the Gulf of Trieste, 1932.',
+    creator: 'Unknown photographer', source: 'https://commons.wikimedia.org/wiki/File:%C2%ABConte_Di_Savoia%C2%BB_durante_le_sue_prove_in_mare.JPG',
+    license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/File:%C2%ABConte_Di_Savoia%C2%BB_durante_le_sue_prove_in_mare.JPG',
+  }],
 } satisfies JournalEntry
