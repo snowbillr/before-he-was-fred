@@ -88,6 +88,7 @@ Ground rule for every image item: never delete an image file from the repo, only
 ## Added after the first pass
 63. Chapter 6 › Fred: give the closing section more weight. When the reader reaches it, the card rises large and centred in the middle of the screen, with Fritz's photo at the top (the same crop as #62).
 64. Bug, Journal › Money: selecting a currency adds its section above the converter instead of replacing the one already there. Clicking back and forth between currencies stacks several sections on the left page. Fix it so only the selected currency's section shows.
+65. Fred finale: when the final Fred card rises to the middle of the screen and the map fades, fade every picture in the repo into the background behind it, covering the map. The user isn't sure about this and wants to see it first; build it as a separate, easily reverted PR.
 
 ## Decisions on the discussion items
 - #54 Citations: calibrate the scans first (#55), then merge same-page citations into one link that highlights every cited sentence.
@@ -95,7 +96,8 @@ Ground rule for every image item: never delete an image file from the repo, only
 - #60 Scrolling letter: one continuous scroll through every page, each with its translation, plus jump-to-page links. Build it after calibration so the highlights carry over.
 - #56 Unused pictures: a gallery page of every image found, with captions and sources, linked from the cover or the journal. Nothing is deleted from the repo.
 - #12 Shanghai: not his parents. The letter is written to his parents, who were still in Tehran, and the same sentence toasts Aunt Lottchen. The card keeps "the loved ones in Shanghai", unnamed, and notes that the family's own road later ran through Shanghai.
-- #30 Curt: the afterword commit (#48) is wrong. It is Curt everywhere, with no "Kurt (Curt Reed)".
+- #30 Curt: reversed after the user checked a genealogy page. The brother was born Kurt Riesenfeld and later changed his name to Curt Reed. The story says "Kurt" for his early life and notes that he later went by Curt Reed; the Army records keep "Curt Reed" (the Ritchie Boys entry: Private Curt Reed, born Kurt Riesenfeld).
+- Plauts: Fritz's parents were Wilhelm Riesenfeld and Anna Plaut (source: https://www.thekesters.net/Genealogy/Muhsam_II.html). His mother was born a Plaut, which is how the family connected with the Plauts in the US; Julius Plaut of Brooklyn later swore as Fritz's witness. The card says she was born a Plaut and the Plauts were her family, without naming how Julius was related.
 
 ## Proposed PR sequence
 | PR | Scope | Items |
