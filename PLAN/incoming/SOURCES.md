@@ -11,3 +11,6 @@
 | caravanserai-gate-qom-road.webp | https://commons.wikimedia.org/wiki/File:Antoin-Sevruguin-Eingangstor-einer-Karawanserei-kurz-nach-Fertigstellung-Museum-Rietberg-2023.00010.77.jpg |
 | elburz-pass-road-schwarzenbach.webp | https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_Elburs-Gebirge_(Elburz)-_Passstrasse_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-06-144.jpg |
 | caravan-schwarzenbach.webp | https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien_-_Karawane_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-06-225.jpg |
+| istanbul-fish-sellers-schwarzenbach.webp | https://commons.wikimedia.org/wiki/File:CH-NB_-_T%C3%BCrkei,_Istanbul-_Menschen_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-02-005.jpg |
+| anatolian-village-flags-schwarzenbach.webp | https://commons.wikimedia.org/wiki/File:CH-NB_-_T%C3%BCrkei,_Anatolien-_Dorf_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-02-185.jpg |
+| anatolian-villagers-donkeys-schwarzenbach.webp | https://commons.wikimedia.org/wiki/File:CH-NB_-_T%C3%BCrkei,_Anatolien-_Menschen_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-02-192.jpg |
