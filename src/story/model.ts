@@ -15,7 +15,7 @@ export interface Figure {
   caption: string
   creator: string
   source: string
-  license: 'Public domain' | 'PD-Turkey' | 'PD-TR-currency' | 'PD-Italy, PD-1996' | 'PD-Italia' | 'PD-Iran'
+  license: 'Public domain' | 'PD-Turkey' | 'PD-TR-currency' | 'PD-Italy, PD-1996' | 'PD-Italia' | 'PD-Iran' | 'Rights status unknown'
     | 'CC0 1.0' | 'CC BY 2.0' | 'CC BY 3.0' | 'CC BY 4.0' | 'CC BY-SA 2.0' | 'CC BY-SA 2.5' | 'CC BY-SA 3.0' | 'CC BY-SA 4.0'
   licenseUrl: string
   modern?: boolean
@@ -49,6 +49,8 @@ interface BaseStep {
   date: string
   paragraphs: string[]
   figure?: Figure
+  /** Further pictures shown after the main figure, each with its own caption and credit. */
+  additionalFigures?: Figure[]
   context?: { title: string; paragraphs: string[]; sources?: { label: string; url: string }[] }
   /** Journal entry ids, in reading order; they render as the card's Field Note buttons. */
   journalRefs?: string[]

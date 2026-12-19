@@ -495,7 +495,7 @@ test('Food & Drink: 36 badges collected from inline mentions in journey order, a
   assert.deepEqual(firstSeen.get('coffee'), { chapter: 3, step: 'turkali-retreat' })
   const lavash = journalEntries.find(({ id }) => id === 'lavash')
   assert.equal(lavash.subtitle, '“hand towels”')
-  assert.match(lavash.figure.source, /Lavash_arm%C3%A9nien\.jpg$/)
+  assert.match(lavash.figure.source, /The_making_of_lavash_1906\.jpg$/)
   for (const id of ['samovar', 'doogh']) assert.ok(journalEntries.find((entry) => entry.id === id).figure, `${id} keeps its photo`)
 })
 

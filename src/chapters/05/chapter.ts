@@ -1,4 +1,5 @@
 import type { Chapter } from '../../story/model'
+import istanbulFishSellers from './istanbul-fish-sellers-schwarzenbach.webp'
 import alexandroupolisStation from './alexandroupolis-station.jpg'
 import corinthCanal from './corinth-canal.jpg'
 import galataBridge from './galata-bridge.jpg'
@@ -88,6 +89,13 @@ export default {
         'Fritz hobbled beside Strauss into a cheap room and then a Turkish bath.[[p15-s23]][[p15-s24]] His foot looked bad—Strauss tried once more to open it without success—and every step hurt even in a wide rubber galosh worn over two thick Tabriz socks.[[p15-s27]][[p15-s28]][[p15-s29]] After a sleepless night of pain, they went to the university clinic’s surgical department, where a surgeon opened a deep abscess and sent Fritz back with bandages and orders to stay off his feet.[[p15-s34]][[p15-s35]][[p15-s36]]',
         'Mr. Goldenberg, whose sister had recommended them to him, helped with money and arranged passage to Naples on the Italian ship {{citta-di-bari|Città di Bari}}.[[p15-s31]][[p15-s32]][[p15-s38]][[p16-s20]] The plan was to arrive on the very day the Conte di Savoia sailed for New York; Goldenberg had already reserved their passage on the liner by telegram.[[p15-s39]] Fritz had to cancel the next evening’s dinner plans.[[p15-s33]][[p15-s37]] While Fritz rested, Strauss went to the police to register—and came back with a long face.[[p15-s37]][[p15-s40]]',
       ],
+      figure: {
+        src: istanbulFishSellers, alt: 'Fishmongers in aprons beside tubs heaped with large fish under a wooden arcade on a cobbled street',
+        caption: 'Fish sellers on an Istanbul street, photographed in 1933–34: the city as it looked a few years before Fritz and Strauss arrived.',
+        creator: 'Annemarie Schwarzenbach / Swiss National Library',
+        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_T%C3%BCrkei,_Istanbul-_Menschen_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-02-005.jpg',
+        license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+      },
       context: {
         title: 'Written later in Brooklyn',
         paragraphs: ['Fritz wrote this part on February 21, 1940, filling in his notes from memory after they had reached safety.[[p15-s09]][[p15-s10]]'],

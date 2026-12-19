@@ -1,5 +1,5 @@
 import type { JournalEntry } from '../../model'
-import lavash from './lavash.webp'
+import lavashMaking from './lavash-making-1906.webp'
 
 export default {
   id: 'lavash',
@@ -12,9 +12,9 @@ export default {
     'His nickname stuck. The bread at supper near Maku was “hand towels of lesser quality,” and Abdil’s lunch in Bazargan came with “hand towel” beside the pilaf.[[p03-s16]][[p04-s26]] In Turkey there was flatbread with tea and honey from the road workers at Tahir, and dry flatbread wolfed down in a village teahouse on the way to Hasankale.[[p10-s30]][[p11-s04]]',
   ],
   figure: {
-    src: lavash, alt: 'Large sheets of thin flatbread stacked together',
-    caption: 'Armenian lavash, a thin flatbread of the kind Fritz may have meant by “hand towels.” Modern photograph, resized.',
-    creator: 'Combrian', source: 'https://commons.wikimedia.org/wiki/File:Lavash_arm%C3%A9nien.jpg',
-    license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
+    src: lavashMaking, alt: 'Men and women sitting on the floor rolling out dough and stacking thin flatbreads beside a round tandoor oven set into the ground',
+    caption: 'Making lavash, photographed in 1906: bakers roll out the thin dough and bake the sheets in a tandoor. Bread of this kind is what Fritz may have meant by “hand towels.”',
+    creator: 'Unknown photographer', source: 'https://commons.wikimedia.org/wiki/File:The_making_of_lavash_1906.jpg',
+    license: 'Rights status unknown', licenseUrl: 'https://commons.wikimedia.org/wiki/File:The_making_of_lavash_1906.jpg',
   },
 } satisfies JournalEntry
