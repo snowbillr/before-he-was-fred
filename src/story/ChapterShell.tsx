@@ -157,7 +157,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
               collectedStamps={(journalIndex.collectsAt.get(stepKey(chapter.id, item.id)) ?? []).flatMap((id) =>
                 journalEntries.filter((entry) => entry.id === id && entry.section === 'stamps' && entry.stamp))}
               finale={index === finaleIndex}
-              openLetter={(sentenceId, trigger) => overlay.openLetter({ mode: 'citation', sentenceId }, trigger)}
+              openLetter={(sentenceIds, trigger) => overlay.openLetter({ mode: 'citation', sentenceIds }, trigger)}
               openJournal={openEntry}
               openMention={(entryId, trigger) => {
                 const entry = journalEntries.find(({ id }) => id === entryId)
