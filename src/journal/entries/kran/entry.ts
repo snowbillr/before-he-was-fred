@@ -13,7 +13,7 @@ export default {
   ],
   figure: {
     src: iran1938Coin, alt: 'A silver Iranian coin showing Reza Shah Pahlavi in uniform in profile.',
-    caption: 'Pahlavi-era silver coin bearing a portrait of Reza Shah Pahlavi. Illustrates period Iranian coinage; exact coin denomination Fritz carried is not named in the letter. Resized.',
+    caption: 'Pahlavi-era silver coin bearing a portrait of Reza Shah Pahlavi. Iranian coinage of the period. Resized.',
     creator: 'TruthBeethoven', source: 'https://commons.wikimedia.org/wiki/File:Reza_Shah_Pahlavi_1938_silver_coin.JPG',
     license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
   },

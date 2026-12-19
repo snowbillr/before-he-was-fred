@@ -52,7 +52,7 @@ export default {
       figure: {
         src: julfaRoadPhoto,
         alt: 'Archival card with two photos: a straight dirt road and an open plain near Julfa.',
-        caption: 'Two views near Julfa, 1935. Fritz’s bus followed the railway toward Julfa at first; the photographs show the area, not the bus’s exact route.',
+        caption: 'Two views near Julfa, 1935. Fritz’s bus followed the railway toward Julfa at first; the photographs show the country around it.',
         creator: 'Annemarie Schwarzenbach · Swiss National Library',
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_Djulfa-_Landschaft_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-06-036.jpg',
         license: 'Public domain',
@@ -68,7 +68,7 @@ export default {
       figure: {
         src: kebabPhoto,
         alt: 'A crowd watches as a seated street cook tends skewers over a small brazier.',
-        caption: 'A street cook grills liver kebabs in Tehran before 1933. The photograph illustrates the food, not the travelers’ lunch in Khoy.',
+        caption: 'A street cook grills liver kebabs in Tehran before 1933.',
         creator: 'Antoin Sevruguin',
         source: 'https://commons.wikimedia.org/wiki/File:Antoin_Sevruguin_27_Cooking_liver_kababs_in_Tehran.jpg',
         license: 'Public domain',
@@ -121,7 +121,7 @@ export default {
       figure: {
         src: araratPhoto,
         alt: 'Bands of cloud hang over snow-covered Mount Ararat above green fields.',
-        caption: 'Mount Ararat from the Turkish side of the frontier in 2011. In 1939, Fritz could not see the summit from Bazargan.',
+        caption: 'Mount Ararat from the Turkish side of the frontier near Gürbulak, 2011.',
         creator: 'Adam Jones',
         source: 'https://commons.wikimedia.org/wiki/File:Mt._Ararat_with_Cupola_of_Cloud_-_Near_Turkish-Iranian_Frontier_at_Gurbulak_-_Turkey_(5804760810).jpg',
         license: 'CC BY-SA 2.0',

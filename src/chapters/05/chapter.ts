@@ -166,7 +166,7 @@ export default {
       figure: {
         src: salonikaLane,
         alt: 'A cobbled lane in Salonika runs downhill between houses towards the sea.',
-        caption: 'A lane in Salonika in June 1937. Fritz describes the crowded train, not a visit to the city. Image resized.',
+        caption: 'A lane in Salonika in June 1937, leading down toward the sea. Image resized.',
         creator: 'Willy Pragher, Landesarchiv Baden-Württemberg, W 134 Nr. 012715',
         source: 'https://commons.wikimedia.org/wiki/File:Saloniki-_Gasse_nach_unten,_Hintergrund_Meer_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._012715.jpg',
         license: 'CC BY 4.0',
@@ -204,7 +204,7 @@ export default {
       figure: {
         src: corinthCanal,
         alt: 'A ship’s deck and rigging in front of the steep rock walls of the Corinth Canal.',
-        caption: 'The Corinth Canal from the east in 1935. The archive identifies the ship as the Rodi, a sister ship of the Egitto. This is not Fritz’s crossing. Digitized slide, rendered as a resized JPEG.',
+        caption: 'The Corinth Canal from the east in 1935. The archive identifies the ship as the Rodi, a sister ship of the Egitto. Digitized slide, rendered as a resized JPEG.',
         creator: 'Leo Wehrli, colour by Margrit Wehrli-Frey, ETH-Bibliothek Zürich, Dia 247-08907',
         source: 'https://commons.wikimedia.org/wiki/File:ETH-BIB-Kanal_von_Korinth,_von_Osten,_mit_Schiff_%22Rodi%22-Dia_247-08907.tif',
         license: 'CC BY-SA 4.0',

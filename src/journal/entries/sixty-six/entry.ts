@@ -23,7 +23,7 @@ export default {
   ],
   figure: {
     src: marriage, alt: 'Drawing of two playing cards, the king and queen of hearts, fanned together.',
-    caption: 'A marriage in Sixty-Six: the king and queen of one suit, here hearts, with the German letters K (König) and D (Dame). An illustration drawn for this site, not a card from Fritz’s deck.',
+    caption: 'A marriage in Sixty-Six: the king and queen of one suit, here hearts, with the German letters K (König) and D (Dame). An illustration drawn for this site.',
     creator: 'Before He Was Fred (illustration)', source: 'https://github.com/snowbillr/before-he-was-fred',
     license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', diagram: true,
   },

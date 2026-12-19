@@ -67,7 +67,7 @@ export default {
       ],
       figure: {
         src: hasankalePhoto, alt: 'Stone walls and a tall arched entrance at Hasankale Castle',
-        caption: 'Hasankale Castle above present-day Pasinler, photographed in 2023. The inn where the travelers stopped is not identified.',
+        caption: 'Hasankale Castle above present-day Pasinler, the old Hasankale, photographed in 2023.',
         creator: 'D3moll3k', source: 'https://commons.wikimedia.org/wiki/File:HasanKale.jpg',
         license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
       },
@@ -90,7 +90,7 @@ export default {
       ],
       figure: {
         src: dentalTrayPhoto, alt: 'Two horseshoe-shaped metal impression trays with short handles, one with holes in the bowl.',
-        caption: 'Historic lower impression trays of unknown date and provenance. A tray holds soft material against the teeth and gums to take a mold of the mouth. These are not Strauss’s trays. Resized from the original photograph.',
+        caption: 'Historic lower dental impression trays. A tray holds soft material against the teeth and gums to take a mold of the mouth. Resized from the original photograph.',
         creator: 'Dentina54', source: 'https://commons.wikimedia.org/wiki/File:ZM_historische_Instrumente_(7).jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       },
@@ -223,7 +223,7 @@ export default {
       ],
       figure: {
         src: mauroisPortrait, alt: 'Portrait photograph of André Maurois in Munich’s Hofgarten',
-        caption: 'André Maurois, the author of Wandlungen der Liebe, in Munich’s Hofgarten. The photograph is undated and is not contemporary with Fritz’s journey. No rights-cleared image of the book’s cover could be found.',
+        caption: 'André Maurois, the author of Wandlungen der Liebe, in Munich’s Hofgarten. Undated photograph.',
         creator: 'Barbara Niggl Radloff', source: 'https://commons.wikimedia.org/wiki/File:FM-2019-1-5-9-71--Niggl-Radloff-B-Andre-Maurois-ONLINE.jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       },

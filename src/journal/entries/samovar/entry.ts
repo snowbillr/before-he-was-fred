@@ -12,7 +12,7 @@ export default {
   ],
   figure: {
     src: samovar, alt: 'A large copper-colored samovar with a painted teapot on top',
-    caption: 'A samovar in Borujerd, Iran. Modern example, not Abdil’s samovar. Resized.',
+    caption: 'A samovar in Borujerd, Iran. Modern example, resized.',
     creator: 'Asadi s', source: 'https://commons.wikimedia.org/wiki/File:Samovar_in_Borujerd_Iran.jpg',
     license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
   },
