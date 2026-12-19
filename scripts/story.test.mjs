@@ -462,6 +462,38 @@ test('the progress store collects once, tracks unread, and falls back to memory 
   }
 })
 
+test('the reader’s place is stored tolerantly and offered back only when they open the site elsewhere', async () => {
+  const { PLACE_KEY, createPlaceStore, parsePlace, serializePlace, shouldOfferResume } = await import('../src/story/place.ts')
+  const chapters = [{ id: 1, steps: [{ id: 'tehran' }, { id: 'qazvin' }] }, { id: 2, steps: [{ id: 'tabriz' }] }]
+  assert.equal(PLACE_KEY, 'bhwf.place.v1')
+  assert.equal(parsePlace(null, chapters), null)
+  assert.equal(parsePlace('{not json', chapters), null)
+  assert.equal(parsePlace('[1]', chapters), null)
+  assert.equal(parsePlace('{"chapter":9}', chapters), null, 'a chapter the story no longer has')
+  assert.equal(parsePlace('{"chapter":2,"step":"tehran"}', chapters), null, 'a step from another chapter')
+  assert.equal(parsePlace('{"chapter":2,"step":3}', chapters), null)
+  assert.deepEqual(parsePlace('{"chapter":2}', chapters), { chapter: 2 })
+  assert.deepEqual(parsePlace(serializePlace({ chapter: 1, step: 'qazvin' }), chapters), { chapter: 1, step: 'qazvin' })
+  assert.equal(serializePlace({ chapter: 2, step: undefined }), '{"chapter":2}')
+
+  const cover = null
+  assert.equal(shouldOfferResume({ chapter: 1, step: 'qazvin' }, cover, chapters), true, 'opened at the cover')
+  assert.equal(shouldOfferResume({ chapter: 2, step: 'tabriz' }, { chapter: 2 }, chapters), true, 'reopened at the chapter start')
+  assert.equal(shouldOfferResume({ chapter: 2, step: 'tabriz' }, { chapter: 2, step: 'tabriz' }, chapters), false, 'already there')
+  assert.equal(shouldOfferResume({ chapter: 1 }, cover, chapters), false, 'nothing to return to at the very start')
+  assert.equal(shouldOfferResume({ chapter: 2 }, cover, chapters), true, 'a later chapter’s start is worth returning to')
+  assert.equal(shouldOfferResume(null, cover, chapters), false)
+
+  const saved = new Map()
+  const store = createPlaceStore(chapters, () => ({ getItem: (key) => saved.get(key) ?? null, setItem: (key, value) => saved.set(key, value) }))
+  assert.equal(store.load(), null)
+  store.save({ chapter: 2, step: 'tabriz' })
+  assert.deepEqual(store.load(), { chapter: 2, step: 'tabriz' })
+  const blocked = createPlaceStore(chapters, () => { throw new Error('SecurityError') })
+  blocked.save({ chapter: 2 })
+  assert.equal(blocked.load(), null, 'blocked site data means no resume, not an error')
+})
+
 test('the site’s Field Notes follow the journey, with Roadside Villages only on its first card', async () => {
   const { chapters, journalEntries } = await loadStory()
   const { order, firstSeen, collectsAt } = buildJournalIndex(chapters, journalEntries)
