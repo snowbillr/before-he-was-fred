@@ -1,7 +1,5 @@
 import type { JournalEntry } from '../../model'
-// TODO(image): download https://upload.wikimedia.org/wikipedia/commons/e/e4/CH-NB_-_Persien-_Strassenszene_%28Lokalisierung_unsicher%29_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-07-183.jpg
-// resize it to ~1280px wide, save it as ./persian-truck-1935.webp, then uncomment this import and the figure below.
-// import persianTruck from './persian-truck-1935.webp'
+import persianTruck from './persian-truck-1935.webp'
 
 export default {
   id: 'chevrolet-truck',
@@ -13,11 +11,11 @@ export default {
     'They first rode in it on the morning they left Maku. With room for only three, the chauffeur, Ismael, had to sit on the mudguard.[[p03-s31]][[p03-s32]] At the Turkish border the customs men took two brand-new tires from the chauffeur and searched the truck down to the smallest detail.[[p04-s32]] Ismael had to go back to Gürbulak about the tires, and the travelers went on in a {{ford-truck|Ford}}.[[p05-s14]][[p05-s15]]',
     'A second Chevrolet followed the Ford, carrying Strauss’s large luggage.[[p05-s18]] Lighter, it squeezed past the stuck Ford in the night, then stuck fast itself when its gasoline ran out.[[p05-s49]][[p06-s02]][[p06-s03]] Two days later its fat chauffeur came running toward their sled: the truck had gone off the road and overturned, and its sacks of goods lay scattered in the snow with Strauss’s suitcases.[[p07-s19]][[p07-s22]][[p07-s23]]',
   ],
-  // figure: {
-  //   src: persianTruck, alt: 'A truck carrying passengers on a bare country road in Persia',
-  //   caption: 'A truck carrying passengers on a bare country road in Persia, 1935, a few years before Fritz rode the Chevrolet out of Maku.',
-  //   creator: 'Annemarie Schwarzenbach / Swiss National Library',
-  //   source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_(Lokalisierung_unsicher)_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-07-183.jpg',
-  //   license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
-  // },
+  figure: {
+    src: persianTruck, alt: 'A truck with men standing in its back on a bare desert road, mountains behind',
+    caption: 'A truck carrying passengers on a bare country road in Persia, 1935, a few years before Fritz rode the Chevrolet out of Maku.',
+    creator: 'Annemarie Schwarzenbach / Swiss National Library',
+    source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_(Lokalisierung_unsicher)_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-07-183.jpg',
+    license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+  },
 } satisfies JournalEntry
