@@ -588,7 +588,7 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .overlay-action { color: var(--color-accent); font: 14px var(--font-typewriter); padding: 8px 0; text-align: left; }
 .overlay-action:hover { text-decoration: underline; }
 .overlay-content { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.letter { flex: 1; min-height: 0; overflow: auto; padding: 6px 28px 28px; overscroll-behavior: contain; }
+.letter { --letter-pad: 28px; flex: 1; min-height: 0; overflow: auto; padding: 6px var(--letter-pad) 28px; overscroll-behavior: contain; }
 .letter > h2 { font: 700 22px/1.2 var(--font-typewriter); }
 
 /* The journal: an open booklet with an oxblood cover edge and section ribbons on the outer edge. */
@@ -755,9 +755,8 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .german { font-family: var(--font-typewriter); }
 .german p, .german .other-sentence { font-size: 14px; }
 .other-sentence { display: block; text-align: start; color: var(--color-muted); }
-.other-sentence:hover, .reader-sentence:hover { text-decoration: underline; }
-.reader-sentence { display: block; width: 100%; text-align: start; color: var(--color-ink); font-size: 16px; line-height: 1.52; margin-bottom: 10px; }
-.german .reader-sentence { font-size: 14px; }
+.other-sentence:hover { text-decoration: underline; }
+.letter-controls .letter-read-on { border-color: var(--color-accent); color: var(--color-accent); }
 .citation-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 10px; font: 11px/1 var(--font-typewriter); color: var(--color-ink-2); }
 .citation-pages span { margin-right: 3px; text-transform: uppercase; letter-spacing: .08em; }
 .citation-pages button { font: inherit; border: 1px solid var(--color-line); border-radius: 3px; padding: 6px 8px; background: var(--color-paper); }
@@ -809,6 +808,41 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
   border-radius: 3px;
   background: var(--color-paper);
   padding: 8px 10px;
+}
+
+/* The whole letter as one scroll: a sticky header with the page chips, then every page with its
+   scan sticky beside its sentences (on phones, a strip above them zoomed to the sentence read). */
+.letter-scroll { padding-top: 0; --letter-head: 84px; --letter-view: 600px; }
+.letter-sticky { position: sticky; top: 0; z-index: 2; margin: 0 calc(-1 * var(--letter-pad)); padding: 8px var(--letter-pad) 10px; background: var(--color-paper); border-bottom: 1px solid var(--color-line); }
+.letter-sticky .letter-header { margin-bottom: 8px; }
+.letter-scroll .letter-header h2 { font: 700 18px/1.2 var(--font-typewriter); color: var(--color-ink); text-transform: none; letter-spacing: 0; }
+.letter-current { font: 12px var(--font-typewriter); text-transform: uppercase; letter-spacing: .08em; color: var(--color-accent); }
+.letter-sticky .letter-pages { margin-bottom: 0; }
+.scroll-letter-hint { margin: 14px 0 4px; font-size: 14px; line-height: 1.5; color: var(--color-ink-2); }
+.scroll-page { scroll-margin-top: var(--letter-head); padding-top: 18px; }
+.scroll-page + .scroll-page { margin-top: 18px; border-top: 1px solid var(--color-line); }
+.scroll-page > h3 { margin-bottom: 10px; font: 12px var(--font-typewriter); text-transform: uppercase; letter-spacing: .12em; color: var(--color-ink-2); }
+.scroll-page-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 22px; align-items: start; }
+.scroll-page-scan { position: sticky; top: calc(var(--letter-head) + 12px); --scan-max: calc(var(--letter-view) - var(--letter-head) - 28px); }
+.scroll-page-scan .scan { margin-bottom: 0; }
+.scroll-page-scan .scan.full svg, .scroll-page-scan .scan.full img, .scan-placeholder {
+  width: min(100%, calc(var(--scan-max) * var(--scan-aspect, .7)));
+  margin-inline: auto;
+}
+.scan-placeholder { aspect-ratio: var(--scan-aspect, .7); background: var(--color-card); box-shadow: 0 4px 10px rgb(28 25 23 / .12); }
+.scroll-sentences p { margin: 0 -8px; padding: 6px 8px; border-left: 3px solid transparent; border-radius: 2px; cursor: pointer; }
+.scroll-sentences p.active { border-left-color: var(--color-accent); background: rgb(253 230 138 / .45); }
+.sentence-de { display: block; font: 13.5px/1.45 var(--font-typewriter); color: var(--color-ink-2); }
+.sentence-en { display: block; margin-top: 3px; font-size: 16px; line-height: 1.5; }
+.scroll-page.missing-pages-card { margin-top: 18px; padding: 24px 20px; }
+@media (width <= 640px) {
+  /* One row of chips that scrolls sideways, so the header stays short. */
+  .letter-sticky .letter-pages { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .letter-sticky .letter-pages button { flex: none; }
+  .scroll-page-body { grid-template-columns: 1fr; gap: 12px; }
+  .scroll-page-scan { top: var(--letter-head); z-index: 1; margin-inline: calc(-1 * var(--letter-pad)); padding: 6px var(--letter-pad) 8px; background: var(--color-paper); box-shadow: 0 6px 10px -8px rgb(28 25 23 / .3); }
+  .scroll-page-scan .scan.zoomed svg, .scan-placeholder { height: 30dvh; width: 100%; aspect-ratio: auto; }
+  .scroll-page-scan .scan.full svg, .scroll-page-scan .scan.full img { width: auto; max-width: 100%; height: 30dvh; }
 }
 
 /* The journey's last card (Fred): when the reader reaches it, the map dims behind a paper veil
@@ -933,7 +967,7 @@ body:has(.finale-veil[data-visible=true]) .date-ticker { opacity: 0; transition:
   .translations { grid-template-columns: 1fr; }
   .scan.zoomed svg { height: 205px; }
   .scan.uncalibrated:not(.full) img { height: 205px; }
-  .letter { padding: 6px 16px 20px; }
+  .letter { --letter-pad: 16px; padding-bottom: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
