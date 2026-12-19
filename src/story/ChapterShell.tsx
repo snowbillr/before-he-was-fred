@@ -8,6 +8,7 @@ import { FinaleBackdrop } from './FinaleBackdrop'
 import { Globe } from './Globe'
 import { letterStart } from './overlay'
 import { OverlayHost } from './OverlayHost'
+import { savePlace } from './readerPlace'
 import { useOverlay } from './useOverlay'
 import { StoryCard } from './StoryCard'
 import { chapterHref, citedLetterView, coverHref, finaleIndex as findFinale, resolveChapterEnd, stepActivationLine, stepScrollBlock } from './model'
@@ -75,6 +76,11 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   const activeStepId = step?.id
   useEffect(() => {
     if (activeStepId) collect(journalIndex.collectsAt.get(stepKey(chapter.id, activeStepId)))
+  }, [chapter.id, activeStepId])
+
+  // Remember the reader's card, so a later visit can offer to bring them back to it.
+  useEffect(() => {
+    savePlace({ chapter: chapter.id, step: activeStepId })
   }, [chapter.id, activeStepId])
 
   useEffect(() => {
