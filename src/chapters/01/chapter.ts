@@ -4,7 +4,7 @@ import qazvinHotel from './qazvin-hotel.webp'
 import roadsideTeahouse from './roadside-teahouse.webp'
 import qezelOwzanBridge from './qezel-owzan-bridge.webp'
 import tabrizArch from './tabriz-arch.webp'
-import tehranMap from './tehran-map.jpg'
+import tehranMedicalFaculty from './tehran-medical-faculty.webp'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 const schwarzenbach = 'Annemarie Schwarzenbach / Swiss National Library'
@@ -33,13 +33,12 @@ export default {
         'Fritz’s letter gives one family’s account. He was grateful to have gotten his parents out of the “immediate danger zone,” and he hoped they would be comfortable in Tehran until they could make their own crossing.[[p01-s11]][[p01-s05]] On the road, Strauss described himself and Fritz as Jewish emigrants.[[p02-s21]] Iran provided refuge for some people, but that does not mean admission was open or that Fritz held any particular asylum status.',
       ],
       figure: {
-        src: tehranMap,
-        alt: 'A map of Tehran and the surrounding terrain, with roads and contour lines.',
-        caption: 'A U.S. Department of Defense map showing Tehran and its surroundings. It illustrates the city’s geography, not the locations of refugee households.',
-        creator: 'U.S. Department of Defense',
-        source: 'https://commons.wikimedia.org/wiki/File:Txu-oclc-58750648-ni39-3.jpg',
-        license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov',
-        modern: true,
+        src: tehranMedicalFaculty,
+        alt: 'Men in dark suits and white coats stand among dissecting tables in a hall hung with anatomical charts.',
+        caption: 'Reza Shah and the physician Abol Ghassem Bakhtiar at the opening of the Faculty of Medicine of the new University of Tehran, about 1934, in the school’s anatomy hall. The government’s efforts to recruit German-Jewish physicians, described above, came in these same years of building modern medicine in Iran.',
+        creator: 'Unknown photographer',
+        source: 'https://commons.wikimedia.org/wiki/File:OpeningCeremony-TehranUMedicine.jpg',
+        license: 'PD-Iran', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Iran',
       },
       sources: [
         { label: 'Encyclopaedia Iranica, “Germany ix. Germans in Persia”', url: 'https://www.iranicaonline.org/articles/germany-ix/' },

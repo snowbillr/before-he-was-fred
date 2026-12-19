@@ -1,5 +1,5 @@
 import type { JournalEntry } from '../../model'
-import qazvinPlateau from './qazvin-plateau.webp'
+import walledVillage from './walled-village-snow.webp'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 
@@ -13,10 +13,10 @@ export default {
     'Other villages come with both names and details. Fritz calls the snowbound village beyond Bayazit “Kizildice.” At Delal he counted just four houses, one an inn.[[p04-s34]][[p04-s38]][[p09-s50]][[p09-s54]]',
   ],
   figure: {
-    src: qazvinPlateau, alt: 'Historic aerial photograph of the edge of the Qazvin plateau and its rugged terrain',
-    caption: 'The edge of the Qazvin plateau near Manjil, photographed in 1924–25 and published in Persienflug (1926). This view is not Taserkand or a confirmed part of Fritz’s route.',
-    creator: 'Walter Mittelholzer / ETH-Bibliothek Zürich',
-    source: 'https://commons.wikimedia.org/wiki/File:ETH-BIB-Abfall_der_Qasviner_Hochebene_beim_Manjil-Pass_zum_Kaspischen_Meer_aus_4000_m_H%C3%B6he-Persienflug_1924-1925-LBS_MH02-02-0116-AL-FL.tif',
+    src: walledVillage, alt: 'The round-towered mud walls of a village beside a snow-covered field, with bare trees beyond',
+    caption: 'The mud-brick walls and corner towers of a fortified village in Persia in winter, photographed in 1935. Its location isn’t recorded.',
+    creator: 'Annemarie Schwarzenbach / Swiss National Library',
+    source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_befestigte_Siedlung_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-05-139.jpg',
     license: 'Public domain', licenseUrl: publicDomain,
   },
   sources: [

@@ -1,4 +1,5 @@
 import type { JournalEntry } from '../../model'
+import cinnamonTea from './cinnamon-tea.webp'
 
 export default {
   id: 'dar-tschy',
@@ -9,4 +10,10 @@ export default {
     'After snow stopped their train in Turkey, Fritz found bread, {{spicy-sausages|spicy sausages}} and a hot red drink he called Dar-tschy. It tasted of cinnamon.[[p13-s35]][[p13-s36]]',
     'The name sounds like Persian dārčīn (cinnamon), and hot cinnamon tea—a cinnamon infusion—is the most likely match. The letter doesn’t establish how his cup was made, what made it red, or whether it contained tea leaves.',
   ],
+  figure: {
+    src: cinnamonTea, alt: 'A tulip-shaped Turkish tea glass of clear red cinnamon tea on a saucer',
+    caption: 'Cinnamon tea (tarçın çayı), red and clear, in a Turkish tea glass. Modern photograph, resized.',
+    creator: 'Hari1414', source: 'https://commons.wikimedia.org/wiki/File:Tar%C3%A7%C4%B1n_%C3%A7ay%C4%B1_2013-11-23_01-56.jpg',
+    license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', modern: true,
+  },
 } satisfies JournalEntry

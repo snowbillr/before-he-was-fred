@@ -1,4 +1,5 @@
 import type { JournalEntry } from '../../model'
+import grapeSeller from './grape-seller-1923.webp'
 
 export default {
   id: 'grapes',
@@ -8,4 +9,10 @@ export default {
   paragraphs: [
     'Grapes ended Abdil’s lunch in Bazargan, after pilaf, roast chicken, potatoes and flatbread, all eaten squatting on a mat.[[p04-s26]]',
   ],
+  figure: {
+    src: grapeSeller, alt: 'A street seller with big wicker baskets on his back holds out a hanging scale to a man in a straw boater on a cobbled street',
+    caption: 'A grape seller with his baskets and scale in Istanbul, photographed for the travel writer Frank G. Carpenter in 1923 (cropped from his album).',
+    creator: 'Frank and Frances Carpenter Collection / Library of Congress', source: 'https://www.loc.gov/item/2011649912/',
+    license: 'Public domain', licenseUrl: 'https://www.loc.gov/rr/print/195_copr.html',
+  },
 } satisfies JournalEntry

@@ -1,4 +1,7 @@
 import type { JournalEntry } from '../../model'
+// TODO(image): download https://upload.wikimedia.org/wikipedia/commons/3/36/Roasted_Peanuts_with_shell.jpg
+// resize it to ~1280px wide, save it as ./roasted-peanuts.webp, then uncomment this import and the figure below.
+// import roastedPeanuts from './roasted-peanuts.webp'
 
 export default {
   id: 'peanuts',
@@ -8,4 +11,10 @@ export default {
   paragraphs: [
     'Peanuts were among the provisions bought at Çetinkaya, the first chance to buy food since Erzurum.[[p14-s25]]',
   ],
+  // figure: {
+  //   src: roastedPeanuts, alt: 'A pile of roasted peanuts in their shells',
+  //   caption: 'Roasted peanuts in the shell. Modern photograph, resized.',
+  //   creator: 'Sanjay Acharya', source: 'https://commons.wikimedia.org/wiki/File:Roasted_Peanuts_with_shell.jpg',
+  //   license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
+  // },
 } satisfies JournalEntry

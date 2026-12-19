@@ -1,4 +1,7 @@
 import type { JournalEntry } from '../../model'
+// TODO(image): download https://upload.wikimedia.org/wikipedia/commons/d/d9/Max%27s_Roasted_Chicken_-_Evan_Swigart.jpg
+// resize it to ~1280px wide, save it as ./roast-chicken.webp, then uncomment this import and the figure below.
+// import roastChicken from './roast-chicken.webp'
 
 export default {
   id: 'roast-chicken',
@@ -9,4 +12,10 @@ export default {
     'Lunch on December 20 was at Mianeh, after the car had crossed a high, heavily snowed mountain range where many other cars had got stuck.[[p02-s09]] They ate “good, cheap roast chicken” with {{fried-potatoes|fried potatoes}}.[[p02-s10]]',
     'Three days later roast chicken came round again at Abdil’s lunch in Bazargan, with {{pilaf|pilaf}}, potatoes, flatbread and grapes.[[p04-s26]]',
   ],
+  // figure: {
+  //   src: roastChicken, alt: 'A whole roast chicken',
+  //   caption: 'A roast chicken. Modern photograph, resized.',
+  //   creator: 'Evan Swigart', source: 'https://commons.wikimedia.org/wiki/File:Max%27s_Roasted_Chicken_-_Evan_Swigart.jpg',
+  //   license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', modern: true,
+  // },
 } satisfies JournalEntry
