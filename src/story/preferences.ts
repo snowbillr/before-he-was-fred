@@ -1,22 +1,24 @@
 import { useSyncExternalStore } from 'react'
 
-const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-export const stackedLayout = window.matchMedia('(width < 1024px)')
+/** A media query; outside a browser (the tests' static renders) it never matches. */
+function media(query: string): MediaQueryList {
+  if (typeof window !== 'undefined') return window.matchMedia(query)
+  return { matches: false, addEventListener() {}, removeEventListener() {} } as unknown as MediaQueryList
+}
 
-function subscribeTo(query: MediaQueryList) {
-  return (listener: () => void) => {
+export const reducedMotion = media('(prefers-reduced-motion: reduce)')
+/** The map pins above the story instead of beside it. */
+export const stackedLayout = media('(width < 1024px)')
+/** The journal and the letter show one page at a time; matches their CSS breakpoint. */
+export const phoneLayout = media('(width <= 640px)')
+
+function useMedia(query: MediaQueryList) {
+  return useSyncExternalStore((listener) => {
     query.addEventListener('change', listener)
     return () => query.removeEventListener('change', listener)
-  }
+  }, () => query.matches, () => query.matches)
 }
 
-const subscribeMotion = subscribeTo(motion)
-const subscribeLayout = subscribeTo(stackedLayout)
-
-export function useReducedMotion() {
-  return useSyncExternalStore(subscribeMotion, () => motion.matches)
-}
-
-export function useStackedLayout() {
-  return useSyncExternalStore(subscribeLayout, () => stackedLayout.matches)
-}
+export const useReducedMotion = () => useMedia(reducedMotion)
+export const useStackedLayout = () => useMedia(stackedLayout)
+export const usePhoneLayout = () => useMedia(phoneLayout)

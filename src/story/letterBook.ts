@@ -7,17 +7,6 @@ export interface LetterEntry {
   scan: string | undefined
 }
 
-export interface MissingPageRange {
-  from: number
-  to: number
-}
-
-export interface CitationSelection extends LetterEntry {
-  previous?: LetterEntry
-  next?: LetterEntry
-  missingGap?: MissingPageRange
-}
-
 export type LetterBookItem =
   | { kind: 'page'; key: string; page: LetterPage; scan: string | undefined }
   | { kind: 'missing'; key: string; from: number; to: number }
@@ -48,21 +37,12 @@ export function createLetterBook(pages: LetterPage[], resolveScan: (image: strin
       scan: resolveScan(page.image),
     })),
   )
-  const byId = new Map(ordered.map((entry, index) => [entry.sentence.id, index]))
+  const byId = new Map(ordered.map((entry) => [entry.sentence.id, entry]))
   const totalPageNumber = sorted.at(-1)?.page ?? 0
 
-  function getCitation(id: string): CitationSelection | undefined {
-    const i = byId.get(id)
-    if (i === undefined) return undefined
-    const current = ordered[i]
-    const previous = ordered[i - 1]
-    const next = ordered[i + 1]
-    const missingGap = previous && previous.page.page < current.page.page - 1
-      ? { from: previous.page.page + 1, to: current.page.page - 1 }
-      : next && next.page.page > current.page.page + 1
-        ? { from: current.page.page + 1, to: next.page.page - 1 }
-        : undefined
-    return { ...current, previous, next, missingGap }
+  /** A cited sentence with its page and scan; the validator checks every citation resolves. */
+  function getCitation(id: string): LetterEntry | undefined {
+    return byId.get(id)
   }
 
   function getBookIndex(key: string) {
@@ -73,7 +53,6 @@ export function createLetterBook(pages: LetterPage[], resolveScan: (image: strin
     items,
     pages: sorted,
     totalPageNumber,
-    firstKey: items[0]?.key ?? 'page-1',
     getCitation,
     getBookIndex,
   }

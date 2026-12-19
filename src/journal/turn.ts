@@ -1,4 +1,5 @@
 import type { JournalView } from '../story/overlay'
+import { reducedMotion } from '../story/preferences.ts'
 import type { SectionId } from './model'
 
 /** Which page the reader is looking at on a phone, where only one shows at a time. */
@@ -45,8 +46,7 @@ const DURATION = 280
  */
 export function playTurn(element: HTMLElement | null, turn: Turn) {
   if (!element || !turn || typeof element.animate !== 'function') return
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reduced) {
+  if (reducedMotion.matches) {
     element.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' })
     return
   }

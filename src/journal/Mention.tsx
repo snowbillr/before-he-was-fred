@@ -1,11 +1,10 @@
 import type { KeyboardEvent, MouseEvent } from 'react'
 import { Badge } from './Badge'
-import { journalEntries } from './index'
+import { getEntry } from './index'
 import { useCollected } from './progress'
 
-const entries = new Map(journalEntries.map((entry) => [entry.id, entry]))
-
-export type OpenMention = (entryId: string, trigger: HTMLElement) => void
+/** Opens the journal at an entry: a card's Field Note button, its stamp, or an inline mention. */
+export type OpenEntry = (entryId: string, trigger: HTMLElement) => void
 
 /**
  * An inline `{{entry-id|text}}` mention, in the "Accent + icon" style: the words in bold accent,
@@ -19,12 +18,12 @@ export type OpenMention = (entryId: string, trigger: HTMLElement) => void
 export function Mention({ entryId, text, onOpen, hideUncollected = false }: {
   entryId: string
   text: string
-  onOpen?: OpenMention
+  onOpen?: OpenEntry
   /** Inside the journal: don't link to an entry the reader hasn't found yet. */
   hideUncollected?: boolean
 }) {
   const collected = useCollected().has(entryId)
-  const entry = entries.get(entryId)
+  const entry = getEntry(entryId)
   if (!entry) return text
   // The last word and the badge never part at a line break.
   const split = text.trimEnd().search(/\S+$/)

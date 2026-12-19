@@ -1,10 +1,9 @@
 import { stepReferences } from '../src/journal/order.ts'
-import { BORDER_EVENT_KINDS, tokenize } from '../src/story/model.ts'
+import { BORDER_EVENT_KINDS, LICENSES, tokenize } from '../src/story/model.ts'
 import { STAMP_SHAPES } from '../src/journal/model.ts'
 import { isCurrencyCode } from '../src/journal/money/currency.ts'
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-const license = /^(Public domain|PD-Turkey|PD-TR-currency|PD-Italy, PD-1996|PD-Italia|PD-Iran|CC0 1\.0|CC BY(?:-SA)? (?:2\.0|3\.0|4\.0)|CC BY-SA 2\.5|Rights status unknown|No known restrictions)$/
 const https = /^https:\/\//
 
 export const isSlug = (value) => typeof value === 'string' && slug.test(value)
@@ -13,7 +12,7 @@ export const filled = (value) => typeof value === 'string' && value.trim().lengt
 export function validateFigure(figure, path, check) {
   const { src, alt, caption, creator, source, license: rights, licenseUrl } = figure ?? {}
   check([src, alt, caption, creator].every(filled) && https.test(source) &&
-    https.test(licenseUrl) && license.test(rights), path, 'figure needs an image, alt text, caption, creator, source and open license')
+    https.test(licenseUrl) && LICENSES.includes(rights), path, 'figure needs an image, alt text, caption, creator, source and open license')
   check(figure?.diagram === undefined || typeof figure.diagram === 'boolean', path, 'figure.diagram must be a boolean')
 }
 
@@ -45,18 +44,18 @@ export function validateMentions(paragraph, path, known, check) {
 }
 
 /**
- * Journal entries (journey-wide and chapter-local), the steps' `journalRefs` and the inline
+ * Journal entries (every `src/journal/entries/<id>/entry.ts`), the steps' `journalRefs` and the inline
  * mentions in card and entry text. `sections` is the section table; an entry's `section` must be
  * one of its ids, and its layout decides whether the entry needs an `icon` (badges) or `stamp`.
  */
-export function validateJournal(chapters, journeyEntries, sections, citations) {
+export function validateJournal(chapters, entries, sections, citations) {
   const issues = []
   let totalReferences = 0
   const check = (condition, path, message) => { if (!condition) issues.push(`${path}: ${message}`) }
   const sectionIds = new Set((sections ?? []).map(({ id }) => id))
   const layouts = new Map((sections ?? []).map(({ id, layout }) => [id, layout]))
   for (const section of sections ?? []) check(section.widget === undefined || typeof section.widget === 'function', `section ${section.id}`, 'widget must be a component')
-  const known = new Map()
+  const known = new Set()
   const texts = []
   const checkParagraphs = (paragraphs, path) => {
     if (!Array.isArray(paragraphs) || !paragraphs.length || !paragraphs.every(filled)) {
@@ -68,19 +67,14 @@ export function validateJournal(chapters, journeyEntries, sections, citations) {
       texts.push([paragraph, path])
     }
   }
-  const checkEntries = (list, label) => {
-    if (list === undefined) return
-    if (!Array.isArray(list)) {
-      check(false, label, 'journal entries must be an array')
-      return
-    }
+  const checkEntries = (list) => {
     for (const [index, entry] of list.entries()) {
       const id = entry?.id
-      const path = `${label}/${isSlug(id) ? id : index + 1}`
+      const path = `journal/${isSlug(id) ? id : index + 1}`
       check(isSlug(id), path, 'invalid journal entry id')
       if (isSlug(id)) {
-        check(!known.has(id), path, `duplicate journal entry id (also in ${known.get(id)}); ids are unique across the journal`)
-        if (!known.has(id)) known.set(id, label)
+        check(!known.has(id), path, 'duplicate journal entry id; ids are unique across the journal')
+        known.add(id)
       }
       check(sectionIds.has(entry?.section), path, `unknown section ${JSON.stringify(entry?.section)}`)
       if (entry?.section === 'notes') check(entry.icon === undefined && entry.stamp === undefined, path, 'field notes have no icon or stamp')
@@ -136,11 +130,10 @@ export function validateJournal(chapters, journeyEntries, sections, citations) {
       }
     }
   }
-  checkEntries(journeyEntries, 'journal')
-  for (const chapter of chapters) checkEntries(chapter.journalEntries, `chapter ${chapter.id}/journal`)
+  checkEntries(entries)
   const referenced = new Set()
   const stamps = new Map()
-  for (const entry of [journeyEntries, ...chapters.map(({ journalEntries }) => journalEntries)].flatMap((list) => Array.isArray(list) ? list : [])) {
+  for (const entry of entries) {
     if (layouts.get(entry?.section) === 'stamps') stamps.set(entry.id, entry)
   }
   for (const chapter of chapters) {
@@ -158,7 +151,7 @@ export function validateJournal(chapters, journeyEntries, sections, citations) {
           }
           check(!seen.has(id), path, `duplicate journal ref ${id}`)
           seen.add(id)
-          check(known.has(id), path, `unknown journal entry ${id} (add it under src/journal/entries/ or to a chapter's journalEntries)`)
+          check(known.has(id), path, `unknown journal entry ${id} (add it under src/journal/entries/)`)
         }
       }
       if (step.borderEvent !== undefined) {
@@ -176,9 +169,9 @@ export function validateJournal(chapters, journeyEntries, sections, citations) {
     }
   }
   for (const [paragraph, path] of texts) validateMentions(paragraph, path, known, check)
-  for (const [id, label] of known) {
-    if (stamps.has(id)) check(referenced.has(id), `${label}/${id}`, 'stamp never collected; name it in a step\'s borderEvent.stamp')
-    else check(referenced.has(id), `${label}/${id}`, 'never referenced; mention it in card text or add it to a step\'s journalRefs')
+  for (const id of known) {
+    if (stamps.has(id)) check(referenced.has(id), `journal/${id}`, 'stamp never collected; name it in a step\'s borderEvent.stamp')
+    else check(referenced.has(id), `journal/${id}`, 'never referenced; mention it in card text or add it to a step\'s journalRefs')
   }
   return { issues, totalReferences, entryCount: known.size }
 }

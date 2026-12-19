@@ -2,11 +2,6 @@ import { mentionedIds } from '../story/model.ts'
 import type { Chapter, Step } from '../story/model'
 import type { JournalEntry, SectionId } from './model'
 
-/** Every journal entry, journey-wide first, then each chapter's own, in chapter order. */
-export function mergeJournalEntries(journeyEntries: JournalEntry[], chapters: Chapter[]) {
-  return [...journeyEntries, ...[...chapters].sort((a, b) => a.id - b.id).flatMap((chapter) => chapter.journalEntries ?? [])]
-}
-
 /**
  * Every journal id a step points at, in reading order and without repeats: the border banner's
  * stamp (it sits above the text), inline `{{id|text}}` mentions in its paragraphs, then its

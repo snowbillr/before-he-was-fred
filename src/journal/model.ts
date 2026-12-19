@@ -16,9 +16,8 @@ export const STAMP_SHAPES = ['round', 'oval', 'rect'] as const
 export interface StampArt { country: string; place: string; date: string; ink: string; shape: (typeof STAMP_SHAPES)[number]; mark?: string }
 
 /**
- * Every item in the reader's journal, told apart by `section`. Journey-wide entries live in
- * `src/journal/entries/<id>/entry.ts`; chapter-only ones in that chapter's `journalEntries`.
- * IDs are unique across both, and a step points at an entry by its plain id (`journalRefs`).
+ * Every item in the reader's journal, told apart by `section`. Each lives in its own folder,
+ * `src/journal/entries/<id>/entry.ts`, and a step points at it by that id (`journalRefs`).
  */
 export interface JournalEntry {
   id: string

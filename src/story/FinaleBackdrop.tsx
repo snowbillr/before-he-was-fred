@@ -1,8 +1,5 @@
 import { useStackedLayout } from './preferences'
 
-/** Feedback #65 (prototype): set to false, or remove <FinaleCollage>, to turn the collage off. */
-export const SHOW_FINALE_COLLAGE = true
-
 // Small prints of every photograph and image on the site, past and present, built by
 // scripts/collage-thumbs.sh. Only the URLs are bundled; the files load when the collage mounts.
 const prints = Object.values(import.meta.glob<string>('../assets/collage/*.webp', { eager: true, query: '?url', import: 'default' }))
@@ -26,9 +23,22 @@ const shuffled = prints
 
 const PHONE_PRINTS = 24
 
-export function FinaleCollage({ mounted, visible }: { mounted: boolean; visible: boolean }) {
+/**
+ * Everything behind the finale card: a veil that dims the map once the card is active, and the
+ * collage of prints, mounted a card early so its images are on their way.
+ */
+export function FinaleBackdrop({ finaleIndex, active }: { finaleIndex: number; active: number }) {
+  const visible = active === finaleIndex
+  return (
+    <>
+      <div className="finale-veil" data-visible={visible} aria-hidden="true" />
+      {active >= finaleIndex - 1 && <FinaleCollage visible={visible} />}
+    </>
+  )
+}
+
+function FinaleCollage({ visible }: { visible: boolean }) {
   const stacked = useStackedLayout()
-  if (!SHOW_FINALE_COLLAGE || !mounted) return null
   const shown = stacked ? shuffled.slice(0, PHONE_PRINTS) : shuffled
   return (
     <div className="finale-collage" data-visible={visible} aria-hidden="true">

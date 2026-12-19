@@ -35,10 +35,9 @@ Every item is one type, `JournalEntry` in [`src/journal/model.ts`](src/journal/m
 
 ### Where an entry lives
 
-- **Journey-wide** (every badge and stamp, and any Field Note more than one chapter uses): `src/journal/entries/<id>/entry.ts`, a default export ending in `satisfies JournalEntry`, with its images in the same folder. The folder name must equal the `id`. Discovery is automatic.
-- **Chapter-only Field Notes:** the chapter's own `journalEntries` array in `chapter.ts`. This keeps chapters independent. If a chapter-local note starts being needed elsewhere, move it to `src/journal/entries/`.
+Every entry, whichever section it's in and however many chapters point at it, is its own folder: `src/journal/entries/<id>/entry.ts`, a default export ending in `satisfies JournalEntry`, with its images in the same folder. The folder name must equal the `id`. Discovery is automatic.
 
-Entry IDs are lowercase and hyphenated, and **unique across the whole journal** (journey-wide and every chapter's `journalEntries`), so anything that points at an entry uses its plain id.
+Entry IDs are lowercase and hyphenated, and unique across the whole journal (the folder names guarantee it), so anything that points at an entry uses its plain id.
 
 ### How cards point at entries
 
@@ -67,7 +66,7 @@ The Distance entry (`src/journal/entries/distance/`) is measured from every chap
 
 `npm run validate:chapters` (the journal half is [`scripts/journal.mjs`](scripts/journal.mjs)) fails when:
 
-- an id isn't a lowercase slug, or is used twice anywhere in the journal, or a journey-wide folder name doesn't match its entry's `id`
+- an id isn't a lowercase slug, or is used twice anywhere in the journal, or a folder name doesn't match its entry's `id`
 - `section` is unknown; a badge entry has no `icon` (or an empty `label`); a Field Note has an `icon` or `stamp`; a stamp has an `icon`, or its art lacks a country, place or date, has an ink that isn't `#rrggbb`, an unknown shape or an empty `mark`; a non-stamp has stamp art
 - the title, a paragraph, a subtitle, an item label or a figure's attribution is empty, or `widget` isn't a component
 - `converter` is set outside Money, names an unknown currency or a negative amount

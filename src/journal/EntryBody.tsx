@@ -1,23 +1,24 @@
+import { ExternalLink } from '../story/ExternalLink'
 import { FigureView } from '../story/FigureView'
 import { Paragraph } from '../story/Paragraph'
 import type { OpenCitation } from '../story/Paragraph'
 import { Badge } from './Badge'
-import type { OpenMention } from './Mention'
+import type { OpenEntry } from './Mention'
 import type { JournalEntry } from './model'
 import { getSection } from './sections'
 import { Stamp } from './Stamp'
 
 /** One journal entry: kicker, badge or stamp, title, subtitle, paragraphs, widget, items (boxes or a timeline), figures and sources. */
-export function EntryBody({ entry, openLetter, openMention, titleId = 'overlay-title' }: {
+export function EntryBody({ entry, openLetter, openEntry, titleId = 'overlay-title' }: {
   entry: JournalEntry
   openLetter: OpenCitation
   /** Moves the journal to another entry mentioned in this one's text. */
-  openMention?: OpenMention
+  openEntry?: OpenEntry
   titleId?: string
 }) {
   const Widget = entry.widget
   const paragraph = (text: string, index: number) => (
-    <Paragraph key={index} text={text} openLetter={openLetter} opensDialog={false} openMention={openMention} hideUncollected />
+    <Paragraph key={index} text={text} openLetter={openLetter} openEntry={openEntry} inJournal />
   )
   return (
     <div className="entry-body">
@@ -57,7 +58,7 @@ export function EntryBody({ entry, openLetter, openMention, titleId = 'overlay-t
           <h3>Sources</h3>
           <ul>
             {entry.sources.map((source) => (
-              <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>
+              <li key={source.url}><ExternalLink href={source.url}>{source.label}</ExternalLink></li>
             ))}
           </ul>
         </section>

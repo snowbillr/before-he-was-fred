@@ -9,7 +9,7 @@ import { chapterFigures } from '../src/story/coverFigures.ts'
 import { chapterHref, citationDescription, citedLetterView, citationLabel, citationPages, citationPattern, groupCitations, coverHref, isCoverHash, isWaterPalette, mentionedIds, parseChapterHash, resolveChapterEnd, stepActivationLine, stepScrollBlock, tokenize } from '../src/story/model.ts'
 import { overlayReducer } from '../src/story/overlay.ts'
 import { journalPane, journalTurn } from '../src/journal/turn.ts'
-import { buildJournalIndex, mergeJournalEntries, stepJournalEntries, stepReferences } from '../src/journal/order.ts'
+import { buildJournalIndex, stepJournalEntries, stepReferences } from '../src/journal/order.ts'
 import { CPI_U, DEFAULT_PRESET, LETTER_PRESETS, TOMAN_PER_LIRA_BAZARGAN, convertCurrency, converterStart, formatCompactNumber, formatModernUsd, formatUsd, isCurrencyCode } from '../src/journal/money/currency.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
@@ -21,10 +21,10 @@ async function loadStory() {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
-    const { journalEntries, journeyEntries } = await server.ssrLoadModule('/src/journal/index.ts')
+    const { journalEntries } = await server.ssrLoadModule('/src/journal/index.ts')
     const { sections } = await server.ssrLoadModule('/src/journal/sections.ts')
     const { getCitation } = await server.ssrLoadModule('/src/story/letter.ts')
-    return { chapters, journalEntries, journeyEntries, sections, getCitation }
+    return { chapters, journalEntries, sections, getCitation }
   } finally {
     await server.close()
   }
@@ -78,15 +78,15 @@ const sharedFieldNote = {
 const otherFieldNote = { id: 'other-entry', section: 'notes', title: 'Another entry', paragraphs: ['More context.'] }
 const testSections = [{ id: 'notes', label: 'Field Notes', title: 'Field Notes', intro: ['Intro'], layout: 'contents' }]
 const journalChapters = (refs) => [
-  { id: 1, journalEntries: [otherFieldNote], steps: [{ id: 'first-stop', journalRefs: refs }, { id: 'another-stop', journalRefs: refs }] },
+  { id: 1, steps: [{ id: 'first-stop', journalRefs: refs }, { id: 'another-stop', journalRefs: refs }] },
   { id: 2, steps: [{ id: 'last-stop', journalRefs: refs }] },
 ]
-/** A chapter whose own entries are all referenced from one step, so only the entries' own checks report. */
-const localNotes = (entries) => [{ id: 2, journalEntries: entries, steps: [{ id: 'a-stop', journalRefs: [...new Set(entries.map(({ id }) => id))] }] }]
-const checkJournal = (chapters, journey = []) => validateJournal(chapters, journey, testSections, {
+const checkJournal = (chapters, entries = []) => validateJournal(chapters, entries, testSections, {
   citationPattern,
   getCitation: (id) => id === 'p08-s28' ? { scan: './scan.jpg', sentence: { de: 'Original', en: 'Translation' } } : undefined,
 })
+/** Entries all referenced from one step, so only the entries' own checks report. */
+const checkEntries = (entries) => checkJournal([{ id: 2, steps: [{ id: 'a-stop', journalRefs: [...new Set(entries.map(({ id }) => id))] }] }], entries)
 
 test('tokenize splits card text into text and citation tokens', () => {
   assert.deepEqual(tokenize('Plain text.'), [{ kind: 'text', text: 'Plain text.' }])
@@ -159,8 +159,8 @@ test('tokenize reads {{entry-id|text}} mentions beside citations and leaves malf
 })
 
 test('a citation opens the scrolling letter at the page of its earliest cited sentence', () => {
-  assert.deepEqual(citedLetterView(['p15-s01', 'p14-s49']), { mode: 'full', key: 'page-14', cited: ['p15-s01', 'p14-s49'] })
-  assert.deepEqual(citedLetterView(['p20-s01']), { mode: 'full', key: 'page-20', cited: ['p20-s01'] })
+  assert.deepEqual(citedLetterView(['p15-s01', 'p14-s49']), { key: 'page-14', cited: ['p15-s01', 'p14-s49'] })
+  assert.deepEqual(citedLetterView(['p20-s01']), { key: 'page-20', cited: ['p20-s01'] })
 })
 
 test('one overlay at a time: a citation from the journal returns to the same journal view', () => {
@@ -168,26 +168,24 @@ test('one overlay at a time: a citation from the journal returns to the same jou
   let state = overlayReducer(null, { type: 'open-journal', view: { section: 'notes', entryId: 'erzincan-relief' } })
   assert.deepEqual(state, { kind: 'journal', view: { section: 'notes', entryId: 'erzincan-relief' } })
   state = overlayReducer(state, { type: 'open-letter', view: citedLetterView(['p11-s02']), returnTo: journal })
-  assert.deepEqual(state, { kind: 'letter', view: { mode: 'full', key: 'page-11', cited: ['p11-s02'] }, returnTo: journal })
-  state = overlayReducer(state, { type: 'navigate', view: { mode: 'full', key: 'page-12' } })
-  assert.equal(state.returnTo, journal, 'moving within the letter keeps the way back')
+  assert.deepEqual(state, { kind: 'letter', view: { key: 'page-11', cited: ['p11-s02'] }, returnTo: journal })
   state = overlayReducer(state, { type: 'back' })
   assert.deepEqual(state, { kind: 'journal', view: journal }, 'back restores section, entry and position')
   assert.equal(overlayReducer(state, { type: 'close' }), null)
 })
 
 test('opening one overlay replaces the other, and back without a journal closes', () => {
-  const letter = overlayReducer(null, { type: 'open-letter', view: { mode: 'full', key: 'page-1' } })
-  assert.deepEqual(letter, { kind: 'letter', view: { mode: 'full', key: 'page-1' } })
+  const letter = overlayReducer(null, { type: 'open-letter', view: { key: 'page-1' } })
+  assert.deepEqual(letter, { kind: 'letter', view: { key: 'page-1' } })
   assert.equal('returnTo' in letter, false)
   const journal = overlayReducer(letter, { type: 'open-journal', view: { section: 'notes' } })
   assert.deepEqual(journal, { kind: 'journal', view: { section: 'notes' } })
   assert.deepEqual(overlayReducer(journal, { type: 'open-letter', view: citedLetterView(['p01-s01']) }),
-    { kind: 'letter', view: { mode: 'full', key: 'page-1', cited: ['p01-s01'] } })
+    { kind: 'letter', view: { key: 'page-1', cited: ['p01-s01'] } })
   assert.equal(overlayReducer(letter, { type: 'back' }), null)
   assert.deepEqual(overlayReducer(journal, { type: 'navigate', view: { section: 'notes', entryId: 'distance' } }),
     { kind: 'journal', view: { section: 'notes', entryId: 'distance' } })
-  assert.equal(overlayReducer(journal, { type: 'navigate', view: { mode: 'full', key: 'page-2' } }), journal, 'a letter view cannot navigate the journal')
+  assert.equal(overlayReducer(letter, { type: 'navigate', view: { section: 'notes' } }), letter, 'only the journal navigates')
   assert.equal(overlayReducer(null, { type: 'navigate', view: { section: 'notes' } }), null)
 })
 
@@ -195,8 +193,8 @@ test('back from the letter restores a phone reader’s page, intro pane and spre
   // A phone scrolls the spread, not the pages; the intro is its own pane; the letter link has no citation.
   const fromIntro = { section: 'money', page: 0, pane: 'intro', resume: { scroll: { left: 0, right: 0, spread: 640 } } }
   let state = overlayReducer({ kind: 'journal', view: { section: 'money', pane: 'intro' } },
-    { type: 'open-letter', view: { mode: 'full', key: 'page-1' }, returnTo: fromIntro })
-  state = overlayReducer(state, { type: 'navigate', view: { mode: 'full', key: 'page-4' } })
+    { type: 'open-letter', view: { key: 'page-1' }, returnTo: fromIntro })
+  state = overlayReducer(state, { type: 'navigate', view: { key: 'page-4' } })
   state = overlayReducer(state, { type: 'back' })
   assert.deepEqual(state, { kind: 'journal', view: fromIntro })
   assert.equal(state.view.resume.citationIndex, undefined, 'no citation: focus returns to the letter link')
@@ -243,11 +241,10 @@ test('the journal index finds where each entry is first seen, which step collect
   const soup = { ...otherFieldNote, id: 'soup', section: 'food' }
   const unused = { ...otherFieldNote, id: 'unused' }
   const chapters = [
-    { id: 2, journalEntries: [c], steps: [{ id: 'x', journalRefs: ['a', 'c', 'soup'] }] },
+    { id: 2, steps: [{ id: 'x', journalRefs: ['a', 'c', 'soup'] }] },
     { id: 1, steps: [{ id: 'first' }, { id: 'second', journalRefs: ['b', 'missing'] }, { id: 'third', journalRefs: ['b'] }] },
   ]
-  const entries = mergeJournalEntries([unused, a, b, soup], chapters)
-  assert.deepEqual(entries.map(({ id }) => id), ['unused', 'a', 'b', 'soup', 'c'])
+  const entries = [unused, a, b, soup, c]
   const index = buildJournalIndex(chapters, entries)
   assert.deepEqual(indexIds(index), {
     order: { notes: ['b', 'a', 'c', 'unused'], food: ['soup'] },
@@ -504,30 +501,29 @@ test('Food & Drink: 36 badges collected from inline mentions in journey order, a
   for (const id of ['samovar', 'doogh']) assert.ok(journalEntries.find((entry) => entry.id === id).figure, `${id} keeps its photo`)
 })
 
-test('the journal validator accepts the site’s entries and checks ids, sections and refs across both sources', async () => {
-  const { chapters, journeyEntries, sections, getCitation } = await loadStory()
-  assert.deepEqual(validateJournal(chapters, journeyEntries, sections, { citationPattern, getCitation }).issues, [])
+test('the journal validator accepts the site’s entries and checks ids, sections and refs', async () => {
+  const { chapters, journalEntries, sections, getCitation } = await loadStory()
+  assert.deepEqual(validateJournal(chapters, journalEntries, sections, { citationPattern, getCitation }).issues, [])
 
-  assert.deepEqual(checkJournal(journalChapters(['other-entry', 'shared-entry']), [sharedFieldNote]), { issues: [], totalReferences: 2, entryCount: 2 })
+  assert.deepEqual(checkJournal(journalChapters(['other-entry', 'shared-entry']), [otherFieldNote, sharedFieldNote]), { issues: [], totalReferences: 2, entryCount: 2 })
   const { issues } = checkJournal([
-    { id: 1, journalEntries: [otherFieldNote, { ...otherFieldNote, id: 'icon-note', icon: { paths: 'M0 0' } }],
-      steps: [{ id: 'first-stop', journalRefs: ['shared-entry', 'shared-entry', { shared: 'shared-entry' }, 'Not/Slug', 'missing', 'other-entry', 'icon-note'] }] },
-    { id: 2, journalEntries: [{ ...sharedFieldNote, section: 'recipes' }], steps: [{ id: 'second-stop', journalRefs: 'shared-entry' }] },
-  ], [sharedFieldNote, { ...sharedFieldNote, id: 'Not/Slug' }, { ...sharedFieldNote, id: 'lonely' }])
+    { id: 1, steps: [{ id: 'first-stop', journalRefs: ['shared-entry', 'shared-entry', { shared: 'shared-entry' }, 'Not/Slug', 'missing', 'other-entry', 'icon-note'] }] },
+    { id: 2, steps: [{ id: 'second-stop', journalRefs: 'shared-entry' }] },
+  ], [sharedFieldNote, { ...sharedFieldNote, id: 'Not/Slug' }, { ...sharedFieldNote, id: 'lonely' }, otherFieldNote,
+    { ...otherFieldNote, id: 'icon-note', icon: { paths: 'M0 0' } }, { ...sharedFieldNote, section: 'recipes' }])
   assert.deepEqual(issues, [
     'journal/2: invalid journal entry id',
-    'chapter 1/journal/icon-note: field notes have no icon or stamp',
-    'chapter 2/journal/shared-entry: duplicate journal entry id (also in journal); ids are unique across the journal',
-    'chapter 2/journal/shared-entry: unknown section "recipes"',
+    'journal/icon-note: field notes have no icon or stamp',
+    'journal/shared-entry: duplicate journal entry id; ids are unique across the journal',
+    'journal/shared-entry: unknown section "recipes"',
     'chapter 1/first-stop: duplicate journal ref shared-entry',
     'chapter 1/first-stop: invalid journal ref {"shared":"shared-entry"}; use the entry id, e.g. \'erzincan-relief\'',
     'chapter 1/first-stop: invalid journal ref "Not/Slug"; use the entry id, e.g. \'erzincan-relief\'',
-    'chapter 1/first-stop: unknown journal entry missing (add it under src/journal/entries/ or to a chapter\'s journalEntries)',
+    'chapter 1/first-stop: unknown journal entry missing (add it under src/journal/entries/)',
     'chapter 2/second-stop: journalRefs must be an array of entry ids',
     'journal/lonely: never referenced; mention it in card text or add it to a step\'s journalRefs',
   ])
   assert.deepEqual(checkJournal([{ id: 1, steps: [{ id: 'first-stop', journalRefs: [] }] }]), { issues: [], totalReferences: 0, entryCount: 0 })
-  assert.deepEqual(checkJournal([{ id: 1, journalEntries: {}, steps: [] }]).issues, ['chapter 1/journal: journal entries must be an array'])
 })
 
 test('a card’s Field Note button opens the journal at that entry, which renders under its own title', async () => {
@@ -599,14 +595,15 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     resetJournal()
     const chapter = chapters.find(({ id }) => id === 2)
     const step = chapter.steps.find(({ id }) => id === 'khoy')
-    const props = { chapter, step, journalEntries: [], openMention: () => {} }
+    const props = { chapter, step, journalEntries: [], openEntry: () => {} }
     const before = renderToStaticMarkup(createElement(StoryCard, props))
     assert.match(before, /<span role="button" tabindex="0" class="mention" data-collected="false" aria-haspopup="dialog" title="Open Kebab in your journal"><span class="mention-tail">kebab<svg class="badge badge-inline" data-state="silhouette"/)
     assert.equal(before.includes('{{'), false)
     collect(['kebab', 'doogh'])
     const after = renderToStaticMarkup(createElement(StoryCard, props))
     assert.match(after, /class="mention" data-collected="true"[^>]*><span class="mention-tail">doogh<svg class="badge badge-inline" data-state="collected"/)
-    assert.doesNotMatch(renderToStaticMarkup(createElement(StoryCard, { ...props, openMention: undefined })), /role="button"[^>]*class="mention"/, 'no handler, no link')
+    const { Paragraph } = await server.ssrLoadModule('/src/story/Paragraph.tsx')
+    assert.doesNotMatch(renderToStaticMarkup(createElement(Paragraph, { text: step.paragraphs.find((text) => text.includes('{{')), openLetter: () => {} })), /role="button"[^>]*class="mention"/, 'no handler, no link')
 
     const food = journalIndex.order.get('food')
     const kebabPage = Math.floor(food.findIndex(({ id }) => id === 'kebab') / 20)
@@ -715,7 +712,7 @@ test('a border banner opens the journal at its stamp, which the Passport grid sh
       if (node.props?.className === 'border-event-link') return node
       return find(node.props?.children)
     }
-    const button = find(StoryCard({ chapter, step, journalEntries: [], stamp, openJournal: (entry, trigger) => opened.push([entry.id, trigger]) }))
+    const button = find(StoryCard({ chapter, step, journalEntries: [], stamp, openEntry: (id, trigger) => opened.push([id, trigger]) }))
     button.props.onClick({ currentTarget: 'banner' })
     assert.deepEqual(opened, [['greece-exit', 'banner']])
     // The shell turns that into the journal overlay at the stamp's own section and entry.
@@ -791,23 +788,23 @@ test('the Distance Field Note is measured from the current chapters', async () =
 })
 
 test('the journal validator checks item copy, citations and figure attribution', () => {
-  const result = checkJournal(localNotes([{
+  const result = checkEntries([{
     ...sharedFieldNote, title: ' ', paragraphs: [],
     items: [
       { label: '', paragraphs: [' '] },
       { label: 'Second', paragraphs: ['Missing.[[p99-s99]] Malformed.[[p8-s28]]'] },
     ],
     figure: { ...fieldNoteFigure, licenseUrl: 'http://example.com' },
-  }]))
+  }])
   assert.deepEqual(result, {
     issues: [
-      'chapter 2/journal/shared-entry: journal entry title is required',
-      'chapter 2/journal/shared-entry: paragraphs must not be empty',
-      'chapter 2/journal/shared-entry: figure needs an image, alt text, caption, creator, source and open license',
-      'chapter 2/journal/shared-entry/item 1: ordered item label is required',
-      'chapter 2/journal/shared-entry/item 1: paragraphs must not be empty',
-      'chapter 2/journal/shared-entry/item 2: unresolved letter citation p99-s99',
-      'chapter 2/journal/shared-entry/item 2: malformed citation; use [[p08-s28]]',
+      'journal/shared-entry: journal entry title is required',
+      'journal/shared-entry: paragraphs must not be empty',
+      'journal/shared-entry: figure needs an image, alt text, caption, creator, source and open license',
+      'journal/shared-entry/item 1: ordered item label is required',
+      'journal/shared-entry/item 1: paragraphs must not be empty',
+      'journal/shared-entry/item 2: unresolved letter citation p99-s99',
+      'journal/shared-entry/item 2: malformed citation; use [[p08-s28]]',
     ],
     totalReferences: 1,
     entryCount: 1,
@@ -818,20 +815,20 @@ test('the journal validator accepts the CC BY-SA 2.5 figure license', () => {
   const noteWithLicense = (license) => ({
     ...otherFieldNote, figure: { ...fieldNoteFigure, license, licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/' },
   })
-  assert.deepEqual(checkJournal(localNotes([noteWithLicense('CC BY-SA 2.5')])), { issues: [], totalReferences: 0, entryCount: 1 })
-  assert.deepEqual(checkJournal(localNotes([noteWithLicense('CC BY 2.5')])).issues, [
-    'chapter 2/journal/other-entry: figure needs an image, alt text, caption, creator, source and open license',
+  assert.deepEqual(checkEntries([noteWithLicense('CC BY-SA 2.5')]), { issues: [], totalReferences: 0, entryCount: 1 })
+  assert.deepEqual(checkEntries([noteWithLicense('CC BY 2.5')]).issues, [
+    'journal/other-entry: figure needs an image, alt text, caption, creator, source and open license',
   ])
 })
 
 test('the journal validator checks supplemental figure attribution', () => {
   const note = { ...sharedFieldNote, additionalFigures: [{ ...fieldNoteFigure, license: 'PD-Italy, PD-1996' }] }
-  assert.deepEqual(checkJournal(localNotes([note])).issues, [])
-  assert.deepEqual(checkJournal(localNotes([{ ...note, additionalFigures: [{ ...note.additionalFigures[0], creator: '' }] }])).issues, [
-    'chapter 2/journal/shared-entry/additional figure 1: figure needs an image, alt text, caption, creator, source and open license',
+  assert.deepEqual(checkEntries([note]).issues, [])
+  assert.deepEqual(checkEntries([{ ...note, additionalFigures: [{ ...note.additionalFigures[0], creator: '' }] }]).issues, [
+    'journal/shared-entry/additional figure 1: figure needs an image, alt text, caption, creator, source and open license',
   ])
-  assert.deepEqual(checkJournal(localNotes([{ ...note, additionalFigures: {} }])).issues, [
-    'chapter 2/journal/shared-entry: additionalFigures must be an array',
+  assert.deepEqual(checkEntries([{ ...note, additionalFigures: {} }]).issues, [
+    'journal/shared-entry: additionalFigures must be an array',
   ])
 })
 
@@ -841,7 +838,6 @@ test('field note figures and diagram figures never enter the cover carousel', as
   assert.equal(figures.some((figure) => figure.diagram), false)
   const withExtraFigures = chapters.map((chapter) => chapter.id === 3 ? {
     ...chapter,
-    journalEntries: [{ id: 'extra', section: 'notes', title: 'Extra', summary: 'Extra', items: [], figure: fieldNoteFigure }],
     steps: [...chapter.steps, { ...chapter.steps[0], id: 'extra-diagram', figure: { ...fieldNoteFigure, diagram: true } }],
   } : chapter)
   assert.deepEqual(chapterFigures(withExtraFigures), figures)
@@ -1110,7 +1106,6 @@ test('full-letter book orders all canonical surviving pages with a missing pp. 1
 
   assert.equal(book.pages.length, 18)
   assert.equal(book.totalPageNumber, 20)
-  assert.equal(book.firstKey, 'page-1')
   assert.equal(book.items.length, 19)
 
   const missingItems = book.items.filter((item) => item.kind === 'missing')
@@ -1139,12 +1134,9 @@ test('full-letter book orders all canonical surviving pages with a missing pp. 1
     assert.ok(left >= crop.left - 1 && right <= crop.left + crop.width + 1 && top >= crop.top - 1 && bottom <= crop.top + crop.height + 1)
   }
 
-  const endOf17 = book.getCitation('p17-s37')
   const startOf20 = book.getCitation('p20-s01')
   const mid8 = book.getCitation('p08-s28')
-  assert.deepEqual(endOf17?.missingGap, { from: 18, to: 19 })
-  assert.deepEqual(startOf20?.missingGap, { from: 18, to: 19 })
-  assert.equal(mid8?.missingGap, undefined)
+  assert.equal(book.getCitation('p18-s01'), undefined)
   assert.ok(sentenceHighlights(mid8.page, mid8.sentence).length > 0)
   assert.ok(sentenceHighlights(startOf20.page, startOf20.sentence).length > 0)
 })
@@ -1539,9 +1531,9 @@ test('stacked layouts switch steps when the card touches the pinned map; desktop
 })
 
 test('field note widget validation accepts a component and rejects anything else', () => {
-  assert.deepEqual(checkJournal(localNotes([{ ...otherFieldNote, widget: () => null }])).issues, [])
-  assert.deepEqual(checkJournal(localNotes([{ ...otherFieldNote, widget: 'currency-converter' }])).issues, [
-    'chapter 2/journal/other-entry: widget must be a component',
+  assert.deepEqual(checkEntries([{ ...otherFieldNote, widget: () => null }]).issues, [])
+  assert.deepEqual(checkEntries([{ ...otherFieldNote, widget: 'currency-converter' }]).issues, [
+    'journal/other-entry: widget must be a component',
   ])
 })
 

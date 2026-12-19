@@ -11,9 +11,9 @@ try {
   const { citationPattern, isWaterPalette } = await server.ssrLoadModule('/src/story/model.ts')
   const { getCitation } = await server.ssrLoadModule('/src/story/letter.ts')
   const citations = { citationPattern, getCitation }
-  const { journeyEntries } = await server.ssrLoadModule('/src/journal/index.ts')
+  const { journalEntries } = await server.ssrLoadModule('/src/journal/index.ts')
   const { sections } = await server.ssrLoadModule('/src/journal/sections.ts')
-  const journal = validateJournal(chapters, journeyEntries, sections, citations)
+  const journal = validateJournal(chapters, journalEntries, sections, citations)
   issues.push(...journal.issues)
   totalReferences += journal.totalReferences
   const dirs = readdirSync(new URL('../src/chapters/', import.meta.url), { withFileTypes: true })
