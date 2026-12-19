@@ -13,7 +13,7 @@ export default {
   figure: {
     src: vulteeV11,
     alt: 'Technical line drawing of an aircraft from above, from the side, and from the front.',
-    caption: 'A 1943 U.S. naval intelligence drawing of the Vultee V-11, an attack bomber the Turkish Air Force bought in the late 1930s.',
+    caption: 'A 1943 U.S. naval intelligence drawing of the Vultee V-11, one of the attack bombers the Turkish Air Force flew at the time.',
     creator: 'U.S. Office of Naval Intelligence',
     source: 'https://commons.wikimedia.org/wiki/File:Vultee_V-11_3-view_line_drawing.png',
     license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov-Military',

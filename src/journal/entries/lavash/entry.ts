@@ -13,7 +13,7 @@ export default {
   ],
   figure: {
     src: lavash, alt: 'Large sheets of thin flatbread stacked together',
-    caption: 'Armenian lavash, the thin flatbread of the region. Modern photograph, resized.',
+    caption: 'Armenian lavash, a thin flatbread of the kind Fritz may have meant by “hand towels.” Modern photograph, resized.',
     creator: 'Combrian', source: 'https://commons.wikimedia.org/wiki/File:Lavash_arm%C3%A9nien.jpg',
     license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
   },

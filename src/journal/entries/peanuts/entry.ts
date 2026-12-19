@@ -13,7 +13,7 @@ export default {
   ],
   // figure: {
   //   src: roastedPeanuts, alt: 'A pile of roasted peanuts in their shells',
-  //   caption: 'Roasted peanuts in the shell. Modern photograph, resized.',
+  //   caption: 'Peanuts in the shell. Peanuts were among the provisions bought at Çetinkaya. Modern photograph, resized.',
   //   creator: 'Sanjay Acharya', source: 'https://commons.wikimedia.org/wiki/File:Roasted_Peanuts_with_shell.jpg',
   //   license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
   // },

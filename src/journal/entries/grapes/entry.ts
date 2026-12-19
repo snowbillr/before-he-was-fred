@@ -11,7 +11,7 @@ export default {
   ],
   figure: {
     src: grapeSeller, alt: 'A street seller with big wicker baskets on his back holds out a hanging scale to a man in a straw boater on a cobbled street',
-    caption: 'A grape seller with his baskets and scale in Istanbul, photographed for the travel writer Frank G. Carpenter in 1923 (cropped from his album).',
+    caption: 'A grape seller with his baskets and scale in Istanbul, photographed for the travel writer Frank G. Carpenter in 1923 (cropped from his album). Grapes ended Abdil’s lunch at Bazargan.',
     creator: 'Frank and Frances Carpenter Collection / Library of Congress', source: 'https://www.loc.gov/item/2011649912/',
     license: 'Public domain', licenseUrl: 'https://www.loc.gov/rr/print/195_copr.html',
   },

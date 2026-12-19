@@ -12,7 +12,7 @@ export default {
   ],
   figure: {
     src: koobideh, alt: 'A long grilled minced-meat kebab on a plate with grilled tomatoes, a green pepper, onion and a lime half',
-    caption: 'Kabab koobideh, minced-meat kebab, in the style of Bonab, a town near Tabriz in Iranian Azerbaijan. Modern photograph, resized.',
+    caption: 'Kabab koobideh, minced-meat kebab, in the style of Bonab, a town near Tabriz in Iranian Azerbaijan. Fritz lunched on “good kebab” in Khoy. Modern photograph, resized.',
     creator: 'Vathlu', source: 'https://commons.wikimedia.org/wiki/File:Iranian_Kabab_Koobideh_(Bonab_style).jpg',
     license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', modern: true,
   },

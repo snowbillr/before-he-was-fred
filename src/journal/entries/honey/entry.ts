@@ -13,7 +13,7 @@ export default {
   ],
   // figure: {
   //   src: honeycomb, alt: 'A slab of golden honeycomb',
-  //   caption: 'A slab of honeycomb. Modern photograph, resized.',
+  //   caption: 'A slab of honeycomb. Road workers at Tahir served Fritz and Strauss honey with flatbread and tea. Modern photograph, resized.',
   //   creator: 'Merdal', source: 'https://commons.wikimedia.org/wiki/File:Honey_comb.jpg',
   //   license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', modern: true,
   // },

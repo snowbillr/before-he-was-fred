@@ -41,7 +41,7 @@ export default {
       figure: {
         src: conteDiSavoiaPhoto,
         alt: 'Broadside view of the Italian ocean liner SS Conte di Savoia moored in port, with her two broad striped funnels visible against hillside buildings',
-        caption: 'The SS Conte di Savoia in an undated 1932–1940 archival photograph. At 48,502 gross tons, she was one of the largest and fastest Italian Line express liners on the Genoa–Naples–Gibraltar–New York route.',
+        caption: 'The SS Conte di Savoia, the liner that carried Fritz and Strauss to New York, in an undated 1932–1940 archival photograph. At 48,502 gross tons, she was one of the largest and fastest Italian Line express liners on the Genoa–Naples–Gibraltar–New York route.',
         creator: 'Unknown photographer / John Oxley Library, State Library of Queensland',
         source: 'https://commons.wikimedia.org/wiki/File:StateLibQld_1_125659_Conte_di_Savoia_(ship).jpg',
         license: 'Public domain',

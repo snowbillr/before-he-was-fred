@@ -90,7 +90,7 @@ export default {
       ],
       figure: {
         src: dentalTrayPhoto, alt: 'Two horseshoe-shaped metal impression trays with short handles, one with holes in the bowl.',
-        caption: 'Historic lower dental impression trays. A tray holds soft material against the teeth and gums to take a mold of the mouth. Resized from the original photograph.',
+        caption: 'Historic lower dental impression trays, of the kind Strauss sold in Erzurum, four for 4.50 lira. A tray holds soft material against the teeth and gums to take a mold of the mouth. Resized from the original photograph.',
         creator: 'Dentina54', source: 'https://commons.wikimedia.org/wiki/File:ZM_historische_Instrumente_(7).jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       },

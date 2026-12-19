@@ -11,7 +11,7 @@ export default {
   ],
   figure: {
     src: pastirma, alt: 'Thin slices of dark red cured beef with a spiced crust, on a white plate beside tomato wedges',
-    caption: 'Sliced pastırma, Turkish cured beef coated in a spice paste, with tomato. Pastırma is air-dried rather than smoked. Modern photograph, cropped and resized.',
+    caption: 'Sliced pastırma, Turkish cured beef coated in a spice paste and air-dried rather than smoked. Fritz bought “smoked meat” at Çetinkaya. Modern photograph, cropped and resized.',
     creator: 'E4024', source: 'https://commons.wikimedia.org/wiki/File:Turkish_pastirma_and_ecologic_tomato.jpg',
     license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
   },

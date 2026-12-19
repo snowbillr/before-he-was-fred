@@ -12,7 +12,7 @@ export default {
   ],
   figure: {
     src: kavurmaEggs, alt: 'Small pieces of fried meat with a fried egg on top, in a metal pan',
-    caption: 'Kavurma, fried chunks of meat, with egg, served in a pan at an Ankara restaurant. Modern photograph, resized.',
+    caption: 'Kavurma, fried chunks of meat with egg, at an Ankara restaurant: a Turkish dish like the meat-and-egg “slop” served at Kızıldize. Modern photograph, resized.',
     creator: 'E4024', source: 'https://commons.wikimedia.org/wiki/File:Kavurma_and_eggs.jpg',
     license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
   },
