@@ -1,4 +1,5 @@
 import type { Chapter } from '../../story/model'
+import villageFlags from './anatolian-village-flags-schwarzenbach.webp'
 import agriTopography from './agri-topography.png'
 import eleskirtPhoto from './eleskirt.jpg'
 
@@ -67,6 +68,13 @@ export default {
         'They woke to a brilliant winter day and talked with their hands over tea at the village elder’s house.[[p06-s28]][[p06-s30]] At the inn they learned the night had brought “35 degrees of cold.” They had to wait for gasoline from Karaköse, 35 km away.[[p06-s32]] One villager spoke some {{persian|Persian}} and became their interpreter.[[p06-s33]][[p06-s34]]',
         'After learning the {{turkish|Turkish numbers}} and making a word list, Fritz began his account.[[p06-s36]] He dated the first page December 25, 1939, at Taşlıçay in Asia Minor.[[p01-s01]][[p01-s02]] He hoped they could all spend the next Christmas together.[[p01-s05]] On a map, he told his father, follow the Euphrates up from Baghdad and take the southern headstream where the river divides. It leads to Karaköse, and near its very beginning lies Taşlıçay.[[p06-s37]][[p06-s38]]',
       ],
+      figure: {
+        src: villageFlags, alt: 'A mud-brick village behind a wooden scaffold hung with Turkish flags, with two boys climbing it',
+        caption: 'A mud-brick village in central Anatolia with a festive arch of Turkish flags, photographed in 1933–34: a village of the kind where Fritz and Strauss spent Christmas 1939.',
+        creator: 'Annemarie Schwarzenbach / Swiss National Library',
+        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_T%C3%BCrkei,_Anatolien-_Dorf_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-02-185.jpg',
+        license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+      },
       context: {
         title: 'That same night, to the west · Dec 27, 1939',
         paragraphs: ['At 1:57 a.m., hours before the travelers left Taşlıçay, an earthquake destroyed Erzincan, more than 300 km to the west. Fritz only learned of it later. Looking back, he wrote that the delay he had cursed may have saved their health, perhaps their lives: without it they would have landed “right in the middle of the earthquake.”[[p07-s03]][[p07-s04]]'],
