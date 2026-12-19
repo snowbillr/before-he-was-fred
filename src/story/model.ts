@@ -1,4 +1,3 @@
-import type { JournalEntry } from '../journal/model'
 import type { LetterView } from './overlay'
 
 export type Coordinate = [longitude: number, latitude: number]
@@ -78,8 +77,6 @@ export interface Chapter {
   finale?: boolean
   waypoints: Record<string, Waypoint>
   steps: Step[]
-  /** Journal entries only this chapter uses. IDs are unique across the whole journal. */
-  journalEntries?: JournalEntry[]
 }
 
 export type ChapterEnd =

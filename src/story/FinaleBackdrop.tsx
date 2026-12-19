@@ -1,8 +1,5 @@
 import { useStackedLayout } from './preferences'
 
-/** Feedback #65 (prototype): set to false to turn the collage off (the veil stays). */
-export const SHOW_FINALE_COLLAGE = true
-
 // Small prints of every photograph and image on the site, past and present, built by
 // scripts/collage-thumbs.sh. Only the URLs are bundled; the files load when the collage mounts.
 const prints = Object.values(import.meta.glob<string>('../assets/collage/*.webp', { eager: true, query: '?url', import: 'default' }))
@@ -35,7 +32,7 @@ export function FinaleBackdrop({ finaleIndex, active }: { finaleIndex: number; a
   return (
     <>
       <div className="finale-veil" data-visible={visible} aria-hidden="true" />
-      {SHOW_FINALE_COLLAGE && active >= finaleIndex - 1 && <FinaleCollage visible={visible} />}
+      {active >= finaleIndex - 1 && <FinaleCollage visible={visible} />}
     </>
   )
 }
