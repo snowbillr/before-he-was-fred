@@ -86,7 +86,7 @@ export default {
       ],
       figure: {
         src: qazvinHotel, alt: 'A two-story hotel with arched openings and a columned porch, viewed above trees',
-        caption: 'A hotel in Qazvin photographed between 1880 and 1896, in the town where Fritz and Strauss first stopped, at the Grand Hotel.',
+        caption: 'Qazvin, where Fritz and Strauss first stopped to rest: one of the town’s hotels, photographed between 1880 and 1896, decades before their visit.',
         creator: 'Antoin Sevruguin / Museum Rietberg',
         source: 'https://commons.wikimedia.org/wiki/File:Museum-Rietberg-Z%C3%BCrich-2023.00010.28.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
