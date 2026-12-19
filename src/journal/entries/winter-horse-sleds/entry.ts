@@ -10,7 +10,7 @@ export default {
   paragraphs: [
     'When the Ford broke down, Fritz and Strauss hired a horse sled in Taşlıçay and transferred luggage from the truck.[[p07-s12]][[p07-s13]] Fritz wrote that the horses gave their best on the way to Eleşkirt.[[p08-s04]] On the January 1 attempt to cross the Tahir Mountains, the horses sank past their knees in the snow.[[p08-s39]] Strauss went ahead in the whiteout, and more than an hour passed before Fritz saw him again.[[p08-s45]][[p08-s48]][[p08-s50]]',
     'On January 6 the sled carried them downhill toward Delal.[[p10-s35]] The next morning they traveled in a group of four sleds, including one carrying the post.[[p10-s38]][[p10-s39]][[p10-s40]]',
-    'Anadolu Agency uses the Turkish name atlı kızak for horse-drawn sled rides on frozen Lake Çıldır in eastern Anatolia. Those rides offer a modern comparison, not a record of how people traveled the mountain roads in the winter of 1939–40.',
+    'In Turkish a horse-drawn sled is an atlı kızak. On frozen Lake Çıldır in eastern Anatolia, horse sleds still carry people across the ice each winter.',
   ],
   figure: {
     src: siberianSledge,
