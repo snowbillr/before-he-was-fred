@@ -1,4 +1,7 @@
 import type { JournalEntry } from '../../model'
+// TODO(image): download https://upload.wikimedia.org/wikipedia/commons/9/9f/Medovik.jpg
+// resize it to ~1280px wide, save it as ./medovik.webp, then uncomment this import and the figure below.
+// import medovik from './medovik.webp'
 
 export default {
   id: 'cake',
@@ -8,4 +11,10 @@ export default {
   paragraphs: [
     'The cake came with the cocoa in a small Erzurum café, loud with radio music. It was, Fritz wrote, “as in the small Russian confectionery of blessed memory.”[[p11-s38]]',
   ],
+  // figure: {
+  //   src: medovik, alt: 'A slice of layered honey cake',
+  //   caption: 'A slice of medovik, a layered honey cake long sold in Russian confectioneries. Modern photograph, resized.',
+  //   creator: 'Edinburgh blog', source: 'https://commons.wikimedia.org/wiki/File:Medovik.jpg',
+  //   license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', modern: true,
+  // },
 } satisfies JournalEntry

@@ -1,4 +1,5 @@
 import type { JournalEntry } from '../../model'
+import pistachios from './pistachios-iran.webp'
 
 export default {
   id: 'pistachios',
@@ -9,4 +10,10 @@ export default {
     'At dusk on the bus from Khoy to Maku, they stopped in a small village. In what Fritz called a “picturesque opium den” they drank tea and scraped together a few more pistachios from the bottom of the briefcase.[[p03-s13]][[p03-s14]]',
     'In the letter he calls them “your pistachios, Junilein.”[[p03-s14]]',
   ],
+  figure: {
+    src: pistachios, alt: 'Pistachio nuts in their split shells, filling a box with patterned inner walls',
+    caption: 'Pistachio nuts from Iran. Modern photograph, resized.',
+    creator: 'Amin', source: 'https://commons.wikimedia.org/wiki/File:Pistachio_nuts_from_Iran.jpg',
+    license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
+  },
 } satisfies JournalEntry
