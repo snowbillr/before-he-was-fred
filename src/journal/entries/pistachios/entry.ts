@@ -1,5 +1,6 @@
 import type { JournalEntry } from '../../model'
 import pistachios from './pistachios-iran.webp'
+import fruitStall from './sevruguin-fruit-stall.webp'
 
 export default {
   id: 'pistachios',
@@ -16,4 +17,10 @@ export default {
     creator: 'Amin', source: 'https://commons.wikimedia.org/wiki/File:Pistachio_nuts_from_Iran.jpg',
     license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
   },
+  additionalFigures: [{
+    src: fruitStall, alt: 'Men in turbans and caps sit in front of a market stall heaped with melons and baskets of goods',
+    caption: 'A fruit and dry-goods stall in Persia, photographed by Antoin Sevruguin, who worked in Tehran until his death in 1933. Fritz’s pistachios came from home in Tehran, carried in his briefcase.',
+    creator: 'Antoin Sevruguin', source: 'https://commons.wikimedia.org/wiki/File:Antoin_Sevruguin_fruitseller.jpg',
+    license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/File:Antoin_Sevruguin_fruitseller.jpg',
+  }],
 } satisfies JournalEntry
