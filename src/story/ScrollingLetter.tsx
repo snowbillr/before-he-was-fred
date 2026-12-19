@@ -1,0 +1,231 @@
+import { memo, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import type { CSSProperties, RefObject } from 'react'
+import { letterBook } from './letter'
+import { formatMissingPages } from './letterBook'
+import type { LetterBookItem } from './letterBook'
+import { Scan } from './Scan'
+import { useReducedMotion } from './preferences'
+
+type PageItem = Extract<LetterBookItem, { kind: 'page' }>
+type MissingItem = Extract<LetterBookItem, { kind: 'missing' }>
+
+/** Phones stack the scan above the text and zoom it to the sentence being read. */
+const phoneQuery = window.matchMedia('(width <= 640px)')
+const subscribePhone = (listener: () => void) => {
+  phoneQuery.addEventListener('change', listener)
+  return () => phoneQuery.removeEventListener('change', listener)
+}
+const usePhone = () => useSyncExternalStore(subscribePhone, () => phoneQuery.matches)
+
+/** How far down the scroller the reading line sits: below the sticky scan strip on phones. */
+const readingLine = (phone: boolean) => phone ? .62 : .3
+const headingId = (key: string) => `letter-${key}`
+const chipLabel = (item: LetterBookItem) =>
+  item.kind === 'page' ? `${item.page.page}` : item.from === item.to ? `${item.from}` : `${item.from}–${item.to}`
+
+/**
+ * The whole letter as one scroll: every surviving page with its scan beside (or, on phones, above)
+ * its sentences in German and English, and a marker where pages are missing. The sentence crossing
+ * the reading line is highlighted on its scan; hovering or tapping a sentence highlights it too.
+ * Scans load only once their page comes near. Remount (key it) to open at another place.
+ */
+export function ScrollingLetter({ scroller, startKey, startSentenceId }: {
+  scroller: RefObject<HTMLDivElement | null>
+  startKey: string
+  startSentenceId?: string
+}) {
+  const phone = usePhone()
+  const reducedMotion = useReducedMotion()
+  const head = useRef<HTMLDivElement>(null)
+  const [current, setCurrent] = useState(startKey)
+  const [reading, setReading] = useState<string | null>(startSentenceId ?? null)
+  const [hovered, setHovered] = useState<string | null>(null)
+  const [near, setNear] = useState<ReadonlySet<string>>(() => new Set([startKey]))
+
+  // The sticky header's height and the scroller's, for the sticky scans' size and position.
+  useEffect(() => {
+    const root = scroller.current
+    const header = head.current
+    if (!root || !header) return
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty('--letter-head', `${header.offsetHeight}px`)
+      root.style.setProperty('--letter-view', `${root.clientHeight}px`)
+    })
+    observer.observe(root)
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [scroller])
+
+  // Open at the requested page, or with the requested sentence on the reading line (after the
+  // dialog has opened, so there is layout). Arriving from a citation, focus moves to that page.
+  useEffect(() => {
+    const root = scroller.current
+    if (!root) return
+    if (!startSentenceId) {
+      root.querySelector<HTMLElement>(`[data-page-key="${startKey}"]`)?.scrollIntoView({ block: 'start' })
+      return
+    }
+    const sentence = root.querySelector<HTMLElement>(`[data-sentence="${startSentenceId}"]`)
+    if (!sentence) return
+    const view = root.getBoundingClientRect()
+    root.scrollBy({ top: sentence.getBoundingClientRect().top - view.top - view.height * readingLine(phoneQuery.matches) + 4 })
+    document.getElementById(headingId(startKey))?.focus({ preventScroll: true })
+  }, [scroller, startKey, startSentenceId])
+
+  // The reading line, a thin band a third of the way down (below the sticky scan strip on phones):
+  // the sentence crossing it is the one being read. Only crossings fire, so scrolling costs nothing.
+  // The current page is the last one whose top has passed the line, settled again when a scroll ends.
+  useEffect(() => {
+    const root = scroller.current
+    if (!root) return
+    const line = readingLine(phone)
+    const sections = [...root.querySelectorAll<HTMLElement>('[data-page-key]')]
+    const settlePage = () => {
+      const { top, height } = root.getBoundingClientRect()
+      const passed = sections.filter((section) => section.getBoundingClientRect().top <= top + height * line)
+      const key = (passed.at(-1) ?? sections[0])?.dataset.pageKey
+      if (key) setCurrent(key)
+    }
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const id = (entry.target as HTMLElement).dataset.sentence
+        if (entry.isIntersecting && id) setReading(id)
+      }
+      settlePage()
+    }, { root, rootMargin: `-${line * 100}% 0px -${(1 - line) * 100 - 4}% 0px` })
+    root.querySelectorAll('[data-sentence]').forEach((element) => observer.observe(element))
+    sections.forEach((element) => observer.observe(element))
+    root.addEventListener('scrollend', settlePage)
+    return () => {
+      observer.disconnect()
+      root.removeEventListener('scrollend', settlePage)
+    }
+  }, [scroller, phone])
+
+  // Lazy scans: a page's scan loads once the page has stayed within about a screen and a half for
+  // a moment (so a smooth jump doesn't load every page it passes), and then stays loaded.
+  useEffect(() => {
+    const root = scroller.current
+    if (!root) return
+    const pending = new Map<string, number>()
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const key = (entry.target as HTMLElement).dataset.pageKey!
+        window.clearTimeout(pending.get(key))
+        pending.delete(key)
+        if (!entry.isIntersecting) continue
+        pending.set(key, window.setTimeout(() => {
+          pending.delete(key)
+          setNear((previous) => previous.has(key) ? previous : new Set([...previous, key]))
+        }, 180))
+      }
+    }, { root, rootMargin: '150% 0px' })
+    root.querySelectorAll('[data-page-key]').forEach((element) => observer.observe(element))
+    return () => {
+      observer.disconnect()
+      pending.forEach((timer) => window.clearTimeout(timer))
+    }
+  }, [scroller])
+
+  const jumpTo = (key: string) => {
+    const section = scroller.current?.querySelector<HTMLElement>(`[data-page-key="${key}"]`)
+    if (!section) return
+    setNear((previous) => previous.has(key) ? previous : new Set([...previous, key]))
+    section.scrollIntoView({ block: 'start', behavior: reducedMotion ? 'auto' : 'smooth' })
+    document.getElementById(headingId(key))?.focus({ preventScroll: true })
+    setCurrent(key)
+  }
+
+  const active = hovered ?? reading
+  const currentItem = letterBook.items[letterBook.getBookIndex(current)]
+  return (
+    <>
+      <div className="letter-sticky" ref={head}>
+        <div className="letter-header">
+          <h2 id="overlay-title" tabIndex={-1}>Fritz’s letter</h2>
+          <p className="letter-current">
+            {currentItem?.kind === 'missing'
+              ? `${formatMissingPages(currentItem.from, currentItem.to)} (missing)`
+              : `Page ${currentItem?.kind === 'page' ? currentItem.page.page : 1} of ${letterBook.totalPageNumber}`}
+          </p>
+        </div>
+        <nav className="letter-pages" aria-label="Jump to page">
+          {letterBook.items.map((item) => (
+            <button key={item.key} type="button" className={item.kind === 'missing' ? 'letter-page-missing' : undefined}
+              aria-label={item.kind === 'page' ? `Page ${item.page.page}` : `${formatMissingPages(item.from, item.to)}, missing`}
+              aria-current={item.key === current ? 'page' : undefined} onClick={() => jumpTo(item.key)}>
+              {chipLabel(item)}
+            </button>
+          ))}
+        </nav>
+      </div>
+      <p className="scroll-letter-hint">
+        Each sentence in Fritz’s German typescript, with its English translation. The one you are reading
+        is marked on the scan; hover over or tap a sentence to find it there.
+      </p>
+      {letterBook.items.map((item, index) => item.kind === 'page'
+        ? <ScrollPage key={item.key} item={item} near={near.has(item.key)} phone={phone}
+          active={active && item.page.sentences.some(({ id }) => id === active) ? active : null}
+          hover={setHovered} select={setReading} />
+        : <MissingPages key={item.key} item={item} next={letterBook.items[index + 1]} jumpTo={jumpTo} />)}
+    </>
+  )
+}
+
+/** One page: its scan, sticky beside its sentences, with the active sentence marked on both. */
+const ScrollPage = memo(function ScrollPage({ item, near, phone, active, hover, select }: {
+  item: PageItem
+  near: boolean
+  phone: boolean
+  active: string | null
+  hover: (id: string | null) => void
+  select: (id: string) => void
+}) {
+  const { page, scan } = item
+  const activeSentence = active ? page.sentences.find(({ id }) => id === active) : undefined
+  // Phones show a strip zoomed to the sentence; until one is active there, the page's first.
+  const shown = activeSentence ?? (phone ? page.sentences[0] : undefined)
+  const calibration = page.calibration
+  return (
+    <section className="scroll-page" data-page-key={item.key} aria-labelledby={headingId(item.key)}>
+      <h3 id={headingId(item.key)} tabIndex={-1}>Page {page.page}</h3>
+      <div className="scroll-page-body">
+        <div className="scroll-page-scan"
+          style={calibration ? { '--scan-aspect': calibration.width / calibration.height } as CSSProperties : undefined}>
+          {near
+            ? <Scan page={page} scan={scan} sentences={shown ? [shown] : []} full={!phone || !shown} />
+            : <div className="scan-placeholder" role="img" aria-label={`Original typescript, page ${page.page} (loading)`} />}
+        </div>
+        <div className="scroll-sentences">
+          {page.sentences.map((sentence) => (
+            // Hover and tap are a pointer convenience; keyboard and screen-reader users follow the reading line.
+            <p key={sentence.id} data-sentence={sentence.id} className={sentence.id === active ? 'active' : undefined}
+              onMouseEnter={() => hover(sentence.id)} onMouseLeave={() => hover(null)} onClick={() => select(sentence.id)}>
+              <span lang="de" className="sentence-de">{sentence.de}</span>
+              <span lang="en" className="sentence-en">{sentence.en}</span>
+            </p>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+})
+
+function MissingPages({ item, next, jumpTo }: { item: MissingItem; next?: LetterBookItem; jumpTo: (key: string) => void }) {
+  const pages = formatMissingPages(item.from, item.to)
+  return (
+    <section className="scroll-page missing-pages-card" data-page-key={item.key} aria-labelledby={headingId(item.key)}>
+      <p className="kicker">Missing from archive</p>
+      <h3 id={headingId(item.key)} tabIndex={-1}>{pages} are missing</h3>
+      <p>
+        {pages} of Fritz Riesenfeld’s original typescript are lost.
+        {next?.kind === 'page' && ` The surviving letter resumes on page ${next.page.page}.`}
+      </p>
+      {next?.kind === 'page' && (
+        <div className="missing-pages-nav">
+          <button type="button" onClick={() => jumpTo(next.key)}>Continue to page {next.page.page} ↓</button>
+        </div>
+      )}
+    </section>
+  )
+}
