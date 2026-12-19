@@ -1,5 +1,5 @@
 import type { JournalEntry } from '../../model'
-import koobideh from './koobideh-bonab.webp'
+import shashlik from './samarkand-shashlik-grill.webp'
 
 export default {
   id: 'kebab',
@@ -11,9 +11,9 @@ export default {
     'In Khoy on December 22, after a morning in the bazaar, lunch was “good kebab” with {{doogh|doogh}} to drink.[[p03-s10]] Fritz typed it “Kabab.”[[p03-s10]]',
   ],
   figure: {
-    src: koobideh, alt: 'A long grilled minced-meat kebab on a plate with grilled tomatoes, a green pepper, onion and a lime half',
-    caption: 'Kabab koobideh, minced-meat kebab, in the style of Bonab, a town near Tabriz in Iranian Azerbaijan. Fritz lunched on “good kebab” in Khoy. Modern photograph, resized.',
-    creator: 'Vathlu', source: 'https://commons.wikimedia.org/wiki/File:Iranian_Kabab_Koobideh_(Bonab_style).jpg',
-    license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', modern: true,
+    src: shashlik, alt: 'A man in a turban and robe sitting behind a long charcoal grill, a boy in a striped robe standing beside him',
+    caption: 'A shashlik seller at his charcoal grill in Samarkand, photographed in color by Sergei Prokudin-Gorskii between 1905 and 1915: grilled meat of the kind Fritz lunched on in Khoy.',
+    creator: 'Sergei Prokudin-Gorskii / Library of Congress', source: 'https://www.loc.gov/item/2018680218/',
+    license: 'No known restrictions', licenseUrl: 'https://www.loc.gov/item/2018680218/',
   },
 } satisfies JournalEntry
