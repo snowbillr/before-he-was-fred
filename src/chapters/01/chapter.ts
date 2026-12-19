@@ -35,7 +35,7 @@ export default {
       figure: {
         src: tehranMedicalFaculty,
         alt: 'Men in dark suits and white coats stand among dissecting tables in a hall hung with anatomical charts.',
-        caption: 'Reza Shah and the physician Abol Ghassem Bakhtiar at the opening of the Faculty of Medicine of the new University of Tehran, about 1934, in the school’s anatomy hall. The government’s efforts to recruit German-Jewish physicians, described above, came in these same years of building modern medicine in Iran. No refugee is identified in this photograph.',
+        caption: 'Reza Shah and the physician Abol Ghassem Bakhtiar at the opening of the Faculty of Medicine of the new University of Tehran, about 1934, in the school’s anatomy hall. The government’s efforts to recruit German-Jewish physicians, described above, came in these same years of building modern medicine in Iran.',
         creator: 'Unknown photographer',
         source: 'https://commons.wikimedia.org/wiki/File:OpeningCeremony-TehranUMedicine.jpg',
         license: 'PD-Iran', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Iran',

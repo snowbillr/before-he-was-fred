@@ -12,7 +12,7 @@ export default {
   ],
   figure: {
     src: cinnamonTea, alt: 'A tulip-shaped Turkish tea glass of clear red cinnamon tea on a saucer',
-    caption: 'Cinnamon tea (tarçın çayı) in a Turkish tea glass. Modern photograph, resized; it shows the kind of drink Fritz describes, not his cup.',
+    caption: 'Cinnamon tea (tarçın çayı), red and clear, in a Turkish tea glass. Modern photograph, resized.',
     creator: 'Hari1414', source: 'https://commons.wikimedia.org/wiki/File:Tar%C3%A7%C4%B1n_%C3%A7ay%C4%B1_2013-11-23_01-56.jpg',
     license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', modern: true,
   },

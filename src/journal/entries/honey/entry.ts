@@ -13,7 +13,7 @@ export default {
   ],
   // figure: {
   //   src: honeycomb, alt: 'A slab of golden honeycomb',
-  //   caption: 'Honeycomb, photographed by a Turkish Wikipedia contributor. Modern photograph, resized; not the road workers’ honey at Tahir.',
+  //   caption: 'A slab of honeycomb. Modern photograph, resized.',
   //   creator: 'Merdal', source: 'https://commons.wikimedia.org/wiki/File:Honey_comb.jpg',
   //   license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', modern: true,
   // },

@@ -13,7 +13,7 @@ export default {
   ],
   // figure: {
   //   src: biscuitTin, alt: 'An old Huntley & Palmers biscuit tin',
-  //   caption: 'An old Huntley & Palmers biscuit tin. The British firm’s biscuits were sold far beyond Britain in the period, but this is not what Fritz bought at Çetinkaya. Modern photograph.',
+  //   caption: 'An old Huntley & Palmers biscuit tin. The British firm’s biscuits were sold far beyond Britain in the period. Modern photograph.',
   //   creator: 'Alf van Beem', source: 'https://commons.wikimedia.org/wiki/File:Huntley_%26_Palmers_Biscuits_tin,_pic3.JPG',
   //   license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', modern: true,
   // },

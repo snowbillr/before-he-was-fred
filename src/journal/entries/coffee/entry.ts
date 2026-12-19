@@ -12,7 +12,7 @@ export default {
   ],
   figure: {
     src: ataturkCoffee, alt: 'Atatürk, in a dark suit and hat, sips from a small coffee cup beside a small white table',
-    caption: 'Mustafa Kemal Atatürk drinking Turkish coffee on June 2, 1930. A photograph of how Turkish coffee was served in the period, not of the gendarmes’ coffee or the Egitto’s.',
+    caption: 'Mustafa Kemal Atatürk drinking Turkish coffee on June 2, 1930.',
     creator: 'Unknown photographer', source: 'https://commons.wikimedia.org/wiki/File:Atat%C3%BCrk_drinking_Turkish_coffee,_1930.jpg',
     license: 'PD-Turkey', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Turkey',
   },

@@ -12,7 +12,7 @@ export default {
   ],
   figure: {
     src: teaServer, alt: 'A man in white holds a tray of small glasses beside a counter with a samovar and teapots',
-    caption: 'A server with a tray of glasses at an open-air refreshment stall in Persia, 1933–34, with a samovar on the counter behind him. The archive catalogs it as an outdoor coffee bar. Not a place Fritz stopped.',
+    caption: 'A server with a tray of tea glasses at an open-air refreshment stall in Persia, 1933–34, with a samovar on the counter behind him. The archive catalogs it as an outdoor coffee bar.',
     creator: 'Annemarie Schwarzenbach / Swiss National Library',
     source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-176.jpg',
     license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',

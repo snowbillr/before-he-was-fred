@@ -11,7 +11,7 @@ export default {
   ],
   figure: {
     src: karasu, alt: 'A shallow river with a wide gravel bed, green bushes, and snow-capped mountains behind',
-    caption: 'The Karasu, a headwater of the Euphrates, on the high plain west of Erzurum in May 2007. The railway from Erzurum toward Erzincan follows its valley for much of the way. Fritz doesn’t name the river he drank from. Modern photograph, resized.',
+    caption: 'The Karasu, a headwater of the Euphrates, on the high plain west of Erzurum in May 2007. The railway from Erzurum toward Erzincan follows its valley for much of the way. Modern photograph, resized.',
     creator: 'Herbert Frank', source: 'https://commons.wikimedia.org/wiki/File:Anatolische_Hochebene_westlich_von_Erzurum_(40381780741).jpg',
     license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', modern: true,
   },

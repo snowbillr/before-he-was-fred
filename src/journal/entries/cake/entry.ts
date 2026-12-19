@@ -13,7 +13,7 @@ export default {
   ],
   // figure: {
   //   src: medovik, alt: 'A slice of layered honey cake',
-  //   caption: 'A slice of medovik, a layered honey cake common in Russian confectioneries. Modern photograph, resized. Fritz doesn’t say what cake the Erzurum café served, only that it reminded him of “the small Russian confectionery of blessed memory.”',
+  //   caption: 'A slice of medovik, a layered honey cake long sold in Russian confectioneries. Modern photograph, resized.',
   //   creator: 'Edinburgh blog', source: 'https://commons.wikimedia.org/wiki/File:Medovik.jpg',
   //   license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', modern: true,
   // },

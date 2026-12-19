@@ -14,7 +14,7 @@ export default {
   ],
   // figure: {
   //   src: homeFries, alt: 'A plate of pan-fried potato pieces',
-  //   caption: 'Pan-fried potatoes. Modern photograph, resized; not the Mianeh lunch.',
+  //   caption: 'Pan-fried potatoes. Modern photograph, resized.',
   //   creator: 'Marshall Astor', source: 'https://commons.wikimedia.org/wiki/File:Flickr_lifeontheedge_3672951574--Home_fried_potatoes.jpg',
   //   license: 'CC BY-SA 2.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/', modern: true,
   // },

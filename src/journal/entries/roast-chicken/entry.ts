@@ -14,7 +14,7 @@ export default {
   ],
   // figure: {
   //   src: roastChicken, alt: 'A whole roast chicken',
-  //   caption: 'A roast chicken. Modern photograph, resized; not the Mianeh lunch or Abdil’s.',
+  //   caption: 'A roast chicken. Modern photograph, resized.',
   //   creator: 'Evan Swigart', source: 'https://commons.wikimedia.org/wiki/File:Max%27s_Roasted_Chicken_-_Evan_Swigart.jpg',
   //   license: 'CC BY 2.0', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/', modern: true,
   // },
