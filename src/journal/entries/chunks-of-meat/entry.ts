@@ -1,5 +1,5 @@
 import type { JournalEntry } from '../../model'
-import kavurmaEggs from './kavurma-eggs.webp'
+import streetCook from './istanbul-street-cook-1890.webp'
 
 export default {
   id: 'chunks-of-meat',
@@ -11,9 +11,9 @@ export default {
     '“We pounced on it like wolves,” Fritz wrote, “even though the sight alone would normally have made us retch.”[[p05-s12]] It tasted only of salt; they left it after the first bites, and the other guests took care of it.[[p05-s13]]',
   ],
   figure: {
-    src: kavurmaEggs, alt: 'Small pieces of fried meat with a fried egg on top, in a metal pan',
-    caption: 'Kavurma, fried chunks of meat with egg, at an Ankara restaurant: a Turkish dish like the meat-and-egg “slop” served at Kızıldize. Modern photograph, resized.',
-    creator: 'E4024', source: 'https://commons.wikimedia.org/wiki/File:Kavurma_and_eggs.jpg',
-    license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
+    src: streetCook, alt: 'A cook in a fez and apron stands under an awning at his street stall, with stacks of ring-shaped bread, loaves and pans of food in front of him',
+    caption: 'A street cook’s stall in Istanbul, about 1890, with stacked bread and pans of cooked food (photochrom print). Half a century later, at the snowbound inn at Kızıldize, Fritz and Strauss were served their meat and egg in a tin bowl.',
+    creator: 'Photoglob Co. / Detroit Publishing Co., Library of Congress', source: 'https://www.loc.gov/item/2001699448/',
+    license: 'Public domain', licenseUrl: 'https://www.loc.gov/rr/print/res/114_detr.html',
   },
 } satisfies JournalEntry
