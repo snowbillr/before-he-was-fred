@@ -1,5 +1,5 @@
 import type { JournalEntry } from '../../model'
-import lakeCildirSled from './lake-cildir-sled.jpg'
+import siberianSledge from './siberian-posting-sledge-1885.webp'
 
 export default {
   id: 'winter-horse-sleds',
@@ -13,13 +13,12 @@ export default {
     'Anadolu Agency uses the Turkish name atlı kızak for horse-drawn sled rides on frozen Lake Çıldır in eastern Anatolia. Those rides offer a modern comparison, not a record of how people traveled the mountain roads in the winter of 1939–40.',
   ],
   figure: {
-    src: lakeCildirSled,
-    alt: 'A horse pulling a sled across frozen Lake Çıldır.',
-    caption: 'A horse-drawn sled on frozen Lake Çıldır in northeastern Turkey, 2020. Sleds drawn by horses carried Fritz and Strauss over the Tahir pass in January 1940.',
-    creator: 'Ringofener',
-    source: 'https://commons.wikimedia.org/wiki/File:Atl%C4%B1_K%C4%B1zak_in_%C3%87%C4%B1ld%C4%B1r_Lake.jpg',
-    license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
-    modern: true,
+    src: siberianSledge,
+    alt: 'A covered sledge harnessed to horses on snow, a driver on the box and a bundled passenger inside.',
+    caption: 'A Siberian posting sledge with its horses on a cold morning, photographed in 1885 by George A. Frost on George Kennan\'s journey: travel by horse sled in deep winter, as Fritz and Strauss crossed the Tahir pass in January 1940.',
+    creator: 'George A. Frost / George Kennan Papers, Library of Congress',
+    source: 'https://www.loc.gov/item/99615511/',
+    license: 'No known restrictions', licenseUrl: 'https://www.loc.gov/item/99615511/',
   },
   sources: [
     { label: 'Anadolu Agency, “Buzla kaplı gölün vazgeçilmezi: Atlı kızak” (horse sleds on frozen Lake Çıldır)', url: 'https://h.aa.com.tr/tr/yasam/buzla-kapli-golun-vazgecilmezi-atli-kizak/1058548' },
