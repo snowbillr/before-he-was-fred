@@ -862,9 +862,8 @@ body:has(.finale-veil[data-visible=true]) .date-ticker { opacity: 0; transition:
   pointer-events: none;
   mask-image: radial-gradient(ellipse 48% 52% at 50% 50%, rgb(0 0 0 / .35), #000 85%);
 }
-/* A paper backdrop under the prints, so no map labels show through the gaps. */
-.finale-collage::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--color-paper); opacity: 0; transition: opacity 1200ms ease; }
-.finale-collage[data-visible=true]::before { opacity: .9; }
+/* Under the collage the veil turns to solid paper, so no map label or marker shows through. */
+body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--color-paper); }
 .collage-print {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -878,7 +877,7 @@ body:has(.finale-veil[data-visible=true]) .date-ticker { opacity: 0; transition:
 .collage-print img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.55) saturate(.7) contrast(.9); }
 .finale-collage[data-visible=true] .collage-print { opacity: .62; }
 @media (prefers-reduced-motion: reduce) {
-  .collage-print, .finale-collage::before { transition: none; }
+  .collage-print { transition: none; }
 }
 @media (width < 1024px) {
   /* The collage takes the whole screen behind the card, so the pinned map steps aside. */
