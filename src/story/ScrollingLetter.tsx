@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import type { CSSProperties, RefObject } from 'react'
 import { letterBook } from './letter'
 import { formatMissingPages } from './letterBook'
@@ -20,6 +20,7 @@ const usePhone = () => useSyncExternalStore(subscribePhone, () => phoneQuery.mat
 /** How far down the scroller the reading line sits: below the sticky scan strip on phones. */
 const readingLine = (phone: boolean) => phone ? .62 : .3
 const headingId = (key: string) => `letter-${key}`
+const noSentences: readonly string[] = []
 const chipLabel = (item: LetterBookItem) =>
   item.kind === 'page' ? `${item.page.page}` : item.from === item.to ? `${item.from}` : `${item.from}–${item.to}`
 
@@ -27,13 +28,26 @@ const chipLabel = (item: LetterBookItem) =>
  * The whole letter as one scroll: every surviving page with its scan beside (or, on phones, above)
  * its sentences in German and English, and a marker where pages are missing. The sentence crossing
  * the reading line is highlighted on its scan; hovering or tapping a sentence highlights it too.
- * Scans load only once their page comes near. Remount (key it) to open at another place.
+ * Scans load only once their page comes near. Opened from a citation, the cited sentences stay
+ * marked and the first of them starts on the reading line. Remount (key it) to open at another place.
  */
-export function ScrollingLetter({ scroller, startKey, startSentenceId }: {
+export function ScrollingLetter({ scroller, startKey, cited }: {
   scroller: RefObject<HTMLDivElement | null>
   startKey: string
-  startSentenceId?: string
+  cited?: readonly string[]
 }) {
+  // The cited sentences by page, in letter order, whatever order the citation listed them in.
+  const citedByPage = useMemo(() => {
+    const ids = new Set(cited)
+    const byPage = new Map<string, string[]>()
+    for (const item of letterBook.items) {
+      if (item.kind !== 'page') continue
+      const onPage = item.page.sentences.filter(({ id }) => ids.has(id)).map(({ id }) => id)
+      if (onPage.length) byPage.set(item.key, onPage)
+    }
+    return byPage
+  }, [cited])
+  const startSentenceId = citedByPage.values().next().value?.[0]
   const phone = usePhone()
   const reducedMotion = useReducedMotion()
   const head = useRef<HTMLDivElement>(null)
@@ -67,8 +81,12 @@ export function ScrollingLetter({ scroller, startKey, startSentenceId }: {
     }
     const sentence = root.querySelector<HTMLElement>(`[data-sentence="${startSentenceId}"]`)
     if (!sentence) return
+    // Measured while the dialog may still be scaling in, so undo its scale. The sentence's top sits
+    // a little above the line, keeping the sentence before it clear of the band.
     const view = root.getBoundingClientRect()
-    root.scrollBy({ top: sentence.getBoundingClientRect().top - view.top - view.height * readingLine(phoneQuery.matches) + 4 })
+    const scale = view.height ? root.offsetHeight / view.height : 1
+    const offset = (sentence.getBoundingClientRect().top - view.top) * scale
+    root.scrollBy({ top: offset - root.clientHeight * readingLine(phoneQuery.matches) + 8 })
     document.getElementById(headingId(startKey))?.focus({ preventScroll: true })
   }, [scroller, startKey, startSentenceId])
 
@@ -166,18 +184,20 @@ export function ScrollingLetter({ scroller, startKey, startSentenceId }: {
       {letterBook.items.map((item, index) => item.kind === 'page'
         ? <ScrollPage key={item.key} item={item} near={near.has(item.key)} phone={phone}
           active={active && item.page.sentences.some(({ id }) => id === active) ? active : null}
-          hover={setHovered} select={setReading} />
+          cited={citedByPage.get(item.key) ?? noSentences} hover={setHovered} select={setReading} />
         : <MissingPages key={item.key} item={item} next={letterBook.items[index + 1]} jumpTo={jumpTo} />)}
     </>
   )
 }
 
 /** One page: its scan, sticky beside its sentences, with the active sentence marked on both. */
-const ScrollPage = memo(function ScrollPage({ item, near, phone, active, hover, select }: {
+const ScrollPage = memo(function ScrollPage({ item, near, phone, active, cited, hover, select }: {
   item: PageItem
   near: boolean
   phone: boolean
   active: string | null
+  /** The sentences on this page that the citation it was opened from cites. */
+  cited: readonly string[]
   hover: (id: string | null) => void
   select: (id: string) => void
 }) {
@@ -185,6 +205,8 @@ const ScrollPage = memo(function ScrollPage({ item, near, phone, active, hover, 
   const activeSentence = active ? page.sentences.find(({ id }) => id === active) : undefined
   // Phones show a strip zoomed to the sentence; until one is active there, the page's first.
   const shown = activeSentence ?? (phone ? page.sentences[0] : undefined)
+  // Marked on the scan: the cited sentences, and the active one. A phone's strip zooms to the active one.
+  const marked = page.sentences.filter(({ id }) => id === shown?.id || (!phone && cited.includes(id)))
   const calibration = page.calibration
   return (
     <section className="scroll-page" data-page-key={item.key} aria-labelledby={headingId(item.key)}>
@@ -193,14 +215,16 @@ const ScrollPage = memo(function ScrollPage({ item, near, phone, active, hover, 
         <div className="scroll-page-scan"
           style={calibration ? { '--scan-aspect': calibration.width / calibration.height } as CSSProperties : undefined}>
           {near
-            ? <Scan page={page} scan={scan} sentences={shown ? [shown] : []} full={!phone || !shown} />
+            ? <Scan page={page} scan={scan} sentences={marked} full={!phone || !shown} />
             : <div className="scan-placeholder" role="img" aria-label={`Original typescript, page ${page.page} (loading)`} />}
         </div>
         <div className="scroll-sentences">
           {page.sentences.map((sentence) => (
             // Hover and tap are a pointer convenience; keyboard and screen-reader users follow the reading line.
-            <p key={sentence.id} data-sentence={sentence.id} className={sentence.id === active ? 'active' : undefined}
+            <p key={sentence.id} data-sentence={sentence.id}
+              className={[sentence.id === active && 'active', cited.includes(sentence.id) && 'cited'].filter(Boolean).join(' ') || undefined}
               onMouseEnter={() => hover(sentence.id)} onMouseLeave={() => hover(null)} onClick={() => select(sentence.id)}>
+              {cited.includes(sentence.id) && <span className="sr-only">Cited: </span>}
               <span lang="de" className="sentence-de">{sentence.de}</span>
               <span lang="en" className="sentence-en">{sentence.en}</span>
             </p>

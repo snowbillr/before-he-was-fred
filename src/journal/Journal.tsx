@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 import { Paragraph } from '../story/Paragraph'
+import { citedLetterView } from '../story/model'
 import type { SentenceId } from '../story/model'
 import type { JournalResume, JournalView, LetterView } from '../story/overlay'
 import { Badge } from './Badge'
@@ -179,7 +180,7 @@ export default function Journal({ view, navigate, openLetter }: {
   const citeFromEntry = (sentenceIds: SentenceId[], trigger: HTMLButtonElement) => {
     // One button per run of citations, so this index finds the same button on the way back.
     const citationIndex = Array.from(left.current?.querySelectorAll('.citation') ?? []).indexOf(trigger)
-    openLetter({ mode: 'citation', sentenceIds }, here(citationIndex))
+    openLetter(citedLetterView(sentenceIds), here(citationIndex))
   }
 
   return (

@@ -10,7 +10,7 @@ import { Globe } from './Globe'
 import { OverlayHost } from './OverlayHost'
 import { useOverlay } from './useOverlay'
 import { StoryCard } from './StoryCard'
-import { chapterHref, coverHref, resolveChapterEnd, stepActivationLine, stepScrollBlock } from './model'
+import { chapterHref, citedLetterView, coverHref, resolveChapterEnd, stepActivationLine, stepScrollBlock } from './model'
 import type { Chapter } from './model'
 import { stackedLayout, useReducedMotion } from './preferences'
 
@@ -159,7 +159,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
               collectedStamps={(journalIndex.collectsAt.get(stepKey(chapter.id, item.id)) ?? []).flatMap((id) =>
                 journalEntries.filter((entry) => entry.id === id && entry.section === 'stamps' && entry.stamp))}
               finale={index === finaleIndex}
-              openLetter={(sentenceIds, trigger) => overlay.openLetter({ mode: 'citation', sentenceIds }, trigger)}
+              openLetter={(sentenceIds, trigger) => overlay.openLetter(citedLetterView(sentenceIds), trigger)}
               openJournal={openEntry}
               openMention={(entryId, trigger) => {
                 const entry = journalEntries.find(({ id }) => id === entryId)

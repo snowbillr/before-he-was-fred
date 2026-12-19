@@ -16,12 +16,10 @@ export type JournalView = {
 }
 export type JournalResume = { scroll: { left: number; right: number; spread: number }; citationIndex?: number }
 /**
- * `citation` shows one or more cited sentences (a run of adjacent citations), highlighted together.
- * `full` is the whole letter as one scroll, opened at the page `key` (or at `sentenceId` on it).
+ * The whole letter as one scroll, opened at the page `key`. From a citation, `cited` holds the cited
+ * sentences (a run of adjacent citations): they stay marked, and the first is on the reading line.
  */
-export type LetterView =
-  | { mode: 'citation'; sentenceIds: SentenceId[] }
-  | { mode: 'full'; key: string; sentenceId?: SentenceId }
+export type LetterView = { mode: 'full'; key: string; cited?: SentenceId[] }
 export type Overlay =
   | { kind: 'letter'; view: LetterView; returnTo?: JournalView }
   | { kind: 'journal'; view: JournalView }

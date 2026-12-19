@@ -735,11 +735,7 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .entry-sources li + li { margin-top: 4px; }
 .entry-sources a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .letter-header { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 9px; margin-bottom: 10px; }
-.letter-header h2, .translations h3 { color: var(--color-ink-2); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
-.letter-controls { display: flex; gap: 5px; }
-.letter-controls button { font: 12px var(--font-typewriter); border: 1px solid var(--color-line); border-radius: 3px; padding: 7px; }
-.letter-controls button[aria-pressed=true] { background: var(--color-card); }
-.letter-controls button:disabled { opacity: .45; }
+.letter-header h2 { color: var(--color-ink-2); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 .scan { margin-bottom: 17px; }
 .scan svg, .scan img { display: block; width: 100%; background: var(--color-ink-2); box-shadow: 0 4px 10px rgb(28 25 23 / .18); }
 .scan.zoomed svg { height: 260px; }
@@ -748,21 +744,6 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .scan.full .scan-pan { transition: none; }
 .scan-highlight { fill: var(--color-highlight); opacity: .85; mix-blend-mode: multiply; }
 .scan figcaption { margin-top: 6px; color: var(--color-ink-2); font-size: 14px; }
-.translations { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
-.translations h3 { margin-bottom: 8px; }
-.translations p, .other-sentence { font-size: 16px; line-height: 1.52; margin-bottom: 10px; }
-.translations mark { background: rgb(253 230 138 / .55); color: inherit; }
-.german { font-family: var(--font-typewriter); }
-.german p, .german .other-sentence { font-size: 14px; }
-.other-sentence { display: block; text-align: start; color: var(--color-muted); }
-.other-sentence:hover { text-decoration: underline; }
-.letter-controls .letter-read-on { border-color: var(--color-accent); color: var(--color-accent); }
-.citation-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 10px; font: 11px/1 var(--font-typewriter); color: var(--color-ink-2); }
-.citation-pages span { margin-right: 3px; text-transform: uppercase; letter-spacing: .08em; }
-.citation-pages button { font: inherit; border: 1px solid var(--color-line); border-radius: 3px; padding: 6px 8px; background: var(--color-paper); }
-.citation-pages button[aria-current=page] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-paper); }
-.citation-pages .citation-pages-next { margin-left: auto; border-color: var(--color-accent); color: var(--color-accent); font-weight: bold; }
-.sentence-gap { color: var(--color-muted); letter-spacing: .2em; }
 .letter-pages { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
 .letter-pages button {
   font: 11px/1 var(--font-typewriter);
@@ -783,14 +764,6 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
   border-color: var(--color-ink);
   background: var(--color-card);
   color: var(--color-ink);
-}
-.missing-pages-note {
-  margin-bottom: 14px;
-  padding: 8px 10px;
-  border-left: 2px solid var(--color-accent);
-  background: var(--color-card);
-  font-size: 14px;
-  color: var(--color-ink-2);
 }
 .missing-pages-card {
   margin-top: 8px;
@@ -832,6 +805,10 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .scan-placeholder { aspect-ratio: var(--scan-aspect, .7); background: var(--color-card); box-shadow: 0 4px 10px rgb(28 25 23 / .12); }
 .scroll-sentences p { margin: 0 -8px; padding: 6px 8px; border-left: 3px solid transparent; border-radius: 2px; cursor: pointer; }
 .scroll-sentences p.active { border-left-color: var(--color-accent); background: rgb(253 230 138 / .45); }
+/* From a citation: the cited sentences keep a lighter mark after the reading line moves on. */
+.scroll-sentences p.cited { background: rgb(253 230 138 / .22); }
+.scroll-sentences p.cited.active { background: rgb(253 230 138 / .45); }
+.scroll-sentences p.cited:not(.active) { border-left-color: rgb(153 27 27 / .35); }
 .sentence-de { display: block; font: 13.5px/1.45 var(--font-typewriter); color: var(--color-ink-2); }
 .sentence-en { display: block; margin-top: 3px; font-size: 16px; line-height: 1.5; }
 .scroll-page.missing-pages-card { margin-top: 18px; padding: 24px 20px; }
@@ -1006,7 +983,6 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
   .topbar nav { gap: 6px; }
   .journal-button { gap: .35em; }
   .journal-button-count { padding: 0 3px; }
-  .translations { grid-template-columns: 1fr; }
   .scan.zoomed svg { height: 205px; }
   .scan.uncalibrated:not(.full) img { height: 205px; }
   .letter { --letter-pad: 16px; padding-bottom: 20px; }

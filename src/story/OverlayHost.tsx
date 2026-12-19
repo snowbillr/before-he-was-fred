@@ -14,7 +14,7 @@ export function OverlayHost({ state, closeLabel }: { state: OverlayState; closeL
     <Suspense fallback={null}>
       <OverlayFrame open={overlay !== null} kind={overlay?.kind} onClose={close} onClosed={restoreFocus} closeLabel={closeLabel}
         back={overlay?.kind === 'letter' && overlay.returnTo ? { label: 'Back to the journal', onClick: () => dispatch({ type: 'back' }) } : undefined}>
-        {overlay?.kind === 'letter' && <Letter view={overlay.view} navigate={(view) => dispatch({ type: 'navigate', view })} />}
+        {overlay?.kind === 'letter' && <Letter view={overlay.view} />}
         {overlay?.kind === 'journal' && (
           <Journal view={overlay.view} navigate={(view) => dispatch({ type: 'navigate', view })}
             openLetter={(view, returnTo) => dispatch({ type: 'open-letter', view, returnTo })} />

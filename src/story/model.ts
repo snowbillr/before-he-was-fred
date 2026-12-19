@@ -1,4 +1,5 @@
 import type { JournalEntry } from '../journal/model'
+import type { LetterView } from './overlay'
 
 export type Coordinate = [longitude: number, latitude: number]
 export type SentenceId = `p${number}-s${number}`
@@ -137,6 +138,10 @@ export function groupCitations(tokens: Token[]): GroupedToken[] {
 
 export const citationPage = (id: SentenceId) => Number(id.slice(1, 3))
 const citationSentence = (id: SentenceId) => Number(id.slice(5))
+
+/** The scrolling letter opened at a citation: on the page of its earliest cited sentence. */
+export const citedLetterView = (cited: SentenceId[]): LetterView =>
+  ({ mode: 'full', key: `page-${Math.min(...cited.map(citationPage))}`, cited })
 
 /** The distinct letter pages a citation group cites, in ascending order. */
 export function citationPages(ids: SentenceId[]) {
