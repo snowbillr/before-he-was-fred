@@ -1,8 +1,6 @@
 import type { JournalEntry } from '../../model'
 import skatJacks from './skat-jacks.svg'
-// TODO(image): download https://upload.wikimedia.org/wikipedia/commons/6/6a/Ni%C5%BCnik_%C5%BCo%C5%82%C4%99dny_z_wzoru_wuntuberskiego.png
-// resize it to ~1280px wide, save it as ./unter-of-acorns-1870.webp, then uncomment this import and the additionalFigures below.
-// import unterOfAcorns from './unter-of-acorns-1870.webp'
+import unterOfAcorns from './unter-of-acorns-1870.webp'
 
 export default {
   id: 'skat',
@@ -34,10 +32,10 @@ export default {
     creator: 'Before He Was Fred (illustration)', source: 'https://github.com/snowbillr/before-he-was-fred',
     license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', diagram: true,
   },
-  // additionalFigures: [{
-  //   src: unterOfAcorns, alt: 'An old German-suited playing card: the Unter of Acorns, a standing figure holding an acorn',
-  //   caption: 'The Unter of Acorns, the highest jack in German-suited Skat, from a German-suited deck of about 1870 (Bibliothèque nationale de France).',
-  //   creator: 'Unknown card maker / Bibliothèque nationale de France', source: 'https://commons.wikimedia.org/wiki/File:Ni%C5%BCnik_%C5%BCo%C5%82%C4%99dny_z_wzoru_wuntuberskiego.png',
-  //   license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
-  // }],
+  additionalFigures: [{
+    src: unterOfAcorns, alt: 'An old German-suited playing card, the Unter of Acorns: a double-ended figure in a green hat with acorn suit marks',
+    caption: 'The Unter of Acorns, the highest jack in German-suited Skat, from a German-suited deck of about 1870 (Bibliothèque nationale de France). Fritz finally got his Skat game aboard the Conte di Savoia.',
+    creator: 'Unknown card maker / Bibliothèque nationale de France', source: 'https://commons.wikimedia.org/wiki/File:Ni%C5%BCnik_%C5%BCo%C5%82%C4%99dny_z_wzoru_wuntuberskiego.png',
+    license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  }],
 } satisfies JournalEntry
