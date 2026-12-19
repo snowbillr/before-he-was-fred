@@ -9,3 +9,5 @@
 | roadside-hut-gorge.webp | https://commons.wikimedia.org/wiki/File:Reisgezelschap_bij_een_hut_langs_de_weg_in_een_kloof_in_Perzië,_RP-F-F01048-AS.jpg |
 | caravanserai-aliabad.webp | https://commons.wikimedia.org/wiki/File:Antoin-Sevruguin-Karawanserei-Museum-Rietberg-2023.00010.20.jpg |
 | caravanserai-gate-qom-road.webp | https://commons.wikimedia.org/wiki/File:Antoin-Sevruguin-Eingangstor-einer-Karawanserei-kurz-nach-Fertigstellung-Museum-Rietberg-2023.00010.77.jpg |
+| elburz-pass-road-schwarzenbach.webp | https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_Elburs-Gebirge_(Elburz)-_Passstrasse_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-06-144.jpg |
+| caravan-schwarzenbach.webp | https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien_-_Karawane_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-06-225.jpg |
