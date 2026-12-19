@@ -9,6 +9,7 @@ import tehranWinter from './tehran-winter-sevruguin.webp'
 import kenendehStation from './qazvin-road-kenendeh.webp'
 import qazvinTehranGate from './qazvin-tehran-gate.webp'
 import aliabadCaravanserai from './caravanserai-aliabad.webp'
+import elburzPassRoad from './elburz-pass-road-schwarzenbach.webp'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 const schwarzenbach = 'Annemarie Schwarzenbach / Swiss National Library'
@@ -173,6 +174,13 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:Kizil_Hauzen_Bridge_by_Eug%C3%A8ne_Flandin.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
+      additionalFigures: [{
+        src: elburzPassRoad, alt: 'A dirt road through a steep rocky gorge, with road workers clearing stones and horse carts on the road',
+        caption: 'A mountain pass road in Iran’s Elburz range in 1935, with road workers and horse carts: the kind of road the travelers took over the high range before Mianeh.',
+        creator: schwarzenbach,
+        source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_Elburs-Gebirge_(Elburz)-_Passstrasse_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-06-144.jpg',
+        license: 'Public domain', licenseUrl: publicDomain,
+      }],
       context: {
         title: 'The crossing before Mianeh',
         paragraphs: ['The Qaflankuh range near Mianeh is a plausible match, but Fritz did not name the mountains. The route shows the stop sequence, not a known pass or road alignment.[[p02-s09]] The lunch stop is read in the letter as Mianeh.[[p02-s09]]'],
