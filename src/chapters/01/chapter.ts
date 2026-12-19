@@ -5,6 +5,10 @@ import roadsideTeahouse from './roadside-teahouse.webp'
 import qezelOwzanBridge from './qezel-owzan-bridge.webp'
 import tabrizArch from './tabriz-arch.webp'
 import tehranMedicalFaculty from './tehran-medical-faculty.webp'
+import tehranWinter from './tehran-winter-sevruguin.webp'
+import kenendehStation from './qazvin-road-kenendeh.webp'
+import qazvinTehranGate from './qazvin-tehran-gate.webp'
+import aliabadCaravanserai from './caravanserai-aliabad.webp'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 const schwarzenbach = 'Annemarie Schwarzenbach / Swiss National Library'
@@ -55,6 +59,13 @@ export default {
         '“My beloved parents!” Fritz would write in {{german|German}} on Christmas Day.[[p01-s01]][[p01-s03]] Their farewell six days earlier had come so suddenly that everything he still meant to say “remained stuck in my chest.”[[p01-s06]] He waited nearly two hours in the garage, hoping they might come by once more. He thought back over his two years in Tehran and the loyal friends he had made there. He was also grateful he had been able to get his parents out of what he called “the immediate danger zone” in Nazi Germany.[[p01-s11]]',
         'Fritz was traveling with Justin Strauss, a fellow dentist.[[p01-s22]][[p04-s11]][[p04-s12]] Some of their luggage was already on its way to Tabriz on an earlier bus.[[p02-s11]][[p02-s18]] By then everyone was impatient to be off, and one passenger was still missing. At a quarter to five an Armenian girl finally arrived, with heaps of luggage, baskets of provisions, and a crowd of siblings and friends. Even the young man traveling with her had been waiting “full of impatience.”[[p01-s11]][[p01-s12]][[p01-s13]] After a noisy repacking, she sat beside the chauffeur and Fritz squeezed into the middle of the back seat.[[p01-s14]][[p01-s15]] They left Tehran at five, in the twilight, hardly speaking.[[p01-s17]][[p01-s18]]',
       ],
+      figure: {
+        src: tehranWinter, alt: 'Flat rooftops and walled courtyards of Tehran under snow, with bare trees and a tower in the distance',
+        caption: 'Tehran’s rooftops under snow, photographed by Antoin Sevruguin, undated: the city Fritz left on a December evening in 1939.',
+        creator: 'Antoin Sevruguin / Museum Rietberg',
+        source: 'https://commons.wikimedia.org/wiki/File:Antoin-Sevruguin-Teheran-im-Winter-Museum-Rietberg-2023.00010.9.jpg',
+        license: 'Public domain', licenseUrl: publicDomain,
+      },
       context: {
         title: 'Reading the route from the letter',
         paragraphs: [
@@ -77,6 +88,13 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_Hamadan-_Landstrasse_(Lokalisierung_unsicher)_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-001.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
+      additionalFigures: [{
+        src: kenendehStation, alt: 'A brick post station with an arcade of arches, a horse carriage outside and tall poplars',
+        caption: 'A post station at Kenendeh on the road to Qazvin, with a carriage at its arcade, undated: a stop on the same road decades before Fritz’s hired car.',
+        creator: 'Unknown photographer / Rijksmuseum',
+        source: 'https://commons.wikimedia.org/wiki/File:La_route_de_Kazrin_,_Kenendeh_,_Iran,_RP-F-00-6155.jpg',
+        license: 'Public domain', licenseUrl: publicDomain,
+      }],
     },
     {
       id: 'qazvin', kind: 'stop', at: 'qazvin', title: 'Qazvin', date: 'Dec 19, 1939 · 7:30 p.m.',
@@ -91,6 +109,13 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:Museum-Rietberg-Z%C3%BCrich-2023.00010.28.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
+      additionalFigures: [{
+        src: qazvinTehranGate, alt: 'A tiled gateway with minaret-like towers, men leading laden donkeys through it',
+        caption: 'Qazvin’s Tehran Gate, the gate facing the road from Tehran, with travelers and laden donkeys. Undated photograph.',
+        creator: 'Unknown photographer',
+        source: 'https://commons.wikimedia.org/wiki/File:Tehran_Gate_in_Qazvin_-_Old.jpg',
+        license: 'Rights status unknown', licenseUrl: 'https://commons.wikimedia.org/wiki/File:Tehran_Gate_in_Qazvin_-_Old.jpg',
+      }],
     },
     {
       id: 'qazvin-to-zanjan', kind: 'leg', title: 'Qazvin → Zanjan', date: 'Night of Dec 19–20, 1939',
@@ -105,6 +130,13 @@ export default {
         'Exhausted, they asked for a room at what Fritz called the town’s only hotel. Most doors were locked, and the key was nowhere to be found.[[p01-s27]][[p01-s28]] Once the other two travelers were settled, a door was forced open for Fritz and Strauss. It revealed just one bed, which suited them in the bitter cold.[[p01-s29]][[p01-s30]]',
         'The young man traveling with the girl came back to complain that his window had no glass. Fritz and Strauss murmured their deepest regrets: they could hardly fit two more people into their bed.[[p01-s31]][[p02-s01]][[p02-s02]] They slept well anyway. In the morning, the suspicious flutter of the “so-called curtains” made Fritz suspect their room was no better.[[p02-s03]]',
       ],
+      figure: {
+        src: aliabadCaravanserai, alt: 'The courtyard of a caravanserai with a long rectangular pool, arched rooms and two square towers',
+        caption: 'A caravanserai courtyard with a pool and towers, labeled “Aliabad” on the print, photographed by Antoin Sevruguin, undated. Travelers on Persia’s roads lodged in places like this; in Zanjan, Fritz and Strauss found a room in the town’s only hotel.',
+        creator: 'Antoin Sevruguin / Museum Rietberg',
+        source: 'https://commons.wikimedia.org/wiki/File:Antoin-Sevruguin-Karawanserei-Museum-Rietberg-2023.00010.20.jpg',
+        license: 'Public domain', licenseUrl: publicDomain,
+      },
     },
     {
       id: 'zanjan-to-taserkand', kind: 'leg', title: 'Zanjan → Taserkand', date: 'Dec 20, 1939', detail: 'from 8:30 a.m.',

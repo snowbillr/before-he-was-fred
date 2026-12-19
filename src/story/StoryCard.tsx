@@ -69,6 +69,7 @@ export function StoryCard({ step, chapter, active, journalEntries, stamp, collec
         {step.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} openMention={openMention} />)}
       </div>
       {step.figure && <FigureView figure={step.figure} />}
+      {step.additionalFigures?.map((figure) => <FigureView key={figure.source} figure={figure} />)}
       {step.context && (
         <aside className="context">
           <h3>{step.context.title}</h3>

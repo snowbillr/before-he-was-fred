@@ -1,5 +1,6 @@
 import type { JournalEntry } from '../../model'
 import walledVillage from './walled-village-snow.webp'
+import roadsideHut from './roadside-hut-gorge.webp'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 
@@ -19,6 +20,13 @@ export default {
     source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_befestigte_Siedlung_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-05-139.jpg',
     license: 'Public domain', licenseUrl: publicDomain,
   },
+  additionalFigures: [{
+    src: roadsideHut, alt: 'Travelers with rifles and pack horses stand beside a roadside hut at the foot of a rocky cliff in a gorge',
+    caption: 'Travelers with rifles and pack horses at a roadside hut in a gorge in Persia, photographed by Antoin Sevruguin, undated: a halt on the road like the nameless stops of Fritz’s journey.',
+    creator: 'Antoin Sevruguin / Rijksmuseum',
+    source: 'https://commons.wikimedia.org/wiki/File:Reisgezelschap_bij_een_hut_langs_de_weg_in_een_kloof_in_Perzi%C3%AB,_RP-F-F01048-AS.jpg',
+    license: 'Public domain', licenseUrl: publicDomain,
+  }],
   sources: [
     { label: 'GeoNames: Tāzeh Kand, Zanjan province', url: 'https://www.geonames.org/17601' },
     { label: 'Tazeh Kand: the many Iranian villages of that name (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Tazeh_Kand' },
