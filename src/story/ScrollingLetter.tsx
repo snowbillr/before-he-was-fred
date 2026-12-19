@@ -1,21 +1,13 @@
-import { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, RefObject } from 'react'
 import { letterBook } from './letter'
 import { formatMissingPages } from './letterBook'
 import type { LetterBookItem } from './letterBook'
 import { Scan } from './Scan'
-import { useReducedMotion } from './preferences'
+import { phoneLayout, usePhoneLayout, useReducedMotion } from './preferences'
 
 type PageItem = Extract<LetterBookItem, { kind: 'page' }>
 type MissingItem = Extract<LetterBookItem, { kind: 'missing' }>
-
-/** Phones stack the scan above the text and zoom it to the sentence being read. */
-const phoneQuery = window.matchMedia('(width <= 640px)')
-const subscribePhone = (listener: () => void) => {
-  phoneQuery.addEventListener('change', listener)
-  return () => phoneQuery.removeEventListener('change', listener)
-}
-const usePhone = () => useSyncExternalStore(subscribePhone, () => phoneQuery.matches)
 
 /** How far down the scroller the reading line sits: below the sticky scan strip on phones. */
 const readingLine = (phone: boolean) => phone ? .62 : .3
@@ -48,7 +40,8 @@ export function ScrollingLetter({ scroller, startKey, cited }: {
     return byPage
   }, [cited])
   const startSentenceId = citedByPage.values().next().value?.[0]
-  const phone = usePhone()
+  // Phones stack the scan above the text and zoom it to the sentence being read.
+  const phone = usePhoneLayout()
   const reducedMotion = useReducedMotion()
   const head = useRef<HTMLDivElement>(null)
   const [current, setCurrent] = useState(startKey)
@@ -86,7 +79,7 @@ export function ScrollingLetter({ scroller, startKey, cited }: {
     const view = root.getBoundingClientRect()
     const scale = view.height ? root.offsetHeight / view.height : 1
     const offset = (sentence.getBoundingClientRect().top - view.top) * scale
-    root.scrollBy({ top: offset - root.clientHeight * readingLine(phoneQuery.matches) + 8 })
+    root.scrollBy({ top: offset - root.clientHeight * readingLine(phoneLayout.matches) + 8 })
     document.getElementById(headingId(startKey))?.focus({ preventScroll: true })
   }, [scroller, startKey, startSentenceId])
 

@@ -1,13 +1,15 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 import { Paragraph } from '../story/Paragraph'
+import { phoneLayout } from '../story/preferences'
 import { citedLetterView } from '../story/model'
 import type { SentenceId } from '../story/model'
+import { letterStart } from '../story/overlay'
 import type { JournalResume, JournalView, LetterView } from '../story/overlay'
 import { Badge } from './Badge'
 import type { BadgeState } from './Badge'
 import { EntryBody } from './EntryBody'
-import { journalEntries, journalIndex } from './index'
+import { getEntry, journalIndex } from './index'
 import { markRead, useCollected, useUnread } from './progress'
 import type { JournalEntry } from './model'
 import { getSection, sections, SLOTS_PER_PAGE } from './sections'
@@ -17,8 +19,6 @@ import type { JournalPane } from './turn'
 
 const { order, firstSeen } = journalIndex
 const sectionOrder = sections.map(({ id }) => id)
-/** Matches the CSS breakpoint where the journal shows one page at a time. */
-const phone = () => typeof window !== 'undefined' && window.matchMedia('(width <= 640px)').matches
 const noCitation = () => {}
 
 /** The unread marker on a contents row, badge or stamp: a dot, with words for screen readers. */
@@ -139,7 +139,7 @@ export default function Journal({ view, navigate, openLetter }: {
     const previous = shown.current
     const next = { section: section.id, page, pane, entryId: selected?.id }
     shown.current = next
-    const onPhone = phone()
+    const onPhone = phoneLayout.matches
     if (!previous) {
       if (resume) {
         // Back from the letter: the same pages, scrolled where they were, focus where it was.
@@ -206,9 +206,9 @@ export default function Journal({ view, navigate, openLetter }: {
           </button>
           {selected ? (
             <EntryBody key={selected.id} entry={selected} openLetter={citeFromEntry}
-              openMention={(entryId) => {
-                // A mention can point into another section (a Money badge naming a Kit one).
-                const entry = journalEntries.find(({ id }) => id === entryId)
+              openEntry={(entryId) => {
+                // A mention can point into another section (a Money badge naming a Games one).
+                const entry = getEntry(entryId)
                 if (entry) navigate({ section: entry.section, entryId })
               }} />
           ) : (
@@ -216,7 +216,7 @@ export default function Journal({ view, navigate, openLetter }: {
               <p className="kicker">Journal</p>
               <h2 id="overlay-title" tabIndex={-1}>{section.title}</h2>
               <p className="journal-progress">{progress.found} of {progress.total} found</p>
-              {section.intro.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={noCitation} opensDialog={false} />)}
+              {section.intro.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={noCitation} inJournal />)}
             </div>
           )}
           {/* Keyed apart from the entry above: a shared key made React keep every old entry (#64). */}
@@ -300,7 +300,7 @@ export default function Journal({ view, navigate, openLetter }: {
           )}
           <div className="journal-footer">
             <p className="journal-letter-link">
-              <button type="button" ref={letterLink} onClick={() => openLetter({ mode: 'full', key: 'page-1' }, here())}>
+              <button type="button" ref={letterLink} onClick={() => openLetter(letterStart, here())}>
                 Fritz’s letter →
               </button>
             </p>

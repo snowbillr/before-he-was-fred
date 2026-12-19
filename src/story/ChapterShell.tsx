@@ -1,16 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
-import { journalEntries, journalIndex } from '../journal'
+import { cardJournal, getEntry, journalIndex } from '../journal'
 import { JournalButton } from '../journal/JournalButton'
-import { stepJournalEntries, stepKey } from '../journal/order'
-import type { JournalEntry } from '../journal/model'
+import { stepKey } from '../journal/order'
 import { collect } from '../journal/progress'
-import { FinaleCollage } from './FinaleCollage'
+import { FinaleBackdrop } from './FinaleBackdrop'
 import { Globe } from './Globe'
+import { letterStart } from './overlay'
 import { OverlayHost } from './OverlayHost'
 import { useOverlay } from './useOverlay'
 import { StoryCard } from './StoryCard'
-import { chapterHref, citedLetterView, coverHref, resolveChapterEnd, stepActivationLine, stepScrollBlock } from './model'
+import { chapterHref, citedLetterView, coverHref, finaleIndex as findFinale, resolveChapterEnd, stepActivationLine, stepScrollBlock } from './model'
 import type { Chapter } from './model'
 import { stackedLayout, useReducedMotion } from './preferences'
 
@@ -46,9 +46,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   const previous = chapters.find((entry) => entry.id === chapter.id - 1)
   const next = chapters.find((entry) => entry.id === chapter.id + 1)
   const chapterEnd = resolveChapterEnd(chapter, chapters)
-  // The journey's last card (Fred) closes the story: it takes the centre of the screen.
-  const finaleIndex = chapter.finale ? chapter.steps.length - 1 : -1
-  const finaleActive = finaleIndex >= 0 && active === finaleIndex
+  const finaleIndex = findFinale(chapter)
   const followLink = (event: MouseEvent<HTMLAnchorElement>, index: number, focusCard = false) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     if (event.currentTarget.hash === hash) {
@@ -61,8 +59,10 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   }
 
   // A card's Field Note button or inline mention always opens its entry, collecting it if need be.
-  const openEntry = (entry: JournalEntry, trigger: HTMLElement) => {
-    collect([entry.id])
+  const openEntry = (id: string, trigger: HTMLElement) => {
+    const entry = getEntry(id)
+    if (!entry) return
+    collect([id])
     overlay.openJournal({ section: entry.section, entryId: entry.id }, trigger)
   }
 
@@ -113,15 +113,14 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   return (
     <>
       <Globe chapter={chapter} active={active} reduced={reduced} />
-      {finaleIndex >= 0 && <div className="finale-veil" data-visible={finaleActive} aria-hidden="true" />}
-      {finaleIndex >= 0 && <FinaleCollage mounted={active >= finaleIndex - 1} visible={finaleActive} />}
+      {finaleIndex >= 0 && <FinaleBackdrop finaleIndex={finaleIndex} active={active} />}
       <header className="topbar">
         <div className="progress"><span style={{ width: `${((active + 1) / chapter.steps.length) * 100}%` }} /></div>
         <a className="site-name" href={coverHref} aria-label="Before He Was Fred — cover page">Before He Was Fred</a>
         <nav aria-label="Journey navigation">
           {previous && <a className="chapter-neighbor" href={chapterHref(previous.id)} aria-label={`Previous chapter: ${previous.title}`}>←</a>}
           <details ref={menu}>
-            <summary><span className="topbar-long">Chapter</span><span className="topbar-short">Ch.</span> {chapter.id} of 6</summary>
+            <summary><span className="topbar-long">Chapter</span><span className="topbar-short">Ch.</span> {chapter.id} of {chapters.length}</summary>
             <div className="chapter-menu" onClick={(event) => {
               if ((event.target as HTMLElement).closest('a') && menu.current) menu.current.open = false
             }}>
@@ -154,17 +153,10 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
         </section>
         {chapter.steps.map((item, index) => (
           <section key={item.id} className={index === finaleIndex ? 'step-section finale-section' : 'step-section'} data-story-index={index} id={item.id}>
-            <StoryCard step={item} chapter={chapter} active={active === index} journalEntries={stepJournalEntries(item, journalEntries)}
-              stamp={journalEntries.find(({ id }) => id === item.borderEvent?.stamp)}
-              collectedStamps={(journalIndex.collectsAt.get(stepKey(chapter.id, item.id)) ?? []).flatMap((id) =>
-                journalEntries.filter((entry) => entry.id === id && entry.section === 'stamps' && entry.stamp))}
+            <StoryCard step={item} chapter={chapter} active={active === index} {...cardJournal(chapter.id, item)}
               finale={index === finaleIndex}
               openLetter={(sentenceIds, trigger) => overlay.openLetter(citedLetterView(sentenceIds), trigger)}
-              openJournal={openEntry}
-              openMention={(entryId, trigger) => {
-                const entry = journalEntries.find(({ id }) => id === entryId)
-                if (entry) openEntry(entry, trigger)
-              }} />
+              openEntry={openEntry} />
           </section>
         ))}
         <footer className="chapter-end">
@@ -174,7 +166,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             <div className="finale-actions">
               <a href={chapterHref(chapterEnd.restartChapter.id)} onClick={(event) => followLink(event, -1)}>Restart the Journey ↺</a>
               <button type="button" className="finale-letter" aria-haspopup="dialog"
-                onClick={(event) => overlay.openLetter({ mode: 'full', key: 'page-1' }, event.currentTarget)}>Read the Full Letter</button>
+                onClick={(event) => overlay.openLetter(letterStart, event.currentTarget)}>Read the Full Letter</button>
             </div>
           ) : (
             <a href={chapterHref(chapter.id)} onClick={(event) => followLink(event, -1)}>Return to the chapter start ↑</a>

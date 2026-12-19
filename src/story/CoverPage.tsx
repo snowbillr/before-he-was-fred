@@ -4,6 +4,7 @@ import { useCollected } from '../journal/progress'
 import { CoverMap } from './CoverMap'
 import { FritzPortrait } from './FritzPortrait'
 import { chapterHref } from './model'
+import { letterStart } from './overlay'
 import { OverlayHost } from './OverlayHost'
 import { useOverlay } from './useOverlay'
 import type { Chapter } from './model'
@@ -30,7 +31,7 @@ export function CoverPage({ chapters }: { chapters: Chapter[] }) {
         <p className="cover-dek">On Christmas Day, Fritz Riesenfeld began a letter to the parents he’d left in Tehran. Follow his journey from Iran to America in his own words.</p>
         <a className="cover-begin" href={chapterHref(chapters[0].id)}>Begin the journey <span aria-hidden="true">→</span></a>
         <button type="button" className="cover-letter" aria-haspopup="dialog"
-          onClick={(event) => overlay.openLetter({ mode: 'full', key: 'page-1' }, event.currentTarget)}>Read Fritz’s letter</button>
+          onClick={(event) => overlay.openLetter(letterStart, event.currentTarget)}>Read Fritz’s letter</button>
         {showJournal && <JournalButton className="cover-journal" onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, trigger)} />}
       </header>
       <FritzPortrait className="cover-portrait" />

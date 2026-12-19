@@ -1,10 +1,9 @@
 import { stepReferences } from '../src/journal/order.ts'
-import { BORDER_EVENT_KINDS, tokenize } from '../src/story/model.ts'
+import { BORDER_EVENT_KINDS, LICENSES, tokenize } from '../src/story/model.ts'
 import { STAMP_SHAPES } from '../src/journal/model.ts'
 import { isCurrencyCode } from '../src/journal/money/currency.ts'
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-const license = /^(Public domain|PD-Turkey|PD-TR-currency|PD-Italy, PD-1996|PD-Italia|PD-Iran|CC0 1\.0|CC BY(?:-SA)? (?:2\.0|3\.0|4\.0)|CC BY-SA 2\.5|Rights status unknown|No known restrictions)$/
 const https = /^https:\/\//
 
 export const isSlug = (value) => typeof value === 'string' && slug.test(value)
@@ -13,7 +12,7 @@ export const filled = (value) => typeof value === 'string' && value.trim().lengt
 export function validateFigure(figure, path, check) {
   const { src, alt, caption, creator, source, license: rights, licenseUrl } = figure ?? {}
   check([src, alt, caption, creator].every(filled) && https.test(source) &&
-    https.test(licenseUrl) && license.test(rights), path, 'figure needs an image, alt text, caption, creator, source and open license')
+    https.test(licenseUrl) && LICENSES.includes(rights), path, 'figure needs an image, alt text, caption, creator, source and open license')
   check(figure?.diagram === undefined || typeof figure.diagram === 'boolean', path, 'figure.diagram must be a boolean')
 }
 

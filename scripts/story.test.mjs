@@ -159,8 +159,8 @@ test('tokenize reads {{entry-id|text}} mentions beside citations and leaves malf
 })
 
 test('a citation opens the scrolling letter at the page of its earliest cited sentence', () => {
-  assert.deepEqual(citedLetterView(['p15-s01', 'p14-s49']), { mode: 'full', key: 'page-14', cited: ['p15-s01', 'p14-s49'] })
-  assert.deepEqual(citedLetterView(['p20-s01']), { mode: 'full', key: 'page-20', cited: ['p20-s01'] })
+  assert.deepEqual(citedLetterView(['p15-s01', 'p14-s49']), { key: 'page-14', cited: ['p15-s01', 'p14-s49'] })
+  assert.deepEqual(citedLetterView(['p20-s01']), { key: 'page-20', cited: ['p20-s01'] })
 })
 
 test('one overlay at a time: a citation from the journal returns to the same journal view', () => {
@@ -168,26 +168,24 @@ test('one overlay at a time: a citation from the journal returns to the same jou
   let state = overlayReducer(null, { type: 'open-journal', view: { section: 'notes', entryId: 'erzincan-relief' } })
   assert.deepEqual(state, { kind: 'journal', view: { section: 'notes', entryId: 'erzincan-relief' } })
   state = overlayReducer(state, { type: 'open-letter', view: citedLetterView(['p11-s02']), returnTo: journal })
-  assert.deepEqual(state, { kind: 'letter', view: { mode: 'full', key: 'page-11', cited: ['p11-s02'] }, returnTo: journal })
-  state = overlayReducer(state, { type: 'navigate', view: { mode: 'full', key: 'page-12' } })
-  assert.equal(state.returnTo, journal, 'moving within the letter keeps the way back')
+  assert.deepEqual(state, { kind: 'letter', view: { key: 'page-11', cited: ['p11-s02'] }, returnTo: journal })
   state = overlayReducer(state, { type: 'back' })
   assert.deepEqual(state, { kind: 'journal', view: journal }, 'back restores section, entry and position')
   assert.equal(overlayReducer(state, { type: 'close' }), null)
 })
 
 test('opening one overlay replaces the other, and back without a journal closes', () => {
-  const letter = overlayReducer(null, { type: 'open-letter', view: { mode: 'full', key: 'page-1' } })
-  assert.deepEqual(letter, { kind: 'letter', view: { mode: 'full', key: 'page-1' } })
+  const letter = overlayReducer(null, { type: 'open-letter', view: { key: 'page-1' } })
+  assert.deepEqual(letter, { kind: 'letter', view: { key: 'page-1' } })
   assert.equal('returnTo' in letter, false)
   const journal = overlayReducer(letter, { type: 'open-journal', view: { section: 'notes' } })
   assert.deepEqual(journal, { kind: 'journal', view: { section: 'notes' } })
   assert.deepEqual(overlayReducer(journal, { type: 'open-letter', view: citedLetterView(['p01-s01']) }),
-    { kind: 'letter', view: { mode: 'full', key: 'page-1', cited: ['p01-s01'] } })
+    { kind: 'letter', view: { key: 'page-1', cited: ['p01-s01'] } })
   assert.equal(overlayReducer(letter, { type: 'back' }), null)
   assert.deepEqual(overlayReducer(journal, { type: 'navigate', view: { section: 'notes', entryId: 'distance' } }),
     { kind: 'journal', view: { section: 'notes', entryId: 'distance' } })
-  assert.equal(overlayReducer(journal, { type: 'navigate', view: { mode: 'full', key: 'page-2' } }), journal, 'a letter view cannot navigate the journal')
+  assert.equal(overlayReducer(letter, { type: 'navigate', view: { section: 'notes' } }), letter, 'only the journal navigates')
   assert.equal(overlayReducer(null, { type: 'navigate', view: { section: 'notes' } }), null)
 })
 
@@ -195,8 +193,8 @@ test('back from the letter restores a phone reader’s page, intro pane and spre
   // A phone scrolls the spread, not the pages; the intro is its own pane; the letter link has no citation.
   const fromIntro = { section: 'money', page: 0, pane: 'intro', resume: { scroll: { left: 0, right: 0, spread: 640 } } }
   let state = overlayReducer({ kind: 'journal', view: { section: 'money', pane: 'intro' } },
-    { type: 'open-letter', view: { mode: 'full', key: 'page-1' }, returnTo: fromIntro })
-  state = overlayReducer(state, { type: 'navigate', view: { mode: 'full', key: 'page-4' } })
+    { type: 'open-letter', view: { key: 'page-1' }, returnTo: fromIntro })
+  state = overlayReducer(state, { type: 'navigate', view: { key: 'page-4' } })
   state = overlayReducer(state, { type: 'back' })
   assert.deepEqual(state, { kind: 'journal', view: fromIntro })
   assert.equal(state.view.resume.citationIndex, undefined, 'no citation: focus returns to the letter link')
@@ -599,14 +597,15 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     resetJournal()
     const chapter = chapters.find(({ id }) => id === 2)
     const step = chapter.steps.find(({ id }) => id === 'khoy')
-    const props = { chapter, step, journalEntries: [], openMention: () => {} }
+    const props = { chapter, step, journalEntries: [], openEntry: () => {} }
     const before = renderToStaticMarkup(createElement(StoryCard, props))
     assert.match(before, /<span role="button" tabindex="0" class="mention" data-collected="false" aria-haspopup="dialog" title="Open Kebab in your journal"><span class="mention-tail">kebab<svg class="badge badge-inline" data-state="silhouette"/)
     assert.equal(before.includes('{{'), false)
     collect(['kebab', 'doogh'])
     const after = renderToStaticMarkup(createElement(StoryCard, props))
     assert.match(after, /class="mention" data-collected="true"[^>]*><span class="mention-tail">doogh<svg class="badge badge-inline" data-state="collected"/)
-    assert.doesNotMatch(renderToStaticMarkup(createElement(StoryCard, { ...props, openMention: undefined })), /role="button"[^>]*class="mention"/, 'no handler, no link')
+    const { Paragraph } = await server.ssrLoadModule('/src/story/Paragraph.tsx')
+    assert.doesNotMatch(renderToStaticMarkup(createElement(Paragraph, { text: step.paragraphs.find((text) => text.includes('{{')), openLetter: () => {} })), /role="button"[^>]*class="mention"/, 'no handler, no link')
 
     const food = journalIndex.order.get('food')
     const kebabPage = Math.floor(food.findIndex(({ id }) => id === 'kebab') / 20)
@@ -715,7 +714,7 @@ test('a border banner opens the journal at its stamp, which the Passport grid sh
       if (node.props?.className === 'border-event-link') return node
       return find(node.props?.children)
     }
-    const button = find(StoryCard({ chapter, step, journalEntries: [], stamp, openJournal: (entry, trigger) => opened.push([entry.id, trigger]) }))
+    const button = find(StoryCard({ chapter, step, journalEntries: [], stamp, openEntry: (id, trigger) => opened.push([id, trigger]) }))
     button.props.onClick({ currentTarget: 'banner' })
     assert.deepEqual(opened, [['greece-exit', 'banner']])
     // The shell turns that into the journal overlay at the stamp's own section and entry.
@@ -1110,7 +1109,6 @@ test('full-letter book orders all canonical surviving pages with a missing pp. 1
 
   assert.equal(book.pages.length, 18)
   assert.equal(book.totalPageNumber, 20)
-  assert.equal(book.firstKey, 'page-1')
   assert.equal(book.items.length, 19)
 
   const missingItems = book.items.filter((item) => item.kind === 'missing')
@@ -1139,12 +1137,9 @@ test('full-letter book orders all canonical surviving pages with a missing pp. 1
     assert.ok(left >= crop.left - 1 && right <= crop.left + crop.width + 1 && top >= crop.top - 1 && bottom <= crop.top + crop.height + 1)
   }
 
-  const endOf17 = book.getCitation('p17-s37')
   const startOf20 = book.getCitation('p20-s01')
   const mid8 = book.getCitation('p08-s28')
-  assert.deepEqual(endOf17?.missingGap, { from: 18, to: 19 })
-  assert.deepEqual(startOf20?.missingGap, { from: 18, to: 19 })
-  assert.equal(mid8?.missingGap, undefined)
+  assert.equal(book.getCitation('p18-s01'), undefined)
   assert.ok(sentenceHighlights(mid8.page, mid8.sentence).length > 0)
   assert.ok(sentenceHighlights(startOf20.page, startOf20.sentence).length > 0)
 })

@@ -10,14 +10,19 @@ export interface Waypoint {
   approximate?: boolean
 }
 
+/** The rights statements a figure may carry; the validator reads the same list. */
+export const LICENSES = [
+  'Public domain', 'PD-Turkey', 'PD-TR-currency', 'PD-Italy, PD-1996', 'PD-Italia', 'PD-Iran', 'Rights status unknown', 'No known restrictions',
+  'CC0 1.0', 'CC BY 2.0', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 2.0', 'CC BY-SA 2.5', 'CC BY-SA 3.0', 'CC BY-SA 4.0',
+] as const
+
 export interface Figure {
   src: string
   alt: string
   caption: string
   creator: string
   source: string
-  license: 'Public domain' | 'PD-Turkey' | 'PD-TR-currency' | 'PD-Italy, PD-1996' | 'PD-Italia' | 'PD-Iran' | 'Rights status unknown' | 'No known restrictions'
-    | 'CC0 1.0' | 'CC BY 2.0' | 'CC BY 3.0' | 'CC BY 4.0' | 'CC BY-SA 2.0' | 'CC BY-SA 2.5' | 'CC BY-SA 3.0' | 'CC BY-SA 4.0'
+  license: (typeof LICENSES)[number]
   licenseUrl: string
   modern?: boolean
   diagram?: boolean
@@ -89,6 +94,9 @@ export function resolveChapterEnd(chapter: Chapter, chapters: Chapter[]): Chapte
   return { kind: 'return', chapter }
 }
 
+/** The journey's last card (Fred) closes the story and takes the centre of the screen; -1 in other chapters. */
+export const finaleIndex = (chapter: Chapter) => chapter.finale ? chapter.steps.length - 1 : -1
+
 export const citationPattern = /\[\[(p\d{2}-s\d{2})\]\]/g
 
 /** `{{entry-id|visible text}}`: an inline link to a journal entry. The text may not contain braces or `|`. */
@@ -141,7 +149,7 @@ const citationSentence = (id: SentenceId) => Number(id.slice(5))
 
 /** The scrolling letter opened at a citation: on the page of its earliest cited sentence. */
 export const citedLetterView = (cited: SentenceId[]): LetterView =>
-  ({ mode: 'full', key: `page-${Math.min(...cited.map(citationPage))}`, cited })
+  ({ key: `page-${Math.min(...cited.map(citationPage))}`, cited })
 
 /** The distinct letter pages a citation group cites, in ascending order. */
 export function citationPages(ids: SentenceId[]) {
