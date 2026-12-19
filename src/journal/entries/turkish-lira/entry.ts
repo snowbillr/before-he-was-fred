@@ -13,7 +13,7 @@ export default {
   ],
   figure: {
     src: turkey1LiraNote, alt: 'A violet 1 Turkish lira banknote of the Central Bank of the Republic of Turkey showing a portrait of İsmet İnönü.',
-    caption: 'Central Bank of the Republic of Turkey 1-lira note from the Second Emission (E2) series, bearing a portrait of President İsmet İnönü. Turkish lira of the period.',
+    caption: 'Central Bank of the Republic of Turkey 1-lira note from the Second Emission (E2) series, bearing a portrait of President İsmet İnönü: Turkish lira of the period, the currency Fritz used across Turkey.',
     creator: 'Central Bank of the Republic of Turkey / turkishbanknotes.info', source: 'https://commons.wikimedia.org/wiki/File:1_Turk_Liras%C4%B1_on.jpg',
     license: 'PD-TR-currency', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-TR-currency', diagram: true,
   },

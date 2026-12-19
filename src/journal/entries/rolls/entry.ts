@@ -11,7 +11,7 @@ export default {
   ],
   figure: {
     src: michetta, alt: 'A round, puffed Italian bread roll with a star-shaped top',
-    caption: 'A michetta, or rosetta, the classic Italian bread roll. Modern photograph.',
+    caption: 'A michetta, or rosetta, the classic Italian bread roll. Aboard the Italian steamer Egitto, Fritz ordered buttered rolls. Modern photograph.',
     creator: 'NederlandsNederlands', source: 'https://commons.wikimedia.org/wiki/File:Michetta_(pane)1.JPG',
     license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', modern: true,
   },

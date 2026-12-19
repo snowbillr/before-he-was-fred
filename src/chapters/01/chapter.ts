@@ -72,7 +72,7 @@ export default {
       ],
       figure: {
         src: snowyRoad, alt: 'A straight road between snow-covered fields, with mountains faintly visible ahead',
-        caption: 'A snowy Iranian road photographed in 1933–34, possibly near Hamadan: a straight road between snow-covered fields, with mountains ahead.',
+        caption: 'A snowy Iranian road photographed in 1933–34, possibly near Hamadan: a winter road like the one to Qazvin, where light snow had already whitened the desert.',
         creator: schwarzenbach,
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_Hamadan-_Landstrasse_(Lokalisierung_unsicher)_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-001.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
@@ -86,7 +86,7 @@ export default {
       ],
       figure: {
         src: qazvinHotel, alt: 'A two-story hotel with arched openings and a columned porch, viewed above trees',
-        caption: 'A hotel in Qazvin photographed between 1880 and 1896. Qazvin was the travelers’ first stop on the road from Tehran.',
+        caption: 'Qazvin, where Fritz and Strauss first stopped to rest: one of the town’s hotels, photographed between 1880 and 1896, decades before their visit.',
         creator: 'Antoin Sevruguin / Museum Rietberg',
         source: 'https://commons.wikimedia.org/wiki/File:Museum-Rietberg-Z%C3%BCrich-2023.00010.28.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
@@ -120,7 +120,7 @@ export default {
       ],
       figure: {
         src: roadsideTeahouse, alt: 'People gathered in the shade of trees at an outdoor teahouse',
-        caption: 'A roadside teahouse in Persia, photographed in 1933–34.',
+        caption: 'A roadside teahouse in Persia, photographed in 1933–34, like the village tea stop where Fritz and Strauss drank warm milk.',
         creator: schwarzenbach,
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-179.jpg',
         license: 'Public domain', licenseUrl: publicDomain,

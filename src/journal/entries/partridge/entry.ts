@@ -13,7 +13,7 @@ export default {
   ],
   // figure: {
   //   src: chukar, alt: 'An illustrated plate of a chukar partridge',
-  //   caption: 'The chukar, the partridge native to Iran’s mountains, in an 1880 plate from Hume and Marshall’s Game Birds of India, Burmah and Ceylon.',
+  //   caption: 'The chukar, the partridge native to Iran’s mountains, in an 1880 plate from Hume and Marshall’s Game Birds of India, Burmah and Ceylon. Fritz ate partridge at his hotel in Tabriz.',
   //   creator: 'Stanley Wilson, in Hume and Marshall', source: 'https://commons.wikimedia.org/wiki/File:Alectoris_chukar_hm.jpg',
   //   license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-old',
   // },

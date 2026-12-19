@@ -14,7 +14,7 @@ export default {
   ],
   figure: {
     src: walledVillage, alt: 'The round-towered mud walls of a village beside a snow-covered field, with bare trees beyond',
-    caption: 'The mud-brick walls and corner towers of a fortified village in Persia in winter, photographed in 1935. The archive records only “Persia.”',
+    caption: 'The mud-brick walls and corner towers of a fortified village in Persia in winter, photographed in 1935: a Persian village of the period, like those along Fritz’s road. The archive records only “Persia.”',
     creator: 'Annemarie Schwarzenbach / Swiss National Library',
     source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_befestigte_Siedlung_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-05-139.jpg',
     license: 'Public domain', licenseUrl: publicDomain,

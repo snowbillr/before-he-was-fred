@@ -15,7 +15,7 @@ export default {
   figure: {
     src: lakeCildirSled,
     alt: 'A horse pulling a sled across frozen Lake Çıldır.',
-    caption: 'A horse-drawn sled on frozen Lake Çıldır in northeastern Turkey, 2020.',
+    caption: 'A horse-drawn sled on frozen Lake Çıldır in northeastern Turkey, 2020. Sleds drawn by horses carried Fritz and Strauss over the Tahir pass in January 1940.',
     creator: 'Ringofener',
     source: 'https://commons.wikimedia.org/wiki/File:Atl%C4%B1_K%C4%B1zak_in_%C3%87%C4%B1ld%C4%B1r_Lake.jpg',
     license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',

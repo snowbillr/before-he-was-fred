@@ -11,7 +11,7 @@ export default {
   ],
   figure: {
     src: driedFigs, alt: 'A tray of halved dried figs, green and purple skins around red, seedy centers',
-    caption: 'Dried figs. Modern photograph, resized.',
+    caption: 'Dried figs. Figs were among the provisions bought at Çetinkaya. Modern photograph, resized.',
     creator: 'Wyatt Tyrone Smith', source: 'https://commons.wikimedia.org/wiki/File:Dried_figs.jpg',
     license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
   },

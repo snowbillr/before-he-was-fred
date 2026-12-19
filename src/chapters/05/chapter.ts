@@ -166,7 +166,7 @@ export default {
       figure: {
         src: salonikaLane,
         alt: 'A cobbled lane in Salonika runs downhill between houses towards the sea.',
-        caption: 'A lane in Salonika in June 1937, leading down toward the sea. Image resized.',
+        caption: 'A lane in Salonika in June 1937, leading down toward the sea, three years before Fritz’s train passed through the city. Image resized.',
         creator: 'Willy Pragher, Landesarchiv Baden-Württemberg, W 134 Nr. 012715',
         source: 'https://commons.wikimedia.org/wiki/File:Saloniki-_Gasse_nach_unten,_Hintergrund_Meer_-_LABW_-_Staatsarchiv_Freiburg_W_134_Nr._012715.jpg',
         license: 'CC BY 4.0',

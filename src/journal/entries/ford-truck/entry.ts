@@ -13,7 +13,7 @@ export default {
   ],
   figure: {
     src: fordTruck, alt: 'A man in a cap sits in an old open Ford converted into a light truck, its bed loaded with sacks, parked in grass',
-    caption: 'A farmer waits in his broken-down Ford, an old Model T converted into a light truck, for the garageman near Amite, Louisiana, October 1938. Photograph by Russell Lee for the Farm Security Administration (cropped).',
+    caption: 'A farmer waits in his broken-down Ford, an old Model T converted into a light truck, for the garageman near Amite, Louisiana, October 1938. Fritz’s truck out of Kızıldize was also a Ford. Photograph by Russell Lee for the Farm Security Administration (cropped).',
     creator: 'Russell Lee / Farm Security Administration, Library of Congress', source: 'https://www.loc.gov/item/2017738459/',
     license: 'Public domain', licenseUrl: 'https://www.loc.gov/rr/print/res/071_fsab.html',
   },

@@ -12,7 +12,7 @@ export default {
   ],
   figure: {
     src: lighvanCheese, alt: 'Blocks of white cheese in brine in rows of plastic tubs',
-    caption: 'Lighvan cheese, a white sheep’s-milk cheese from the village of Lighvan near Tabriz, in brine. Modern photograph, resized.',
+    caption: 'Lighvan cheese, a white sheep’s-milk cheese from the village of Lighvan near Tabriz, in brine. Fritz ate sheep’s cheese on the road from Tabriz to Khoy. Modern photograph, resized.',
     creator: 'Fars News Agency', source: 'https://commons.wikimedia.org/wiki/File:Lighvan_cheese_1.jpg',
     license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/', modern: true,
   },

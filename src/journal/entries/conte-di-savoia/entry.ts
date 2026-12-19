@@ -25,7 +25,7 @@ export default {
   },
   // additionalFigures: [{
   //   src: conteSeaTrials, alt: 'The liner Conte di Savoia at sea, with its two funnels',
-  //   caption: 'The Conte di Savoia on its sea trials in the Gulf of Trieste, 1932.',
+  //   caption: 'The Conte di Savoia, the liner that carried Fritz and Strauss to New York, on its sea trials in the Gulf of Trieste, 1932.',
   //   creator: 'Unknown photographer', source: 'https://commons.wikimedia.org/wiki/File:%C2%ABConte_Di_Savoia%C2%BB_durante_le_sue_prove_in_mare.JPG',
   //   license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/File:%C2%ABConte_Di_Savoia%C2%BB_durante_le_sue_prove_in_mare.JPG',
   // }],

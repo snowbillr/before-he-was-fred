@@ -12,7 +12,7 @@ export default {
   ],
   figure: {
     src: borscht, alt: 'A bowl of red borscht with shredded cabbage and a spoonful of sour cream',
-    caption: 'A bowl of borscht, the beet-and-cabbage soup of Russian and Ukrainian cooking, with sour cream. Modern photograph, resized.',
+    caption: 'A bowl of borscht, the soup Fritz ordered at the Grand Hotel in Qazvin. Modern photograph, resized.',
     creator: 'Loyna', source: 'https://commons.wikimedia.org/wiki/File:Borscht_(%D0%91%D0%BE%D1%80%D1%89).jpg',
     license: 'CC BY-SA 2.5', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5/', modern: true,
   },

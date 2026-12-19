@@ -13,7 +13,7 @@ export default {
   ],
   figure: {
     src: iran10RialNote, alt: 'A 10-rial banknote of Bank Melli Iran bearing a portrait of Reza Shah Pahlavi.',
-    caption: 'Bank Melli Iran 10-rial note (equal to 1 toman or 10 kran), seventh series of Reza Shah Pahlavi, dated Farvardin 1317 (spring 1938). Resized.',
+    caption: 'Bank Melli Iran 10-rial note (equal to 1 toman or 10 kran), seventh series of Reza Shah Pahlavi, dated Farvardin 1317 (spring 1938): the currency in which Fritz paid for the truck from Tabriz. Resized.',
     creator: 'Central Bank of Iran', source: 'https://commons.wikimedia.org/wiki/File:%DB%B1%DB%B0_%D8%B1%DB%8C%D8%A7%D9%84_-_%D8%B3%D8%B1%DB%8C_%D9%87%D9%81%D8%AA%D9%85_%D8%B1%D8%B6%D8%A7_%D8%B4%D8%A7%D9%87_(%D8%B1%D9%88).jpg',
     license: 'PD-Iran', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Iran', diagram: true,
   },

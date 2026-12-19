@@ -14,7 +14,7 @@ export default {
   ],
   // figure: {
   //   src: elburzCar, alt: 'A motor car on a mountain road in the Elburz range of Persia',
-  //   caption: 'A motor car on a road through the Elburz mountains of northern Persia, 1933–34.',
+  //   caption: 'A motor car on a mountain road in northern Persia, 1933–34, a few years before Fritz’s own drive by hired car from Tehran to Tabriz.',
   //   creator: 'Annemarie Schwarzenbach / Swiss National Library',
   //   source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien,_Elburs-Gebirge_(Elburz)-_Strassenszene_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-042.jpg',
   //   license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',

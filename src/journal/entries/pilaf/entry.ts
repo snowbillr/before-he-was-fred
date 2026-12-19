@@ -13,7 +13,7 @@ export default {
   ],
   figure: {
     src: chelow, alt: 'A mound of white long-grain rice topped with saffron rice, ringed by golden slices of crisp potato',
-    caption: 'Persian steamed rice (chelow) topped with saffron rice and ringed with potato tahdig, the crisp layer from the bottom of the pot. Modern photograph, resized.',
+    caption: 'Persian steamed rice (chelow) topped with saffron rice and ringed with potato tahdig, the crisp layer from the bottom of the pot. Abdil served “genuine Iranian pilaf” at Bazargan. Modern photograph, resized.',
     creator: 'Roozitaa', source: 'https://commons.wikimedia.org/wiki/File:Chelow_With_tadig.jpg',
     license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', modern: true,
   },

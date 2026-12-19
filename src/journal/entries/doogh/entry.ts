@@ -12,7 +12,7 @@ export default {
   ],
   figure: {
     src: doogh, alt: 'A serving of the yogurt drink doogh',
-    caption: 'Doogh served at an Iranian Azeri restaurant in Ankara. Modern photograph, resized.',
+    caption: 'Doogh, the yogurt drink Fritz had with his kebab in Khoy, served at an Iranian Azeri restaurant in Ankara. Modern photograph, resized.',
     creator: 'E4024', source: 'https://commons.wikimedia.org/wiki/File:Doogh_in_Ankara.jpg',
     license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
   },

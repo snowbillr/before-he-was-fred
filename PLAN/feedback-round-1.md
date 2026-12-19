@@ -89,6 +89,7 @@ Ground rule for every image item: never delete an image file from the repo, only
 63. Chapter 6 › Fred: give the closing section more weight. When the reader reaches it, the card rises large and centred in the middle of the screen, with Fritz's photo at the top (the same crop as #62).
 64. Bug, Journal › Money: selecting a currency adds its section above the converter instead of replacing the one already there. Clicking back and forth between currencies stacks several sections on the left page. Fix it so only the selected currency's section shows.
 65. Fred finale: when the final Fred card rises to the middle of the screen and the map fades, fade every picture in the repo into the background behind it, covering the map. The user isn't sure about this and wants to see it first; build it as a separate, easily reverted PR.
+66. Captions: every caption says by itself how its image relates to the story, positively ("of the kind Strauss carried", "a samovar like the one Abdil kept", "the liner Fritz and Strauss missed"), never "this is not…", with no framing note elsewhere and no separate labels. Each stated relation is checked against the letter and the image's source record. Fritz's own papers and dated photos of the actual places stay as they are.
 
 ## Decisions on the discussion items
 - #54 Citations: calibrate the scans first (#55), then merge same-page citations into one link that highlights every cited sentence.
@@ -112,5 +113,6 @@ Ground rule for every image item: never delete an image file from the repo, only
 | H | Letter: calibrate pages, then consolidated citations, then scrolling reader | 55, 54, 60 |
 | I | Map backgrounds | 57 |
 | J | Image gallery: **dropped** (the Fred finale collage, #65, shows the unused images) | 56 |
+| K | Captions state each image's relation to the story | 66 |
 
 Each PR is done by its own agent session and checked by the orchestrating session before it is put up for review. A, C, D and E edit different files and can run in parallel. B follows A, because both edit the chapter files. F follows D, because both touch the journal. H runs as three PRs in sequence.

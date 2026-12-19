@@ -68,7 +68,7 @@ export default {
       figure: {
         src: kebabPhoto,
         alt: 'A crowd watches as a seated street cook tends skewers over a small brazier.',
-        caption: 'A street cook grills liver kebabs in Tehran before 1933.',
+        caption: 'A street cook grills liver kebabs in Tehran before 1933. In Khoy, Fritz lunched on “good kebab.”',
         creator: 'Antoin Sevruguin',
         source: 'https://commons.wikimedia.org/wiki/File:Antoin_Sevruguin_27_Cooking_liver_kababs_in_Tehran.jpg',
         license: 'Public domain',
