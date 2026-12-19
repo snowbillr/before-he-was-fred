@@ -18,18 +18,6 @@ export interface CitationSelection extends LetterEntry {
   missingGap?: MissingPageRange
 }
 
-/** One page of a citation group: its cited sentences in letter order, with the sentences around them. */
-export interface CitedPage {
-  page: LetterPage
-  scan: string | undefined
-  sentences: Sentence[]
-  /** Each cited sentence's position on the page (0-based), matching `sentences`. */
-  indexes: number[]
-  previous?: LetterEntry
-  next?: LetterEntry
-  missingGap?: MissingPageRange
-}
-
 export type LetterBookItem =
   | { kind: 'page'; key: string; page: LetterPage; scan: string | undefined }
   | { kind: 'missing'; key: string; from: number; to: number }
@@ -77,34 +65,6 @@ export function createLetterBook(pages: LetterPage[], resolveScan: (image: strin
     return { ...current, previous, next, missingGap }
   }
 
-  /**
-   * A run of adjacent citations, highlighted together: the cited sentences grouped by page, pages
-   * and sentences in letter order (whatever order the source listed them in). Unknown ids are
-   * skipped; undefined when none resolve.
-   */
-  function getCitationGroup(ids: readonly string[]): CitedPage[] | undefined {
-    const positions = [...new Set(ids)].flatMap((id) => byId.get(id) ?? []).sort((a, b) => a - b)
-    if (!positions.length) return undefined
-    const pages: CitedPage[] = []
-    for (const position of positions) {
-      const entry = ordered[position]
-      const last = pages.at(-1)
-      if (last?.page === entry.page) {
-        last.sentences.push(entry.sentence)
-        last.indexes.push(entry.index)
-        last.next = ordered[position + 1]
-      } else {
-        pages.push({ page: entry.page, scan: entry.scan, sentences: [entry.sentence], indexes: [entry.index], previous: ordered[position - 1], next: ordered[position + 1] })
-      }
-    }
-    for (const cited of pages) {
-      const number = cited.page.page
-      if (cited.previous && cited.previous.page.page < number - 1) cited.missingGap = { from: cited.previous.page.page + 1, to: number - 1 }
-      else if (cited.next && cited.next.page.page > number + 1) cited.missingGap = { from: number + 1, to: cited.next.page.page - 1 }
-    }
-    return pages
-  }
-
   function getBookIndex(key: string) {
     return items.findIndex((item) => item.key === key)
   }
@@ -115,7 +75,6 @@ export function createLetterBook(pages: LetterPage[], resolveScan: (image: strin
     totalPageNumber,
     firstKey: items[0]?.key ?? 'page-1',
     getCitation,
-    getCitationGroup,
     getBookIndex,
   }
 }
