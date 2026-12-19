@@ -881,6 +881,48 @@ body:has(.finale-veil[data-visible=true]) .date-ticker { opacity: 0; transition:
 .finale-portrait figcaption { margin-top: 10px; color: var(--color-ink-2); font-size: 13px; line-height: 1.35; text-align: center; rotate: 1.5deg; }
 .finale-portrait small { display: block; margin-top: 4px; font: 10px/1.35 var(--font-typewriter); text-transform: uppercase; }
 .finale-portrait a { text-decoration: underline; }
+/* Feedback #65 (prototype): a muted scrapbook of every picture on the site fades in behind the
+   Fred card, over the veil and the map. It mounts one card early so its small prints are loaded. */
+.finale-collage {
+  position: fixed;
+  z-index: 6;
+  inset: -4vh -4vw;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(110px, 11vw, 170px), 1fr));
+  grid-auto-rows: clamp(96px, 10vw, 150px);
+  gap: 14px;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 48% 52% at 50% 50%, rgb(0 0 0 / .35), #000 85%);
+}
+/* Under the collage the veil turns to solid paper, so no map label or marker shows through. */
+body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--color-paper); }
+.collage-print {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 5px;
+  background: var(--color-paper);
+  box-shadow: 0 6px 14px #493b2630, 0 1px 2px #493b2622;
+  opacity: 0;
+  transition: opacity 1400ms ease;
+}
+.collage-print.tall { width: 78%; aspect-ratio: 3 / 4; }
+.collage-print img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.55) saturate(.7) contrast(.9); }
+.finale-collage[data-visible=true] .collage-print { opacity: .62; }
+@media (prefers-reduced-motion: reduce) {
+  .collage-print { transition: none; }
+}
+@media (width < 1024px) {
+  /* The collage takes the whole screen behind the card, so the pinned map steps aside. */
+  .finale-collage { z-index: 9; inset: 0; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 18svh; gap: 10px; padding: 8px; }
+  .map { transition: background-color 900ms ease, opacity 1200ms ease, visibility 0s; }
+  .finale-veil { transition: opacity 1200ms ease, visibility 0s; }
+  /* With the map gone, the cards before Fred would show above it, under the header: fade them out. */
+  .step-section:not(.finale-section) .story-card { transition: opacity 600ms ease; }
+  body:has(.finale-collage[data-visible=true]) .step-section:not(.finale-section) .story-card { opacity: 0; }
+  body:has(.finale-collage[data-visible=true]) :is(.map, .finale-veil) { opacity: 0; visibility: hidden; transition: opacity 1200ms ease, visibility 0s 1200ms; }
+}
 /* Side-by-side layout: the card waits unseen until the reader reaches it, then rises into place.
    Stacked layouts keep it in view as it scrolls up under the map; there it lifts once active. */
 @media (prefers-reduced-motion: no-preference) and (width >= 1024px) {

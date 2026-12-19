@@ -5,6 +5,7 @@ import { JournalButton } from '../journal/JournalButton'
 import { stepJournalEntries, stepKey } from '../journal/order'
 import type { JournalEntry } from '../journal/model'
 import { collect } from '../journal/progress'
+import { FinaleCollage } from './FinaleCollage'
 import { Globe } from './Globe'
 import { OverlayHost } from './OverlayHost'
 import { useOverlay } from './useOverlay'
@@ -113,6 +114,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
     <>
       <Globe chapter={chapter} active={active} reduced={reduced} />
       {finaleIndex >= 0 && <div className="finale-veil" data-visible={finaleActive} aria-hidden="true" />}
+      {finaleIndex >= 0 && <FinaleCollage mounted={active >= finaleIndex - 1} visible={finaleActive} />}
       <header className="topbar">
         <div className="progress"><span style={{ width: `${((active + 1) / chapter.steps.length) * 100}%` }} /></div>
         <a className="site-name" href={coverHref} aria-label="Before He Was Fred — cover page">Before He Was Fred</a>
