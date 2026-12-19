@@ -68,7 +68,7 @@ export function ScrollingLetter({ scroller, startKey, startSentenceId }: {
     const sentence = root.querySelector<HTMLElement>(`[data-sentence="${startSentenceId}"]`)
     if (!sentence) return
     const view = root.getBoundingClientRect()
-    root.scrollTop += sentence.getBoundingClientRect().top - view.top - view.height * readingLine(phoneQuery.matches) + 4
+    root.scrollBy({ top: sentence.getBoundingClientRect().top - view.top - view.height * readingLine(phoneQuery.matches) + 4 })
     document.getElementById(headingId(startKey))?.focus({ preventScroll: true })
   }, [scroller, startKey, startSentenceId])
 
