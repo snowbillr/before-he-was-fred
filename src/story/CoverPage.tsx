@@ -1,6 +1,5 @@
-import { useLayoutEffect, useState } from 'react'
+import { useLayoutEffect } from 'react'
 import { JournalButton } from '../journal/JournalButton'
-import { useCollected } from '../journal/progress'
 import { CoverMap } from './CoverMap'
 import { FritzPortrait } from './FritzPortrait'
 import { chapterHref } from './model'
@@ -11,11 +10,6 @@ import type { Chapter } from './model'
 
 export function CoverPage({ chapters }: { chapters: Chapter[] }) {
   const overlay = useOverlay()
-  const collectedAny = useCollected().size > 0
-  // Once shown, the Journal button stays for this visit, so a reset inside the journal doesn't
-  // remove the button that focus returns to.
-  const [showJournal, setShowJournal] = useState(collectedAny)
-  if (collectedAny && !showJournal) setShowJournal(true)
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -24,6 +18,10 @@ export function CoverPage({ chapters }: { chapters: Chapter[] }) {
   return (
     <main className="cover">
       <CoverMap />
+      {/* Same place and type as the chapter top bar's Journal button. */}
+      <div className="topbar cover-topbar">
+        <JournalButton onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, trigger)} />
+      </div>
       <header className="cover-header">
         <p className="cover-dateline">1939–1940</p>
         <h1>Before He Was Fred</h1>
@@ -32,7 +30,6 @@ export function CoverPage({ chapters }: { chapters: Chapter[] }) {
         <a className="cover-begin" href={chapterHref(chapters[0].id)}>Begin the journey <span aria-hidden="true">→</span></a>
         <button type="button" className="cover-letter" aria-haspopup="dialog"
           onClick={(event) => overlay.openLetter(letterStart, event.currentTarget)}>Read Fritz’s letter</button>
-        {showJournal && <JournalButton className="cover-journal" onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, trigger)} />}
       </header>
       <FritzPortrait className="cover-portrait" />
       <OverlayHost state={overlay} closeLabel="Close" />

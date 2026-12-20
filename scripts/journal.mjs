@@ -132,6 +132,7 @@ export function validateJournal(chapters, entries, sections, citations) {
   }
   checkEntries(entries)
   const referenced = new Set()
+  const bannered = new Set()
   const stamps = new Map()
   for (const entry of entries) {
     if (layouts.get(entry?.section) === 'stamps') stamps.set(entry.id, entry)
@@ -166,11 +167,12 @@ export function validateJournal(chapters, entries, sections, citations) {
       // Mentions, refs and border stamps all make a card collect an entry (the same rule the site uses).
       const refs = { ...step, journalRefs: Array.isArray(step.journalRefs) ? step.journalRefs : [], borderEvent: typeof step.borderEvent?.stamp === 'string' ? step.borderEvent : undefined }
       for (const id of stepReferences(refs)) referenced.add(id)
+      if (refs.borderEvent) bannered.add(refs.borderEvent.stamp)
     }
   }
   for (const [paragraph, path] of texts) validateMentions(paragraph, path, known, check)
   for (const id of known) {
-    if (stamps.has(id)) check(referenced.has(id), `journal/${id}`, 'stamp never collected; name it in a step\'s borderEvent.stamp')
+    if (stamps.has(id)) check(bannered.has(id), `journal/${id}`, 'stamp never named by a banner; name it in a step\'s borderEvent.stamp')
     else check(referenced.has(id), `journal/${id}`, 'never referenced; mention it in card text or add it to a step\'s journalRefs')
   }
   return { issues, totalReferences, entryCount: known.size }

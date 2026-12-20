@@ -51,6 +51,8 @@ Every entry must be pointed at from at least one card, or it could never be coll
 
 Readers **collect** entries as they read: an entry is added when the first card that points at it (by mention, ref or banner) becomes the active card. Steps skipped with the chapter menu or a deep link aren't collected; a card's Field Note button always opens its note and collects it quietly. Until then the entry's slot shows only a silhouette (or a blank contents line) and its chapter. Nothing is declared per entry: `buildJournalIndex` in [`src/journal/order.ts`](src/journal/order.ts) walks the chapters in order and works out where each entry is first seen, which step collects it, and its slot order. Moving the first mention or ref moves both. Nothing pops up when an entry is collected: it arrives **unread**, with a dot on its badge, stamp or contents line, on its section's ribbon and on the header's Journal button, until the reader opens it (from the journal or from a mention in the story). Progress is kept only in the reader's browser (`localStorage`: the collected ids under `bhwf.journal.v1`, the opened ones under `bhwf.journal.read.v1`) and never in the URL; the story reads fully with nothing collected. A reader whose journal predates unread markers has everything already collected counted as read.
 
+To start collecting from scratch while testing, run `bhwfResetJournal()` in the browser's devtools console (it works on the deployed site too). It clears `bhwf.journal.v1` and `bhwf.journal.read.v1` and reloads the page; `bhwfResetJournal({ place: true })` also clears the reader's saved place (`bhwf.place.v1`), so the "welcome back" offer doesn't appear. On a chapter page, the card on screen is collected again right after the reload, so reset from the cover for a truly empty journal. It lives in [`src/devtools.ts`](src/devtools.ts).
+
 ### Badge icons and stamp art
 
 - **Icons** (`icon: { paths, label? }`) are path data on a **24 × 24 grid**, stroke only: no fills, no colors, no stroke widths. [`Badge.tsx`](src/journal/Badge.tsx) owns the stroke (1.6, round caps and joins) and the `.badge` styles own the colors and the collected, silhouette and selected states, so every badge draws alike. Keep shapes inside roughly 3–21 so the round caps aren't clipped, and keep them simple enough to read at 1.2 em inline. `label` is optional short text drawn under the icon (`'oui'`, `'TL'`, `'kran'`); when you use it, leave the bottom quarter of the grid free.
@@ -72,7 +74,9 @@ The Distance entry (`src/journal/entries/distance/`) is measured from every chap
 - `converter` is set outside Money, names an unknown currency or a negative amount
 - a citation doesn't resolve, a mention names an unknown entry or has no visible text, or a stray `[[`, `]]`, `{{` or `}}` is left after tokenizing
 - a `journalRefs` id is unknown or repeated, a `borderEvent` has an unknown `kind`, no title or detail, or a `stamp` that isn't a Passport (`'stamps'`) entry
-- an entry is never pointed at (a stamp must be named by a banner)
+- an entry is never pointed at, or a stamp is never named by a `borderEvent.stamp` (a mention alone doesn't count)
+
+`npm test` also checks the real chapters against the journal: every entry is pointed at by some card, every reference names an entry, every stamp is named by a banner, and every entry has exactly one collecting step. It doesn't mind which of the three ways links an entry.
 
 ## Checking your work
 

@@ -375,7 +375,10 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .journal-button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .journal-button-count { display: inline-block; padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; font-size: .9em; letter-spacing: .06em; animation: count-pulse .6s ease-out; }
 @keyframes count-pulse { from { background: var(--color-highlight); transform: scale(1.2); } to { background: transparent; transform: scale(1); } }
-.cover-journal { margin: 12px 0 0 16px; padding: 12px 4px; font: 1rem/1.25 var(--font-typewriter); text-transform: uppercase; letter-spacing: .12em; }
+/* The cover's Journal button sits where the chapter top bar puts it, with the same type, but the
+   bar scrolls away with the cover and has no fade or site name. */
+.topbar.cover-topbar { position: absolute; justify-content: flex-end; background: none; pointer-events: none; }
+.cover-topbar .journal-button { pointer-events: auto; }
 /* "Added to your journal": bottom of the story column, never over the top of a card's text. */
 @keyframes notice-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .chapter-menu {
@@ -403,7 +406,8 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .date-ticker span { font-size: 12px; letter-spacing: .17em; text-transform: uppercase; color: var(--color-ink-2); }
 
 /* Welcome back: offers the card the reader was on last visit. In chapters it sits under the top
-   bar, opposite the cards; on the cover, over the open map above the title. */
+   bar, opposite the cards; on the cover, over the open map above the title (below the Journal
+   button's row, which it would otherwise clip at tablet widths). */
 .resume-prompt {
   position: fixed;
   z-index: 40;
@@ -441,7 +445,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
   cursor: pointer;
 }
 .resume-dismiss:hover { color: var(--color-accent); }
-.resume-prompt.on-cover { top: 24px; right: auto; left: 50%; translate: -50% 0; }
+.resume-prompt.on-cover { top: 60px; right: auto; left: 50%; translate: -50% 0; }
 @media (width <= 640px) {
   .resume-prompt, .resume-prompt.on-cover { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; translate: none; }
 }
