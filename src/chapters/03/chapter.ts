@@ -1,5 +1,6 @@
 import type { Chapter } from '../../story/model'
 import villageFlags from './anatolian-village-flags-schwarzenbach.webp'
+import eleskirtMap from './eleskirt-karakilise-map-1914.webp'
 
 export default {
   id: 3,
@@ -85,6 +86,13 @@ export default {
         'After 35 km they ate {{roast-mutton|roast mutton}}, “the only edible thing.”[[p08-s10]][[p08-s11]] On New Year’s Eve in Eleşkirt, Fritz’s thoughts went to “the loved ones in Shanghai,” family he does not name; the Riesenfelds’ own road to America would later run through Shanghai. All he had for a toast to Aunt Lottchen was {{tea|tea}}.[[p08-s16]]',
         'At 5 a.m. a faint “Prosit Neujahr, Fritz” woke him.[[p08-s19]] Strauss had barely slept: water had been dripping onto his bed all night.[[p08-s20]]',
       ],
+      figure: {
+        src: eleskirtMap, alt: 'A faded topographic map in Ottoman script, with brown contour lines, blue streams and dashed roads crossing a plain between two towns',
+        caption: 'Eleşkirt, labeled “Alaşkird (Toprakkale)” at top left, and Karakilise, today’s Ağrı, at right, on the Ottoman General Staff’s 1:200,000 map of 1914. The roads across the plain between them were Fritz and Strauss’s first day by sled, on New Year’s Eve 1939.',
+        creator: 'Ottoman General Staff (Erkân-ı Harbiye-i Umumiye) / Bibliothèque nationale de France',
+        source: 'https://commons.wikimedia.org/wiki/File:Karakilise_(Karak%C3%B6se)_-_btv1b101009368.jpg',
+        license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
+      },
     },
     {
       id: 'failed-crossing', kind: 'leg', title: 'Eleşkirt → Türkali', date: 'Jan 1, 1940', detail: 'dawn – 10 a.m.',
