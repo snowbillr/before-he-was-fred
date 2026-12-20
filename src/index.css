@@ -474,14 +474,21 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .scroll-hint { font: 11px var(--font-typewriter); color: var(--color-ink-2); letter-spacing: .2em; text-transform: uppercase; }
 .story-card h2 { font-size: clamp(25px, 3vw, 30px); line-height: 1.13; font-weight: 700; }
 .transport { color: var(--color-ink-2); font-size: 14px; margin-top: 6px; }
+/* The border banner is a visa slip: cream paper ruled in red, the formality on the left and its
+   Passport stamp inked on the right, pressed over the slip's edge as the journal draws it. */
+.story-card { position: relative; }
 .border-event {
+  position: relative;
   margin-top: 16px;
-  padding: 10px 12px;
-  border: 3px double #ac6559;
+  border: 1px solid #c79a8f;
   border-radius: 2px;
-  background: #f8eee6;
-  text-align: center;
+  background:
+    linear-gradient(to right, transparent 7px, var(--color-accent) 7px 8px, transparent 8px 10px, var(--color-accent) 10px 11px, transparent 11px),
+    #f6efe2;
+  box-shadow: 0 1px 0 rgb(28 25 23 / .05), 0 3px 10px rgb(28 25 23 / .07);
 }
+.border-event-link { display: flex; align-items: center; width: 100%; padding: 0; text-align: left; color: inherit; cursor: pointer; }
+.border-event-body { display: block; flex: 1; min-width: 0; padding: 11px 14px 12px 22px; }
 .border-event-label {
   display: block;
   margin-bottom: 5px;
@@ -490,52 +497,35 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-.border-event-label::before, .border-event-label::after {
-  content: "";
-  display: inline-block;
-  width: 17px;
-  margin-inline: 7px;
-  border-top: 1px solid #ac6559;
-  vertical-align: .28em;
-}
 .border-event strong { display: block; font: bold 19px/1.2 var(--font-typewriter); }
 .border-event-detail { display: block; margin-top: 4px; font-size: 16px; line-height: 1.35; }
-/* A banner that names a stamp is that stamp's link: the whole banner opens it in the journal. */
-.border-event:has(> .border-event-link) { padding: 0; }
-.border-event-link { display: block; width: 100%; padding: 10px 12px; text-align: center; color: inherit; cursor: pointer; }
-.border-event-link:hover { background: rgb(153 27 27 / .05); }
-.border-event-link:hover .border-event-stamp-title { text-decoration: underline; text-underline-offset: 3px; }
-.border-event-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .border-event-stamp { display: inline-block; margin-top: 8px; padding-top: 6px; border-top: 1px dotted #ac6559; color: var(--color-accent); font: 12px/1.35 var(--font-typewriter); letter-spacing: .06em; }
-.border-event-stamp::after { content: " →"; }
-
-/* A card's Passport stamps, pressed onto its top-right corner as the journal draws them. The
-   card's heading keeps clear of them; each stamp opens itself in the journal. */
-.story-card { position: relative; }
-.card-stamps {
-  position: absolute;
-  z-index: 1;
-  top: -24px;
-  right: -20px;
-  display: flex;
-  flex-direction: row-reverse;
+.border-event-stamp .unread-dot { margin-left: 6px; box-shadow: 0 0 0 1.5px #f6efe2; }
+.border-event-link:hover { background-color: rgb(153 27 27 / .035); }
+.border-event-link:hover .border-event-stamp-title { text-decoration: underline; text-underline-offset: 3px; }
+.border-event-stamp-go { white-space: nowrap; }
+.border-event-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+/* The stamp: tilted and hanging a little past the slip's right edge, inked into the paper. */
+.border-event-ink {
+  flex: none;
+  width: 132px;
+  margin: -12px -34px -12px -6px;
+  rotate: -6deg;
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
-.card-stamp {
-  width: 120px;
-  margin-left: -40px;
-  padding: 0;
-  rotate: -8deg;
-  pointer-events: auto;
-  mix-blend-mode: multiply;
-  opacity: .92;
-  transition: opacity 200ms, scale 200ms;
+.border-event[data-collected=true] .border-event-ink .stamp { opacity: .9; }
+.border-event-link:hover .border-event-ink { scale: 1.04; }
+@media (prefers-reduced-motion: no-preference) {
+  .border-event-ink { transition: scale 200ms; }
+  .border-event-ink[data-landing] { animation: stamp-land 420ms cubic-bezier(.3, 1.4, .5, 1) both; }
 }
-.card-stamp:nth-child(2) { rotate: 6deg; translate: 0 10px; }
-.card-stamp:hover { opacity: 1; scale: 1.05; }
-.card-stamp:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 50%; }
-.story-card[data-stamped] .kicker, .story-card[data-stamped] h2 { padding-right: 84px; }
-.story-card:not(.active) .card-stamp { opacity: .75; }
+@keyframes stamp-land {
+  0% { scale: 1.6; opacity: 0; translate: 0 -8px; }
+  55% { scale: .94; opacity: 1; translate: 0 0; }
+  75% { scale: 1.03; }
+  100% { scale: 1; opacity: 1; }
+}
 .narrative { margin-top: 18px; font-size: 17px; line-height: 1.75; }
 .narrative p + p, .context p + p { margin-top: 16px; }
 .citation { display: inline-block; padding: 3px 4px; font: bold 11px/1 var(--font-typewriter); color: var(--color-accent); white-space: nowrap; }
@@ -969,8 +959,6 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
   .step-section { min-height: 0; padding: 12px 16px; scroll-margin-top: calc(var(--map-height) - 14px); align-items: flex-start; justify-content: center; }
   .intro { min-height: calc(100svh - var(--map-height)); padding-top: 16px; }
   .story-card { opacity: 1; }
-  /* Inside the corner: the pinned map would hide anything above the card's top edge. */
-  .card-stamps { top: 4px; right: 4px; }
   .chapter-end { min-height: 62svh; align-items: end; padding-bottom: 14svh; }
   /* The veil covers the pinned map too; the Fred card centres in the space below it. */
   .finale-veil { z-index: 16; bottom: auto; height: var(--map-height); }
@@ -981,8 +969,10 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
   .topbar { padding-inline: 12px; font-size: 10px; letter-spacing: .12em; }
   .topbar nav { gap: 8px; }
   .story-card { padding: 23px; }
-  .card-stamp { width: 88px; margin-left: -30px; }
-  .story-card[data-stamped] .kicker, .story-card[data-stamped] h2 { padding-right: 62px; }
+  /* Phones: a smaller stamp, set low on the right so the words keep their width. */
+  .border-event-link { align-items: flex-end; }
+  .border-event-body { padding-right: 6px; }
+  .border-event-ink { width: 92px; margin: 0 -16px -12px -8px; }
   .entry-items { grid-template-columns: 1fr; }
   .journal-grid { gap: 8px; }
   .journal-slot .badge { width: 34px; height: 34px; }

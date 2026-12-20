@@ -159,7 +159,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
         </section>
         {chapter.steps.map((item, index) => (
           <section key={item.id} className={index === finaleIndex ? 'step-section finale-section' : 'step-section'} data-story-index={index} id={item.id}>
-            <StoryCard step={item} chapter={chapter} active={active === index} {...cardJournal(chapter.id, item)}
+            <StoryCard step={item} chapter={chapter} active={active === index} {...cardJournal(item)}
               finale={index === finaleIndex}
               openLetter={(sentenceIds, trigger) => overlay.openLetter(citedLetterView(sentenceIds), trigger)}
               openEntry={openEntry} />

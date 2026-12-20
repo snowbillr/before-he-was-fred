@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from 'react'
 import { Stamp } from '../journal/Stamp'
+import { useCollected, useUnread } from '../journal/progress'
 import { ExternalLink } from './ExternalLink'
 import { FigureView } from './FigureView'
 import { FritzPortrait } from './FritzPortrait'
@@ -15,20 +17,18 @@ const borderEventLabels: Record<BorderEvent['kind'], string> = {
   arrival: 'International arrival',
 }
 
-export function StoryCard({ step, chapter, active, journalEntries, stamp, collectedStamps = [], finale = false, openLetter, openEntry }: {
+export function StoryCard({ step, chapter, active, journalEntries, stamp, finale = false, openLetter, openEntry }: {
   step: Step
   chapter: Chapter
   active: boolean
   /** The entries this step's `journalRefs` point at, in order. */
   journalEntries: JournalEntry[]
-  /** The Stamps entry the border banner names (`borderEvent.stamp`); the banner links to it. */
+  /** The Passport entry the border slip names (`borderEvent.stamp`): inked on the slip, which links to it. */
   stamp?: JournalEntry
-  /** The Passport stamps this card collects (its banner's, or a mention's): drawn pressed onto its corner. */
-  collectedStamps?: JournalEntry[]
   /** The journey's last card: it rises centred over the dimmed map, with Fritz's portrait on top. */
   finale?: boolean
   openLetter: OpenCitation
-  /** Opens the journal at an entry: Field Note buttons, the stamps and inline `{{id|text}}` mentions. */
+  /** Opens the journal at an entry: Field Note buttons, the border slip's stamp and inline `{{id|text}}` mentions. */
   openEntry: OpenEntry
 }) {
   const approximate = (step.kind === 'stop' ? [step.at] : [...new Set(step.path)])
@@ -36,34 +36,12 @@ export function StoryCard({ step, chapter, active, journalEntries, stamp, collec
 
   return (
     <article className={['story-card', active && 'active', finale && 'finale'].filter(Boolean).join(' ')}
-      data-stamped={collectedStamps.length > 0 || undefined} aria-labelledby={`title-${step.id}`} tabIndex={-1}>
+      aria-labelledby={`title-${step.id}`} tabIndex={-1}>
       {finale && <FritzPortrait className="finale-portrait" />}
       <p className="kicker">{step.kind === 'stop' ? 'Stop' : 'On the road'} · {step.date}{step.kind === 'leg' && step.detail ? ` · ${step.detail}` : ''}</p>
       <h2 id={`title-${step.id}`}>{step.title}</h2>
       {step.kind === 'leg' && <p className="transport">{step.transport.label}</p>}
-      {collectedStamps.length > 0 && (
-        <div className="card-stamps">
-          {collectedStamps.map((entry) => entry.stamp && (
-            <button key={entry.id} type="button" className="card-stamp" aria-haspopup="dialog"
-              aria-label={`Stamp: ${entry.title}. Open it in the journal`}
-              onClick={(event) => openEntry(entry.id, event.currentTarget)}>
-              <Stamp art={entry.stamp} decorative />
-            </button>
-          ))}
-        </div>
-      )}
-      {step.borderEvent && (
-        <aside className="border-event" data-kind={step.borderEvent.kind}>
-          {stamp ? (
-            // The whole banner is the stamp's link: it opens the journal at this stamp.
-            <button type="button" className="border-event-link" aria-haspopup="dialog"
-              onClick={(event) => openEntry(stamp.id, event.currentTarget)}>
-              <BorderEventText event={step.borderEvent} />
-              <span className="border-event-stamp">Stamp · <span className="border-event-stamp-title">{stamp.title}</span></span>
-            </button>
-          ) : <BorderEventText event={step.borderEvent} />}
-        </aside>
-      )}
+      {step.borderEvent && <VisaSlip event={step.borderEvent} stamp={stamp} openEntry={openEntry} />}
       <div className="narrative">
         {step.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} openEntry={openEntry} />)}
       </div>
@@ -100,5 +78,46 @@ function BorderEventText({ event }: { event: BorderEvent }) {
       <strong>{event.title}</strong>
       <span className="border-event-detail">{event.detail}</span>
     </>
+  )
+}
+
+/**
+ * The border banner, drawn as a visa slip: the formality on the left and its Passport stamp inked on
+ * the right, pressed over the slip's edge. Until the reader collects the stamp its place is a faint
+ * dashed outline; when it is collected while the card is on screen, the stamp lands with a short press.
+ * A slip that names a stamp is that stamp's link: the whole slip opens it in the journal.
+ */
+function VisaSlip({ event, stamp, openEntry }: { event: BorderEvent; stamp?: JournalEntry; openEntry: OpenEntry }) {
+  const art = stamp?.stamp
+  const collected = useCollected().has(stamp?.id ?? '')
+  const unread = useUnread().has(stamp?.id ?? '')
+  // Only a stamp collected while this slip is mounted lands; one collected earlier is simply there.
+  const wasCollected = useRef(collected)
+  const [landing, setLanding] = useState(false)
+  useEffect(() => {
+    if (collected && !wasCollected.current) setLanding(true)
+    wasCollected.current = collected
+  }, [collected])
+
+  if (!stamp || !art) return (
+    <aside className="border-event" data-kind={event.kind}>
+      <div className="border-event-body"><BorderEventText event={event} /></div>
+    </aside>
+  )
+  return (
+    <aside className="border-event" data-kind={event.kind} data-collected={collected}>
+      <button type="button" className="border-event-link" aria-haspopup="dialog"
+        onClick={(click) => openEntry(stamp.id, click.currentTarget)}>
+        <span className="border-event-body">
+          <BorderEventText event={event} />
+          {/* The arrow and unread dot stay on the title's last line. */}
+          <span className="border-event-stamp">Passport stamp · <span className="border-event-stamp-title">{stamp.title}</span>{'\u00a0'}
+            <span className="border-event-stamp-go"><span aria-hidden="true">→</span>{unread && <span className="unread-dot"><span className="sr-only">, unread</span></span>}</span></span>
+        </span>
+        <span className="border-event-ink" data-landing={landing || undefined} onAnimationEnd={() => setLanding(false)}>
+          <Stamp art={art} state={collected ? 'collected' : 'silhouette'} decorative />
+        </span>
+      </button>
+    </aside>
   )
 }
