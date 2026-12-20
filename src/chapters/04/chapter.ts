@@ -29,14 +29,14 @@ export default {
   },
   steps: [
     {
-      id: 'delal-to-horasan', kind: 'leg', title: 'Delal → Horasan', date: 'Jan 7, 1940', detail: '6 a.m. departure',
+      id: 'delal-to-horasan', kind: 'leg', title: 'Delal → Horasan', date: 'Jan 7, 1940', time: '1940-01-07T06:00', detail: '6 a.m. departure',
       path: ['delal', 'horasan'], transport: { label: 'Four horse sleds', modes: ['sled'] },
       paragraphs: [
         'They had reached Delal the night before, on Jan 6, hoping for a bus out of the mountains.[[p10-s35]][[p10-s36]][[p10-s37]] No bus came. At six in the morning four sleds set out across the snowfields.[[p10-s38]][[p10-s39]] Fritz and Strauss had the worst horses and soon fell behind under “shredded dark clouds.”[[p10-s40]][[p10-s41]][[p10-s42]]',
       ],
     },
     {
-      id: 'horasan', kind: 'stop', at: 'horasan', title: 'Horasan', date: 'Jan 7, 1940',
+      id: 'horasan', kind: 'stop', at: 'horasan', title: 'Horasan', date: 'Jan 7, 1940', time: '1940-01-07T10:00', timeApprox: true,
       paragraphs: [
         'After 16 km they reached the narrow-gauge railway near “Horassan.” The next train to Erzurum was due in five days, so they stayed with the sleds.[[p10-s43]][[p10-s44]][[p10-s45]]',
       ],
@@ -52,7 +52,7 @@ export default {
       },
     },
     {
-      id: 'horasan-to-hasankale', kind: 'leg', title: 'Horasan → Hasankale', date: 'Jan 7, 1940',
+      id: 'horasan-to-hasankale', kind: 'leg', title: 'Horasan → Hasankale', date: 'Jan 7, 1940', time: '1940-01-07T11:00', timeApprox: true,
       path: ['horasan', 'hasankale'], transport: { label: 'Horse sled', modes: ['sled'] },
       paragraphs: [
         'The headwind cut through blankets and clothes.[[p10-s46]] When Fritz’s feet threatened to freeze stiff again, he pulled off his mountain boots and could no longer get them back on, hobbling on top of them into a village teahouse.[[p11-s02]] Inside there was warmth, tea and dry flatbread, though the warmth made their vermin “extremely lively” again.[[p11-s03]][[p11-s04]]',
@@ -60,7 +60,7 @@ export default {
       ],
     },
     {
-      id: 'hasankale', kind: 'stop', at: 'hasankale', title: 'Hasankale (Pasinler)', date: 'Jan 7–8, 1940',
+      id: 'hasankale', kind: 'stop', at: 'hasankale', title: 'Hasankale (Pasinler)', date: 'Jan 7–8, 1940', time: '1940-01-07T18:00',
       paragraphs: [
         'After their “first warm meal in this decade,” they undressed and slept in clean beds in a warm room for the first time since Tabriz.[[p11-s10]]',
         'Fritz did not know when they could get beyond Erzurum: landslides from the recent earthquake had buried sections of the railway toward Erzincan.[[p11-s13]]',
@@ -73,7 +73,7 @@ export default {
       },
     },
     {
-      id: 'hasankale-to-erzurum', kind: 'leg', title: 'Hasankale → Erzurum', date: 'Jan 8, 1940', detail: 'about 35 km',
+      id: 'hasankale-to-erzurum', kind: 'leg', title: 'Hasankale → Erzurum', date: 'Jan 8, 1940', time: '1940-01-08T10:00', timeApprox: true, detail: 'about 35 km',
       path: ['hasankale', 'erzurum'], transport: { label: 'Two horse sleds, with a police escort', modes: ['sled'] },
       paragraphs: [
         'At half past seven the next morning their sled driver came back from the police without their passports. They went straight to the police, who made them understand that they would have to wait in Hasankale until a train went to Erzurum, whenever that might be.[[p11-s17]][[p11-s18]] They explained that they had already paid for the sled to Erzurum and could not spend any more money.[[p11-s19]]',
@@ -82,7 +82,7 @@ export default {
       ],
     },
     {
-      id: 'erzurum', kind: 'stop', at: 'erzurum', title: 'Erzurum', date: 'Jan 8–11, 1940',
+      id: 'erzurum', kind: 'stop', at: 'erzurum', title: 'Erzurum', date: 'Jan 8–11, 1940', time: '1940-01-08T15:00', timeApprox: true,
       paragraphs: [
         'The sled driver took them to the “Palast Hotel,” where they paid a lot for a cold, dirty room, and the official left with their passports.[[p11-s27]][[p11-s28]] At police headquarters they met a senior official who spoke passable German and was, Fritz wrote, “extremely charming.” He telephoned the railway and learned that the first train to Istanbul would leave that evening at 6:50.[[p11-s32]][[p11-s33]] On the way back they ran into their traveling companion from Karaköse, who recommended his own hotel. They moved there and got “a nice clean room for the same price.”[[p11-s37]] They had {{cocoa|cocoa}} and {{cake|cake}} that evening.[[p11-s38]] That night a French-speaking policeman questioned them for over an hour and asked what they had done in Japan.[[p12-s01]][[p12-s02]][[p12-s05]][[p12-s06]]',
         'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again: they knew he was in this region, he wrote, and had surely heard of the earthquake. He hoped the cable would reach them quickly and reassure them; the letter does not say whether it did.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
@@ -96,7 +96,7 @@ export default {
       },
     },
     {
-      id: 'erzurum-to-landslide', kind: 'leg', title: 'Erzurum → Landslide', date: 'Jan 11–12, 1940', detail: '30 hours in third class',
+      id: 'erzurum-to-landslide', kind: 'leg', title: 'Erzurum → Landslide', date: 'Jan 11–12, 1940', time: '1940-01-11T09:00', detail: '30 hours in third class',
       path: ['erzurum', 'landslide'], transport: { label: 'Third-class train', modes: ['train'] },
       paragraphs: [
         'The day before, the policeman who had been shadowing them offered to find out when a train would go and let them know in time.[[p13-s12]][[p13-s13]] The {{trains|train}} pulled out at nine. It stuck in snow after 20 km and again barely 10 km later. At a small station they went to sleep without food or water.[[p13-s24]][[p13-s27]][[p13-s29]][[p13-s30]][[p13-s32]][[p13-s33]] At dawn Fritz hobbled to the village in his galoshes and found bread, {{spicy-sausages|spicy hard sausages}} that seemed to be made of felt, and a hot red cinnamon-tasting drink he called {{dar-tschy|Dar-tschy}}.[[p13-s35]][[p13-s36]]',
@@ -109,7 +109,7 @@ export default {
       },
     },
     {
-      id: 'landslide-to-erzincan', kind: 'leg', title: 'Landslide → Erzincan', date: 'About Jan 12, 1940',
+      id: 'landslide-to-erzincan', kind: 'leg', title: 'Landslide → Erzincan', date: 'About Jan 12, 1940', time: '1940-01-12T14:00', timeApprox: true,
       path: ['landslide', 'erzincan'], transport: { label: 'On foot, then by train', modes: ['foot', 'train'] },
       paragraphs: [
         'A second train came out of the tunnel beyond the slide, and they had to change. They dragged five smaller bags 200 m through the frost themselves. The workers wanted a lira to carry the two heavy trunks, more than they would spend. Then an officer they had played 66 with on the train lent them two soldiers to carry the trunks, “for which we gladly gave them 1/2 pound.”[[p14-s05]][[p14-s06]][[p14-s07]][[p14-s08]]',
@@ -117,7 +117,7 @@ export default {
       ],
     },
     {
-      id: 'erzincan', kind: 'stop', at: 'erzincan', title: 'Four hours in Erzincan', date: 'About Jan 12, 1940',
+      id: 'erzincan', kind: 'stop', at: 'erzincan', title: 'Four hours in Erzincan', date: 'About Jan 12, 1940', time: '1940-01-12T18:00', timeApprox: true,
       paragraphs: [
         'Their train stopped in Erzincan for four hours. Fritz and Strauss walked through the ruins of what he called a completely destroyed city. It would fill pages, he wrote, to describe what he saw.[[p14-s12]][[p14-s13]]',
         'He wrote just enough to give a sense of it. Everything still lay as {{erzincan-relief|the earthquake}} had left it, because the bitter cold made clearing the rubble hard. He was told that of 18,000 inhabitants, more than 13,000 were dead.[[p14-s15]][[p14-s14]]',
@@ -132,21 +132,21 @@ export default {
       },
     },
     {
-      id: 'erzincan-tents', kind: 'stop', at: 'erzincan', title: 'The tents', date: 'About Jan 12, 1940', steady: true,
+      id: 'erzincan-tents', kind: 'stop', at: 'erzincan', title: 'The tents', date: 'About Jan 12, 1940', time: '1940-01-12T19:00', timeApprox: true, steady: true,
       paragraphs: [
         'The few {{erzincan-relief|relief workers}} available were caring for the injured, who were housed in tents until they could be moved—tents the bitter cold cut straight through.[[p14-s16]]',
         '“The horror was written on our faces when we got back to the train,” Fritz wrote. “It couldn’t look any worse on a battlefield.”[[p14-s17]][[p14-s18]]',
       ],
     },
     {
-      id: 'erzincan-to-cetinkaya', kind: 'leg', title: 'Erzincan → Çetinkaya', date: 'Jan 12–13, 1940',
+      id: 'erzincan-to-cetinkaya', kind: 'leg', title: 'Erzincan → Çetinkaya', date: 'Jan 12–13, 1940', time: '1940-01-12T22:00', timeApprox: true,
       path: ['erzincan', 'cetinkaya'], transport: { label: 'Overnight train', modes: ['train'] },
       paragraphs: [
         'They climbed back aboard, and when the four-hour stop was over the same train carried them on west through the night.[[p14-s12]][[p14-s17]] Fritz tried to sleep in the luggage net. At four he climbed down, the pattern of the net pressed into his back, and joined the officers for {{poker|poker}} and {{sixty-six|66}} until sunrise.[[p14-s19]][[p14-s20]][[p14-s21]][[p14-s22]]',
       ],
     },
     {
-      id: 'cetinkaya', kind: 'stop', at: 'cetinkaya', title: 'Çetinkaya', date: 'Jan 13, 1940',
+      id: 'cetinkaya', kind: 'stop', at: 'cetinkaya', title: 'Çetinkaya', date: 'Jan 13, 1940', time: '1940-01-13T17:00',
       paragraphs: [
         'At five in the afternoon their train reached the junction where it turned south for Malatya. Before changing for Sivas, they drank tea and bought bread, {{smoked-meat|smoked meat}}, {{biscuits|biscuits}}, {{peanuts|peanuts}} and {{figs|figs}}.[[p14-s23]][[p14-s24]][[p14-s25]][[p14-s26]]',
         'They said goodbye to the family who had traveled with them since Karaköse. Their companion was on his way to Hatay, where he had been transferred to serve as mayor.[[p14-s28]][[p14-s29]]',
@@ -159,14 +159,14 @@ export default {
       },
     },
     {
-      id: 'cetinkaya-to-sivas', kind: 'leg', title: 'Çetinkaya → Sivas', date: 'Jan 13, 1940',
+      id: 'cetinkaya-to-sivas', kind: 'leg', title: 'Çetinkaya → Sivas', date: 'Jan 13, 1940', time: '1940-01-13T18:00', timeApprox: true,
       path: ['cetinkaya', 'sivas'], transport: { label: 'Connecting train', modes: ['train'] },
       paragraphs: [
         'On the Sivas train, Fritz noticed that the lined knitted gloves someone had given him more than two years before were gone. They reached Sivas at nine that night and were told to expect the Ankara connection at two in the morning.[[p14-s26]][[p14-s27]][[p14-s30]]',
       ],
     },
     {
-      id: 'sivas', kind: 'stop', at: 'sivas', title: 'Sivas', date: 'Jan 13–14, 1940',
+      id: 'sivas', kind: 'stop', at: 'sivas', title: 'Sivas', date: 'Jan 13–14, 1940', time: '1940-01-13T21:00',
       paragraphs: [
         'The thermometer outside the station read −28 °C. When they went to the station police for their passports, the officers were “extremely friendly” and invited them to stay in their warm office.[[p14-s32]][[p14-s33]][[p14-s34]]',
         'A 14-year-old boy from Erzincan was there too. He had lost his parents and three brothers in the earthquake; he alone had survived. On the tracks stood freight trains fitted out as {{erzincan-relief|makeshift hospitals}} for the injured from the earthquake zone.[[p14-s35]][[p14-s36]]',
@@ -180,14 +180,14 @@ export default {
       },
     },
     {
-      id: 'sivas-to-ankara', kind: 'leg', title: 'Sivas → Ankara', date: 'Jan 14–15, 1940',
+      id: 'sivas-to-ankara', kind: 'leg', title: 'Sivas → Ankara', date: 'Jan 14–15, 1940', time: '1940-01-14T14:00',
       path: ['sivas', 'ankara'], transport: { label: 'Train', modes: ['train'] },
       paragraphs: [
         'Their carriage was coupled to the Ankara train around ten in the morning, but they didn’t move until two in the afternoon. They reached Ankara at noon the next day.[[p14-s47]][[p14-s48]]',
       ],
     },
     {
-      id: 'ankara', kind: 'stop', at: 'ankara', title: 'Ankara', date: 'Jan 15, 1940',
+      id: 'ankara', kind: 'stop', at: 'ankara', title: 'Ankara', date: 'Jan 15, 1940', time: '1940-01-15T12:00',
       paragraphs: [
         'The capital rose on hills in a broad valley. In the station restaurant they sat at white-clothed tables, ate their first warm meal in four days and shared a bottle of “excellent {{ankara-beer|Ankara beer}}.”[[p14-s48]][[p14-s49]][[p15-s01]][[p15-s02]]',
       ],
@@ -199,20 +199,20 @@ export default {
       },
     },
     {
-      id: 'ankara-to-eskisehir', kind: 'leg', title: 'Ankara → Eskişehir', date: 'Jan 15, 1940',
+      id: 'ankara-to-eskisehir', kind: 'leg', title: 'Ankara → Eskişehir', date: 'Jan 15, 1940', time: '1940-01-15T14:00', timeApprox: true,
       path: ['ankara', 'eskisehir'], transport: { label: 'Train', modes: ['train'] },
       paragraphs: [
         'They continued west to Eskişehir. By eleven that night, Fritz was back on the train writing about their two-hour stop.[[p15-s03]][[p15-s04]]',
       ],
     },
     {
-      id: 'eskisehir', kind: 'stop', at: 'eskisehir', title: 'Eskişehir', date: 'Jan 15, 1940',
+      id: 'eskisehir', kind: 'stop', at: 'eskisehir', title: 'Eskişehir', date: 'Jan 15, 1940', time: '1940-01-15T20:30', timeApprox: true,
       paragraphs: [
         'They went to a teahouse and stocked up on {{fruit|fruit}} for the last overnight stretch to Istanbul.[[p15-s04]][[p15-s05]]',
       ],
     },
     {
-      id: 'eskisehir-to-haydarpasa', kind: 'leg', title: 'Eskişehir → Haydarpaşa', date: 'Jan 15–16, 1940',
+      id: 'eskisehir-to-haydarpasa', kind: 'leg', title: 'Eskişehir → Haydarpaşa', date: 'Jan 15–16, 1940', time: '1940-01-15T22:30', timeApprox: true,
       path: ['eskisehir', 'izmit-gulf', 'haydarpasa'], transport: { label: 'Overnight train', modes: ['train'] }, water: 'marmara',
       paragraphs: [
         'Strauss stretched out asleep on the bench opposite. Fritz planned to keep reading Wandlungen der Liebe because severe pain in his foot would keep him from sleeping—hoping he could finally recover in Istanbul—though exhaustion won for a few hours.[[p15-s06]][[p15-s07]][[p15-s08]][[p15-s12]]',
@@ -233,7 +233,7 @@ export default {
       },
     },
     {
-      id: 'haydarpasa', kind: 'stop', at: 'haydarpasa', title: 'Haydarpaşa Terminal', date: 'Jan 16, 1940', water: 'marmara',
+      id: 'haydarpasa', kind: 'stop', at: 'haydarpasa', title: 'Haydarpaşa Terminal', date: 'Jan 16, 1940', time: '1940-01-16T07:00', timeApprox: true, water: 'marmara',
       paragraphs: [
         'At about seven in the morning the train reached the end of the line on Istanbul’s Asian shore. Fritz and Strauss waited until the others had left before taking their trunks out.[[p15-s17]][[p15-s18]] The ferry to the European shore was only about 20 m from the station.[[p15-s19]][[p15-s20]]',
       ],

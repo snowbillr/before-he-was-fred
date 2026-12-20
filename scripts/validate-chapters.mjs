@@ -10,6 +10,7 @@ try {
   const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
   const { citationPattern, isWaterPalette } = await server.ssrLoadModule('/src/story/model.ts')
   const { getCitation } = await server.ssrLoadModule('/src/story/letter.ts')
+  const { parseStepTime } = await server.ssrLoadModule('/src/story/journeyProgress.ts')
   const citations = { citationPattern, getCitation }
   const { journalEntries } = await server.ssrLoadModule('/src/journal/index.ts')
   const { sections } = await server.ssrLoadModule('/src/journal/sections.ts')
@@ -17,10 +18,13 @@ try {
   issues.push(...journal.issues)
   totalReferences += journal.totalReferences
   const dirs = readdirSync(new URL('../src/chapters/', import.meta.url), { withFileTypes: true })
-    .filter((entry) => entry.isDirectory()).map((entry) => entry.name)
+    .filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()
   const entryDirs = readdirSync(new URL('../src/journal/entries/', import.meta.url), { withFileTypes: true })
     .filter((entry) => entry.isDirectory()).map((entry) => entry.name)
   const byId = new Set()
+  // Step times run forward through the whole journey, chapter after chapter.
+  let lastTime = -Infinity
+  let lastTimeText = 'start'
   const allowedModes = new Set(['car', 'bus', 'truck', 'sled', 'foot', 'train', 'ferry', 'steamer', 'liner'])
   const check = (condition, path, message) => { if (!condition) issues.push(`${path}: ${message}`) }
 
@@ -55,6 +59,10 @@ try {
       check(isSlug(step.id) && !stepIds.has(step.id), path, 'invalid or duplicate step id')
       stepIds.add(step.id)
       check(filled(step.title) && filled(step.date), path, 'title and date are required')
+      check(typeof step.time === 'string' && Number.isFinite(parseStepTime(step.time)), path, 'time must be a local date and time, YYYY-MM-DDTHH:MM')
+      check(step.timeApprox === undefined || typeof step.timeApprox === 'boolean', path, 'timeApprox must be a boolean')
+      check(Number.isFinite(parseStepTime(step.time)) && !(parseStepTime(step.time) < lastTime), path, `time must not be earlier than the step before it (${lastTimeText})`)
+      if (Number.isFinite(parseStepTime(step.time))) { lastTime = parseStepTime(step.time); lastTimeText = step.time }
       check(step.water === undefined || isWaterPalette(step.water), path, 'invalid water palette; use "marmara"')
       check(step.steady === undefined || typeof step.steady === 'boolean', path, 'steady must be a boolean')
       check(step.kind === 'stop' || step.kind === 'leg', path, 'kind must be stop or leg')

@@ -64,7 +64,7 @@ export default {
   },
   steps: [
     {
-      id: 'haydarpasa-to-galata', kind: 'leg', title: 'Haydarpaşa → Galata', date: 'Jan 16, 1940', detail: 'After 7 a.m.',
+      id: 'haydarpasa-to-galata', kind: 'leg', title: 'Haydarpaşa → Galata', date: 'Jan 16, 1940', time: '1940-01-16T08:00', timeApprox: true, detail: 'After 7 a.m.',
       path: ['haydarpasa', 'galata'], transport: { label: 'Ferry across the Bosphorus', modes: ['ferry'] },
       paragraphs: [
         'Fritz and Strauss crossed the Bosphorus on the {{bosphorus-ferry|ferry}}. “Over there, in the rain, lay Europe,” Fritz wrote. “We took leave of the continent that had granted us asylum for almost 3 years, and after 20 minutes reached Europe at Galata on the Golden Horn.”[[p15-s20]][[p15-s21]]',
@@ -84,7 +84,7 @@ export default {
       },
     },
     {
-      id: 'istanbul', kind: 'stop', at: 'istanbul', title: 'Istanbul', date: 'Jan 16–17, 1940',
+      id: 'istanbul', kind: 'stop', at: 'istanbul', title: 'Istanbul', date: 'Jan 16–17, 1940', time: '1940-01-16T09:00', timeApprox: true,
       paragraphs: [
         'Fritz hobbled beside Strauss into a cheap room and then a Turkish bath.[[p15-s23]][[p15-s24]] His foot looked bad—Strauss tried once more to open it without success—and every step hurt even in a wide rubber galosh worn over two thick Tabriz socks.[[p15-s27]][[p15-s28]][[p15-s29]]',
         'That evening they went up to Pera to call on Mr. Goldenberg, “a charming, refined gentleman,” who introduced them to his wife and daughter, helped them out with money and promised to do all he could.[[p15-s30]][[p15-s31]] It was Goldenberg’s sister who had recommended them to him, and Fritz never forgot it: “I cannot be grateful enough to Miss Goldenberg for her recommendation, for if her brother had not taken up our cause so energetically, we would probably still be sitting in Istanbul today.”[[p15-s32]]',
@@ -103,7 +103,7 @@ export default {
       },
     },
     {
-      id: 'istanbul-deadline', kind: 'stop', at: 'istanbul', title: 'The ship won’t wait', date: 'Jan 18–19, 1940',
+      id: 'istanbul-deadline', kind: 'stop', at: 'istanbul', title: 'The ship won’t wait', date: 'Jan 18–19, 1940', time: '1940-01-18T09:00', timeApprox: true,
       borderEvent: { kind: 'exit', title: 'Leaving Turkey', detail: 'Exit visas and an expulsion order', stamp: 'turkey-exit' },
       paragraphs: [
         'The police threatened court and penalties because Fritz and Strauss had missed the 24-hour registration deadline and had already been in Turkey more than 14 days.[[p16-s01]] The next morning Fritz shuffled to the station in one shoe and one galosh.[[p16-s03]] After hours of forms and lunch breaks, a judge adjourned their case to January 26. Through a travel agent sent by Goldenberg, Fritz protested that snowstorms and earthquakes were not their fault—and warned that further delays would cost them their chance to enter America and leave them stuck in Turkey for good.[[p16-s06]][[p16-s14]][[p16-s15]][[p16-s16]]',
@@ -113,7 +113,7 @@ export default {
       ],
     },
     {
-      id: 'istanbul-to-pythion', kind: 'leg', title: 'Istanbul → Pythion', date: 'Jan 19–20, 1940', detail: 'From about 10:30 p.m.',
+      id: 'istanbul-to-pythion', kind: 'leg', title: 'Istanbul → Pythion', date: 'Jan 19–20, 1940', time: '1940-01-19T22:30', detail: 'From about 10:30 p.m.',
       path: ['sirkeci', 'pythion'], transport: { label: 'Orient Express under police escort', modes: ['train'] },
       paragraphs: [
         'Fritz proposed racing to Athens by night train to catch the Città di Bari when it called at Piraeus two days later.[[p17-s09]][[p17-s11]] Under police guard they bought tickets and brought their luggage to the station, where the railway police held them for four hours—shoving them onto a bench when they protested—and refused to let Fritz phone Goldenberg. They did let them order food from the station restaurateur.[[p17-s12]][[p17-s13]][[p17-s14]][[p17-s15]][[p17-s16]]',
@@ -130,7 +130,7 @@ export default {
       },
     },
     {
-      id: 'pythion', kind: 'stop', at: 'pythion', title: 'Pythion', date: 'Jan 20, 1940',
+      id: 'pythion', kind: 'stop', at: 'pythion', title: 'Pythion', date: 'Jan 20, 1940', time: '1940-01-20T08:00', timeApprox: true,
       borderEvent: { kind: 'crossing', title: 'Turkey → Greece', detail: 'First documented stop in Greece', stamp: 'greece-entry' },
       paragraphs: [
         'The Orient Express ran late, and the Athens train left without them. With the next connection not due for 24 hours, Fritz thought they had missed the Città di Bari a second time and lost their chance to catch the New York liner.[[p17-s24]][[p17-s25]]',
@@ -138,7 +138,7 @@ export default {
       ],
     },
     {
-      id: 'pythion-to-salonika', kind: 'leg', title: 'Pythion → Alexandroupolis → Salonika', date: 'Jan 21, 1940',
+      id: 'pythion-to-salonika', kind: 'leg', title: 'Pythion → Alexandroupolis → Salonika', date: 'Jan 21, 1940', time: '1940-01-21T08:00', timeApprox: true,
       path: ['pythion', 'alexandroupolis', 'xanthi', 'drama', 'serres', 'salonika'],
       transport: { label: 'Diesel railcar, then express train', modes: ['train', 'train'] },
       paragraphs: [
@@ -156,7 +156,7 @@ export default {
       },
     },
     {
-      id: 'salonika-to-piraeus', kind: 'leg', title: 'Salonika → Thebes → Piraeus', date: 'Jan 21–22, 1940',
+      id: 'salonika-to-piraeus', kind: 'leg', title: 'Salonika → Thebes → Piraeus', date: 'Jan 21–22, 1940', time: '1940-01-21T23:00', timeApprox: true,
       path: [
         'salonika', 'platy', 'katerini', 'litohoro', 'platamon', 'tempi', 'larissa',
         'paleofarsalos', 'lianokladi', 'bralos', 'tithorea', 'thebes', 'oinoi', 'afidnes', 'athens-rail',
@@ -183,7 +183,7 @@ export default {
       },
     },
     {
-      id: 'piraeus', kind: 'stop', at: 'piraeus', title: 'Piraeus', date: 'Jan 22, 1940, around noon',
+      id: 'piraeus', kind: 'stop', at: 'piraeus', title: 'Piraeus', date: 'Jan 22, 1940, around noon', time: '1940-01-22T11:30',
       borderEvent: { kind: 'exit', title: 'Leaving Greece', detail: 'Fritz handled the formalities', stamp: 'greece-exit' },
       paragraphs: [
         'When the letter resumes, Fritz and Strauss have learned that a ship for Brindisi is due to leave at noon.[[p20-s01]] Because it belonged to the same shipping line as the Città di Bari, Strauss exchanged their tickets at the harbour while Fritz handled the formalities.[[p20-s02]][[p20-s03]] Out of {{drachma|Greek money}}, Fritz paid the porters and the {{motorboat-and-tug|motorboat}} in {{dollars|dollars}}. Exhausted, they reached the {{egitto|Egitto}}—a sister ship of the one they had missed—at the last second, and a helpful steward showed them to their cabin.[[p20-s04]][[p20-s05]][[p20-s07]]',
@@ -199,7 +199,7 @@ export default {
       },
     },
     {
-      id: 'piraeus-to-brindisi', kind: 'leg', title: 'Piraeus → Corinth Canal → Brindisi', date: 'Jan 22–23, 1940',
+      id: 'piraeus-to-brindisi', kind: 'leg', title: 'Piraeus → Corinth Canal → Brindisi', date: 'Jan 22–23, 1940', time: '1940-01-22T12:00',
       borderEvent: { kind: 'crossing', title: 'Greece → Italy', detail: 'Passport and baggage checks at Brindisi', stamp: 'italy-entry' },
       path: [
         'piraeus', 'saronic-gulf', 'corinth-approach', 'corinth-east', 'corinth-canal', 'corinth-west',
@@ -225,13 +225,13 @@ export default {
       },
     },
     {
-      id: 'brindisi', kind: 'stop', at: 'brindisi', title: 'Brindisi', date: 'Jan 23, 1940',
+      id: 'brindisi', kind: 'stop', at: 'brindisi', title: 'Brindisi', date: 'Jan 23, 1940', time: '1940-01-23T11:00',
       paragraphs: [
         'The Egitto docked an hour early, but passport and baggage checks left just ten minutes to catch the 1 p.m. train.[[p20-s12]][[p20-s14]] Strauss got aboard with the small luggage while Fritz tried to check the two trunks. The clerk was at breakfast and the train left without him.[[p20-s15]][[p20-s16]] “So there I sat alone in Brindisi.”[[p20-s17]]',
       ],
     },
     {
-      id: 'brindisi-to-naples', kind: 'leg', title: 'Brindisi → Foggia → Naples', date: 'Jan 23–24, 1940',
+      id: 'brindisi-to-naples', kind: 'leg', title: 'Brindisi → Foggia → Naples', date: 'Jan 23–24, 1940', time: '1940-01-23T15:00',
       path: ['brindisi-station', 'foggia', 'naples'], transport: { label: 'Afternoon train, then overnight train', modes: ['train', 'train'] },
       paragraphs: [
         'Fritz took the 3 p.m. train to Foggia, hoping a 6 p.m. connection would put him in Naples before Strauss, who was taking the southern route. But the train reached Foggia hours late, and the connection was gone.[[p20-s17]][[p20-s18]]',
@@ -243,7 +243,7 @@ export default {
       },
     },
     {
-      id: 'naples', kind: 'stop', at: 'naples', title: 'Naples', date: 'Jan 24, 1940, morning',
+      id: 'naples', kind: 'stop', at: 'naples', title: 'Naples', date: 'Jan 24, 1940, morning', time: '1940-01-24T06:30',
       paragraphs: [
         'Together again, they walked through the streets of Naples.[[p20-s19]][[p20-s20]] At the main post office Fritz tried to telephone Berlin. He had been looking forward to the call the whole trip, and was very disappointed when the official told him Germany was not accepting calls from abroad.[[p20-s21]][[p20-s22]]',
         'At nine they went to the shipping company in time to see the {{conte-di-savoia|Conte di Savoia}} come in—the New York liner they had feared losing since Istanbul.[[p20-s23]]',

@@ -20,7 +20,7 @@ export default {
   },
   steps: [
     {
-      id: 'kizildize', kind: 'stop', at: 'kizildize', title: 'Kızıldize', date: 'Dec 23–24, 1939',
+      id: 'kizildize', kind: 'stop', at: 'kizildize', title: 'Kızıldize', date: 'Dec 23–24, 1939', time: '1939-12-23T22:00', timeApprox: true,
       paragraphs: [
         '“Unwashed, frozen, and hungry” in a dark, bitterly cold inn, they waited while the chauffeurs saw no way through the snow.[[p05-s04]][[p05-s07]] They played {{sixty-six|66}} “up to a hundred thousand” and started over.[[p05-s09]]',
         'By afternoon they could no longer stand the hunger. They were brought a tin bowl of “{{chunks-of-meat|unappetizing chunks of meat}} with even more unappetizing egg over it.” Fritz wrote: “We pounced on it like wolves, even though the sight alone would normally have made us retch.” It tasted only of salt, and they left it after the first bites.[[p05-s10]][[p05-s11]][[p05-s12]][[p05-s13]]',
@@ -28,7 +28,7 @@ export default {
       ],
     },
     {
-      id: 'night-drive', kind: 'leg', title: 'Kızıldize → Taşlıçay', date: 'Dec 24–25, 1939', detail: 'overnight',
+      id: 'night-drive', kind: 'leg', title: 'Kızıldize → Taşlıçay', date: 'Dec 24–25, 1939', time: '1939-12-24T16:00', timeApprox: true, detail: 'overnight',
       path: ['kizildize', 'taslicay'], transport: { label: 'Ford truck, with a Chevrolet following', modes: ['truck'] },
       paragraphs: [
         'No road showed in the deep snow, only two drifted ruts, and the heavy trucks crawled in first gear.[[p05-s20]][[p05-s21]][[p05-s23]] After 20 km the Ford, in front, got stuck. Two men shoveled it free again and again. Fritz got out to help push and sank above his knees in snow.[[p05-s24]][[p05-s25]][[p05-s29]][[p05-s31]][[p05-s33]]',
@@ -40,7 +40,7 @@ export default {
       ],
     },
     {
-      id: 'taslicay', kind: 'stop', at: 'taslicay', title: 'Taşlıçay', date: 'Dec 25–27, 1939',
+      id: 'taslicay', kind: 'stop', at: 'taslicay', title: 'Taşlıçay', date: 'Dec 25–27, 1939', time: '1939-12-25T05:00', timeApprox: true,
       paragraphs: [
         'They woke to “a glorious sunny winter day” and walked to a friendly village nearby.[[p06-s24]][[p06-s25]] When Fritz’s nose froze shut he stepped into the first house to warm up. It was the village headman’s, and “we were received very kindly.” Nobody shared a language, but “we conversed excellently with our hands for a while, during which we were served tea.”[[p06-s26]][[p06-s27]][[p06-s28]][[p06-s29]][[p06-s30]] At the inn they learned they had to wait for gasoline from Karaköse, 35 km away.[[p06-s32]] The whole village came to stare, and one villager who spoke some {{persian|Persian}} “took it upon himself to interpret for us.”[[p06-s33]][[p06-s34]]',
         'After learning the {{turkish|Turkish numbers}} and making a word list, Fritz began his account.[[p06-s36]] He dated the first page December 25, 1939, at Taşlıçay in Asia Minor.[[p01-s01]][[p01-s02]] He hoped they could all spend the next Christmas together.[[p01-s05]] On a map, he told his father, follow the Euphrates up from Baghdad and take the southern headstream where the river divides. It leads to Karaköse, and near its very beginning lies Taşlıçay.[[p06-s37]][[p06-s38]]',
@@ -55,7 +55,7 @@ export default {
       },
     },
     {
-      id: 'broken-axle', kind: 'leg', title: 'Taşlıçay → Karaköse', date: 'Dec 27, 1939',
+      id: 'broken-axle', kind: 'leg', title: 'Taşlıçay → Karaköse', date: 'Dec 27, 1939', time: '1939-12-27T09:00', timeApprox: true,
       path: ['taslicay', 'karakose'], transport: { label: 'Ford truck, then horse sled', modes: ['truck', 'sled'] },
       paragraphs: [
         'With the gasoline delivered, they set off again in the cold Ford on December 27. In the haze they could barely make out the drifted ruts and got stuck in the Chevrolet’s tracks. Straining to break free, the engine snapped a rear axle, “and with that it was all over.”[[p07-s05]][[p07-s06]][[p07-s08]][[p07-s09]][[p07-s10]][[p07-s11]]',
@@ -64,7 +64,7 @@ export default {
       ],
     },
     {
-      id: 'karakose', kind: 'stop', at: 'karakose', title: 'Karaköse', date: 'Dec 27–31, 1939',
+      id: 'karakose', kind: 'stop', at: 'karakose', title: 'Karaköse', date: 'Dec 27–31, 1939', time: '1939-12-27T17:00', timeApprox: true,
       paragraphs: [
         'At the hotel Strauss pulled the shoes off Fritz’s feet, which were frozen stiff, and Fritz thawed them out in great pain.[[p07-s26]][[p07-s27]] Their room stayed so cold that by morning the water in the carafe had frozen to the bottom.[[p07-s32]][[p07-s36]]',
         'The plan was finished. “We were rid of our 130 toman,” Fritz wrote, “sat in Karagossa instead of Trebizond, and knew that we had to rely on ourselves alone.”[[p07-s38]] The road was closed to cars indefinitely, and the Black Sea was out of reach. They ate a substantial meal.[[p07-s28]] Days passed with inquiries at the bus office, {{playing-cards|cards}}, {{backgammon|backgammon}}, and writing.[[p07-s40]] The hotel’s innkeepers were “charming,” the only people they could talk to because they spoke Persian, and they “helped us in a touching way to get further.”[[p07-s41]][[p07-s42]]',
@@ -73,14 +73,14 @@ export default {
       context: { title: 'A name on the map', paragraphs: ['Fritz wrote “Karagossa (Karagöse)” for the town then officially called Karakilise. It was later renamed Karaköse and is now Ağrı.'] },
     },
     {
-      id: 'first-sled-day', kind: 'leg', title: 'Karaköse → Eleşkirt', date: 'Dec 31, 1939',
+      id: 'first-sled-day', kind: 'leg', title: 'Karaköse → Eleşkirt', date: 'Dec 31, 1939', time: '1939-12-31T09:00', timeApprox: true,
       path: ['karakose', 'eleskirt'], transport: { label: 'Horse sled', modes: ['sled'] },
       paragraphs: [
         'The {{horses|horses}} “did not look particularly trustworthy,” but they pulled as best they could.[[p08-s04]] The driver stopped to chat with everyone they met, then ran to catch up. The travelers walked much of the way.',
       ],
     },
     {
-      id: 'eleskirt', kind: 'stop', at: 'eleskirt', title: 'Eleşkirt', date: 'Dec 31, 1939 – Jan 1, 1940',
+      id: 'eleskirt', kind: 'stop', at: 'eleskirt', title: 'Eleşkirt', date: 'Dec 31, 1939 – Jan 1, 1940', time: '1939-12-31T16:00',
       paragraphs: [
         'After 35 km they ate {{roast-mutton|roast mutton}}, “the only edible thing.”[[p08-s10]][[p08-s11]] On New Year’s Eve in Eleşkirt, Fritz’s thoughts went to “the loved ones in Shanghai,” family he does not name; the Riesenfelds’ own road to America would later run through Shanghai. All he had for a toast to Aunt Lottchen was {{tea|tea}}.[[p08-s16]]',
         'At 5 a.m. a faint “Prosit Neujahr, Fritz” woke him.[[p08-s19]] Strauss had barely slept: water had been dripping onto his bed all night.[[p08-s20]]',
@@ -94,7 +94,7 @@ export default {
       },
     },
     {
-      id: 'failed-crossing', kind: 'leg', title: 'Eleşkirt → Türkali', date: 'Jan 1, 1940', detail: 'dawn – 10 a.m.',
+      id: 'failed-crossing', kind: 'leg', title: 'Eleşkirt → Türkali', date: 'Jan 1, 1940', time: '1940-01-01T07:00', timeApprox: true, detail: 'dawn – 10 a.m.',
       path: ['eleskirt', 'turkali'], transport: { label: 'Three horse sleds', modes: ['sled'] },
       paragraphs: [
         'Three sleds set out at dawn in fine drizzling rain: Fritz and Strauss on one, joined the night before by a young Turk, his wife, four children, and luggage on two others.[[p08-s22]][[p08-s23]][[p08-s24]]',
@@ -102,7 +102,7 @@ export default {
       ],
     },
     {
-      id: 'tahir-whiteout', kind: 'leg', title: 'Below the Tahir Crest', date: 'Jan 1, 1940', detail: 'turned back',
+      id: 'tahir-whiteout', kind: 'leg', title: 'Below the Tahir Crest', date: 'Jan 1, 1940', time: '1940-01-01T10:30', timeApprox: true, detail: 'turned back',
       path: ['turkali', 'tahir-turnaround', 'turkali'], transport: { label: 'Three horse sleds, then on foot', modes: ['sled', 'foot'] },
       steady: true,
       paragraphs: [
@@ -112,7 +112,7 @@ export default {
       ],
     },
     {
-      id: 'turkali-retreat', kind: 'stop', at: 'turkali', title: 'Retreat to Türkali', date: 'Jan 1, 1940',
+      id: 'turkali-retreat', kind: 'stop', at: 'turkali', title: 'Retreat to Türkali', date: 'Jan 1, 1940', time: '1940-01-01T14:00', timeApprox: true,
       steady: true,
       paragraphs: [
         '“Moving forward was out of the question.” Trying to lead the horses back past the sleds, one fell and rolled 3 m down the slope, and every attempt to pull it up only sent it deeper.[[p08-s52]][[p08-s53]][[p08-s54]] “The situation was desperate.” The father crawled out from under the sled’s cover and fired his revolver twice into the air; “the bang died away in the storm.”[[p09-s01]][[p09-s02]][[p09-s03]] They dug a side path to get the horse back up.[[p09-s04]]',
@@ -121,7 +121,7 @@ export default {
       ],
     },
     {
-      id: 'turkali', kind: 'stop', at: 'turkali', title: 'Türkali', date: 'Jan 1–6, 1940', steady: true,
+      id: 'turkali', kind: 'stop', at: 'turkali', title: 'Türkali', date: 'Jan 1–6, 1940', time: '1940-01-01T19:00', timeApprox: true, steady: true,
       paragraphs: [
         'That evening they landed in a dark room of stones and mud, lit only by a 20 cm ceiling opening drifted over with snow.[[p09-s15]][[p06-s17]][[p06-s18]] “It is hard for me to bring myself to write,” Fritz began from Türkali on January 3. “How endlessly depressing this decade is starting out for us.”[[p06-s14]][[p06-s15]][[p06-s16]] He described three nights in that hole: drinking {{melted-snow|melted snow}} from a shared tin bowl, “almost eaten up by vermin.”[[p09-s20]][[p09-s22]][[p09-s23]]',
         'One evening their travel companion, who lived “somewhat more comfortably,” invited them for a meal: a calf was slaughtered in the crowded room and its {{calfs-head|lightly roasted head}} served while he set up a gramophone none of the villagers had ever seen.[[p09-s24]][[p09-s25]][[p09-s26]][[p09-s30]]',
@@ -130,7 +130,7 @@ export default {
       ],
     },
     {
-      id: 'tahir-crossing', kind: 'leg', title: 'Türkali → Tahir Pass → Tahir → Delal', date: 'Jan 6, 1940', detail: '6 a.m. – 8:30 p.m.',
+      id: 'tahir-crossing', kind: 'leg', title: 'Türkali → Tahir Pass → Tahir → Delal', date: 'Jan 6, 1940', time: '1940-01-06T06:00', detail: '6 a.m. – 8:30 p.m.',
       path: ['turkali', 'tahir-pass', 'tahir', 'delal'], transport: { label: 'On foot, then by horse sled', modes: ['foot', 'sled'] },
       paragraphs: [
         'Fritz was awake from 1 a.m. listening for wind. At 4:30 he watched the stars fade and went to wake the driver; they set out at 6 a.m., “after a warm farewell from the gendarmes, who had shown us such friendly hospitality.”[[p10-s04]][[p10-s07]][[p10-s08]][[p10-s09]] Walking behind the luggage sled in clear sun, they passed the scene of the disaster, reached the pass of the Tahir Mountains after two hours, and walked two hours along the heights.[[p10-s10]][[p10-s11]][[p10-s14]]',
@@ -140,7 +140,7 @@ export default {
       ],
     },
     {
-      id: 'delal', kind: 'stop', at: 'delal', title: 'Delal', date: 'Jan 6, 1940',
+      id: 'delal', kind: 'stop', at: 'delal', title: 'Delal', date: 'Jan 6, 1940', time: '1940-01-06T20:30',
       paragraphs: [
         '“We are saved!” Fritz wrote from Delal. “Thanks be to Allah and his colleagues from the other religions!”[[p09-s50]][[p09-s51]][[p09-s52]] One of the village’s four houses was an inn. They were over the mountain and the road ahead to Erzurum was clear.[[p09-s54]]',
       ],
