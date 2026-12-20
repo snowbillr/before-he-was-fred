@@ -196,8 +196,8 @@ export default {
       steady: true,
       paragraphs: [
         'In March 1945, Fritz petitioned for citizenship as “Fritz Liebman Riesenfeld, also known as Fred Liebman Reed,” and asked the court to make the new name his own. He listed himself as stateless, once of Germany. The dental surgeon of 1940 was by then a dental student, starting over. That August he took the oath of allegiance.',
-        'Fritz Riesenfeld had become Fred Reed. He went on to be a successful dentist in New York and a renowned philatelist. On the road out of Tehran, Strauss had teased him on every rough stretch about whether his postage stamps would survive the trip.[[p02-s12]]',
-        'Fred and Lottie had two sons and four grandchildren, and today there are great-grandchildren too. Every one of them traces back to the winter of 1939, when a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
+        'Fritz Riesenfeld had become Fred Reed. He went on to be a successful dentist in New York and a renowned philatelist. The stamps had been with him from the very start: on the road out of Tehran, at every rough stretch, Strauss had teased him to check whether any were left to gather up.[[p02-s12]]',
+        'Fred and Lottie had two sons and four grandchildren, and today there are great-grandchildren too. All of them are here because, in the winter of 1939, a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
       ],
       figure: {
         src: fredPetition,

@@ -67,7 +67,7 @@ export default {
       id: 'haydarpasa-to-galata', kind: 'leg', title: 'Haydarpaşa → Galata', date: 'Jan 16, 1940', detail: 'After 7 a.m.',
       path: ['haydarpasa', 'galata'], transport: { label: 'Ferry across the Bosphorus', modes: ['ferry'] },
       paragraphs: [
-        '“Over there, in the rain, lay Europe.”[[p15-s20]] On the {{bosphorus-ferry|ferry}}, Fritz and Strauss said goodbye to the continent that had granted them asylum for nearly three years. Twenty minutes later they landed at Galata.[[p15-s21]]',
+        'Fritz and Strauss crossed the Bosphorus on the {{bosphorus-ferry|ferry}}. “Over there, in the rain, lay Europe,” Fritz wrote. “We took leave of the continent that had granted us asylum for almost 3 years, and after 20 minutes reached Europe at Galata on the Golden Horn.”[[p15-s20]][[p15-s21]]',
       ],
       context: {
         title: 'Galata or Pera',
@@ -86,8 +86,9 @@ export default {
     {
       id: 'istanbul', kind: 'stop', at: 'istanbul', title: 'Istanbul', date: 'Jan 16–17, 1940',
       paragraphs: [
-        'Fritz hobbled beside Strauss into a cheap room and then a Turkish bath.[[p15-s23]][[p15-s24]] His foot looked bad—Strauss tried once more to open it without success—and every step hurt even in a wide rubber galosh worn over two thick Tabriz socks.[[p15-s27]][[p15-s28]][[p15-s29]] After a sleepless night of pain, they went to the university clinic’s surgical department, where a surgeon opened a deep abscess and sent Fritz back with bandages and orders to stay off his feet.[[p15-s34]][[p15-s35]][[p15-s36]]',
-        'Mr. Goldenberg, whose sister had recommended them to him, helped with money and arranged passage to Naples on the Italian ship {{citta-di-bari|Città di Bari}}.[[p15-s31]][[p15-s32]][[p15-s38]][[p16-s20]] The plan was to arrive on the very day the Conte di Savoia sailed for New York; Goldenberg had already reserved their passage on the liner by telegram.[[p15-s39]] Fritz had to cancel the next evening’s dinner plans.[[p15-s33]][[p15-s37]] While Fritz rested, Strauss went to the police to register—and came back with a long face.[[p15-s37]][[p15-s40]]',
+        'Fritz hobbled beside Strauss into a cheap room and then a Turkish bath.[[p15-s23]][[p15-s24]] His foot looked bad—Strauss tried once more to open it without success—and every step hurt even in a wide rubber galosh worn over two thick Tabriz socks.[[p15-s27]][[p15-s28]][[p15-s29]]',
+        'That evening they went up to Pera to call on Mr. Goldenberg, “a charming, refined gentleman,” who introduced them to his wife and daughter, helped them out with money and promised to do all he could.[[p15-s30]][[p15-s31]] It was Goldenberg’s sister who had recommended them to him, and Fritz never forgot it: “I cannot be grateful enough to Miss Goldenberg for her recommendation, for if her brother had not taken up our cause so energetically, we would probably still be sitting in Istanbul today.”[[p15-s32]]',
+        'After a sleepless night of pain, Fritz went to the university clinic’s surgical department with a recommendation from Goldenberg’s daughter. A surgeon opened a deep abscess and sent him back with bandages and orders to stay in bed.[[p15-s34]][[p15-s35]][[p15-s36]] Fritz cancelled that evening’s dinner, so Goldenberg came to the hotel instead, with a plan already worked out: the Italian ship {{citta-di-bari|Città di Bari}} would sail for Naples in two days and arrive on the very day the Conte di Savoia left for New York. Goldenberg had already reserved their passage on the liner by telegram.[[p15-s33]][[p15-s37]][[p15-s38]][[p15-s39]][[p16-s20]] While Fritz rested, Strauss went to the police to register—and came back with a long face.[[p15-s37]][[p15-s40]]',
       ],
       figure: {
         src: istanbulFishSellers, alt: 'Fishmongers in aprons beside tubs heaped with large fish under a wooden arcade on a cobbled street',
@@ -106,9 +107,9 @@ export default {
       borderEvent: { kind: 'exit', title: 'Leaving Turkey', detail: 'Exit visas and an expulsion order', stamp: 'turkey-exit' },
       paragraphs: [
         'The police threatened court and penalties because Fritz and Strauss had missed the 24-hour registration deadline and had already been in Turkey more than 14 days.[[p16-s01]] The next morning Fritz shuffled to the station in one shoe and one galosh.[[p16-s03]] After hours of forms and lunch breaks, a judge adjourned their case to January 26. Through a travel agent sent by Goldenberg, Fritz protested that snowstorms and earthquakes were not their fault—and warned that further delays would cost them their chance to enter America and leave them stuck in Turkey for good.[[p16-s06]][[p16-s14]][[p16-s15]][[p16-s16]]',
-        'Ordered back at 9 a.m. on sailing day, they raced to get an appeal heard before the Città di Bari was due to sail at 2 p.m.[[p16-s18]][[p16-s20]][[p16-s25]][[p16-s26]] At 11 a.m. the judge arrived only for papers to be missing; at 11:30 a.m. the brief hearing ended with the agent reporting a sentence of 14 days in prison and {{lira-fine|a 25-lira fine}}—then adding that the penalty was waived because it was their first offence.[[p16-s28]][[p16-s36]][[p16-s37]][[p16-s39]]',
+        'That evening they told Goldenberg everything. He had already bought all their tickets, and he was confident that the appeal, a new hearing, the Italian visas and the money could all be managed in five hours the next day. Then they relaxed with the Goldenberg family “over a well-kept dinner in a pleasant circle.”[[p16-s19]][[p16-s20]][[p16-s21]][[p16-s24]]',
+        'At 9 a.m. the next day they were back at the police, racing to get an appeal heard before the Città di Bari was due to sail at 2 p.m.[[p16-s18]][[p16-s20]][[p16-s25]][[p16-s26]] At 11 a.m. the judge arrived only for papers to be missing; at 11:30 a.m. the brief hearing ended with the agent reporting a sentence of 14 days in prison and {{lira-fine|a 25-lira fine}}—then adding that the penalty was waived because it was their first offence.[[p16-s28]][[p16-s36]][[p16-s37]][[p16-s39]]',
         'The agent went to the harbour to try to hold the Città di Bari, but at 3 p.m. he came back saying the ship could wait no longer. It sailed without them.[[p17-s04]][[p17-s05]] A fingerprint mix-up with another Fritz whose father was also named Wilhelm cost more time until photos proved the other man was bald.[[p17-s06]][[p17-s07]] At 5:30 p.m. they finally had their exit visas—together with an expulsion order to leave Turkey that same day.[[p17-s08]]',
-        'Between hearings they had dinner with the Goldenbergs.[[p16-s24]]',
       ],
     },
     {
@@ -116,7 +117,7 @@ export default {
       path: ['sirkeci', 'pythion'], transport: { label: 'Orient Express under police escort', modes: ['train'] },
       paragraphs: [
         'Fritz proposed racing to Athens by night train to catch the Città di Bari when it called at Piraeus two days later.[[p17-s09]][[p17-s11]] Under police guard they bought tickets and brought their luggage to the station, where the railway police held them for four hours—shoving them onto a bench when they protested—and refused to let Fritz phone Goldenberg. They did let them order food from the station restaurateur.[[p17-s12]][[p17-s13]][[p17-s14]][[p17-s15]][[p17-s16]]',
-        'Around 10:30 p.m. they were escorted to the {{orient-express|Orient Express}} and placed in a compartment with a policeman. Fritz spoke with a German-speaking railway official, after which they were allowed to put their cases in the corridor.[[p17-s17]][[p17-s18]][[p17-s19]][[p17-s20]] As the train pulled out, a big, colourful poster read “Istanbul welcomes you!” Fritz wrote that they had a different idea of welcome.[[p17-s21]][[p17-s22]] The escort left in the morning, one station before they reached Pythion in Greece.[[p17-s23]]',
+        'Around 10:30 p.m. they were escorted to the {{orient-express|Orient Express}} and placed in a compartment with a policeman. A German-speaking railway official heard Fritz out—they had no money left and had not been allowed to make the call that would settle the bill—and took their side: “It did us a lot of good to see the policeman get chewed out and have to allow us to put the suitcases in the corridor.”[[p17-s17]][[p17-s18]][[p17-s19]][[p17-s20]] As they pulled out, Fritz wrote, “a large colorful poster laughed down at us with the inscription: Istanbul welcomes you!” But “we had a different idea of welcome and were glad to get away from this hospitable city.”[[p17-s21]][[p17-s22]] The escort left in the morning, one station before they reached Pythion in Greece.[[p17-s23]]',
       ],
       figure: {
         src: simplonOrientMap,
@@ -185,7 +186,7 @@ export default {
       id: 'piraeus', kind: 'stop', at: 'piraeus', title: 'Piraeus', date: 'Jan 22, 1940, around noon',
       borderEvent: { kind: 'exit', title: 'Leaving Greece', detail: 'Fritz handled the formalities', stamp: 'greece-exit' },
       paragraphs: [
-        'When the letter resumes, Fritz and Strauss have learned that a ship for Brindisi is due to leave at noon.[[p20-s01]] Because it belonged to the same shipping line as the Città di Bari, Strauss exchanged their tickets at the harbour while Fritz handled the formalities.[[p20-s02]][[p20-s03]] Out of {{drachma|Greek money}}, Fritz paid the porters and the {{motorboat-and-tug|motorboat}} in {{dollars|dollars}}. Exhausted, they reached the {{egitto|Egitto}}—a sister ship of the one they had missed—at the last second.[[p20-s04]][[p20-s05]][[p20-s07]]',
+        'When the letter resumes, Fritz and Strauss have learned that a ship for Brindisi is due to leave at noon.[[p20-s01]] Because it belonged to the same shipping line as the Città di Bari, Strauss exchanged their tickets at the harbour while Fritz handled the formalities.[[p20-s02]][[p20-s03]] Out of {{drachma|Greek money}}, Fritz paid the porters and the {{motorboat-and-tug|motorboat}} in {{dollars|dollars}}. Exhausted, they reached the {{egitto|Egitto}}—a sister ship of the one they had missed—at the last second, and a helpful steward showed them to their cabin.[[p20-s04]][[p20-s05]][[p20-s07]]',
       ],
       figure: {
         src: piraeusHarbour,
@@ -219,8 +220,8 @@ export default {
         licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       },
       context: {
-        title: 'A cut too narrow for the base map',
-        paragraphs: ['The line follows the actual canal between its two mouths, though the base map does not show the narrow cut. Elsewhere it shows an approximate sea route, not the ship’s recorded course.', 'Fritz estimated the canal at about 3 km; it is about 6.4 km long.[[p20-s10]]'],
+        title: 'Fritz’s estimate',
+        paragraphs: ['Fritz estimated the canal at about 3 km; it is about 6.4 km long.[[p20-s10]]'],
       },
     },
     {
