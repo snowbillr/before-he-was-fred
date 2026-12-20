@@ -27,7 +27,7 @@ Desktop (≥ 1024 px):
 1. **Globe:** `position: fixed; inset: 0; z-index: 0`. Fills the viewport.
 2. **Top bar** (fixed, transparent, `z-30`): site title left ("BEFORE HE WAS FRED"), chapter position right ("CHAPTER 3 OF 6", muted). Both 12 px typewriter, uppercase, `letter-spacing: 0.2em`.
 3. **Progress bar:** a 2 px line along the very top. Track `line`, fill `accent`, width `(activeIndex + 1) / stepCount`, 700 ms transition.
-4. **Date ticker** (fixed bottom-right, `z-20`, `pointer-events: none`): the active step's date in the heading face (~48 px, bold, 90% opacity). Below it, 12 px uppercase muted: the transport mode for a leg, the place name for a stop. Hidden below 1024 px.
+4. **Date ticker** (fixed bottom-right, `z-20`, `pointer-events: none`): the active step's date in the heading face (~48 px, bold, 90% opacity). Below it, 12 px uppercase muted: the transport mode for a leg, the place name for a stop. Below that, 13 px `muted`, tabular figures: the journey counters, time since leaving Tehran (from each step's `time`) and route distance so far (`2½ hrs since Tehran · 87 mi`). The distance is a button (the only part that takes the pointer) that switches miles and kilometres, remembered in `localStorage` (`bhwf.units.v1`). Changing numbers count up over 700 ms, or jump with `prefers-reduced-motion`. Faded out (and hidden from focus) behind the finale veil.
 5. **Chapter intro:** a full-height section with one card (`paper` at 85% + backdrop blur, ~36 rem wide, left-aligned with the story column). Kicker "CHAPTER 3" (accent, uppercase, tracked); title (heading face, ~60 px, line-height 1.05); date range (muted); dek paragraph (~18 px, `ink-2`); "SCROLL ↓" hint. The globe shows the chapter overview behind it (see §4).
 6. **Step sections:** one per step, each `min-height: 110vh`, card vertically centered, left padding ~4 rem. The globe's focus point is shifted right of center (`offsetX = 0.18 × width`) so the active place is never under the card.
 7. **Chapter end:** a centered accent button, "Continue: [Next chapter title] →" (heading face, ~20 px, `paper` text on `accent`).
@@ -37,7 +37,7 @@ Desktop (≥ 1024 px):
 Mobile (< 1024 px):
 
 * The globe is fixed to the top **45vh** of the screen. Step sections get `padding-top: 45vh` and align their card to the bottom, so cards scroll up over the lower part of the screen and the map stays visible above.
-* The date ticker is hidden. The top bar and progress bar stay.
+* The date ticker shows only its counters, two short lines in an 82% `paper` chip in the lower right corner of the pinned map (the card has the date). The top bar and progress bar stay.
 * Below 640 px the letter and journal dialog is a full-screen sheet.
 * See `08-mobile-stop.png` and `09-mobile-letter.png`.
 

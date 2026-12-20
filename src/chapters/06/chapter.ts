@@ -30,7 +30,7 @@ export default {
       id: 'naples-to-gibraltar',
       kind: 'leg',
       title: 'Naples → Gibraltar',
-      date: 'Jan 24–26, 1940',
+      date: 'Jan 24–26, 1940', time: '1940-01-24T12:00',
       detail: 'SS Conte di Savoia',
       path: ['naples', 'mediterranean-sea', 'gibraltar'],
       transport: { label: 'SS Conte di Savoia (Italian Line)', modes: ['liner'] },
@@ -57,7 +57,7 @@ export default {
       kind: 'stop',
       at: 'gibraltar',
       title: 'Gibraltar',
-      date: 'Jan 26, 1940',
+      date: 'Jan 26, 1940', time: '1940-01-26T12:00', timeApprox: true,
       borderEvent: { kind: 'control-stop', title: 'British authorities boarded', detail: 'Six-hour stop at Gibraltar', stamp: 'gibraltar-control' },
       paragraphs: [
         'Two days out of Naples, they reached Gibraltar in the finest weather.[[p20-s30]] To Fritz the scene had a wonderful calm: Gibraltar lying “peacefully and so harmless-looking,” southern Spain across the bay, and on the opposite shore the long coast and blue mountains of Africa.[[p20-s31]]',
@@ -83,7 +83,7 @@ export default {
       id: 'the-atlantic',
       kind: 'leg',
       title: 'Gibraltar → New York Harbor',
-      date: 'Jan 27–Feb 1, 1940',
+      date: 'Jan 27–Feb 1, 1940', time: '1940-01-27T12:00', timeApprox: true,
       detail: 'Atlantic Ocean',
       path: ['gibraltar', 'strait-of-gibraltar', 'atlantic-ocean', 'new-york-bight', 'new-york'],
       transport: { label: 'SS Conte di Savoia (Italian Line)', modes: ['liner'] },
@@ -101,7 +101,7 @@ export default {
       kind: 'stop',
       at: 'new-york',
       title: 'New York Harbor',
-      date: 'Feb 1, 1940',
+      date: 'Feb 1, 1940', time: '1940-02-01T12:00', timeApprox: true,
       borderEvent: { kind: 'arrival', title: 'Arrival in the United States', detail: 'New York Harbor aboard the Conte di Savoia', stamp: 'us-arrival' },
       paragraphs: [
         '“It was far more impressive than in all the cinemas put together,” Fritz wrote. The skyscrapers of Manhattan rose out of the haze. As the ship passed the great bridges, the first towers disappeared and others came into view: “an impressive end to our remarkable journey!”[[p20-s38]]',
@@ -128,7 +128,7 @@ export default {
       kind: 'stop',
       at: 'new-york',
       title: 'Brooklyn, three weeks later',
-      date: 'Feb–Apr 1940',
+      date: 'Feb–Apr 1940', time: '1940-02-21T12:00', timeApprox: true,
       steady: true,
       paragraphs: [
         'Three weeks after the Conte di Savoia docked, Fritz sat down in Brooklyn to finish the letter he had begun, snowbound, on Christmas Day in Taşlıçay. He called what remained “the second part of the comedy” and wrote it up from his notes and from memory.[[p15-s09]][[p15-s10]]',
@@ -155,7 +155,7 @@ export default {
       kind: 'stop',
       at: 'new-york',
       title: 'The family, together again',
-      date: 'The 1940s',
+      date: 'The 1940s', time: '1941-04-24T12:00', timeApprox: true,
       steady: true,
       paragraphs: [
         'Fritz’s parents were Wilhelm Riesenfeld and Anna Riesenfeld, born Anna Plaut. The Plauts were her family, and with their help the whole family made it to America, though not together. His parents came by way of Shanghai. His brother Kurt, who would later go by Curt Reed, came through Cuba. The letter does not record how his brother Ernst got there. In the end all three brothers were reunited in New York. The tie to the Plauts lasted: when Fritz applied for citizenship, Julius Plaut of St. Nicholas Avenue, Brooklyn, swore as his witness that he had known him since March 1, 1940.',
@@ -192,7 +192,7 @@ export default {
       kind: 'stop',
       at: 'new-york',
       title: 'Fred',
-      date: 'Afterward',
+      date: 'Afterward', time: '1945-03-15T12:00', timeApprox: true,
       steady: true,
       paragraphs: [
         'In March 1945, Fritz petitioned for citizenship as “Fritz Liebman Riesenfeld, also known as Fred Liebman Reed,” and asked the court to make the new name his own. He listed himself as stateless, once of Germany. The dental surgeon of 1940 was by then a dental student, starting over. That August he took the oath of allegiance.',

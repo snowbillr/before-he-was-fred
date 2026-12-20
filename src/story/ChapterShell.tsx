@@ -4,6 +4,7 @@ import { cardJournal, getEntry, journalIndex } from '../journal'
 import { JournalButton } from '../journal/JournalButton'
 import { stepKey } from '../journal/order'
 import { collect } from '../journal/progress'
+import { DateTicker } from './DateTicker'
 import { FinaleBackdrop } from './FinaleBackdrop'
 import { Globe } from './Globe'
 import { letterStart } from './overlay'
@@ -146,7 +147,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
         </nav>
       </header>
       <p className="sr-only" aria-live="polite" aria-atomic="true">{step ? `${step.title}, ${step.date}` : chapter.title}</p>
-      {step && <div className="date-ticker" aria-hidden="true"><strong>{step.date}</strong><span>{step.kind === 'leg' ? step.transport.label : step.title}</span></div>}
+      {step && <DateTicker chapters={chapters} chapter={chapter} step={step} reduced={reduced} />}
       <main className="story" ref={story}>
         <section className="intro step-section" data-story-index="-1">
           <article className="intro-card">

@@ -403,7 +403,21 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .progress span { display: block; height: 100%; background: var(--color-accent); transition: width 700ms; }
 .date-ticker { position: fixed; z-index: 20; right: 36px; bottom: 24px; text-align: right; pointer-events: none; font-family: var(--font-typewriter); }
 .date-ticker strong { display: block; font-size: clamp(28px, 3.5vw, 48px); line-height: 1.15; opacity: .9; }
-.date-ticker span { font-size: 12px; letter-spacing: .17em; text-transform: uppercase; color: var(--color-ink-2); }
+.date-ticker-place { font-size: 12px; letter-spacing: .17em; text-transform: uppercase; color: var(--color-ink-2); }
+/* The journey counters: secondary to the date, fixed-width digits so the line doesn't jitter. */
+.journey-counters { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.journey-distance {
+  pointer-events: auto;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink-2);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.journey-unit { border-bottom: 1px dotted currentColor; }
+.journey-distance:hover { color: var(--color-accent); }
 
 /* Welcome back: offers the card the reader was on last visit. In chapters it sits under the top
    bar, opposite the cards; on the cover, over the open map above the title (below the Journal
@@ -870,7 +884,7 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
   transition: opacity 1200ms ease;
 }
 .finale-veil[data-visible=true] { opacity: 1; }
-body:has(.finale-veil[data-visible=true]) .date-ticker { opacity: 0; transition: opacity 600ms; }
+body:has(.finale-veil[data-visible=true]) .date-ticker { opacity: 0; visibility: hidden; transition: opacity 600ms, visibility 0s 600ms; }
 .finale-section { justify-content: center; padding-inline: 24px; }
 .story-card.finale {
   max-width: 40rem;
@@ -953,7 +967,21 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
   /* Keep the map pinned above the story so cards scroll beneath it instead of covering it. */
   :root { --map-height: 32svh; }
   .map { z-index: 15; bottom: auto; height: var(--map-height); width: 100%; border-bottom: 1px solid var(--color-line); box-shadow: 0 6px 18px rgb(28 25 23 / .14); }
-  .date-ticker { display: none; }
+  /* Stacked: only the counters, as a small label in the map's lower right corner (the date is on
+     the card). It sits above the map's edge, clear of the cards scrolling beneath it. */
+  .date-ticker {
+    z-index: 16;
+    top: calc(var(--map-height) - 6px);
+    right: 6px;
+    bottom: auto;
+    translate: 0 -100%;
+    padding: 0 7px;
+    border-radius: 3px;
+    background: rgb(253 251 247 / .82);
+  }
+  .date-ticker strong, .date-ticker-place, .journey-context { display: none; }
+  .journey-counters { margin: 0; font-size: 11px; line-height: 1.3; }
+  .journey-distance { padding: 4px 0; }
   /* Cards follow one another closely; the scroll margin lands a jumped-to card just below the map,
      with its section’s top just past the activation line (map bottom less the 12px padding),
      so a deep-linked card is the active one rather than the card before it. */

@@ -52,6 +52,13 @@ interface BaseStep {
   id: string
   title: string
   date: string
+  /**
+   * When the step begins, as local wall-clock time `YYYY-MM-DDTHH:MM`: a stop's arrival, a leg's
+   * departure. It drives the journey clock in the date ticker; `date` stays the reader-facing text.
+   */
+  time: string
+  /** The letter gives only the day or the part of the day; `time` is an estimate. */
+  timeApprox?: boolean
   paragraphs: string[]
   figure?: Figure
   /** Further pictures shown after the main figure, each with its own caption and credit. */

@@ -16,6 +16,8 @@ import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, orthographicInvert, stepPoints } from '../src/story/mapGeometry.ts'
 import { validateJournal } from './journal.mjs'
 import { summarizeRouteDistances } from '../src/story/routeDistances.ts'
+import { distanceLabel, formatDistance, formatElapsed, journeyKey, journeyProgress, parseStepTime } from '../src/story/journeyProgress.ts'
+import { createPreference } from '../src/story/preferences.ts'
 
 async function loadStory() {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
@@ -1895,4 +1897,89 @@ test('every link that leaves the site opens in a new tab; site navigation stays 
       }
     }
   }
+})
+
+test('every step has a valid journey time, and times never go backwards through the journey', async () => {
+  const chapters = await loadAllChapters()
+  let previous = -Infinity
+  let previousId = 'start'
+  for (const chapter of chapters) {
+    for (const step of chapter.steps) {
+      const id = journeyKey(chapter.id, step.id)
+      const time = parseStepTime(step.time ?? '')
+      assert.ok(Number.isFinite(time), `${id}: time ${step.time} is not YYYY-MM-DDTHH:MM`)
+      assert.ok(step.timeApprox === undefined || step.timeApprox === true, `${id}: timeApprox is true or left out`)
+      assert.ok(time >= previous, `${id} (${step.time}) is earlier than ${previousId}`)
+      previous = time
+      previousId = id
+    }
+  }
+  const first = chapters[0].steps[0]
+  assert.equal(first.time, '1939-12-19T17:00', 'the journey clock starts at the departure from Tehran, 5 p.m.')
+  assert.equal(first.timeApprox, undefined)
+})
+
+test('the journey counters only grow, and hold their totals after New York', async () => {
+  const chapters = await loadAllChapters()
+  const progress = journeyProgress(chapters)
+  const points = chapters.flatMap((chapter) => chapter.steps.map((step) => ({ step, point: progress.get(journeyKey(chapter.id, step.id)) })))
+  assert.equal(points.length, progress.size)
+  let km = 0
+  let hours = 0
+  for (const { step, point } of points) {
+    assert.ok(point.km >= km, `${step.id}: distance went down`)
+    assert.ok(point.hours >= hours, `${step.id}: elapsed time went down`)
+    if (step.kind === 'leg') assert.ok(point.km > km, `${step.id}: a leg adds distance`)
+    else assert.equal(point.km, km, `${step.id}: a stop adds no distance`)
+    km = point.km
+    hours = point.hours
+  }
+  assert.deepEqual(points[0].point, { km: 0, hours: 0, approximate: false, ended: false })
+  const total = summarizeRouteDistances(chapters).km
+  assert.equal(Math.round(km), total, 'the running total ends at the route total of the Distance Field Note')
+  const arrival = progress.get(journeyKey(6, 'new-york'))
+  assert.equal(arrival.ended, false)
+  for (const id of ['brooklyn', 'together-again', 'fred']) {
+    assert.deepEqual(progress.get(journeyKey(6, id)), { ...arrival, ended: true }, `${id} keeps the arrival's totals`)
+  }
+  assert.ok(arrival.hours > 40 * 24 && arrival.hours < 45 * 24, 'Tehran to New York took about six weeks')
+})
+
+test('journey clock and distance formatting', () => {
+  assert.equal(formatElapsed(0), '0 hrs')
+  assert.equal(formatElapsed(0.5), '½ hrs')
+  assert.equal(formatElapsed(1), '1 hr')
+  assert.equal(formatElapsed(2.5), '2½ hrs')
+  assert.equal(formatElapsed(7, true), '~7 hrs')
+  assert.equal(formatElapsed(24), '1 day')
+  assert.equal(formatElapsed(25.5), '1 day, 1 hr')
+  assert.equal(formatElapsed(4 * 24 + 6.9), '4 days, 6 hrs')
+  assert.equal(formatElapsed(12 * 24 + 23), '12 days')
+  assert.equal(formatDistance(1609.344 * 2, 'mi'), '2,000')
+  assert.equal(formatDistance(1234.4, 'km'), '1,234')
+  assert.equal(distanceLabel(1986, 'mi'), '1,234 miles traveled. Switch to kilometres')
+  assert.equal(distanceLabel(1234, 'km'), '1,234 kilometres traveled. Switch to miles')
+  assert.ok(Number.isNaN(parseStepTime('1939-12-32T10:00')))
+  assert.ok(Number.isNaN(parseStepTime('1939-12-19 17:00')))
+  assert.equal(parseStepTime('1939-12-20T17:00') - parseStepTime('1939-12-19T17:00'), 86_400_000)
+})
+
+test('the distance unit preference defaults to miles, remembers km, and survives broken storage', () => {
+  const store = new Map()
+  const storage = { getItem: (key) => store.get(key) ?? null, setItem: (key, value) => store.set(key, value) }
+  const unit = createPreference('bhwf.units.v1', ['mi', 'km'], 'mi', () => storage)
+  let changes = 0
+  unit.subscribe(() => changes++)
+  assert.equal(unit.get(), 'mi')
+  unit.set('km')
+  assert.equal(store.get('bhwf.units.v1'), 'km')
+  assert.equal(changes, 1)
+  assert.equal(createPreference('bhwf.units.v1', ['mi', 'km'], 'mi', () => storage).get(), 'km')
+  store.set('bhwf.units.v1', 'furlongs')
+  assert.equal(createPreference('bhwf.units.v1', ['mi', 'km'], 'mi', () => storage).get(), 'mi')
+  const broken = { getItem() { throw new Error('blocked') }, setItem() { throw new Error('blocked') } }
+  const fallback = createPreference('bhwf.units.v1', ['mi', 'km'], 'mi', () => broken)
+  assert.equal(fallback.get(), 'mi')
+  fallback.set('km')
+  assert.equal(fallback.get(), 'km')
 })
