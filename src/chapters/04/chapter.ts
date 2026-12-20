@@ -1,12 +1,12 @@
 import type { Chapter } from '../../story/model'
-import ankaraPhoto from './ankara-station.jpg'
+import ankaraPhoto from './ankara-station-1940s.webp'
 import cetinkayaPhoto from './cetinkaya.jpg'
 import dentalTrayPhoto from './dental-impression-tray.jpg'
 import hasankalePhoto from './hasankale-castle.jpg'
 import horasanPhoto from './horasan-narrow-gauge.jpg'
 import haydarpasaPhoto from './haydarpasa-station.jpg'
 import sivasPhoto from './sivas-station.jpg'
-import mauroisPortrait from './andre-maurois.jpg'
+import climatsCover from './climats-cover.webp'
 
 export default {
   id: 4,
@@ -73,7 +73,7 @@ export default {
       },
     },
     {
-      id: 'hasankale-to-erzurum', kind: 'leg', title: 'Hasankale → Erzurum', date: 'Jan 8, 1940', time: '1940-01-08T08:00', timeApprox: true, detail: 'about 35 km',
+      id: 'hasankale-to-erzurum', kind: 'leg', title: 'Hasankale → Erzurum', date: 'Jan 8, 1940', time: '1940-01-08T10:00', timeApprox: true, detail: 'about 35 km',
       path: ['hasankale', 'erzurum'], transport: { label: 'Two horse sleds, with a police escort', modes: ['sled'] },
       paragraphs: [
         'At half past seven the next morning their sled driver came back from the police without their passports. They went straight to the police, who made them understand that they would have to wait in Hasankale until a train went to Erzurum, whenever that might be.[[p11-s17]][[p11-s18]] They explained that they had already paid for the sled to Erzurum and could not spend any more money.[[p11-s19]]',
@@ -82,7 +82,7 @@ export default {
       ],
     },
     {
-      id: 'erzurum', kind: 'stop', at: 'erzurum', title: 'Erzurum', date: 'Jan 8–11, 1940', time: '1940-01-08T12:00', timeApprox: true,
+      id: 'erzurum', kind: 'stop', at: 'erzurum', title: 'Erzurum', date: 'Jan 8–11, 1940', time: '1940-01-08T15:00', timeApprox: true,
       paragraphs: [
         'The sled driver took them to the “Palast Hotel,” where they paid a lot for a cold, dirty room, and the official left with their passports.[[p11-s27]][[p11-s28]] At police headquarters they met a senior official who spoke passable German and was, Fritz wrote, “extremely charming.” He telephoned the railway and learned that the first train to Istanbul would leave that evening at 6:50.[[p11-s32]][[p11-s33]] On the way back they ran into their traveling companion from Karaköse, who recommended his own hotel. They moved there and got “a nice clean room for the same price.”[[p11-s37]] They had {{cocoa|cocoa}} and {{cake|cake}} that evening.[[p11-s38]] That night a French-speaking policeman questioned them for over an hour and asked what they had done in Japan.[[p12-s01]][[p12-s02]][[p12-s05]][[p12-s06]]',
         'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again: they knew he was in this region, he wrote, and had surely heard of the earthquake. He hoped the cable would reach them quickly and reassure them; the letter does not say whether it did.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
@@ -195,10 +195,10 @@ export default {
         'The capital rose on hills in a broad valley. In the station restaurant they sat at white-clothed tables, ate their first warm meal in four days and shared a bottle of “excellent {{ankara-beer|Ankara beer}}.”[[p14-s48]][[p14-s49]][[p15-s01]][[p15-s02]]',
       ],
       figure: {
-        src: ankaraPhoto, alt: 'Ankara station’s stone façade with tall windows and a red Ankara Garı sign',
-        caption: 'Ankara’s 1937 station building, photographed in 2020. Fritz and Strauss stopped here for a hot meal while waiting to continue west.',
-        creator: 'Abu aamir', source: 'https://commons.wikimedia.org/wiki/File:Ankara_Gari.jpg',
-        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
+        src: ankaraPhoto, alt: 'Black-and-white photo of Ankara’s Art Deco station: a stone hall with tall columns between two rounded towers, taxis parked in front and a horse-drawn carriage in the foreground',
+        caption: 'Ankara’s Art Deco station, opened in 1937, seen from 19 May Square in the 1940s. Fritz and Strauss ate their first hot meal in four days in its restaurant while waiting to continue west.',
+        creator: 'Turkish Directorate General of Press and Information (DGPI) archive', source: 'https://commons.wikimedia.org/wiki/File:19_May_Square,_Ankara_Railway_Station,_1940s_(16664879068).jpg',
+        license: 'No known restrictions', licenseUrl: 'https://www.flickr.com/commons/usage/',
       },
     },
     {
@@ -222,10 +222,10 @@ export default {
         'When he opened the window in the dark, mild air came in. Where he had grown used to seeing snowfields, waves from the Sea of Marmara broke against the railway embankment. At sunrise he could see green meadows, boats, and islands dotted with villages.[[p15-s14]][[p15-s15]][[p15-s16]]',
       ],
       figure: {
-        src: mauroisPortrait, alt: 'Portrait photograph of André Maurois in Munich’s Hofgarten',
-        caption: 'André Maurois, the author of Wandlungen der Liebe, in Munich’s Hofgarten. Undated photograph.',
-        creator: 'Barbara Niggl Radloff', source: 'https://commons.wikimedia.org/wiki/File:FM-2019-1-5-9-71--Niggl-Radloff-B-Andre-Maurois-ONLINE.jpg',
-        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        src: climatsCover, alt: 'Plain buff paper book cover reading “André Maurois de l’Académie française, Climats,” with a small woodcut of a woman reading and the publishers Calmann-Lévy and the Macmillan Company, New York',
+        caption: 'The cover of Climats, the French original of Wandlungen der Liebe, in a later edition published by Calmann-Lévy and the Macmillan Company of New York. Fritz read the novel in its German translation.',
+        creator: 'Calmann-Lévy / The Macmillan Company (publishers); scan by the Internet Archive', source: 'https://archive.org/details/climats0000andr_w4b4',
+        license: 'Rights status unknown', licenseUrl: 'https://archive.org/details/climats0000andr_w4b4',
       },
       context: {
         title: 'The book on the night train',
