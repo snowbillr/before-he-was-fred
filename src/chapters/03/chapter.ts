@@ -36,7 +36,7 @@ export default {
         'At the next rise one of the shovelers came back howling like a child and collapsed. They tore the rags off his feet, rubbed them with snow, dried them with Fritz’s blanket, and put Fritz’s glove stockings on him.[[p05-s45]][[p05-s46]] Still 40 km from Karaköse, with nothing eaten in 24 hours, the five of them prepared to spend the night crammed into the open truck.[[p05-s47]][[p05-s48]]',
         'The lighter Chevrolet squeezed past, until it too got stuck for good, out of gasoline.[[p05-s49]][[p06-s02]][[p06-s03]] Fritz had dozed off and woke as the Ford began rolling backward. After about 200 m it stopped beside “a lonely house lying about 30 m from the road.”[[p06-s04]][[p06-s05]][[p06-s06]]',
         'The chauffeur walked up to it through “a pack of furiously barking dogs” and knocked. In the middle of the night, a man opened the door to strangers off the road, called off the dogs, and let them in.[[p06-s07]][[p06-s08]][[p06-s09]] There was one room, with two beds and a small iron stove. A second man got up from the other bed and made a fire, and after a few words with the chauffeur the travelers were given “the better bed.” They lay down and were asleep at once.[[p06-s10]][[p06-s11]][[p06-s12]][[p06-s13]]',
-        'In the morning they learned that it had been “35 degrees below zero in the night.”[[p06-s32]] They had been preparing to sit out that night crammed into an open truck, starving, with nothing to keep out the cold. Without the help of that unknown household by the road, they might not have survived it.',
+        'In the morning they learned that it had been “35 degrees below zero in the night.”[[p06-s32]]',
       ],
     },
     {
