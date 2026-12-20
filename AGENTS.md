@@ -2,6 +2,15 @@
 
 Start with `CONTRIBUTING-chapters.md` (chapters, the journal, stamps, Field Notes) and the `PLAN/` docs.
 
+## Architecture
+A static React + TypeScript + Vite site. Most of the story is plain data; components render it.
+- **Chapters:** `src/chapters/NN/chapter.ts`, one per chapter (waypoints, steps, card text, figures). They are found automatically by `src/chapters/index.ts`; don't register them by hand. Types are in `src/story/model.ts`.
+- **Journal:** `src/journal/entries/<id>/entry.ts`, one folder per entry (the folder name is the id), also found automatically. `src/journal/order.ts` works out which card collects each entry from the chapters, so nothing is declared per entry. `PLAN/journal-architecture.md` has the design.
+- **Letter:** the page data in `PLAN/letter/pages/*.json` and the scans in `PLAN/images/pages/` are imported directly by `src/story/letter.ts`. Citations like `[[p08-s28]]` resolve against them, so don't make per-chapter copies.
+- **Story UI:** `src/story/` (`ChapterShell`, `StoryCard`, the map, the letter and journal dialogs). Routing is hash-based (`#/chapter/4/erzurum`), so step ids are URLs; keep them stable.
+- **Reader state:** journal progress, the reader's place and preferences such as distance units live only in `localStorage` (`bhwf.*` keys), never in the URL.
+- **Checks:** `scripts/validate-chapters.mjs` and `scripts/journal.mjs` validate the data; `scripts/story.test.mjs` holds the tests. CI runs the same commands as "Before you finish" below on every PR.
+
 ## Writing story text
 - Re-read the cited letter pages (`PLAN/letter/pages`, German original in `PLAN/letter/de`) before changing any text. Never invent letter content.
 - Prefer Fritz's own words to paraphrase. Quote the English translation as it appears in the letter data, and cite the exact sentences (`[[pXX-sYY]]`).
@@ -18,7 +27,6 @@ Start with `CONTRIBUTING-chapters.md` (chapters, the journal, stamps, Field Note
 - Wikimedia Commons, archive.org and loc.gov are reachable only from the `before-he-was-fred` cloud environment, not the Default one.
 
 ## Journal
-- Unread dots appear only inside the journal and on the Journal button, never on story cards.
 - Stamps are linked from the border slip (`borderEvent.stamp`). Field Notes and badges are linked by inline `{{id|text}}` mentions.
 - `bhwfResetJournal()` in the browser console clears journal progress; `bhwfResetJournal({ place: true })` also clears the reader's place in the story.
 
