@@ -74,19 +74,19 @@ export default {
     },
     {
       id: 'hasankale-to-erzurum', kind: 'leg', title: 'Hasankale → Erzurum', date: 'Jan 8, 1940', detail: 'about 35 km',
-      path: ['hasankale', 'erzurum'], transport: { label: 'Horse sled', modes: ['sled'] },
+      path: ['hasankale', 'erzurum'], transport: { label: 'Two horse sleds, with a police escort', modes: ['sled'] },
       paragraphs: [
-        'In Hasankale the police held back their passports to push them onto a train to Erzurum, even though they had already paid for the sled and had no money to spare.[[p11-s17]][[p11-s18]][[p11-s19]] After a long argument, an official rode along to Erzurum carrying their documents.[[p11-s20]]',
-        'Their own sled was full, so Fritz rode in another with five men.[[p11-s21]] One of them kept trying to talk to him. When he realized Fritz did not understand, he shouted at him in what were presumably meant to be {{french|French}} sounds: “Avéh vous arrivéh.”[[p11-s22]] Fritz could think of nothing sensible to say. The man repeated his question five times, his face ever more strained, then turned to the others and declared with contempt that Fritz couldn’t speak French either.[[p11-s23]]',
-        'The 35 km to Erzurum crossed a difficult mountain range. At times the road had been laboriously shoveled out between three-meter walls of snow.[[p11-s24]][[p11-s25]]',
+        'At half past seven the next morning their sled driver came back from the police without their passports. They went straight to the police, who made them understand that they would have to wait in Hasankale until a train went to Erzurum, whenever that might be.[[p11-s17]][[p11-s18]] They explained that they had already paid for the sled to Erzurum and could not spend any more money.[[p11-s19]]',
+        'After “a long palaver,” the police let them go on by sled after all, but not alone: “a small, fat official” came along, keeping their passports.[[p11-s20]] With him aboard their sled was full, so Fritz rode in a second sled with five men while Strauss went on with the official.[[p11-s21]] One of the five kept trying to talk to him. When he realized Fritz did not understand, he shouted at him in what were presumably meant to be {{french|French}} sounds: “Avéh vous arrivéh.”[[p11-s22]] Fritz could think of nothing sensible to say. The man repeated his question five times, his face ever more strained, then turned to the others and declared with contempt that Fritz couldn’t speak French either.[[p11-s23]]',
+        'The 35 km to Erzurum crossed a difficult mountain range. At times the road had been laboriously shoveled out between three-meter walls of snow. Fritz’s sled reached the city ahead of Strauss and the escort.[[p11-s24]][[p11-s25]][[p11-s26]]',
       ],
     },
     {
       id: 'erzurum', kind: 'stop', at: 'erzurum', title: 'Erzurum', date: 'Jan 8–11, 1940',
       paragraphs: [
-        'The “Palast Hotel” gave them an expensive, cold room. A German-speaking officer phoned the station and heard that a train would leave that evening.[[p11-s27]][[p11-s32]][[p11-s33]] They had {{cocoa|cocoa}} and {{cake|cake}} that evening.[[p11-s38]] That night a French-speaking policeman questioned them for over an hour and asked what they had done in Japan.[[p12-s01]][[p12-s02]][[p12-s05]][[p12-s06]]',
+        'The sled driver took them to the “Palast Hotel,” where they paid a lot for a cold, dirty room, and the official left with their passports.[[p11-s27]][[p11-s28]] At police headquarters they met a senior official who spoke passable German and was, Fritz wrote, “extremely charming.” He telephoned the railway and learned that the first train to Istanbul would leave that evening at 6:50.[[p11-s32]][[p11-s33]] On the way back they ran into their traveling companion from Karaköse, who recommended his own hotel. They moved there and got “a nice clean room for the same price.”[[p11-s37]] They had {{cocoa|cocoa}} and {{cake|cake}} that evening.[[p11-s38]] That night a French-speaking policeman questioned them for over an hour and asked what they had done in Japan.[[p12-s01]][[p12-s02]][[p12-s05]][[p12-s06]]',
         'Heavy snow canceled the train. Fritz had sent a telegram from Bazargan before the border crossing.[[p04-s22]] Now he wired his parents again: they knew he was in this region, he wrote, and had surely heard of the earthquake. He hoped the cable would reach them quickly and reassure them; the letter does not say whether it did.[[p12-s08]][[p12-s10]][[p12-s11]] He also tried to sell his mountain boots, turning down the top offer of five lira.[[p12-s12]][[p12-s13]]',
-        'Guests asked for dental treatment. Fritz and Strauss gestured that they couldn’t help.[[p12-s32]][[p12-s34]] Strauss brought out a few impression trays to show how little equipment they had. A guest bought four for 4.50 lira, and Fritz joked that he might bring them home as cookie molds.[[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
+        'Guests asked for dental treatment. Fritz and Strauss gestured that they couldn’t help.[[p12-s32]][[p12-s34]] Strauss brought out a few impression trays to show how little equipment they had, “and then the miracle happened”: after long haggling, a guest bought four for 4.50 lira. “That helped us a little further,” Fritz wrote, “and we did not ask whether he wanted to take the trays home to his wife as cookie cutters.”[[p12-s35]][[p12-s36]][[p12-s37]] After only two hours of sleep, Fritz tossed until morning in severe pain as chafing on his right heel developed into an abscess; the next morning Strauss sterilized his pocketknife over a match flame and drained it.[[p13-s02]][[p13-s03]]',
       ],
       figure: {
         src: dentalTrayPhoto, alt: 'Two horseshoe-shaped metal impression trays with short handles, one with holes in the bowl.',
@@ -99,7 +99,7 @@ export default {
       id: 'erzurum-to-landslide', kind: 'leg', title: 'Erzurum → Landslide', date: 'Jan 11–12, 1940', detail: '30 hours in third class',
       path: ['erzurum', 'landslide'], transport: { label: 'Third-class train', modes: ['train'] },
       paragraphs: [
-        'The {{trains|train}} pulled out at nine. It stuck in snow after 20 km and again barely 10 km later. At a small station they went to sleep without food or water.[[p13-s24]][[p13-s27]][[p13-s29]][[p13-s30]][[p13-s32]][[p13-s33]] At dawn Fritz hobbled to the village in his galoshes and found bread, {{spicy-sausages|spicy hard sausages}} that seemed to be made of felt, and a hot red cinnamon-tasting drink he called {{dar-tschy|Dar-tschy}}.[[p13-s35]][[p13-s36]]',
+        'The day before, the policeman who had been shadowing them offered to find out when a train would go and let them know in time.[[p13-s12]][[p13-s13]] The {{trains|train}} pulled out at nine. It stuck in snow after 20 km and again barely 10 km later. At a small station they went to sleep without food or water.[[p13-s24]][[p13-s27]][[p13-s29]][[p13-s30]][[p13-s32]][[p13-s33]] At dawn Fritz hobbled to the village in his galoshes and found bread, {{spicy-sausages|spicy hard sausages}} that seemed to be made of felt, and a hot red cinnamon-tasting drink he called {{dar-tschy|Dar-tschy}}.[[p13-s35]][[p13-s36]]',
         'At 1:15 p.m. on Jan 12, Fritz wrote that they had spent 30 hours on the train and had been standing for two hours at a landslide a little over 150 km from Erzurum. About 30 workers were blasting the last rock from a buried stretch of track some 50 m long.[[p12-s18]][[p12-s19]][[p12-s21]][[p12-s23]][[p12-s24]]',
         'He expected the line to be passable in two or three hours. Later he added that it was supposed to be clear in ten minutes; they had just been down to the {{river-water|river to drink}}, using his shaving-water heater as a cup.[[p12-s25]][[p14-s02]][[p14-s03]]',
       ],
@@ -112,7 +112,7 @@ export default {
       id: 'landslide-to-erzincan', kind: 'leg', title: 'Landslide → Erzincan', date: 'About Jan 12, 1940',
       path: ['landslide', 'erzincan'], transport: { label: 'On foot, then by train', modes: ['foot', 'train'] },
       paragraphs: [
-        'A second train came out of the tunnel beyond the slide, and they had to change. They dragged five smaller bags 200 m through the frost. An officer they had played 66 with lent them two soldiers to carry the heavy trunks.[[p14-s05]][[p14-s06]][[p14-s08]]',
+        'A second train came out of the tunnel beyond the slide, and they had to change. They dragged five smaller bags 200 m through the frost themselves. The workers wanted a lira to carry the two heavy trunks, more than they would spend. Then an officer they had played 66 with on the train lent them two soldiers to carry the trunks, “for which we gladly gave them 1/2 pound.”[[p14-s05]][[p14-s06]][[p14-s07]][[p14-s08]]',
         'The new train was less comfortable: they had the last half compartment of an old carriage. To Erzincan, “the center of the catastrophe,” it was still 50 km, and that took four hours.[[p14-s09]][[p14-s10]][[p14-s11]]',
       ],
     },
@@ -144,7 +144,7 @@ export default {
       id: 'erzincan-to-cetinkaya', kind: 'leg', title: 'Erzincan → Çetinkaya', date: 'Jan 12–13, 1940',
       path: ['erzincan', 'cetinkaya'], transport: { label: 'Overnight train', modes: ['train'] },
       paragraphs: [
-        'Fritz tried to sleep in the luggage net. At four he climbed down, the pattern of the net pressed into his back, and joined the officers for {{poker|poker}} and {{sixty-six|66}} until sunrise.[[p14-s19]][[p14-s20]][[p14-s21]][[p14-s22]]',
+        'They climbed back aboard, and when the four-hour stop was over the same train carried them on west through the night.[[p14-s12]][[p14-s17]] Fritz tried to sleep in the luggage net. At four he climbed down, the pattern of the net pressed into his back, and joined the officers for {{poker|poker}} and {{sixty-six|66}} until sunrise.[[p14-s19]][[p14-s20]][[p14-s21]][[p14-s22]]',
       ],
     },
     {
@@ -170,9 +170,9 @@ export default {
     {
       id: 'sivas', kind: 'stop', at: 'sivas', title: 'Sivas', date: 'Jan 13–14, 1940',
       paragraphs: [
-        'The thermometer outside the station read −28 °C. The station police invited them to stay in their warm office.[[p14-s32]][[p14-s33]][[p14-s34]]',
+        'The thermometer outside the station read −28 °C. When they went to the station police for their passports, the officers were “extremely friendly” and invited them to stay in their warm office.[[p14-s32]][[p14-s33]][[p14-s34]]',
         'A 14-year-old boy from Erzincan was there too. He had lost his parents and three brothers in the earthquake; he alone had survived. On the tracks stood freight trains fitted out as makeshift hospitals for the injured from the earthquake zone.[[p14-s35]][[p14-s36]]',
-        'The 2 a.m. connection never came. The police found them room to sleep in their old carriage. In the morning Fritz woke to find it standing alone on a siding, but the Ankara train hadn’t come yet.[[p14-s38]][[p14-s39]][[p14-s42]][[p14-s43]][[p14-s44]][[p14-s45]][[p14-s46]]',
+        'The 2 a.m. connection never came. The police took them back to their old carriage, which was warm and full of sleepers. A policeman tapped seven waiting passengers on the shoulder to carry their luggage, and an officer cleared two benches for them. In the morning Fritz woke to find it standing alone on a siding, but the Ankara train hadn’t come yet.[[p14-s38]][[p14-s39]][[p14-s40]][[p14-s41]][[p14-s42]][[p14-s43]][[p14-s44]][[p14-s45]][[p14-s46]]',
       ],
       figure: {
         src: sivasPhoto, alt: 'An illuminated station building with a preserved steam locomotive out front',
