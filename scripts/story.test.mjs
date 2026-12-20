@@ -2018,3 +2018,25 @@ test('the cover route follows the chapter waypoints in reading order', async () 
     await server.close()
   }
 })
+
+test('inside a chapter the map hides stops ahead of the reader; only the overview previews them', async () => {
+  const chapters = await loadAllChapters()
+  const ch4 = chapters.find((chapter) => chapter.id === 4)
+  const width = 1440
+  const height = 900
+  const everywhere = { center: [37, 39], scale: 2000, offset: [width / 2, height / 2] }
+  const stopIds = new Set(ch4.steps.flatMap((step) => step.kind === 'stop' ? [step.at] : []))
+
+  const overview = layoutMapPlaces({ chapter: ch4, active: -1, view: everywhere, width, height })
+  assert.ok(overview.some(({ id }) => id === 'haydarpasa'), 'the overview shows the chapter’s last stop')
+
+  const ankaraIndex = ch4.steps.findIndex((step) => step.id === 'ankara')
+  const places = layoutMapPlaces({ chapter: ch4, active: ankaraIndex, view: everywhere, width, height })
+  const shown = new Set(places.map(({ id }) => id))
+  const reached = new Set(ch4.steps.slice(0, ankaraIndex + 1).flatMap((step) => step.kind === 'stop' ? [step.at] : []))
+  for (const id of stopIds) {
+    if (!reached.has(id)) assert.equal(shown.has(id), false, `${id} is ahead of Ankara and should be hidden`)
+  }
+  assert.ok(shown.has('ankara'))
+  assert.ok(shown.has('erzurum'), 'stops already reached stay on the map')
+})
