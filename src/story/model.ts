@@ -64,8 +64,6 @@ interface BaseStep {
   /** Further pictures shown after the main figure, each with its own caption and credit. */
   additionalFigures?: Figure[]
   context?: { title: string; paragraphs: string[]; sources?: { label: string; url: string }[] }
-  /** Journal entry ids, in reading order; they render as the card's Field Note buttons. */
-  journalRefs?: string[]
   borderEvent?: BorderEvent
   water?: WaterPalette
   steady?: boolean

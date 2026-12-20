@@ -9,7 +9,7 @@ import { chapterFigures } from '../src/story/coverFigures.ts'
 import { chapterHref, citationDescription, citedLetterView, citationLabel, citationPages, citationPattern, groupCitations, coverHref, isCoverHash, isWaterPalette, mentionedIds, parseChapterHash, resolveChapterEnd, stepActivationLine, stepScrollBlock, tokenize } from '../src/story/model.ts'
 import { overlayReducer } from '../src/story/overlay.ts'
 import { journalPane, journalTurn } from '../src/journal/turn.ts'
-import { buildJournalIndex, stepJournalEntries, stepReferences } from '../src/journal/order.ts'
+import { buildJournalIndex, stepReferences } from '../src/journal/order.ts'
 import { CPI_U, DEFAULT_PRESET, LETTER_PRESETS, TOMAN_PER_LIRA_BAZARGAN, convertCurrency, converterStart, formatCompactNumber, formatModernUsd, formatUsd, isCurrencyCode } from '../src/journal/money/currency.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
@@ -79,16 +79,18 @@ const sharedFieldNote = {
 }
 const otherFieldNote = { id: 'other-entry', section: 'notes', title: 'Another entry', paragraphs: ['More context.'] }
 const testSections = [{ id: 'notes', label: 'Field Notes', title: 'Field Notes', intro: ['Intro'], layout: 'contents' }]
-const journalChapters = (refs) => [
-  { id: 1, steps: [{ id: 'first-stop', journalRefs: refs }, { id: 'another-stop', journalRefs: refs }] },
-  { id: 2, steps: [{ id: 'last-stop', journalRefs: refs }] },
-]
+/** Card text that mentions each id once, in order: `{{a|a}} {{b|b}}`. */
+const mentioning = (ids) => [ids.map((id) => `{{${id}|${id}}}`).join(' ')]
+/** Card text as the reader sees it: `{{id|text}}` mentions reduced to their visible text. */
+const visibleText = (text) => text.replace(/\{\{[^|}]+\|([^}]*)\}\}/g, '$1')
+/** The Field Notes a real card mentions, in reading order. */
+const notesMentionedBy = (step, entries) => stepReferences(step).filter((id) => entries.find((entry) => entry.id === id)?.section === 'notes')
 const checkJournal = (chapters, entries = []) => validateJournal(chapters, entries, testSections, {
   citationPattern,
   getCitation: (id) => id === 'p08-s28' ? { scan: './scan.jpg', sentence: { de: 'Original', en: 'Translation' } } : undefined,
 })
 /** Entries all referenced from one step, so only the entries' own checks report. */
-const checkEntries = (entries) => checkJournal([{ id: 2, steps: [{ id: 'a-stop', journalRefs: [...new Set(entries.map(({ id }) => id))] }] }], entries)
+const checkEntries = (entries) => checkJournal([{ id: 2, steps: [{ id: 'a-stop', paragraphs: mentioning([...new Set(entries.map(({ id }) => id))]) }] }], entries)
 
 test('tokenize splits card text into text and citation tokens', () => {
   assert.deepEqual(tokenize('Plain text.'), [{ kind: 'text', text: 'Plain text.' }])
@@ -243,8 +245,8 @@ test('the journal index finds where each entry is first seen, which step collect
   const soup = { ...otherFieldNote, id: 'soup', section: 'food' }
   const unused = { ...otherFieldNote, id: 'unused' }
   const chapters = [
-    { id: 2, steps: [{ id: 'x', journalRefs: ['a', 'c', 'soup'] }] },
-    { id: 1, steps: [{ id: 'first' }, { id: 'second', journalRefs: ['b', 'missing'] }, { id: 'third', journalRefs: ['b'] }] },
+    { id: 2, steps: [{ id: 'x', paragraphs: mentioning(['a', 'c', 'soup']) }] },
+    { id: 1, steps: [{ id: 'first' }, { id: 'second', paragraphs: mentioning(['b', 'missing']) }, { id: 'third', paragraphs: mentioning(['b']) }] },
   ]
   const entries = [unused, a, b, soup, c]
   const index = buildJournalIndex(chapters, entries)
@@ -257,16 +259,15 @@ test('the journal index finds where each entry is first seen, which step collect
   assert.equal(index.order.get('notes')[0], b, 'slots hold the entries themselves')
 
   // Moving a reference to an earlier card moves where the entry is collected and its slot.
-  chapters[1].steps[0].journalRefs = ['c']
+  chapters[1].steps[0].paragraphs = mentioning(['c'])
   assert.deepEqual(indexIds(buildJournalIndex(chapters, entries)), {
     order: { notes: ['c', 'b', 'a', 'unused'], food: ['soup'] },
     firstSeen: { c: { chapter: 1, step: 'first' }, b: { chapter: 1, step: 'second' }, a: { chapter: 2, step: 'x' }, soup: { chapter: 2, step: 'x' } },
     collectsAt: { '1/first': ['c'], '1/second': ['b'], '2/x': ['a', 'soup'] },
   })
-  assert.deepEqual(stepReferences({ journalRefs: ['b', 'a'] }), ['b', 'a'])
+  assert.deepEqual(stepReferences({ paragraphs: mentioning(['b', 'a']) }), ['b', 'a'])
   assert.deepEqual(stepReferences({}), [])
-  assert.deepEqual(stepJournalEntries({ journalRefs: ['b', 'missing', 'a'] }, entries), [b, a])
-  assert.deepEqual(stepJournalEntries({}, entries), [])
+  assert.deepEqual(stepReferences({ paragraphs: ['x'], journalRefs: ['b'] }), [], 'journalRefs no longer links anything')
 })
 
 test('inline mentions count as references: they set first appearance, collecting and slot order', () => {
@@ -276,13 +277,13 @@ test('inline mentions count as references: they set first appearance, collecting
   const note = { ...otherFieldNote, id: 'note' }
   const chapters = [
     { id: 1, steps: [
-      { id: 'inn', paragraphs: ['Supper was {{soup|soup}} and {{tea|tea}}.[[p01-s23]]'], journalRefs: ['note'] },
+      { id: 'inn', paragraphs: ['Supper was {{soup|soup}} and {{tea|tea}}.[[p01-s23]]', 'A {{note|story}} came up.'] },
       { id: 'road', paragraphs: ['More {{tea|tea}} and {{bread|bread}}.'], context: { title: 'Aside', paragraphs: ['{{soup|Soup}} again.'] } },
     ] },
     { id: 2, steps: [{ id: 'later', paragraphs: ['A last {{bread|loaf}}.'] }] },
   ]
   const entries = [bread, note, tea, soup]
-  assert.deepEqual(stepReferences(chapters[0].steps[0]), ['soup', 'tea', 'note'], 'mentions in reading order, then the card’s refs')
+  assert.deepEqual(stepReferences(chapters[0].steps[0]), ['soup', 'tea', 'note'], 'mentions in reading order, Field Notes included')
   assert.deepEqual(stepReferences(chapters[0].steps[1]), ['tea', 'bread', 'soup'], 'context mentions follow the narrative; repeats drop')
   assert.deepEqual(indexIds(buildJournalIndex(chapters, entries)), {
     order: { food: ['soup', 'tea', 'bread'], notes: ['note'] },
@@ -291,7 +292,7 @@ test('inline mentions count as references: they set first appearance, collecting
   })
 
   // Moving a mention to an earlier card moves where the badge is collected and its slot.
-  chapters[0].steps[0].paragraphs = ['Supper was {{bread|bread}}, {{soup|soup}} and {{tea|tea}}.']
+  chapters[0].steps[0].paragraphs = ['Supper was {{bread|bread}}, {{soup|soup}} and {{tea|tea}}.', 'A {{note|story}} came up.']
   assert.deepEqual(indexIds(buildJournalIndex(chapters, entries)), {
     order: { food: ['bread', 'soup', 'tea'], notes: ['note'] },
     firstSeen: { bread: { chapter: 1, step: 'inn' }, soup: { chapter: 1, step: 'inn' }, tea: { chapter: 1, step: 'inn' }, note: { chapter: 1, step: 'inn' } },
@@ -308,7 +309,7 @@ test('a border banner’s stamp is a reference: it is collected first at its ste
   const soup = { ...otherFieldNote, id: 'soup', section: 'food' }
   const chapters = [{ id: 1, steps: [
     { id: 'out', borderEvent: { kind: 'exit', title: 'Leaving', detail: 'Customs', stamp: 'exit' }, paragraphs: ['{{soup|Soup}} first.'] },
-    { id: 'in', borderEvent: { kind: 'crossing', title: 'A → B', detail: 'Over', stamp: 'entry' }, journalRefs: ['exit'] },
+    { id: 'in', borderEvent: { kind: 'crossing', title: 'A → B', detail: 'Over', stamp: 'entry' }, paragraphs: ['Past the {{exit|exit}} again.'] },
     { id: 'plain', borderEvent: { kind: 'arrival', title: 'Here', detail: 'No stamp' } },
   ] }]
   assert.deepEqual(stepReferences(chapters[0].steps[0]), ['exit', 'soup'], 'the banner sits above the text, so its stamp comes first')
@@ -333,7 +334,7 @@ test('the journal validator checks stamp art, banner stamps and that every stamp
     { id: 'bazargan', paragraphs: ['x'], borderEvent: banner('iran-exit', 'departure') },
     { id: 'gurbulak', paragraphs: ['x'], borderEvent: { ...banner('note'), detail: ' ' } },
     { id: 'kizildize', paragraphs: ['x'], borderEvent: banner('nowhere') },
-    { id: 'erzurum', paragraphs: ['x'], journalRefs: ['note'] },
+    { id: 'erzurum', paragraphs: ['A {{note|note}}.'], journalRefs: ['note'] },
   ] }], [
     exit,
     { ...exit, id: 'iconic', icon: { paths: 'M0 0' }, stamp: { ...art, ink: 'purple', shape: 'star', mark: '' } },
@@ -354,9 +355,10 @@ test('the journal validator checks stamp art, banner stamps and that every stamp
     'chapter 2/gurbulak: borderEvent needs a title and detail',
     'chapter 2/gurbulak: borderEvent.stamp "note" is not a Stamps entry',
     'chapter 2/kizildize: borderEvent.stamp "nowhere" is not a Stamps entry',
+    'chapter 2/erzurum: journalRefs no longer exists; link the entry inline in the card text with {{entry-id|visible text}}',
     "journal/iconic: stamp never named by a banner; name it in a step's borderEvent.stamp",
     "journal/blank: stamp never named by a banner; name it in a step's borderEvent.stamp",
-    "journal/stamped-note: never referenced; mention it in card text or add it to a step's journalRefs",
+    "journal/stamped-note: never referenced; mention it inline in card text with {{entry-id|visible text}}",
   ])
 })
 
@@ -386,8 +388,8 @@ test('the journal validator checks mentions, badge icons and counts a mention as
     'chapter 1/inn: journal mention {{soup|…}} needs visible text',
     'chapter 1/inn: malformed journal mention; use {{entry-id|visible text}}',
     'chapter 1/inn: malformed journal mention; use {{entry-id|visible text}}',
-    "journal/pie: never referenced; mention it in card text or add it to a step's journalRefs",
-    "journal/lonely-food: never referenced; mention it in card text or add it to a step's journalRefs",
+    "journal/pie: never referenced; mention it inline in card text with {{entry-id|visible text}}",
+    "journal/lonely-food: never referenced; mention it inline in card text with {{entry-id|visible text}}",
   ])
 })
 
@@ -510,13 +512,12 @@ test('the site’s Field Notes follow the journey, with Roadside Villages only o
   assert.equal([...collectsAt.values()].flat().length, journalEntries.length, 'each entry is collected at exactly one step')
   assert.ok(collectsAt.get('1/taserkand').includes('roadside-villages'))
   const roadside = chapters.flatMap((chapter) => chapter.steps
-    .filter((step) => step.journalRefs?.includes('roadside-villages')).map((step) => `${chapter.id}/${step.id}`))
+    .filter((step) => stepReferences(step).includes('roadside-villages')).map((step) => `${chapter.id}/${step.id}`))
   assert.deepEqual(roadside, ['1/taserkand'])
-  assert.ok(chapters.every((chapter) => chapter.fieldNoteEntries === undefined && chapter.steps.every((step) => step.fieldNoteRefs === undefined)))
+  assert.ok(chapters.every((chapter) => chapter.fieldNoteEntries === undefined && chapter.steps.every((step) => step.fieldNoteRefs === undefined && step.journalRefs === undefined)))
 })
 
-// Deliberately agnostic about how a card links an entry (mention, journalRefs or banner): Field
-// Note buttons may become inline mentions, and this should keep passing either way.
+// Agnostic about how a card links an entry (an inline mention or a border banner's stamp).
 test('every journal entry is linked from a card and collected at exactly one step', async () => {
   const { chapters, journalEntries } = await loadStory()
   const known = new Set(journalEntries.map(({ id }) => id))
@@ -564,7 +565,7 @@ test('Food & Drink: 36 badges collected from inline mentions in journey order, a
   assert.equal(food.length, 36)
   assert.ok(food.every(({ icon }) => typeof icon?.paths === 'string' && /^M[\d.]/.test(icon.paths)), 'every Food badge draws an icon')
   assert.equal(journalEntries.some(({ id }) => id === 'food-and-drink'), false)
-  assert.ok(chapters.every((chapter) => chapter.steps.every((step) => !step.journalRefs?.includes('food-and-drink'))))
+  assert.ok(chapters.every((chapter) => chapter.steps.every((step) => !stepReferences(step).includes('food-and-drink'))))
   assert.deepEqual(food.slice(0, 5).map(({ id }) => id), ['borscht', 'tea', 'hot-milk', 'roast-chicken', 'fried-potatoes'])
   assert.equal(food.at(-1).id, 'liners-menus')
   assert.deepEqual(collectsAt.get('1/qazvin'), ['borscht', 'tea', 'kran'], 'mentions are collected in reading order, across sections')
@@ -583,10 +584,12 @@ test('the journal validator accepts the site’s entries and checks ids, section
   const { chapters, journalEntries, sections, getCitation } = await loadStory()
   assert.deepEqual(validateJournal(chapters, journalEntries, sections, { citationPattern, getCitation }).issues, [])
 
-  assert.deepEqual(checkJournal(journalChapters(['other-entry', 'shared-entry']), [otherFieldNote, sharedFieldNote]), { issues: [], totalReferences: 2, entryCount: 2 })
+  assert.deepEqual(checkJournal([
+    { id: 1, steps: [{ id: 'first-stop', paragraphs: mentioning(['other-entry', 'shared-entry']) }, { id: 'another-stop', paragraphs: mentioning(['shared-entry']) }] },
+  ], [otherFieldNote, sharedFieldNote]), { issues: [], totalReferences: 2, entryCount: 2 })
   const { issues } = checkJournal([
-    { id: 1, steps: [{ id: 'first-stop', journalRefs: ['shared-entry', 'shared-entry', { shared: 'shared-entry' }, 'Not/Slug', 'missing', 'other-entry', 'icon-note'] }] },
-    { id: 2, steps: [{ id: 'second-stop', journalRefs: 'shared-entry' }] },
+    { id: 1, steps: [{ id: 'first-stop', paragraphs: mentioning(['shared-entry', 'missing', 'other-entry', 'icon-note']) }] },
+    { id: 2, steps: [{ id: 'second-stop', paragraphs: ['x'], journalRefs: ['lonely'] }] },
   ], [sharedFieldNote, { ...sharedFieldNote, id: 'Not/Slug' }, { ...sharedFieldNote, id: 'lonely' }, otherFieldNote,
     { ...otherFieldNote, id: 'icon-note', icon: { paths: 'M0 0' } }, { ...sharedFieldNote, section: 'recipes' }])
   assert.deepEqual(issues, [
@@ -594,17 +597,14 @@ test('the journal validator accepts the site’s entries and checks ids, section
     'journal/icon-note: field notes have no icon or stamp',
     'journal/shared-entry: duplicate journal entry id; ids are unique across the journal',
     'journal/shared-entry: unknown section "recipes"',
-    'chapter 1/first-stop: duplicate journal ref shared-entry',
-    'chapter 1/first-stop: invalid journal ref {"shared":"shared-entry"}; use the entry id, e.g. \'erzincan-relief\'',
-    'chapter 1/first-stop: invalid journal ref "Not/Slug"; use the entry id, e.g. \'erzincan-relief\'',
-    'chapter 1/first-stop: unknown journal entry missing (add it under src/journal/entries/)',
-    'chapter 2/second-stop: journalRefs must be an array of entry ids',
-    'journal/lonely: never referenced; mention it in card text or add it to a step\'s journalRefs',
+    'chapter 2/second-stop: journalRefs no longer exists; link the entry inline in the card text with {{entry-id|visible text}}',
+    'chapter 1/first-stop: unknown journal mention {{missing|…}}',
+    'journal/lonely: never referenced; mention it inline in card text with {{entry-id|visible text}}',
   ])
-  assert.deepEqual(checkJournal([{ id: 1, steps: [{ id: 'first-stop', journalRefs: [] }] }]), { issues: [], totalReferences: 0, entryCount: 0 })
+  assert.deepEqual(checkJournal([{ id: 1, steps: [{ id: 'first-stop', paragraphs: ['x'] }] }]), { issues: [], totalReferences: 0, entryCount: 0 })
 })
 
-test('a card’s Field Note button opens the journal at that entry, which renders under its own title', async () => {
+test('a card mentions its Field Note inline, with the note glyph, and the entry renders under its own title', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
@@ -617,16 +617,18 @@ test('a card’s Field Note button opens the journal at that entry, which render
     const noteCount = journalEntries.filter(({ section }) => section === 'notes').length
     const chapter = chapters.find(({ id }) => id === 3)
     const step = chapter.steps.find(({ id }) => id === 'taslicay')
-    const entries = stepJournalEntries(step, journalEntries)
-    const [entry] = entries
-    const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, journalEntries: entries }))
+    const entry = journalEntries.find(({ id }) => id === notesMentionedBy(step, journalEntries)[0])
+    const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, openEntry: () => {} }))
     const body = renderToStaticMarkup(createElement(EntryBody, { entry }))
     const tehran = chapters[0].steps.find(({ id }) => id === 'tehran')
-    const tehranCard = renderToStaticMarkup(createElement(StoryCard, { chapter: chapters[0], step: tehran, journalEntries: [] }))
+    const tehranCard = renderToStaticMarkup(createElement(StoryCard, { chapter: chapters[0], step: tehran }))
     assert.ok(tehranCard.includes('aria-label="Letter page 2, sentences 11 and 18">p. 2</button>'), 'one link for [[p02-s11]][[p02-s18]]')
     assert.ok(tehranCard.includes('aria-label="Letter pages 1, 4: page 1, sentence 22; page 4, sentences 11–12">pp. 1, 4</button>'))
     assert.doesNotMatch(tehranCard, /<\/sup><sup>/, 'no two citation links side by side')
-    assert.ok(card.includes(`aria-haspopup="dialog"><span class="story-field-note-kind">Field Note · </span>${entry.title}</button>`))
+    assert.equal(entry.id, 'erzincan-relief')
+    assert.doesNotMatch(card, /story-field-note|Field Note ·/, 'no Field Note button: the note is linked in the text')
+    // A Field Note has no badge, so its mention carries the shared note glyph (grey until collected).
+    assert.match(card, new RegExp(`class="mention" data-collected="false" aria-haspopup="dialog" title="Open ${entry.title} in your journal">an <span class="mention-tail">earthquake<svg class="badge badge-inline" data-state="silhouette"[^>]*><path d="M6 3h9l4 4v14H6z`))
     assert.ok(body.includes(`<h2 id="overlay-title" tabindex="-1">${entry.title}</h2>`))
     assert.match(body, /vakit-1939-12-28\.jpg[\s\S]+PD-Turkey/)
     assert.ok(!body.includes('earthquakes-in-turkey'), 'the modern seismic map is no longer shown')
@@ -673,7 +675,7 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     resetJournal()
     const chapter = chapters.find(({ id }) => id === 2)
     const step = chapter.steps.find(({ id }) => id === 'khoy')
-    const props = { chapter, step, journalEntries: [], openEntry: () => {} }
+    const props = { chapter, step, openEntry: () => {} }
     const before = renderToStaticMarkup(createElement(StoryCard, props))
     assert.match(before, /<span role="button" tabindex="0" class="mention" data-collected="false" aria-haspopup="dialog" title="Open Kebab in your journal"><span class="mention-tail">kebab<svg class="badge badge-inline" data-state="silhouette"/)
     assert.equal(before.includes('{{'), false)
@@ -734,9 +736,9 @@ test('eight border banners link and collect their stamps, three of them new exit
     const banners = []
     for (const chapter of chapters) {
       for (const step of chapter.steps) {
-        assert.ok(!(step.journalRefs ?? []).includes('borders-and-route'))
+        assert.ok(!stepReferences(step).includes('borders-and-route'))
         const stamp = journalEntries.find(({ id }) => id === step.borderEvent?.stamp)
-        const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, journalEntries: stepJournalEntries(step, journalEntries), stamp }))
+        const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, stamp }))
         const banner = card.match(/<aside class="border-event" data-kind="([^"]+)" data-collected="false"><button type="button" class="border-event-link" aria-haspopup="dialog"><span class="border-event-body"><span class="border-event-label">([^<]+)<\/span>/)
         assert.equal(Boolean(banner), Boolean(step.borderEvent), `${chapter.id}/${step.id}`)
         assert.doesNotMatch(card, /card-stamp/, 'no stamp is pressed onto the card corner')
@@ -764,7 +766,7 @@ test('eight border banners link and collect their stamps, three of them new exit
     assert.ok(stamps.every(({ stamp, icon }) => stamp && !icon))
     // Without a stamp the banner is plain text, as before.
     const gibraltar = chapters.find(({ id }) => id === 6).steps.find(({ id }) => id === 'gibraltar')
-    const plain = renderToStaticMarkup(createElement(StoryCard, { chapter: chapters[5], step: gibraltar, journalEntries: [] }))
+    const plain = renderToStaticMarkup(createElement(StoryCard, { chapter: chapters[5], step: gibraltar }))
     assert.match(plain, /<aside class="border-event" data-kind="control-stop"><div class="border-event-body"><span class="border-event-label">Wartime control stop<\/span><strong>British authorities boarded<\/strong>/)
     assert.doesNotMatch(plain, /border-event-link/)
   } finally {
@@ -793,11 +795,11 @@ test('a border banner opens the journal at its stamp, which the Passport grid sh
       if (node.type?.name === 'VisaSlip') return node
       return find(node.props?.children)
     }
-    const slip = find(StoryCard({ chapter, step, journalEntries: [], stamp, openEntry }))
+    const slip = find(StoryCard({ chapter, step, stamp, openEntry }))
     assert.equal(slip.props.stamp, stamp)
     assert.equal(slip.props.openEntry, openEntry)
     // The slip's stamp is a faint outline until collected, then inked; the slip never carries an unread dot.
-    const slipMarkup = () => renderToStaticMarkup(createElement(StoryCard, { chapter, step, journalEntries: [], stamp, openEntry }))
+    const slipMarkup = () => renderToStaticMarkup(createElement(StoryCard, { chapter, step, stamp, openEntry }))
     assert.match(slipMarkup(), /data-collected="false"[\s\S]*<svg class="stamp" data-state="silhouette"/)
     collect(['greece-exit'])
     assert.match(slipMarkup(), /data-collected="true"[\s\S]*<span class="border-event-stamp-title">Greece: exit, Piraeus<\/span><span aria-hidden="true">\u00a0→<\/span><\/span>[\s\S]*<svg class="stamp" data-state="collected" data-shape="oval"[^>]*aria-hidden="true"/)
@@ -863,7 +865,8 @@ test('the Distance Field Note is measured from the current chapters', async () =
   const generated = summarizeRouteDistances(chapters)
   const finale = chapters.find(({ id }) => id === 6)
   const arrival = finale.steps.find(({ id }) => id === 'new-york')
-  const entry = stepJournalEntries(arrival, journalEntries).find(({ id }) => id === 'distance')
+  assert.ok(notesMentionedBy(arrival, journalEntries).includes('distance'), 'the arrival card mentions the Distance note')
+  const entry = journalEntries.find(({ id }) => id === 'distance')
   assert.match(entry.paragraphs[0], /Distances in the letter:.*100 km.*22 km.*18 km/)
   assert.ok(entry.paragraphs[1].includes(`approximately ${generated.km.toLocaleString('en-US')} km`))
   assert.equal(entry.items.length, generated.chapters.length)
@@ -985,6 +988,7 @@ test('chapter and step hashes round trip without a server rewrite', () => {
 
 test('Istanbul opens on treatment and Goldenberg before the deadline at the same waypoint', async () => {
   const chapters = await loadAllChapters()
+  const { journalEntries } = await loadStory()
   const route = parseChapterHash(new URL('https://example.com/before-he-was-fred/#/chapter/5/istanbul').hash)
   const chapter = chapters.find(({ id }) => id === route.chapter)
   const index = chapter.steps.findIndex(({ id }) => id === route.step)
@@ -1001,7 +1005,7 @@ test('Istanbul opens on treatment and Goldenberg before the deadline at the same
   assert.equal(departure.id, 'istanbul-to-pythion')
 
   assert.equal(chapter.journalEntries?.some(({ id }) => id === 'istanbul-deadline') ?? false, false, 'istanbul-deadline is folded into the card')
-  assert.equal(deadline.journalRefs, undefined, 'the ships are Getting There badges, mentioned in the text')
+  assert.deepEqual(notesMentionedBy(deadline, journalEntries), [], 'the ships are Getting There badges, mentioned in the text')
   assert.match(arrival.context.paragraphs.join(' '), /notes from memory/)
   const deadlineText = deadline.paragraphs.join(' ')
   assert.match(deadlineText, /24-hour registration deadline.*more than 14 days/)
@@ -1042,7 +1046,7 @@ test('Piraeus keeps its noon-ship entry point and the story marks the missing pa
 
 test('the early story cards set up the people, luggage, and events they reference', async () => {
   const [departure, frontier] = await loadAllChapters()
-  const prose = (chapter, id) => chapter.steps.find((step) => step.id === id).paragraphs.join(' ')
+  const prose = (chapter, id) => visibleText(chapter.steps.find((step) => step.id === id).paragraphs.join(' '))
   const tehran = prose(departure, 'tehran')
   assert.match(tehran, /friends he had made there\. He was also grateful .* parents out of .*Nazi Germany/)
   assert.match(tehran, /Strauss, a fellow dentist.*luggage .* earlier bus/)
@@ -1414,7 +1418,7 @@ test('Tahir Pass recut keeps failed-crossing at the setup, separates the Jan 1 t
 
   for (const retired of ['two-trucks', 'tahir-attempts', 'turkali-refuge']) {
     assert.equal(ch3.journalEntries?.some(({ id }) => id === retired) ?? false, false, `${retired} is folded into the cards`)
-    assert.equal(ch3.steps.some((step) => step.journalRefs?.includes(retired)), false)
+    assert.equal(ch3.steps.some((step) => stepReferences(step).includes(retired)), false)
   }
   const diagrams = ch3.steps.flatMap(({ figure }) => figure?.diagram ? [figure] : [])
   assert.equal(diagrams.length, 0, 'Tahir schematics are no longer shown on the crossing cards')
@@ -1554,11 +1558,11 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   const dossier = journalEntries.find(({ id }) => id === 'erzincan-relief')
   assert.ok(chapters.every((chapter) => !chapter.journalEntries?.some(({ id }) => id === 'erzincan-relief')), 'defined once, as a journey-wide entry')
   const referrers = chapters.flatMap((chapter) => chapter.steps
-    .filter((step) => step.journalRefs?.includes('erzincan-relief'))
+    .filter((step) => stepReferences(step).includes('erzincan-relief'))
     .map((step) => `${chapter.id}/${step.id}`))
   assert.deepEqual(referrers, ['3/taslicay', '4/erzincan', '4/erzincan-tents', '4/sivas'])
   for (const step of [ch3.steps.find(({ id }) => id === 'taslicay'), arrival, tents, sivas]) {
-    assert.ok(stepJournalEntries(step, journalEntries).includes(dossier))
+    assert.ok(notesMentionedBy(step, journalEntries).includes(dossier.id))
   }
 
   const dossierText = [...dossier.paragraphs, ...dossier.items.flatMap((item) => item.paragraphs)].join(' ')
@@ -1570,7 +1574,7 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   assert.equal(dossier.additionalFigures, undefined, 'the modern seismic map is no longer shown')
   const taslicay = ch3.steps.find(({ id }) => id === 'taslicay')
   assert.equal(taslicay.context, undefined, 'the earthquake is told in the Taşlıçay narrative, not a footer')
-  assert.match(taslicay.paragraphs.join(' '), /earthquake destroyed the city of Erzincan/)
+  assert.match(visibleText(taslicay.paragraphs.join(' ')), /earthquake destroyed the city of Erzincan/)
 })
 
 test('the new cultural and ship cards resolve to their journal entries', async () => {
@@ -1594,7 +1598,7 @@ test('the new cultural and ship cards resolve to their journal entries', async (
   const byChapter = new Map(chapters.map((chapter) => [chapter.id, chapter]))
   for (const [chapterId, stepId, ids] of expectations) {
     const step = byChapter.get(chapterId).steps.find(({ id }) => id === stepId)
-    assert.deepEqual(stepJournalEntries(step, journalEntries).map(({ id }) => id), ids, stepId)
+    assert.deepEqual(notesMentionedBy(step, journalEntries), ids, stepId)
   }
 
   // The ships moved from Field Notes to Getting There with their content, and are collected by mentions.

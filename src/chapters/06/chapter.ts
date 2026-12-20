@@ -104,7 +104,7 @@ export default {
       date: 'Feb 1, 1940', time: '1940-02-01T12:00', timeApprox: true,
       borderEvent: { kind: 'arrival', title: 'Arrival in the United States', detail: 'New York Harbor aboard the Conte di Savoia', stamp: 'us-arrival' },
       paragraphs: [
-        '“It was far more impressive than in all the cinemas put together,” Fritz wrote. The skyscrapers of Manhattan rose out of the haze. As the ship passed the great bridges, the first towers disappeared and others came into view: “an impressive end to our remarkable journey!”[[p20-s38]]',
+        '“It was far more impressive than in all the cinemas put together,” Fritz wrote. The skyscrapers of Manhattan rose out of the haze. As the ship passed the great bridges, the first towers disappeared and others came into view: “an impressive end to {{distance|our remarkable journey}}!”[[p20-s38]]',
       ],
       figure: {
         src: manhattanSkylinePhoto,
@@ -121,7 +121,6 @@ export default {
           'The pin marks the approximate approach to Manhattan described on the last page.[[p20-s38]] The passenger manifest records their arrival on February 1; Fritz, writing on February 21, put it “3 weeks ago.”[[p15-s10]]',
         ],
       },
-      journalRefs: ['distance'],
     },
     {
       id: 'brooklyn',

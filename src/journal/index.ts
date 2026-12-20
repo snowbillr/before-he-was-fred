@@ -1,7 +1,7 @@
 import { chapters } from '../chapters'
 import type { Step } from '../story/model'
 import type { JournalEntry } from './model'
-import { buildJournalIndex, stepJournalEntries } from './order'
+import { buildJournalIndex } from './order'
 
 const modules = import.meta.glob<JournalEntry>('./entries/*/entry.ts', { eager: true, import: 'default' })
 
@@ -14,10 +14,9 @@ export const journalIndex = buildJournalIndex(chapters, journalEntries)
 const byId = new Map(journalEntries.map((entry) => [entry.id, entry]))
 export const getEntry = (id: string) => byId.get(id)
 
-/** What a story card shows of the journal: its Field Note buttons and its border slip's stamp. */
+/** What a story card shows of the journal outside its text: its border slip's stamp. Mentions render themselves. */
 export function cardJournal(step: Step) {
   return {
-    journalEntries: stepJournalEntries(step, journalEntries),
     stamp: step.borderEvent?.stamp ? getEntry(step.borderEvent.stamp) : undefined,
   }
 }

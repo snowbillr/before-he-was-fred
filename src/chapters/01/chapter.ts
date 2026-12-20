@@ -30,7 +30,7 @@ export default {
     {
       id: 'tehran', kind: 'stop', at: 'tehran', title: 'Tehran', date: 'Dec 19, 1939 · 5 p.m.', time: '1939-12-19T17:00',
       paragraphs: [
-        'Fritz Riesenfeld was 27, a dentist from Berlin and a German Jew who had found refuge in Tehran. In December 1939 he set out for New York, going ahead of his parents, who stayed behind hoping to make the crossing themselves before long.[[p01-s05]] The route ran overland through Iran and Turkey in the dead of winter, and every delay would put at risk what he later called their “timely entry into America.”[[p16-s16]]',
+        'Fritz Riesenfeld was 27, a dentist from Berlin and a German Jew who had {{german-jewish-refuge|found refuge in Tehran}}. In December 1939 he set out for New York, going ahead of his parents, who stayed behind hoping to make the crossing themselves before long.[[p01-s05]] The route ran overland through Iran and Turkey in the dead of winter, and every delay would put at risk what he later called their “timely entry into America.”[[p16-s16]]',
         '“My beloved parents!” Fritz would write in {{german|German}} on Christmas Day.[[p01-s01]][[p01-s03]] Their farewell six days earlier had come so suddenly that everything he still meant to say “remained stuck in my chest.”[[p01-s06]] He waited nearly two hours in the garage, hoping they might come by once more. He thought back over his two years in Tehran and the loyal friends he had made there. He was also grateful he had been able to get his parents out of what he called “the immediate danger zone” in Nazi Germany.[[p01-s11]] He left, he wrote, “with the feeling of so many truly valuable friendships shown to me,” and he knew his parents would not be alone.[[p01-s09]][[p01-s10]]',
         'Fritz was traveling with Justin Strauss, a fellow dentist.[[p01-s22]][[p04-s11]][[p04-s12]] Some of their luggage was already on its way to Tabriz on an earlier bus.[[p02-s11]][[p02-s18]] By then everyone was impatient to be off, and one passenger was still missing. At a quarter to five an Armenian girl finally arrived, with heaps of luggage, baskets of provisions, and a crowd of siblings and friends. Even the young man traveling with her had been waiting “full of impatience.”[[p01-s11]][[p01-s12]][[p01-s13]] After a noisy repacking, she sat beside the chauffeur and Fritz squeezed into the middle of the back seat.[[p01-s14]][[p01-s15]] They left Tehran at five, in the twilight, hardly speaking.[[p01-s17]][[p01-s18]]',
       ],
@@ -48,7 +48,6 @@ export default {
           'The map connects known or estimated stops; it does not trace the exact 1939 roads.',
         ],
       },
-      journalRefs: ['german-jewish-refuge'],
     },
     {
       id: 'tehran-to-qazvin', kind: 'leg', title: 'Tehran → Qazvin', date: 'Dec 19, 1939', time: '1939-12-19T17:00', detail: 'evening · about 150 km',
@@ -123,7 +122,7 @@ export default {
     {
       id: 'taserkand', kind: 'stop', at: 'taserkand', title: 'Taserkand', date: 'Dec 20, 1939 · 10 a.m.', time: '1939-12-20T10:00',
       paragraphs: [
-        'At ten they stopped in a small village Fritz called Taserkand. He describes it as a tea break, though he and Strauss actually drank delicious {{hot-milk|hot milk}}.[[p02-s08]]',
+        'At ten they stopped in {{roadside-villages|a small village}} Fritz called Taserkand. He describes it as a tea break, though he and Strauss actually drank delicious {{hot-milk|hot milk}}.[[p02-s08]]',
       ],
       figure: {
         src: roadsideTeahouse, alt: 'People gathered in the shade of trees at an outdoor teahouse',
@@ -132,7 +131,6 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_Persien-_Strassenszene_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-04-179.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
       },
-      journalRefs: ['roadside-villages'],
     },
     {
       id: 'taserkand-to-mianeh', kind: 'leg', title: 'Taserkand → Mianeh', date: 'Dec 20, 1939', time: '1939-12-20T11:00', timeApprox: true, detail: 'late morning to lunch',
@@ -165,9 +163,8 @@ export default {
       path: ['mianeh', 'tabriz'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
       paragraphs: [
         'Fritz and Strauss both sprang up when they spotted their {{buses|luggage bus}} outside a lone teahouse, 100 km short of Tabriz by Fritz’s account. The bus had already been on the road four days.[[p02-s10]][[p02-s11]] On every rough stretch Strauss had teased Fritz about whether any of his postage stamps would survive. Seeing the bus was a relief.[[p02-s12]]',
-        'The car wound up a high mountain in a seemingly endless series of switchbacks, into the clouds. The chauffeur pointed out where he said two Turkish planes had crashed after the Crown Prince’s wedding.[[p02-s13]]',
+        'The car wound up a high mountain in a seemingly endless series of switchbacks, into the clouds. The chauffeur pointed out where he said {{april-1939-plane-crashes|two Turkish planes had crashed}} after the Crown Prince’s wedding.[[p02-s13]]',
       ],
-      journalRefs: ['april-1939-plane-crashes'],
     },
     {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 20, 1939 · 6:30 p.m.', time: '1939-12-20T18:30',

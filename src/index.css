@@ -578,18 +578,6 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .context p { font-size: 15px; line-height: 1.6; }
 .context .context-sources { font: 11px/1.5 var(--font-typewriter); margin-top: 12px; }
 .context-sources a { text-decoration: underline; text-underline-offset: 2px; }
-.story-field-notes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.story-field-notes button {
-  padding: 8px 11px;
-  border: 1px solid var(--color-line);
-  border-radius: 3px;
-  background: var(--color-paper);
-  color: var(--color-accent);
-  font: bold 12px/1.4 var(--font-typewriter);
-  text-align: left;
-}
-.story-field-notes button:hover { text-decoration: underline; }
-.story-field-note-kind { color: var(--color-muted); font-weight: normal; }
 .approximate { margin-top: 15px; }
 .chapter-end { display: grid; place-items: center; min-height: 38svh; text-align: center; padding: 20px; }
 .chapter-end a { pointer-events: auto; font: 19px/1.25 var(--font-typewriter); background: var(--color-accent); color: var(--color-paper); border-radius: 4px; padding: 15px 18px; }
