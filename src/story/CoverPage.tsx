@@ -24,6 +24,12 @@ export function CoverPage({ chapters }: { chapters: Chapter[] }) {
   return (
     <main className="cover">
       <CoverMap />
+      {/* Same place and type as the chapter top bar's Journal button. */}
+      {showJournal && (
+        <div className="topbar cover-topbar">
+          <JournalButton onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, trigger)} />
+        </div>
+      )}
       <header className="cover-header">
         <p className="cover-dateline">1939–1940</p>
         <h1>Before He Was Fred</h1>
@@ -32,7 +38,6 @@ export function CoverPage({ chapters }: { chapters: Chapter[] }) {
         <a className="cover-begin" href={chapterHref(chapters[0].id)}>Begin the journey <span aria-hidden="true">→</span></a>
         <button type="button" className="cover-letter" aria-haspopup="dialog"
           onClick={(event) => overlay.openLetter(letterStart, event.currentTarget)}>Read Fritz’s letter</button>
-        {showJournal && <JournalButton className="cover-journal" onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, trigger)} />}
       </header>
       <FritzPortrait className="cover-portrait" />
       <OverlayHost state={overlay} closeLabel="Close" />

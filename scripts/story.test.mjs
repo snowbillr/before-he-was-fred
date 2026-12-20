@@ -325,6 +325,8 @@ test('the journal validator checks stamp art, banner stamps and that every stamp
   const exit = { id: 'iran-exit', section: 'stamps', title: 'Iran: exit', paragraphs: ['Out.'], stamp: art }
   const banner = (stamp, kind = 'exit') => ({ kind, title: 'Leaving Iran', detail: 'Customs', stamp })
   assert.deepEqual(check([{ id: 2, steps: [{ id: 'bazargan', paragraphs: ['x'], borderEvent: banner('iran-exit') }] }], [exit]).issues, [])
+  assert.deepEqual(check([{ id: 2, steps: [{ id: 'bazargan', paragraphs: ['Out through {{iran-exit|customs}}.'] }] }], [exit]).issues,
+    ["journal/iran-exit: stamp never named by a banner; name it in a step's borderEvent.stamp"], 'a mention alone does not stand in for a banner')
   const { issues } = check([{ id: 2, steps: [
     { id: 'bazargan', paragraphs: ['x'], borderEvent: banner('iran-exit', 'departure') },
     { id: 'gurbulak', paragraphs: ['x'], borderEvent: { ...banner('note'), detail: ' ' } },
@@ -350,8 +352,8 @@ test('the journal validator checks stamp art, banner stamps and that every stamp
     'chapter 2/gurbulak: borderEvent needs a title and detail',
     'chapter 2/gurbulak: borderEvent.stamp "note" is not a Stamps entry',
     'chapter 2/kizildize: borderEvent.stamp "nowhere" is not a Stamps entry',
-    "journal/iconic: stamp never collected; name it in a step's borderEvent.stamp",
-    "journal/blank: stamp never collected; name it in a step's borderEvent.stamp",
+    "journal/iconic: stamp never named by a banner; name it in a step's borderEvent.stamp",
+    "journal/blank: stamp never named by a banner; name it in a step's borderEvent.stamp",
     "journal/stamped-note: never referenced; mention it in card text or add it to a step's journalRefs",
   ])
 })
@@ -509,6 +511,48 @@ test('the site’s Field Notes follow the journey, with Roadside Villages only o
     .filter((step) => step.journalRefs?.includes('roadside-villages')).map((step) => `${chapter.id}/${step.id}`))
   assert.deepEqual(roadside, ['1/taserkand'])
   assert.ok(chapters.every((chapter) => chapter.fieldNoteEntries === undefined && chapter.steps.every((step) => step.fieldNoteRefs === undefined)))
+})
+
+// Deliberately agnostic about how a card links an entry (mention, journalRefs or banner): Field
+// Note buttons may become inline mentions, and this should keep passing either way.
+test('every journal entry is linked from a card and collected at exactly one step', async () => {
+  const { chapters, journalEntries } = await loadStory()
+  const known = new Set(journalEntries.map(({ id }) => id))
+  const pointedAt = new Map()
+  const bannered = new Set()
+  const broken = []
+  for (const chapter of chapters) {
+    for (const step of chapter.steps) {
+      const where = `${chapter.id}/${step.id}`
+      for (const id of stepReferences(step)) {
+        if (!known.has(id)) broken.push(`${where} → ${id}`)
+        if (!pointedAt.has(id)) pointedAt.set(id, where)
+      }
+      if (step.borderEvent?.stamp) bannered.add(step.borderEvent.stamp)
+    }
+  }
+  assert.deepEqual(broken, [], 'every reference names an existing entry')
+  assert.deepEqual(journalEntries.filter(({ id }) => !pointedAt.has(id)).map(({ id }) => id), [], 'every entry is pointed at by a card')
+  assert.deepEqual(journalEntries.filter(({ section, id }) => section === 'stamps' && !bannered.has(id)).map(({ id }) => id), [],
+    'every Passport stamp is named by a banner')
+  for (const stamp of bannered) assert.equal(journalEntries.find(({ id }) => id === stamp)?.section, 'stamps', `${stamp} is a Passport entry`)
+
+  const { firstSeen, collectsAt } = buildJournalIndex(chapters, journalEntries)
+  const steps = new Set(chapters.flatMap((chapter) => chapter.steps.map((step) => `${chapter.id}/${step.id}`)))
+  const collectors = new Map()
+  for (const [key, ids] of collectsAt) {
+    assert.ok(steps.has(key), `${key} is a real step`)
+    for (const id of ids) {
+      assert.ok(!collectors.has(id), `${id} is collected at one step only`)
+      collectors.set(id, key)
+    }
+  }
+  for (const { id } of journalEntries) {
+    assert.ok(collectors.has(id), `${id} has a collecting step`)
+    const { chapter, step } = firstSeen.get(id)
+    assert.equal(collectors.get(id), `${chapter}/${step}`, `${id} is collected where it is first seen`)
+    assert.equal(collectors.get(id), pointedAt.get(id), `${id} is collected by the first card that points at it`)
+  }
 })
 
 test('Food & Drink: 36 badges collected from inline mentions in journey order, and the old Food note is gone', async () => {
