@@ -17,18 +17,16 @@ const borderEventLabels: Record<BorderEvent['kind'], string> = {
   arrival: 'International arrival',
 }
 
-export function StoryCard({ step, chapter, active, journalEntries, stamp, finale = false, openLetter, openEntry }: {
+export function StoryCard({ step, chapter, active, stamp, finale = false, openLetter, openEntry }: {
   step: Step
   chapter: Chapter
   active: boolean
-  /** The entries this step's `journalRefs` point at, in order. */
-  journalEntries: JournalEntry[]
   /** The Passport entry the border slip names (`borderEvent.stamp`): inked on the slip, which links to it. */
   stamp?: JournalEntry
   /** The journey's last card: it rises centred over the dimmed map, with Fritz's portrait on top. */
   finale?: boolean
   openLetter: OpenCitation
-  /** Opens the journal at an entry: Field Note buttons, the border slip's stamp and inline `{{id|text}}` mentions. */
+  /** Opens the journal at an entry: the border slip's stamp and inline `{{id|text}}` mentions. */
   openEntry: OpenEntry
 }) {
   const approximate = (step.kind === 'stop' ? [step.at] : [...new Set(step.path)])
@@ -57,14 +55,6 @@ export function StoryCard({ step, chapter, active, journalEntries, stamp, finale
             ))}</p>
           )}
         </aside>
-      )}
-      {journalEntries.length > 0 && (
-        <div className="story-field-notes">
-          {journalEntries.map((entry) => (
-            <button key={entry.id} type="button" aria-haspopup="dialog"
-              onClick={(event) => openEntry(entry.id, event.currentTarget)}><span className="story-field-note-kind">Field Note · </span>{entry.title}</button>
-          ))}
-        </div>
       )}
       {approximate.length > 0 && <p className="approximate">Approximate {approximate.length === 1 ? 'location' : 'locations'}: {approximate.map(({ label }) => label).join(', ')}.</p>}
     </article>

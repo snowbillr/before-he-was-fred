@@ -44,8 +44,8 @@ export function validateMentions(paragraph, path, known, check) {
 }
 
 /**
- * Journal entries (every `src/journal/entries/<id>/entry.ts`), the steps' `journalRefs` and the inline
- * mentions in card and entry text. `sections` is the section table; an entry's `section` must be
+ * Journal entries (every `src/journal/entries/<id>/entry.ts`), the steps' border stamps and the inline
+ * mentions in card and entry text, the only two ways a card links an entry. `sections` is the section table; an entry's `section` must be
  * one of its ids, and its layout decides whether the entry needs an `icon` (badges) or `stamp`.
  */
 export function validateJournal(chapters, entries, sections, citations) {
@@ -141,20 +141,7 @@ export function validateJournal(chapters, entries, sections, citations) {
     for (const step of chapter.steps) {
       const path = `chapter ${chapter.id}/${step.id}`
       for (const paragraph of [...(step.paragraphs ?? []), ...(step.context?.paragraphs ?? [])]) texts.push([paragraph, path])
-      if (step.journalRefs !== undefined && !Array.isArray(step.journalRefs)) {
-        check(false, path, 'journalRefs must be an array of entry ids')
-      } else {
-        const seen = new Set()
-        for (const id of step.journalRefs ?? []) {
-          if (!isSlug(id)) {
-            check(false, path, `invalid journal ref ${JSON.stringify(id)}; use the entry id, e.g. 'erzincan-relief'`)
-            continue
-          }
-          check(!seen.has(id), path, `duplicate journal ref ${id}`)
-          seen.add(id)
-          check(known.has(id), path, `unknown journal entry ${id} (add it under src/journal/entries/)`)
-        }
-      }
+      check(step.journalRefs === undefined, path, 'journalRefs no longer exists; link the entry inline in the card text with {{entry-id|visible text}}')
       if (step.borderEvent !== undefined) {
         const { kind, title, detail, stamp } = step.borderEvent ?? {}
         check(BORDER_EVENT_KINDS.includes(kind), path, `borderEvent.kind must be one of ${BORDER_EVENT_KINDS.join(', ')}`)
@@ -164,8 +151,8 @@ export function validateJournal(chapters, entries, sections, citations) {
           check(entry !== undefined, path, `borderEvent.stamp ${JSON.stringify(stamp)} is not a Stamps entry`)
         }
       }
-      // Mentions, refs and border stamps all make a card collect an entry (the same rule the site uses).
-      const refs = { ...step, journalRefs: Array.isArray(step.journalRefs) ? step.journalRefs : [], borderEvent: typeof step.borderEvent?.stamp === 'string' ? step.borderEvent : undefined }
+      // Mentions and border stamps make a card collect an entry (the same rule the site uses).
+      const refs = { paragraphs: step.paragraphs, context: step.context, borderEvent: typeof step.borderEvent?.stamp === 'string' ? step.borderEvent : undefined }
       for (const id of stepReferences(refs)) referenced.add(id)
       if (refs.borderEvent) bannered.add(refs.borderEvent.stamp)
     }
@@ -173,7 +160,7 @@ export function validateJournal(chapters, entries, sections, citations) {
   for (const [paragraph, path] of texts) validateMentions(paragraph, path, known, check)
   for (const id of known) {
     if (stamps.has(id)) check(bannered.has(id), `journal/${id}`, 'stamp never named by a banner; name it in a step\'s borderEvent.stamp')
-    else check(referenced.has(id), `journal/${id}`, 'never referenced; mention it in card text or add it to a step\'s journalRefs')
+    else check(referenced.has(id), `journal/${id}`, 'never referenced; mention it inline in card text with {{entry-id|visible text}}')
   }
   return { issues, totalReferences, entryCount: known.size }
 }
