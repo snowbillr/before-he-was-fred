@@ -5,7 +5,7 @@ import { useCollected, useUnread } from './progress'
 const total = journalEntries.length
 
 /**
- * "Journal n/N" in the top bar (and on the cover once something is collected). The counter
+ * "Journal n/N" in the chapter top bar and in the same place on the cover. The counter
  * pulses briefly when it rises: keying the number restarts its CSS animation. A dot shows while
  * any collected entry is still unread.
  */
