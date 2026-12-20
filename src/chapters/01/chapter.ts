@@ -36,7 +36,7 @@ export default {
       ],
       figure: {
         src: tehranWinter, alt: 'Flat rooftops and walled courtyards of Tehran under snow, with bare trees and a tower in the distance',
-        caption: 'Tehran’s rooftops under snow, photographed by Antoin Sevruguin, undated: the city Fritz left on a December evening in 1939.',
+        caption: 'Tehran’s rooftops under snow, undated: the city Fritz left on a December evening in 1939.',
         creator: 'Antoin Sevruguin / Museum Rietberg',
         source: 'https://commons.wikimedia.org/wiki/File:Antoin-Sevruguin-Teheran-im-Winter-Museum-Rietberg-2023.00010.9.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
@@ -107,7 +107,7 @@ export default {
       ],
       figure: {
         src: aliabadCaravanserai, alt: 'The courtyard of a caravanserai with a long rectangular pool, arched rooms and two square towers',
-        caption: 'A caravanserai courtyard with a pool and towers, labeled “Aliabad” on the print, photographed by Antoin Sevruguin, undated. Travelers on Persia’s roads lodged in places like this; in Zanjan, Fritz and Strauss found a room in the town’s only hotel.',
+        caption: 'A caravanserai courtyard with a pool and towers, labeled “Aliabad” on the print, undated. Travelers on Persia’s roads lodged in places like this; in Zanjan, Fritz and Strauss found a room in the town’s only hotel.',
         creator: 'Antoin Sevruguin / Museum Rietberg',
         source: 'https://commons.wikimedia.org/wiki/File:Antoin-Sevruguin-Karawanserei-Museum-Rietberg-2023.00010.20.jpg',
         license: 'Public domain', licenseUrl: publicDomain,

@@ -92,7 +92,7 @@ export default {
       figure: {
         src: makuEngraving,
         alt: 'Engraving of Maku with stone buildings climbing a slope beneath a towering cliff.',
-        caption: 'Eugène Flandin’s 1840 view of Maku shows the cliff that looms over Fritz’s account nearly a century later.',
+        caption: 'An 1840 view of Maku shows the cliff that looms over Fritz’s account nearly a century later.',
         creator: 'Eugène Flandin',
         source: 'https://commons.wikimedia.org/wiki/File:Makou_border_city_of_Armenia_by_Eug%C3%A8ne_Flandin.jpg',
         license: 'Public domain',
