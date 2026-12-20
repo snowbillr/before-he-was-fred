@@ -691,10 +691,13 @@ test('eight border banners link and collect their stamps, three of them new exit
         assert.ok(!(step.journalRefs ?? []).includes('borders-and-route'))
         const stamp = journalEntries.find(({ id }) => id === step.borderEvent?.stamp)
         const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, journalEntries: stepJournalEntries(step, journalEntries), stamp }))
-        const banner = card.match(/<aside class="border-event" data-kind="([^"]+)"><button type="button" class="border-event-link" aria-haspopup="dialog"><span class="border-event-label">([^<]+)<\/span>/)
+        const banner = card.match(/<aside class="border-event" data-kind="([^"]+)" data-collected="false"><button type="button" class="border-event-link" aria-haspopup="dialog"><span class="border-event-body"><span class="border-event-label">([^<]+)<\/span>/)
         assert.equal(Boolean(banner), Boolean(step.borderEvent), `${chapter.id}/${step.id}`)
+        assert.doesNotMatch(card, /card-stamp/, 'no stamp is pressed onto the card corner')
         if (!banner) continue
-        assert.ok(card.includes(`<span class="border-event-stamp">Stamp · <span class="border-event-stamp-title">${stamp.title.replace('&', '&amp;')}</span></span></button>`))
+        assert.ok(card.includes(`<span class="border-event-stamp">Passport stamp · <span class="border-event-stamp-title">${stamp.title.replace('&', '&amp;')}</span><span aria-hidden="true">\u00a0→</span></span></span>`))
+        // Before it is collected, the slip shows the stamp's dashed outline where it will land.
+        assert.match(card, /<span class="border-event-ink"><svg class="stamp" data-state="silhouette"[^>]*aria-hidden="true"/)
         assert.deepEqual(journalIndex.collectsAt.get(`${chapter.id}/${step.id}`)[0], stamp.id, 'the banner’s stamp is the first thing the card collects')
         banners.push([chapter.id, step.id, banner[1], banner[2], stamp.id])
       }
@@ -716,7 +719,7 @@ test('eight border banners link and collect their stamps, three of them new exit
     // Without a stamp the banner is plain text, as before.
     const gibraltar = chapters.find(({ id }) => id === 6).steps.find(({ id }) => id === 'gibraltar')
     const plain = renderToStaticMarkup(createElement(StoryCard, { chapter: chapters[5], step: gibraltar, journalEntries: [] }))
-    assert.match(plain, /<aside class="border-event" data-kind="control-stop"><span class="border-event-label">Wartime control stop<\/span><strong>British authorities boarded<\/strong>/)
+    assert.match(plain, /<aside class="border-event" data-kind="control-stop"><div class="border-event-body"><span class="border-event-label">Wartime control stop<\/span><strong>British authorities boarded<\/strong>/)
     assert.doesNotMatch(plain, /border-event-link/)
   } finally {
     await server.close()
@@ -736,17 +739,24 @@ test('a border banner opens the journal at its stamp, which the Passport grid sh
     const chapter = chapters.find(({ id }) => id === 5)
     const step = chapter.steps.find(({ id }) => id === 'piraeus')
     const stamp = journalEntries.find(({ id }) => id === 'greece-exit')
-    // StoryCard has no hooks, so its element tree can be walked to the banner's button and clicked.
-    const opened = []
+    // StoryCard has no hooks, so its element tree can be walked to the visa slip, which gets the stamp and opener.
+    const openEntry = () => {}
     const find = (node) => {
       if (!node || typeof node !== 'object') return undefined
       if (Array.isArray(node)) return node.map(find).find(Boolean)
-      if (node.props?.className === 'border-event-link') return node
+      if (node.type?.name === 'VisaSlip') return node
       return find(node.props?.children)
     }
-    const button = find(StoryCard({ chapter, step, journalEntries: [], stamp, openEntry: (id, trigger) => opened.push([id, trigger]) }))
-    button.props.onClick({ currentTarget: 'banner' })
-    assert.deepEqual(opened, [['greece-exit', 'banner']])
+    const slip = find(StoryCard({ chapter, step, journalEntries: [], stamp, openEntry }))
+    assert.equal(slip.props.stamp, stamp)
+    assert.equal(slip.props.openEntry, openEntry)
+    // The slip's stamp is a faint outline until collected, then inked; the slip never carries an unread dot.
+    const slipMarkup = () => renderToStaticMarkup(createElement(StoryCard, { chapter, step, journalEntries: [], stamp, openEntry }))
+    assert.match(slipMarkup(), /data-collected="false"[\s\S]*<svg class="stamp" data-state="silhouette"/)
+    collect(['greece-exit'])
+    assert.match(slipMarkup(), /data-collected="true"[\s\S]*<span class="border-event-stamp-title">Greece: exit, Piraeus<\/span><span aria-hidden="true">\u00a0→<\/span><\/span>[\s\S]*<svg class="stamp" data-state="collected" data-shape="oval"[^>]*aria-hidden="true"/)
+    assert.doesNotMatch(slipMarkup(), /unread-dot/)
+    resetJournal()
     // The shell turns that into the journal overlay at the stamp's own section and entry.
     assert.deepEqual(overlayReducer(null, { type: 'open-journal', view: { section: stamp.section, entryId: stamp.id } }),
       { kind: 'journal', view: { section: 'stamps', entryId: 'greece-exit' } })
