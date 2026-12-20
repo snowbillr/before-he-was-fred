@@ -695,7 +695,7 @@ test('eight border banners link and collect their stamps, three of them new exit
         assert.equal(Boolean(banner), Boolean(step.borderEvent), `${chapter.id}/${step.id}`)
         assert.doesNotMatch(card, /card-stamp/, 'no stamp is pressed onto the card corner')
         if (!banner) continue
-        assert.ok(card.includes(`<span class="border-event-stamp">Passport stamp · <span class="border-event-stamp-title">${stamp.title.replace('&', '&amp;')}</span>\u00a0<span class="border-event-stamp-go"><span aria-hidden="true">→</span></span></span></span>`))
+        assert.ok(card.includes(`<span class="border-event-stamp">Passport stamp · <span class="border-event-stamp-title">${stamp.title.replace('&', '&amp;')}</span><span aria-hidden="true">\u00a0→</span></span></span>`))
         // Before it is collected, the slip shows the stamp's dashed outline where it will land.
         assert.match(card, /<span class="border-event-ink"><svg class="stamp" data-state="silhouette"[^>]*aria-hidden="true"/)
         assert.deepEqual(journalIndex.collectsAt.get(`${chapter.id}/${step.id}`)[0], stamp.id, 'the banner’s stamp is the first thing the card collects')
@@ -750,12 +750,12 @@ test('a border banner opens the journal at its stamp, which the Passport grid sh
     const slip = find(StoryCard({ chapter, step, journalEntries: [], stamp, openEntry }))
     assert.equal(slip.props.stamp, stamp)
     assert.equal(slip.props.openEntry, openEntry)
-    // The slip's stamp is a faint outline until collected, then inked; a fresh stamp carries the unread dot.
+    // The slip's stamp is a faint outline until collected, then inked; the slip never carries an unread dot.
     const slipMarkup = () => renderToStaticMarkup(createElement(StoryCard, { chapter, step, journalEntries: [], stamp, openEntry }))
     assert.match(slipMarkup(), /data-collected="false"[\s\S]*<svg class="stamp" data-state="silhouette"/)
-    assert.doesNotMatch(slipMarkup(), /unread-dot/)
     collect(['greece-exit'])
-    assert.match(slipMarkup(), /data-collected="true"[\s\S]*<span class="border-event-stamp-title">Greece: exit, Piraeus<\/span>\u00a0<span class="border-event-stamp-go"><span aria-hidden="true">→<\/span><span class="unread-dot"><span class="sr-only">, unread<\/span><\/span>[\s\S]*<svg class="stamp" data-state="collected" data-shape="oval"[^>]*aria-hidden="true"/)
+    assert.match(slipMarkup(), /data-collected="true"[\s\S]*<span class="border-event-stamp-title">Greece: exit, Piraeus<\/span><span aria-hidden="true">\u00a0→<\/span><\/span>[\s\S]*<svg class="stamp" data-state="collected" data-shape="oval"[^>]*aria-hidden="true"/)
+    assert.doesNotMatch(slipMarkup(), /unread-dot/)
     resetJournal()
     // The shell turns that into the journal overlay at the stamp's own section and entry.
     assert.deepEqual(overlayReducer(null, { type: 'open-journal', view: { section: stamp.section, entryId: stamp.id } }),

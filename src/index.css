@@ -500,10 +500,8 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .border-event strong { display: block; font: bold 19px/1.2 var(--font-typewriter); }
 .border-event-detail { display: block; margin-top: 4px; font-size: 16px; line-height: 1.35; }
 .border-event-stamp { display: inline-block; margin-top: 8px; padding-top: 6px; border-top: 1px dotted #ac6559; color: var(--color-accent); font: 12px/1.35 var(--font-typewriter); letter-spacing: .06em; }
-.border-event-stamp .unread-dot { margin-left: 6px; box-shadow: 0 0 0 1.5px #f6efe2; }
 .border-event-link:hover { background-color: rgb(153 27 27 / .035); }
 .border-event-link:hover .border-event-stamp-title { text-decoration: underline; text-underline-offset: 3px; }
-.border-event-stamp-go { white-space: nowrap; }
 .border-event-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 /* The stamp: tilted and hanging a little past the slip's right edge, inked into the paper. */
 .border-event-ink {

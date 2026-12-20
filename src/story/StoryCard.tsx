@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Stamp } from '../journal/Stamp'
-import { useCollected, useUnread } from '../journal/progress'
+import { useCollected } from '../journal/progress'
 import { ExternalLink } from './ExternalLink'
 import { FigureView } from './FigureView'
 import { FritzPortrait } from './FritzPortrait'
@@ -85,12 +85,12 @@ function BorderEventText({ event }: { event: BorderEvent }) {
  * The border banner, drawn as a visa slip: the formality on the left and its Passport stamp inked on
  * the right, pressed over the slip's edge. Until the reader collects the stamp its place is a faint
  * dashed outline; when it is collected while the card is on screen, the stamp lands with a short press.
- * A slip that names a stamp is that stamp's link: the whole slip opens it in the journal.
+ * A slip that names a stamp is that stamp's link: the whole slip opens it in the journal. Like the
+ * rest of the story card it shows no unread dot; those live only in the journal.
  */
 function VisaSlip({ event, stamp, openEntry }: { event: BorderEvent; stamp?: JournalEntry; openEntry: OpenEntry }) {
   const art = stamp?.stamp
   const collected = useCollected().has(stamp?.id ?? '')
-  const unread = useUnread().has(stamp?.id ?? '')
   // Only a stamp collected while this slip is mounted lands; one collected earlier is simply there.
   const wasCollected = useRef(collected)
   const [landing, setLanding] = useState(false)
@@ -110,9 +110,7 @@ function VisaSlip({ event, stamp, openEntry }: { event: BorderEvent; stamp?: Jou
         onClick={(click) => openEntry(stamp.id, click.currentTarget)}>
         <span className="border-event-body">
           <BorderEventText event={event} />
-          {/* The arrow and unread dot stay on the title's last line. */}
-          <span className="border-event-stamp">Passport stamp · <span className="border-event-stamp-title">{stamp.title}</span>{'\u00a0'}
-            <span className="border-event-stamp-go"><span aria-hidden="true">→</span>{unread && <span className="unread-dot"><span className="sr-only">, unread</span></span>}</span></span>
+          <span className="border-event-stamp">Passport stamp · <span className="border-event-stamp-title">{stamp.title}</span><span aria-hidden="true">{'\u00a0'}→</span></span>
         </span>
         <span className="border-event-ink" data-landing={landing || undefined} onAnimationEnd={() => setLanding(false)}>
           <Stamp art={art} state={collected ? 'collected' : 'silhouette'} decorative />
