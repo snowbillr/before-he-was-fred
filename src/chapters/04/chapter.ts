@@ -1,12 +1,12 @@
 import type { Chapter } from '../../story/model'
-import ankaraPhoto from './ankara-station.jpg'
+import ankaraPhoto from './ankara-station-1940s.webp'
 import cetinkayaPhoto from './cetinkaya.jpg'
 import dentalTrayPhoto from './dental-impression-tray.jpg'
 import hasankalePhoto from './hasankale-castle.jpg'
 import horasanPhoto from './horasan-narrow-gauge.jpg'
 import haydarpasaPhoto from './haydarpasa-station.jpg'
 import sivasPhoto from './sivas-station.jpg'
-import mauroisPortrait from './andre-maurois.jpg'
+import climatsCover from './climats-cover.webp'
 
 export default {
   id: 4,
@@ -192,10 +192,10 @@ export default {
         'The capital rose on hills in a broad valley. In the station restaurant they sat at white-clothed tables, ate their first warm meal in four days and shared a bottle of “excellent {{ankara-beer|Ankara beer}}.”[[p14-s48]][[p14-s49]][[p15-s01]][[p15-s02]]',
       ],
       figure: {
-        src: ankaraPhoto, alt: 'Ankara station’s stone façade with tall windows and a red Ankara Garı sign',
-        caption: 'Ankara’s 1937 station building, photographed in 2020. Fritz and Strauss stopped here for a hot meal while waiting to continue west.',
-        creator: 'Abu aamir', source: 'https://commons.wikimedia.org/wiki/File:Ankara_Gari.jpg',
-        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
+        src: ankaraPhoto, alt: 'Black-and-white photo of Ankara’s Art Deco station: a stone hall with tall columns between two rounded towers, taxis parked in front and a horse-drawn carriage in the foreground',
+        caption: 'Ankara’s Art Deco station, opened in 1937, seen from 19 May Square in the 1940s. Fritz and Strauss ate their first hot meal in four days in its restaurant while waiting to continue west.',
+        creator: 'Turkish Directorate General of Press and Information (DGPI) archive', source: 'https://commons.wikimedia.org/wiki/File:19_May_Square,_Ankara_Railway_Station,_1940s_(16664879068).jpg',
+        license: 'No known restrictions', licenseUrl: 'https://www.flickr.com/commons/usage/',
       },
     },
     {
@@ -219,10 +219,10 @@ export default {
         'When he opened the window in the dark, mild air came in. Where he had grown used to seeing snowfields, waves from the Sea of Marmara broke against the railway embankment. At sunrise he could see green meadows, boats, and islands dotted with villages.[[p15-s14]][[p15-s15]][[p15-s16]]',
       ],
       figure: {
-        src: mauroisPortrait, alt: 'Portrait photograph of André Maurois in Munich’s Hofgarten',
-        caption: 'André Maurois, the author of Wandlungen der Liebe, in Munich’s Hofgarten. Undated photograph.',
-        creator: 'Barbara Niggl Radloff', source: 'https://commons.wikimedia.org/wiki/File:FM-2019-1-5-9-71--Niggl-Radloff-B-Andre-Maurois-ONLINE.jpg',
-        license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        src: climatsCover, alt: 'Plain buff paper book cover reading “André Maurois de l’Académie française, Climats,” with a small woodcut of a woman reading and the publishers Calmann-Lévy and the Macmillan Company, New York',
+        caption: 'The cover of Climats, the French original of Wandlungen der Liebe, in a later edition published by Calmann-Lévy and the Macmillan Company of New York. Fritz read the novel in its German translation.',
+        creator: 'Calmann-Lévy / The Macmillan Company (publishers); scan by the Internet Archive', source: 'https://archive.org/details/climats0000andr_w4b4',
+        license: 'Rights status unknown', licenseUrl: 'https://archive.org/details/climats0000andr_w4b4',
       },
       context: {
         title: 'The book on the night train',
