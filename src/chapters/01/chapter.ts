@@ -17,7 +17,7 @@ export default {
   id: 1,
   title: 'Departure from Tehran',
   date: 'Dec 19–20, 1939',
-  dek: 'At dusk Fritz leaves his parents in Tehran and sets out for New York, overland, in the middle of winter. Before the first evening is out, it has begun to snow.',
+  dek: 'At dusk Fritz leaves his parents in Tehran and sets out for the United States of America, overland, in the middle of winter. Before the first evening is out, it has begun to snow.',
   waypoints: {
     tehran: { label: 'Tehran', coordinates: [51.3890, 35.6892] },
     qazvin: { label: 'Qazvin', coordinates: [49.9981, 36.2688] },
@@ -31,12 +31,12 @@ export default {
       id: 'tehran', kind: 'stop', at: 'tehran', title: 'Tehran', date: 'Dec 19, 1939 · 5 p.m.',
       paragraphs: [
         'Fritz Riesenfeld was 27, a dentist from Berlin and a German Jew who had found refuge in Tehran. In December 1939 he set out for New York, going ahead of his parents, who stayed behind hoping to make the crossing themselves before long.[[p01-s05]] The route ran overland through Iran and Turkey in the dead of winter, and every delay would put at risk what he later called their “timely entry into America.”[[p16-s16]]',
-        '“My beloved parents!” Fritz would write in {{german|German}} on Christmas Day.[[p01-s01]][[p01-s03]] Their farewell six days earlier had come so suddenly that everything he still meant to say “remained stuck in my chest.”[[p01-s06]] He waited nearly two hours in the garage, hoping they might come by once more. He thought back over his two years in Tehran and the loyal friends he had made there. He was also grateful he had been able to get his parents out of what he called “the immediate danger zone” in Nazi Germany.[[p01-s11]]',
+        '“My beloved parents!” Fritz would write in {{german|German}} on Christmas Day.[[p01-s01]][[p01-s03]] Their farewell six days earlier had come so suddenly that everything he still meant to say “remained stuck in my chest.”[[p01-s06]] He waited nearly two hours in the garage, hoping they might come by once more. He thought back over his two years in Tehran and the loyal friends he had made there. He was also grateful he had been able to get his parents out of what he called “the immediate danger zone” in Nazi Germany.[[p01-s11]] He left, he wrote, “with the feeling of so many truly valuable friendships shown to me,” and he knew his parents would not be alone.[[p01-s09]][[p01-s10]]',
         'Fritz was traveling with Justin Strauss, a fellow dentist.[[p01-s22]][[p04-s11]][[p04-s12]] Some of their luggage was already on its way to Tabriz on an earlier bus.[[p02-s11]][[p02-s18]] By then everyone was impatient to be off, and one passenger was still missing. At a quarter to five an Armenian girl finally arrived, with heaps of luggage, baskets of provisions, and a crowd of siblings and friends. Even the young man traveling with her had been waiting “full of impatience.”[[p01-s11]][[p01-s12]][[p01-s13]] After a noisy repacking, she sat beside the chauffeur and Fritz squeezed into the middle of the back seat.[[p01-s14]][[p01-s15]] They left Tehran at five, in the twilight, hardly speaking.[[p01-s17]][[p01-s18]]',
       ],
       figure: {
         src: tehranWinter, alt: 'Flat rooftops and walled courtyards of Tehran under snow, with bare trees and a tower in the distance',
-        caption: 'Tehran’s rooftops under snow, photographed by Antoin Sevruguin, undated: the city Fritz left on a December evening in 1939.',
+        caption: 'Tehran’s rooftops under snow, undated: the city Fritz left on a December evening in 1939.',
         creator: 'Antoin Sevruguin / Museum Rietberg',
         source: 'https://commons.wikimedia.org/wiki/File:Antoin-Sevruguin-Teheran-im-Winter-Museum-Rietberg-2023.00010.9.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
@@ -107,7 +107,7 @@ export default {
       ],
       figure: {
         src: aliabadCaravanserai, alt: 'The courtyard of a caravanserai with a long rectangular pool, arched rooms and two square towers',
-        caption: 'A caravanserai courtyard with a pool and towers, labeled “Aliabad” on the print, photographed by Antoin Sevruguin, undated. Travelers on Persia’s roads lodged in places like this; in Zanjan, Fritz and Strauss found a room in the town’s only hotel.',
+        caption: 'A caravanserai courtyard with a pool and towers, labeled “Aliabad” on the print, undated. Travelers on Persia’s roads lodged in places like this; in Zanjan, Fritz and Strauss found a room in the town’s only hotel.',
         creator: 'Antoin Sevruguin / Museum Rietberg',
         source: 'https://commons.wikimedia.org/wiki/File:Antoin-Sevruguin-Karawanserei-Museum-Rietberg-2023.00010.20.jpg',
         license: 'Public domain', licenseUrl: publicDomain,
