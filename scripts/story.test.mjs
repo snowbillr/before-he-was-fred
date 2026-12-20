@@ -1440,7 +1440,9 @@ test('Chapter 3 cards carry the truck, sled, storm and cold-feet story without f
   assert.match(text('turkali-retreat'), /rolled 3 m down the slope/)
   assert.match(text('turkali-retreat'), /The two luggage sleds stayed on the mountain/)
   assert.match(text('turkali-retreat'), /froze stiff/)
-  assert.match(text('tahir-crossing'), /tipped Fritz into the snow/)
+  assert.match(text('tahir-crossing'), /audience was meanwhile crawling out of the snow/)
+  assert.match(text('tahir-crossing'), /indicated to the people that they should undress/)
+  assert.match(text('night-drive'), /a lonely house/)
 })
 
 test('Tahir Pass steps lay out non-overlapping labels on 390px mobile and desktop and isolate attempt pins', async () => {
@@ -1564,7 +1566,9 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   assert.equal(dossier.timeline, true, 'the dossier is drawn as a dated timeline')
   assert.ok(dossier.items.every((item) => item.date), 'every timeline item has a date')
   assert.equal(dossier.additionalFigures, undefined, 'the modern seismic map is no longer shown')
-  assert.match(ch3.steps.find(({ id }) => id === 'taslicay').context.title, /^That same night, to the west/)
+  const taslicay = ch3.steps.find(({ id }) => id === 'taslicay')
+  assert.equal(taslicay.context, undefined, 'the earthquake is told in the Taşlıçay narrative, not a footer')
+  assert.match(taslicay.paragraphs.join(' '), /earthquake destroyed the city of Erzincan/)
 })
 
 test('the new cultural and ship cards resolve to their journal entries', async () => {
