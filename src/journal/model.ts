@@ -37,6 +37,12 @@ export interface JournalEntry {
   additionalFigures?: Figure[]
   /** An interactive piece the entry supplies itself, rendered after its paragraphs. */
   widget?: ComponentType<{ entry: JournalEntry }>
+  /**
+   * Getting There only: the legs this transport carried the travelers on, as `chapter/step` keys
+   * (`'4/sivas-to-ankara'`). The entry then states the distance along them, measured from the map's
+   * route like the journey counter, in the reader's miles or kilometres.
+   */
+  travelled?: string[]
   /** Badge sections only (transport, food, languages, money, games); notes have none. */
   icon?: BadgeIcon
   /**

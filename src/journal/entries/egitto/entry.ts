@@ -6,6 +6,9 @@ export default {
   section: 'transport',
   title: 'Egitto',
   icon: { paths: 'M2.5 11h19l-3 5h-13ZM5 11V8h13v3M8.5 8V5.5h2.5V8M7 13.5h.01M11 13.5h.01M15 13.5h.01', label: 'Egitto' },
+  travelled: [
+    '5/piraeus-to-brindisi',
+  ],
   paragraphs: [
     'The Egitto was an Adriatica motorship built in 1928 and a sister ship of the Città di Bari. Fritz called it a “3,500-ton luxury steamer,” though the food did not live up to the description. That was his estimate, not an official measurement.[[p20-s07]]',
     'From Fritz’s account, the Egitto sailed from Piraeus around noon on January 22, 1940, and a tug pulled it through the Corinth Canal. It was due in Brindisi at noon on January 23 and arrived an hour early. Those dates and times come from the letter, not a confirmed Adriatica timetable.[[p20-s01]][[p20-s10]][[p20-s12]][[p20-s14]]',

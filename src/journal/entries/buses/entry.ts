@@ -6,6 +6,10 @@ export default {
   title: 'Buses',
   subtitle: '“Omnibus”',
   icon: { paths: 'M3.5 5.5h17v11h-17ZM3.5 10.5h17M7.5 5.5v5M11.5 5.5v5M15.5 5.5v5M5.5 16.5a1.8 1.8 0 0 0 3.6 0M15 16.5a1.8 1.8 0 0 0 3.6 0M3.5 13.5h2M18.5 13.5h2' },
+  travelled: [
+    '2/tabriz-to-khoy',
+    '2/khoy-to-maku',
+  ],
   paragraphs: [
     'Their luggage went ahead of them by bus. A hundred kilometers short of Tabriz, outside a lone teahouse, they spotted the bus with their luggage, which had already been on the road for four days.[[p02-s11]]',
   ],

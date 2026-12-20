@@ -15,7 +15,7 @@ import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
 import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, orthographicInvert, stepPoints } from '../src/story/mapGeometry.ts'
 import { validateJournal } from './journal.mjs'
-import { summarizeRouteDistances } from '../src/story/routeDistances.ts'
+import { legsKm, summarizeRouteDistances } from '../src/story/routeDistances.ts'
 import { distanceLabel, formatDistance, formatElapsed, journeyKey, journeyProgress, parseStepTime } from '../src/story/journeyProgress.ts'
 import { createPreference } from '../src/story/preferences.ts'
 
@@ -187,8 +187,8 @@ test('opening one overlay replaces the other, and back without a journal closes'
   assert.deepEqual(overlayReducer(journal, { type: 'open-letter', view: citedLetterView(['p01-s01']) }),
     { kind: 'letter', view: { key: 'page-1', cited: ['p01-s01'] } })
   assert.equal(overlayReducer(letter, { type: 'back' }), null)
-  assert.deepEqual(overlayReducer(journal, { type: 'navigate', view: { section: 'notes', entryId: 'distance' } }),
-    { kind: 'journal', view: { section: 'notes', entryId: 'distance' } })
+  assert.deepEqual(overlayReducer(journal, { type: 'navigate', view: { section: 'notes', entryId: 'tahir-mountains' } }),
+    { kind: 'journal', view: { section: 'notes', entryId: 'tahir-mountains' } })
   assert.equal(overlayReducer(letter, { type: 'navigate', view: { section: 'notes' } }), letter, 'only the journal navigates')
   assert.equal(overlayReducer(null, { type: 'navigate', view: { section: 'notes' } }), null)
 })
@@ -508,7 +508,7 @@ test('the site’s Field Notes follow the journey, with Roadside Villages only o
   assert.equal([...order.values()].flat().length, journalEntries.length, 'every entry has a slot in its section')
   assert.ok(journalEntries.every(({ id }) => firstSeen.has(id)), 'every entry is referenced')
   assert.deepEqual(notes.slice(0, 3).map(({ id }) => id), ['german-jewish-refuge', 'roadside-villages', 'april-1939-plane-crashes'])
-  assert.equal(notes.at(-1).id, 'distance')
+  assert.ok(!journalEntries.some(({ id }) => id === 'distance'), 'the map’s distance counter replaced the Distance note')
   assert.equal([...collectsAt.values()].flat().length, journalEntries.length, 'each entry is collected at exactly one step')
   assert.ok(collectsAt.get('1/taserkand').includes('roadside-villages'))
   const roadside = chapters.flatMap((chapter) => chapter.steps
@@ -812,7 +812,7 @@ test('a border banner opens the journal at its stamp, which the Passport grid sh
     const blank = renderToStaticMarkup(createElement(Journal, { view: { section: 'stamps' } }))
     assert.match(blank, /data-layout="stamps"/)
     assert.match(blank, /<h2 id="journal-contents-title" class="journal-contents-title">Passport<\/h2>/)
-    assert.match(blank, /illustrations, not reproductions of anything in Fritz’s passport/)
+    assert.doesNotMatch(blank, /illustrations|reproductions/, 'the intro doesn’t say the stamps are drawn')
     assert.match(blank, /Gürbulak/)
     assert.equal((blank.match(/<svg class="stamp" data-state="silhouette"/g) ?? []).length, 8)
     assert.doesNotMatch(blank, /<text/, 'silhouettes carry no words')
@@ -860,21 +860,34 @@ test('route measurement keeps backtracking and mixed modes but does not bridge g
   })
 })
 
-test('the Distance Field Note is measured from the current chapters', async () => {
+test('each Getting There entry states the distance its legs cover on the map', async () => {
   const { chapters, journalEntries } = await loadStory()
-  const generated = summarizeRouteDistances(chapters)
-  const finale = chapters.find(({ id }) => id === 6)
-  const arrival = finale.steps.find(({ id }) => id === 'new-york')
-  assert.ok(notesMentionedBy(arrival, journalEntries).includes('distance'), 'the arrival card mentions the Distance note')
-  const entry = journalEntries.find(({ id }) => id === 'distance')
-  assert.match(entry.paragraphs[0], /Distances in the letter:.*100 km.*22 km.*18 km/)
-  assert.ok(entry.paragraphs[1].includes(`approximately ${generated.km.toLocaleString('en-US')} km`))
-  assert.equal(entry.items.length, generated.chapters.length)
-  for (const [index, { title, km, modes }] of generated.chapters.entries()) {
-    assert.ok(entry.items[index].label.includes(`${title} · ${km.toLocaleString('en-US')} km`))
-    for (const { mode, km: modeKm } of modes) {
-      assert.ok(entry.items[index].paragraphs[0].includes(`${mode}: ${modeKm.toLocaleString('en-US')} km`))
-    }
+  const transport = journalEntries.filter(({ section }) => section === 'transport')
+  const legs = chapters.flatMap((chapter) => chapter.steps.filter((step) => step.kind === 'leg').map((step) => `${chapter.id}/${step.id}`))
+  // Every leg of the route is somebody's: each carries the travelers by something in Getting There.
+  const covered = new Set(transport.flatMap(({ travelled }) => travelled ?? []))
+  assert.deepEqual(legs.filter((key) => !covered.has(key)), [])
+  for (const entry of transport) {
+    if (entry.travelled) assert.deepEqual(legsKm(chapters, entry.travelled).missing, [], entry.id)
+    else assert.match(entry.paragraphs.at(-1), /^Distance traveled this way: /, `${entry.id} says why it has no measured distance`)
+  }
+  const km = (id) => legsKm(chapters, journalEntries.find((entry) => entry.id === id).travelled)
+  // Only single-mode legs count toward the low figure; a sled leg that ends on foot widens the range.
+  assert.equal(Math.round(km('hired-car').min), Math.round(km('hired-car').max))
+  assert.ok(km('winter-horse-sleds').min < km('winter-horse-sleds').max)
+  const total = transport.flatMap(({ travelled }) => travelled ?? []).filter((key, index, all) => all.indexOf(key) === index)
+  assert.equal(Math.round(legsKm(chapters, total).max), summarizeRouteDistances(chapters).km, 'the legs add up to the whole route')
+
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { EntryBody } = await server.ssrLoadModule('/src/journal/EntryBody.tsx')
+    const { journalEntries: live } = await server.ssrLoadModule('/src/journal/index.ts')
+    const render = (id) => renderToStaticMarkup(createElement(EntryBody, { entry: live.find((entry) => entry.id === id), openLetter: () => {} }))
+    const hired = Math.round(km('hired-car').max / 1.609344).toLocaleString('en-US')
+    assert.match(render('hired-car'), new RegExp(`<p>Distance traveled this way: about ${hired} miles, measured along the map’s route.</p>`))
+    assert.match(render('horses'), /Distance traveled this way: \d+ to \d+ miles, measured along the map’s route\. The higher figure/)
+  } finally {
+    await server.close()
   }
 })
 
@@ -1593,7 +1606,7 @@ test('the new cultural and ship cards resolve to their journal entries', async (
     [5, 'naples', []],
     [6, 'naples-to-gibraltar', []],
     [6, 'the-atlantic', []],
-    [6, 'new-york', ['distance']],
+    [6, 'new-york', []],
   ]
   const byChapter = new Map(chapters.map((chapter) => [chapter.id, chapter]))
   for (const [chapterId, stepId, ids] of expectations) {
@@ -1720,12 +1733,12 @@ test('the Money section keeps the converter on its left page, preset by the open
     assert.equal(sections.find(({ id }) => id === 'money').widget, MoneyConverter)
     assert.ok(sections.filter(({ id }) => id !== 'money').every(({ widget }) => widget === undefined))
     resetJournal()
-    // The intro: the converter opens on the Tabriz–Trabzon deal, as the old Money note's did.
+    // The intro: the converter opens on the first price in the letter, borscht and tea in Qazvin.
     const intro = renderToStaticMarkup(createElement(Journal, { view: { section: 'money' } }))
     assert.match(intro, /<h2 id="overlay-title" tabindex="-1">Money<\/h2>[\s\S]+Currency Converter/)
     assert.ok(intro.includes('aria-live="polite"'))
-    assert.match(intro, /aria-pressed="true"><span>Tabriz–Trabzon deal<\/span>/)
-    for (const text of ['1,300 kran · 26,000 shahi', '65.00 Turkish lira', '$76.47', '~$1,836', 'CUUR0000SA0']) assert.ok(intro.includes(text), text)
+    assert.match(intro, /aria-pressed="true"><span>Borscht &amp; tea, Qazvin<\/span>/)
+    for (const text of ['0.8 toman · 160 shahi', '0.40 Turkish lira', '$0.47', '~$11', 'CUUR0000SA0']) assert.ok(intro.includes(text), text)
     collect(journalEntries.filter(({ section }) => section === 'money').map(({ id }) => id))
     // The border swap: 14 toman, and the Bazargan line shows the 7 lira it bought.
     const swap = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', entryId: 'border-swap' } }))
@@ -1755,7 +1768,7 @@ test('the Money section keeps the converter on its left page, preset by the open
 })
 
 test('converter presets: a badge’s currency and amount, a letter price when they match, else the default', () => {
-  assert.deepEqual(converterStart(), { amount: DEFAULT_PRESET.amount, currency: DEFAULT_PRESET.currency, presetId: 'tabriz-deal' })
+  assert.deepEqual(converterStart(), { amount: DEFAULT_PRESET.amount, currency: DEFAULT_PRESET.currency, presetId: 'qazvin-borscht' })
   assert.deepEqual(converterStart('rupees', 5), converterStart(), 'unknown currencies fall back to the default')
   assert.deepEqual(converterStart('drachma'), { amount: 1, currency: 'drachma', presetId: null })
   assert.deepEqual(converterStart('kran', 8), { amount: 8, currency: 'kran', presetId: 'qazvin-borscht' })
@@ -1948,7 +1961,7 @@ test('the journey counters only grow, and hold their totals after New York', asy
   assert.deepEqual(points[0].point, { km: 0, hours: 0, approximate: false, ended: false })
   assert.equal(progress.get(journeyKey(1, 'tehran-to-qazvin')).hours, 2.5, 'the first leg ends at Qazvin, 7:30 p.m.')
   const total = summarizeRouteDistances(chapters).km
-  assert.equal(Math.round(km), total, 'the running total ends at the route total of the Distance Field Note')
+  assert.equal(Math.round(km), total, 'the running total ends at the route total')
   const arrival = progress.get(journeyKey(6, 'new-york'))
   assert.equal(arrival.ended, false)
   for (const id of ['brooklyn', 'together-again', 'fred']) {

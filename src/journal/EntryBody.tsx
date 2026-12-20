@@ -7,8 +7,9 @@ import type { OpenEntry } from './Mention'
 import type { JournalEntry } from './model'
 import { getSection } from './sections'
 import { Stamp } from './Stamp'
+import { TravelledDistance } from './TravelledDistance'
 
-/** One journal entry: kicker, badge or stamp, title, subtitle, paragraphs, widget, items (boxes or a timeline), figures and sources. */
+/** One journal entry: kicker, badge or stamp, title, subtitle, paragraphs (and a Getting There entry's distance), widget, items (boxes or a timeline), figures and sources. */
 export function EntryBody({ entry, openLetter, openEntry, titleId = 'overlay-title' }: {
   entry: JournalEntry
   openLetter: OpenCitation
@@ -29,7 +30,10 @@ export function EntryBody({ entry, openLetter, openEntry, titleId = 'overlay-tit
         <h2 id={titleId} tabIndex={-1}>{entry.title}</h2>
       </div>
       {entry.subtitle && <p className="entry-subtitle">{entry.subtitle}</p>}
-      <div className="entry-copy">{entry.paragraphs.map(paragraph)}</div>
+      <div className="entry-copy">
+        {entry.paragraphs.map(paragraph)}
+        {entry.travelled && <TravelledDistance legs={entry.travelled} />}
+      </div>
       {Widget && <Widget entry={entry} />}
       {entry.items && entry.items.length > 0 && (entry.timeline ? (
         <ol className="entry-timeline">

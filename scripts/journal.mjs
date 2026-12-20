@@ -2,6 +2,7 @@ import { stepReferences } from '../src/journal/order.ts'
 import { BORDER_EVENT_KINDS, LICENSES, tokenize } from '../src/story/model.ts'
 import { STAMP_SHAPES } from '../src/journal/model.ts'
 import { isCurrencyCode } from '../src/journal/money/currency.ts'
+import { legsKm } from '../src/story/routeDistances.ts'
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const https = /^https:\/\//
@@ -101,6 +102,16 @@ export function validateJournal(chapters, entries, sections, citations) {
         check(entry.section === 'money', path, 'only Money badges preset the currency converter')
         check(isCurrencyCode(currency), path, `unknown converter currency ${JSON.stringify(currency)}`)
         check(amount === undefined || (typeof amount === 'number' && Number.isFinite(amount) && amount >= 0), path, 'converter amount must be zero or more')
+      }
+      if (entry?.travelled !== undefined) {
+        const legs = entry.travelled
+        check(entry.section === 'transport', path, 'only Getting There entries list the legs they travelled')
+        const valid = Array.isArray(legs) && legs.length > 0 && legs.every((key) => typeof key === 'string')
+        check(valid, path, 'travelled must be a non-empty list of chapter/step leg keys')
+        if (valid) {
+          check(new Set(legs).size === legs.length, path, 'travelled names a leg twice')
+          for (const key of legsKm(chapters, legs).missing) check(false, path, `travelled: ${key} is not a leg`)
+        }
       }
       if (entry?.figure !== undefined) validateFigure(entry.figure, path, check)
       if (entry?.additionalFigures !== undefined) {
