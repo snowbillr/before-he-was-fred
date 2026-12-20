@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { sentenceHighlights } from '../src/story/letterGeometry.ts'
 
-const dir = new URL('../PLAN/letter/pages/', import.meta.url)
+const dir = new URL('../src/letter/pages/', import.meta.url)
 const wanted = process.argv.slice(2).map(Number)
 const out = {}
 for (const name of readdirSync(dir).filter((f) => /^page-\d+\.json$/.test(f)).sort()) {

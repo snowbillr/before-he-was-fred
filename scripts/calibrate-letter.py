@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Fit scan calibrations for the typed letter pages (feedback #55).
 
-For each page in PLAN/letter/pages/page-NN.json this script finds the typed rows on
-the photo in PLAN/images/pages/ and writes a `calibration` block that
+For each page in src/letter/pages/page-NN.json this script finds the typed rows on
+the photo in src/letter/scans/ and writes a `calibration` block that
 src/story/letterGeometry.ts uses to draw sentence highlights.
 
 Method (numpy + Pillow only):
@@ -46,7 +46,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ROOT / 'PLAN' / 'letter' / 'pages'
+PAGES = ROOT / 'src' / 'letter' / 'pages'
 
 # Page 8 was calibrated by hand before this script existed; leave it alone unless --all.
 KEEP = {8}

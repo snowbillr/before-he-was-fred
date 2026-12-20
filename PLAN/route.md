@@ -1,5 +1,7 @@
 # Chronological Travel Route
 
+> **Planning document.** This is the original planning route. The site's maps, cover route and distances are drawn from the waypoints in `src/chapters/*/chapter.ts`, not from this file, so the route as implemented may differ slightly from this document. To change the route on the site, edit the chapter waypoints.
+
 Below is the step-by-step route of the whole journey from Tehran, Iran to New York Harbor (December 19, 1939 to around the end of January 1940). Each entry lists the stop, then (in *italics*) how they traveled to the next stop. The chapter files in `chapters/` carry the narrative and letter citations for both stops and legs.
 
 > **Dates:** The letter's German dateline reads "25. Dezember 1939, Taslicay" (the English translation had "29"), and Fritz writes that the farewell in Tehran was "heute vor 6 Tagen" (6 days ago). So they left Tehran on Dec 19, reached Bazargan on Dec 23 (matching the telegram "vom 23."), and woke in Taşlıçay on Dec 25. The Dec 25 and Dec 27 dates on letter pp. 6–7 are correct.

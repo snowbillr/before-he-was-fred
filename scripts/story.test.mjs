@@ -36,11 +36,11 @@ async function loadAllChapters() {
   return (await loadStory()).chapters
 }
 
-const page = (number) => JSON.parse(readFileSync(new URL(`../PLAN/letter/pages/page-${number}.json`, import.meta.url), 'utf8'))
-const allCanonicalPages = () => readdirSync(new URL('../PLAN/letter/pages/', import.meta.url))
+const page = (number) => JSON.parse(readFileSync(new URL(`../src/letter/pages/page-${number}.json`, import.meta.url), 'utf8'))
+const allCanonicalPages = () => readdirSync(new URL('../src/letter/pages/', import.meta.url))
   .filter((name) => /^page-\d+\.json$/.test(name))
   .sort()
-  .map((name) => JSON.parse(readFileSync(new URL(`../PLAN/letter/pages/${name}`, import.meta.url), 'utf8')))
+  .map((name) => JSON.parse(readFileSync(new URL(`../src/letter/pages/${name}`, import.meta.url), 'utf8')))
 
 test('the site root and cover link are distinct from chapter and invalid hashes', () => {
   assert.equal(isCoverHash(new URL('https://example.com/before-he-was-fred/').hash), true)
@@ -1994,4 +1994,27 @@ test('the distance unit preference defaults to miles, remembers km, and survives
   assert.equal(fallback.get(), 'mi')
   fallback.set('km')
   assert.equal(fallback.get(), 'km')
+})
+
+test('the cover route follows the chapter waypoints in reading order', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { journey, journeyFromChapters } = await server.ssrLoadModule('/src/story/journey.ts')
+    const waypoints = { a: { label: 'A', coordinates: [0, 0] }, b: { label: 'B', coordinates: [1, 0] }, c: { label: 'C', coordinates: [2, 0] }, d: { label: 'D', coordinates: [2, 1] } }
+    const example = [
+      { id: 1, waypoints, steps: [{ kind: 'stop', at: 'a' }, { kind: 'leg', path: ['a', 'b', 'c'] }, { kind: 'stop', at: 'c' }] },
+      { id: 2, waypoints, steps: [{ kind: 'stop', at: 'c' }, { kind: 'stop', at: 'd' }, { kind: 'leg', path: ['d', 'a'] }] },
+    ]
+    assert.deepEqual(journeyFromChapters(example), [[0, 0], [1, 0], [2, 0], [2, 1], [0, 0]])
+
+    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    const first = chapters[0].steps[0]
+    const last = chapters.at(-1).steps.at(-1)
+    const at = (chapter, step) => chapter.waypoints[step.kind === 'leg' ? (step === first ? step.path[0] : step.path.at(-1)) : step.at].coordinates
+    assert.deepEqual(journey[0], at(chapters[0], first))
+    assert.deepEqual(journey.at(-1), at(chapters.at(-1), last))
+    assert.ok(journey.every((point, i) => i === 0 || point.join() !== journey[i - 1].join()))
+  } finally {
+    await server.close()
+  }
 })

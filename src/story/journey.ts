@@ -1,9 +1,22 @@
-import route from '../../PLAN/route.md?raw'
-import type { Coordinate } from './model'
+import { chapters } from '../chapters'
+import type { Chapter, Coordinate } from './model'
 
-const headingCoordinates = /^## .*?([\d.]+)° ([NS]), ([\d.]+)° ([EW])/gm
+/**
+ * The whole route as one line, in reading order: every leg's path waypoints and every stop,
+ * without consecutive repeats. Drawn on the cover map and as the faint route on the globe.
+ */
+export function journeyFromChapters(list: Chapter[]): Coordinate[] {
+  const line: Coordinate[] = []
+  const add = (point: Coordinate) => {
+    const last = line.at(-1)
+    if (!last || last[0] !== point[0] || last[1] !== point[1]) line.push(point)
+  }
+  for (const { steps, waypoints } of list) {
+    for (const step of steps) {
+      for (const id of step.kind === 'leg' ? step.path : [step.at]) add(waypoints[id].coordinates)
+    }
+  }
+  return line
+}
 
-export const journey: Coordinate[] = Array.from(route.matchAll(headingCoordinates), ([, lat, ns, lon, ew]) => [
-  Number(lon) * (ew === 'W' ? -1 : 1),
-  Number(lat) * (ns === 'S' ? -1 : 1),
-])
+export const journey = journeyFromChapters(chapters)
