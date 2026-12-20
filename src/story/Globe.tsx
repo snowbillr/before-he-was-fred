@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo'
-import { journey } from './journey'
+import { journeyBefore } from './journey'
 import { frameMap, layoutMapPlaces, stepPoints } from './mapGeometry'
 import type { MapView } from './mapGeometry'
 import type { Chapter, Coordinate, Transport } from './model'
@@ -133,6 +133,9 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
   const draw = geoPath(projection)
   const line = (coordinates: Coordinate[]) => draw({ type: 'LineString', coordinates }) ?? ''
   const places = layoutMapPlaces({ chapter, active, view, width, height })
+  // The faint route covers only earlier chapters, so the map never shows where Fritz goes next;
+  // this chapter's finished legs are drawn on top of it as they are travelled.
+  const travelled = useMemo(() => journeyBefore(chapter), [chapter])
   const moving = view !== target
 
   // Half resolution while the globe flies between steps; the relief is soft, and it keeps
@@ -170,7 +173,7 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
         style={{ opacity: reliefOpacity }} />
       {width > 0 && <svg className="map-overlay" width={width} height={height}>
         {atlas && <path className="map-border" d={draw(atlas.borders) ?? ''} />}
-        <path className="journey-route" d={line(journey)} />
+        {travelled.length > 1 && <path className="journey-route" d={line(travelled)} />}
         {chapter.steps.map((item, i) => item.kind === 'leg' && (active === -1 || i < active) &&
           <path key={item.id} className={active === -1 ? 'route-done route-overview' : 'route-done'} d={line(stepPoints(chapter, item))} />)}
         {step?.kind === 'leg' && (steady
