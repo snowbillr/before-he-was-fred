@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { distanceLabel, formatDistance, formatElapsed, journeyKey, journeyProgress } from './journeyProgress'
+import type { DistanceUnit } from './journeyProgress'
 import type { Chapter, Step } from './model'
 import { distanceUnit, useDistanceUnit } from './preferences'
 
@@ -48,17 +49,40 @@ export function DateTicker({ chapters, chapter, step, reduced }: {
       {point && (
         <p className="journey-counters">
           <span className="journey-elapsed">
-            {point.ended && <span className="journey-context">Tehran to New York: </span>}
+            {point.ended && <span className="journey-context journey-route">Tehran to New York<span className="journey-colon">: </span></span>}
             {point.hours === 0 && !point.ended ? 'Leaving Tehran' : formatElapsed(hours, point.approximate && point.hours < 7 * 24)}
             {point.hours > 0 && !point.ended && <span className="journey-context"> since Tehran</span>}
           </span>
           <span className="journey-sep" aria-hidden="true"> · </span>
-          <button type="button" className="journey-distance" aria-label={distanceLabel(point.km, unit)}
-            onClick={() => distanceUnit.set(unit === 'mi' ? 'km' : 'mi')}>
-            {formatDistance(km, unit)} <span className="journey-unit">{unit}</span>
-          </button>
+          <UnitToggle km={point.km} shownKm={km} unit={unit} />
         </p>
       )}
     </div>
+  )
+}
+
+function UnitToggle({ km, shownKm, unit }: { km: number; shownKm: number; unit: DistanceUnit }) {
+  return (
+    <button type="button" className="journey-distance" aria-label={distanceLabel(km, unit)}
+      onClick={() => distanceUnit.set(unit === 'mi' ? 'km' : 'mi')}>
+      {formatDistance(shownKm, unit)} <span className="journey-unit">{unit}</span>
+    </button>
+  )
+}
+
+/**
+ * The journey's totals under the Fred card, for stacked layouts: there the card fills the width,
+ * so a fixed corner label would sit on it. Wide layouts hide this and keep the ticker's label.
+ */
+export function FinaleTotals({ chapters, chapter, step }: { chapters: Chapter[]; chapter: Chapter; step: Step }) {
+  const journey = useMemo(() => journeyProgress(chapters), [chapters])
+  const unit = useDistanceUnit()
+  const point = journey.get(journeyKey(chapter.id, step.id))
+  if (!point) return null
+  return (
+    <p className="finale-totals">
+      <span className="journey-route">Tehran to New York</span>
+      <span>{formatElapsed(point.hours)}<span aria-hidden="true"> · </span><UnitToggle km={point.km} shownKm={point.km} unit={unit} /></span>
+    </p>
   )
 }

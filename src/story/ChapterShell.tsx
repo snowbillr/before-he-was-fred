@@ -4,7 +4,7 @@ import { cardJournal, getEntry, journalIndex } from '../journal'
 import { JournalButton } from '../journal/JournalButton'
 import { stepKey } from '../journal/order'
 import { collect } from '../journal/progress'
-import { DateTicker } from './DateTicker'
+import { DateTicker, FinaleTotals } from './DateTicker'
 import { FinaleBackdrop } from './FinaleBackdrop'
 import { Globe } from './Globe'
 import { letterStart } from './overlay'
@@ -164,6 +164,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
               finale={index === finaleIndex}
               openLetter={(sentenceIds, trigger) => overlay.openLetter(citedLetterView(sentenceIds), trigger)}
               openEntry={openEntry} />
+            {index === finaleIndex && <FinaleTotals chapters={chapters} chapter={chapter} step={item} />}
           </section>
         ))}
         <footer className="chapter-end">

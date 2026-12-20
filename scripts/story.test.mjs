@@ -1934,7 +1934,15 @@ test('the journey counters only grow, and hold their totals after New York', asy
     km = point.km
     hours = point.hours
   }
+  for (const [index, { step, point }] of points.entries()) {
+    if (step.kind !== 'leg') continue
+    const next = points[index + 1]
+    const nextHours = (parseStepTime(next.step.time) - parseStepTime(points[0].step.time)) / 3_600_000
+    assert.equal(point.hours, nextHours, `${step.id}: a leg's elapsed time is its end, when the next step begins`)
+    if (next.step.kind === 'stop') assert.equal(point.km, next.point.km, `${step.id}: a leg's distance is its end`)
+  }
   assert.deepEqual(points[0].point, { km: 0, hours: 0, approximate: false, ended: false })
+  assert.equal(progress.get(journeyKey(1, 'tehran-to-qazvin')).hours, 2.5, 'the first leg ends at Qazvin, 7:30 p.m.')
   const total = summarizeRouteDistances(chapters).km
   assert.equal(Math.round(km), total, 'the running total ends at the route total of the Distance Field Note')
   const arrival = progress.get(journeyKey(6, 'new-york'))

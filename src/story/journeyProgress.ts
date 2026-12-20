@@ -21,7 +21,7 @@ export function parseStepTime(time: string) {
 export interface JourneyPoint {
   /** Route km so far: up to a stop, or to the end of a leg. */
   km: number
-  /** Hours since the departure from Tehran, held at the arrival once the journey is over. */
+  /** Hours since the departure from Tehran: to a stop's arrival, or to a leg's end (the next step's time); held at the arrival once the journey is over. */
   hours: number
   approximate: boolean
   /** The step comes after the arrival in New York: the counters show the whole journey. */
@@ -44,9 +44,11 @@ export function journeyProgress(chapters: Chapter[]) {
   let final: JourneyPoint | undefined
   for (const [index, { chapter, step }] of steps.entries()) {
     km += stepKm(step, chapter.waypoints)
+    // A leg reads "as of its end": its distance and its time are the next step's arrival.
+    const asOf = step.kind === 'leg' && steps[index + 1] ? steps[index + 1].step : step
     const point = final
       ? { ...final, ended: true }
-      : { km, hours: (parseStepTime(step.time) - start) / 3_600_000, approximate: Boolean(step.timeApprox), ended: false }
+      : { km, hours: (parseStepTime(asOf.time) - start) / 3_600_000, approximate: Boolean(asOf.timeApprox), ended: false }
     if (index === endIndex) final = point
     points.set(journeyKey(chapter.id, step.id), point)
   }
