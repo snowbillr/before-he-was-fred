@@ -56,13 +56,13 @@ To start collecting from scratch while testing, run `bhwfResetJournal()` in the 
 ### Badge icons and stamp art
 
 - **Icons** (`icon: { paths, label? }`) are path data on a **24 × 24 grid**, stroke only: no fills, no colors, no stroke widths. [`Badge.tsx`](src/journal/Badge.tsx) owns the stroke (1.6, round caps and joins) and the `.badge` styles own the colors and the collected, silhouette and selected states, so every badge draws alike. Keep shapes inside roughly 3–21 so the round caps aren't clipped, and keep them simple enough to read at 1.2 em inline. `label` is optional short text drawn under the icon (`'oui'`, `'TL'`, `'kran'`); when you use it, leave the bottom quarter of the grid free.
-- **Stamps** (`stamp: { country, place, date, ink, shape, mark? }`) hold only words, ink and outline. `shape` is `'round'`, `'oval'` or `'rect'`; `ink` is a dark `#rrggbb` so the text stays legible on the sage page; `mark` is an optional word such as `'EXIT'` or `'ENTRY'`. [`Stamp.tsx`](src/journal/Stamp.tsx) does the layout, type size, tilt and ink texture. Stamps are illustrations, not reproductions of Fritz's passport, and the Passport intro says so.
+- **Stamps** (`stamp: { country, place, date, ink, shape, mark? }`) hold only words, ink and outline. `shape` is `'round'`, `'oval'` or `'rect'`; `ink` is a dark `#rrggbb` so the text stays legible on the sage page; `mark` is an optional word such as `'EXIT'` or `'ENTRY'`. [`Stamp.tsx`](src/journal/Stamp.tsx) does the layout, type size, tilt and ink texture.
 
 ### Widgets
 
 An entry can carry an interactive `widget`: a React component kept in the entry's own folder (with any data and CSS it needs), rendered after the entry's paragraphs and passed the `entry` (see the Turkish counting card in `src/journal/entries/turkish/`). A *section* can also have a widget that stays on its left page under the intro or the open entry: Money's currency converter (`src/journal/money/`). A Money badge presets it with `converter: { currency, amount? }`.
 
-The Distance entry (`src/journal/entries/distance/`) is measured from every chapter's waypoints and legs when the site loads, so editing a route updates it automatically.
+A Getting There entry lists the legs that transport carried the travelers on, as `travelled: ['chapter/step', …]`; the entry then states the distance along them, measured from the chapter waypoints like the journey counter and shown in the reader's miles or kilometres. Editing a route updates it automatically. Legs that change transport partway (`modes` with more than one kind) have no marked changeover, so those entries give a range.
 
 ### What validation enforces
 

@@ -6,6 +6,18 @@ export default {
   title: 'Trains',
   subtitle: '“D-Zug”',
   icon: { paths: 'M3 10.5h10.5v6H3ZM13.5 5.5H20v11h-6.5ZM15.5 7.5h2.5v3h-2.5ZM5.5 10.5V6.5H8v4M2 19.5h20M5.5 16.5a2 2 0 0 0 4 0M15 16.5a2 2 0 0 0 4 0' },
+  travelled: [
+    '4/erzurum-to-landslide',
+    '4/landslide-to-erzincan',
+    '4/erzincan-to-cetinkaya',
+    '4/cetinkaya-to-sivas',
+    '4/sivas-to-ankara',
+    '4/ankara-to-eskisehir',
+    '4/eskisehir-to-haydarpasa',
+    '5/pythion-to-salonika',
+    '5/salonika-to-piraeus',
+    '5/brindisi-to-naples',
+  ],
   paragraphs: [
     'At Horasan the sleds reached the narrow-gauge railway that ran from Erzurum to the Russian border, but its next train to Erzurum was five days off.[[p10-s43]][[p10-s44]] Their trains west began in Erzurum.',
   ],

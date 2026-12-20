@@ -179,8 +179,8 @@ export function isCurrencyCode(value: unknown): value is CurrencyCode {
   return typeof value === 'string' && (CURRENCY_ORDER as string[]).includes(value)
 }
 
-/** With nothing preset, the converter opens on the Tabriz–Trabzon deal. */
-export const DEFAULT_PRESET = LETTER_PRESETS[2]
+/** With nothing preset, the converter opens on the borscht and tea in Qazvin. */
+export const DEFAULT_PRESET = LETTER_PRESETS[0]
 
 /**
  * Where the converter starts. With no (or an unknown) currency it opens on the default letter
