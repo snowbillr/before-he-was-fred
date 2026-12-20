@@ -35,7 +35,7 @@ The chapter files hold the narrative, citations and feature ideas for every step
 
 * **App:** React + TypeScript + Vite (already scaffolded), built to static files and deployed to GitHub Pages via a GitHub Actions workflow. `vite.config.ts` needs `base: '/before-he-was-fred/'`.
 * **Styling:** Tailwind CSS v4. Replace the current `@theme` tokens with the palette and fonts in [`visual-design.md` §8](visual-design.md#8-design-tokens) (Special Elite + Old Standard TT on parchment, route red).
-* **Mapping:** D3 (`d3-geo`) + `topojson-client` + `world-atlas` (110m or 50m), orthographic projection. Route geometry comes from `route.md` coordinates (converted to `src/data/route.json`).
+* **Mapping:** D3 (`d3-geo`) + `topojson-client` + `world-atlas` (110m or 50m), orthographic projection. Route geometry comes from the chapter waypoints in `src/chapters/*/chapter.ts` (originally planned from `route.md`).
 * **Routing:** Hash routing so deep links work on Pages without a 404 fallback: `#/chapter/3` and `#/chapter/3/turkali` (step-level deep links).
 * **Layout:** Map-led scrollytelling: fixed full-viewport globe, step cards scrolling over it, letter panel sliding in from the right. Below 1024 px the globe takes the top 45vh and the letter panel is a full-screen sheet. Details in [`visual-design.md`](visual-design.md).
 * **Data (static, bundled at build time):**
@@ -72,11 +72,11 @@ The chapter files hold the narrative, citations and feature ideas for every step
 
 **Calibration status.** The page JSONs do not have `calibration` or `lineBoxes` yet. Tesseract finds only about half of the typed lines on the 750×1000 scans, and the photos have some perspective skew, so automatic values were unreliable. Measure each page by hand in a small calibration tool (click the first and last character of two lines; store per-page left/top, line pitch, char pitch, and a skew angle), or redo it automatically if higher-resolution photos become available. Sentence text, IDs and line/column ranges do not depend on the image and stay valid if scans are replaced.
 
-**Letter data schema** (`PLAN/letter/pages/page-NN.json`):
+**Letter data schema** (`src/letter/pages/page-NN.json`):
 ```json
 {
   "page": 8,
-  "image": "PLAN/images/pages/page_8.jpeg",
+  "image": "src/letter/scans/page_8.jpeg",
   "calibration": { "left": 62, "top": 71, "linePitch": 21.4, "charPitch": 9.1 },
   "lines": ["8) Inzwischen hatten wir unseren Chauffeur ...", "..."],
   "lineBoxes": { "12": [60, 327, 688, 346] },
@@ -88,7 +88,7 @@ The chapter files hold the narrative, citations and feature ideas for every step
   "notes": ["Translation fix: …", "Uncertain reading: …"]
 }
 ```
-`PLAN/letter/de/page-NN.txt` holds the same German as plain text with the scan's line breaks, for reading and proofreading.
+`src/letter/de/page-NN.txt` holds the same German as plain text with the scan's line breaks, for reading and proofreading.
 
 **Missing pages.** Letter pages 18–19 are lost. The reader shows a "pages 18–19 missing" placeholder between pages 17 and 20, and the narrative never cites them.
 
