@@ -131,6 +131,9 @@ export function layoutMapPlaces({
     const focused = activeWaypoints.has(id)
     const overviewEndpoint = overviewEndpoints.has(id)
     if (order === undefined && !focused && !(active === -1 && overviewEndpoint)) return []
+    // Inside the chapter, stops ahead of the reader stay hidden until the story reaches them;
+    // only the chapter overview (active -1) previews the whole route.
+    if (active !== -1 && !focused && order !== undefined && order > active) return []
     const point = projection(waypoint.coordinates)
     if (!point || geoDistance(view.center, waypoint.coordinates) >= Math.PI / 2) return []
     const [x, y] = point
