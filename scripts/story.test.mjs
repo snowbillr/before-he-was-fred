@@ -1014,7 +1014,7 @@ test('Chapter 4–5 cards carry the passport escort, foot-injury thread, and Egi
   const chapters = await loadAllChapters()
   const prose = (chapterId, stepId) => chapters.find(({ id }) => id === chapterId).steps.find(({ id }) => id === stepId).paragraphs.join(' ')
   assert.match(prose(4, 'horasan-to-hasankale'), /feet threatened to freeze stiff.*mountain boots.*\[\[p11-s02\]\]/)
-  assert.match(prose(4, 'hasankale-to-erzurum'), /held back their passports.*official rode along to Erzurum/)
+  assert.match(prose(4, 'hasankale-to-erzurum'), /without their passports.*wait in Hasankale until a train.*by sled after all.*small, fat official/)
   assert.match(prose(4, 'erzurum'), /right heel developed into an abscess.*pocketknife/)
   assert.match(prose(4, 'erzurum-to-landslide'), /galoshes.*Dar-tschy/)
   assert.match(prose(4, 'eskisehir-to-haydarpasa'), /severe pain in his foot.*keep him from sleeping/)
