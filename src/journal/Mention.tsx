@@ -1,15 +1,22 @@
 import type { KeyboardEvent, MouseEvent } from 'react'
 import { Badge } from './Badge'
 import { getEntry } from './index'
+import type { BadgeIcon } from './model'
 import { useCollected } from './progress'
 
-/** Opens the journal at an entry: a card's Field Note button, its stamp, or an inline mention. */
+/** Opens the journal at an entry: a card's border-slip stamp or an inline mention. */
 export type OpenEntry = (entryId: string, trigger: HTMLElement) => void
 
 /**
+ * Field Notes have no badge of their own, so their mentions all share this glyph: a page with a
+ * folded corner and a few lines of writing, drawn on the same 24×24 stroke-only grid as badges.
+ */
+const FIELD_NOTE_GLYPH: BadgeIcon = { paths: 'M6 3h9l4 4v14H6z M15 3v4h4 M9 11h7 M9 14.5h7 M9 18h4' }
+
+/**
  * An inline `{{entry-id|text}}` mention, in the "Accent + icon" style: the words in bold accent,
- * followed by the entry's badge at full text size. Until the reader has collected the entry the
- * words are plain ink and the badge is grey. With `onOpen` it opens the journal at the entry;
+ * followed by the entry's badge at full text size (a Field Note gets the shared note glyph). Until
+ * the reader has collected the entry the words are plain ink and the badge is grey. With `onOpen` it opens the journal at the entry;
  * without one (or for an entry not yet found, inside the journal) it is plain text.
  *
  * It is a `role="button"` span rather than a `<button>`: buttons are always atomic boxes, so a
@@ -25,6 +32,7 @@ export function Mention({ entryId, text, onOpen, hideUncollected = false }: {
   const collected = useCollected().has(entryId)
   const entry = getEntry(entryId)
   if (!entry) return text
+  const icon = entry.icon ?? (entry.section === 'notes' ? FIELD_NOTE_GLYPH : undefined)
   // The last word and the badge never part at a line break.
   const split = text.trimEnd().search(/\S+$/)
   const head = split > 0 ? text.slice(0, split) : ''
@@ -32,7 +40,7 @@ export function Mention({ entryId, text, onOpen, hideUncollected = false }: {
   const content = (
     <>
       {head}
-      <span className="mention-tail">{tail}{entry.icon && <Badge icon={entry.icon} state={collected ? 'collected' : 'silhouette'} inline />}</span>
+      <span className="mention-tail">{tail}{icon && <Badge icon={icon} state={collected ? 'collected' : 'silhouette'} inline />}</span>
     </>
   )
   if (!onOpen || (hideUncollected && !collected)) return <span className="mention" data-collected={collected}>{content}</span>

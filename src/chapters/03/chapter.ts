@@ -44,7 +44,7 @@ export default {
       paragraphs: [
         'They woke to “a glorious sunny winter day” and walked to a friendly village nearby.[[p06-s24]][[p06-s25]] When Fritz’s nose froze shut he stepped into the first house to warm up. It was the village headman’s, and “we were received very kindly.” Nobody shared a language, but “we conversed excellently with our hands for a while, during which we were served tea.”[[p06-s26]][[p06-s27]][[p06-s28]][[p06-s29]][[p06-s30]] At the inn they learned they had to wait for gasoline from Karaköse, 35 km away.[[p06-s32]] The whole village came to stare, and one villager who spoke some {{persian|Persian}} “took it upon himself to interpret for us.”[[p06-s33]][[p06-s34]]',
         'After learning the {{turkish|Turkish numbers}} and making a word list, Fritz began his account.[[p06-s36]] He dated the first page December 25, 1939, at Taşlıçay in Asia Minor.[[p01-s01]][[p01-s02]] He hoped they could all spend the next Christmas together.[[p01-s05]] On a map, he told his father, follow the Euphrates up from Baghdad and take the southern headstream where the river divides. It leads to Karaköse, and near its very beginning lies Taşlıçay.[[p06-s37]][[p06-s38]]',
-        'For two more days they waited there, cursing the delay. At 1:57 a.m. on December 27, the morning they were finally to leave, an earthquake destroyed the city of Erzincan, more than 300 km to the west, and killed tens of thousands of people. Fritz learned of it only later; two weeks on, his road west would take him through its ruins.[[p14-s11]] Looking back, he wrote: “back then we did not yet know that our health, perhaps even our lives, were saved by it. For without delays we would have landed with astonishing precision right in the middle of the earthquake.”[[p07-s03]][[p07-s04]]',
+        'For two more days they waited there, cursing the delay. At 1:57 a.m. on December 27, the morning they were finally to leave, {{erzincan-relief|an earthquake}} destroyed the city of Erzincan, more than 300 km to the west, and killed tens of thousands of people. Fritz learned of it only later; two weeks on, his road west would take him through its ruins.[[p14-s11]] Looking back, he wrote: “back then we did not yet know that our health, perhaps even our lives, were saved by it. For without delays we would have landed with astonishing precision right in the middle of the earthquake.”[[p07-s03]][[p07-s04]]',
       ],
       figure: {
         src: villageFlags, alt: 'A mud-brick village behind a wooden scaffold hung with Turkish flags, with two boys climbing it',
@@ -53,7 +53,6 @@ export default {
         source: 'https://commons.wikimedia.org/wiki/File:CH-NB_-_T%C3%BCrkei,_Anatolien-_Dorf_-_Annemarie_Schwarzenbach_-_SLA-Schwarzenbach-A-5-02-185.jpg',
         license: 'Public domain', licenseUrl: 'https://creativecommons.org/publicdomain/mark/1.0/',
       },
-      journalRefs: ['erzincan-relief'],
     },
     {
       id: 'broken-axle', kind: 'leg', title: 'Taşlıçay → Karaköse', date: 'Dec 27, 1939',
@@ -99,9 +98,8 @@ export default {
       path: ['eleskirt', 'turkali'], transport: { label: 'Three horse sleds', modes: ['sled'] },
       paragraphs: [
         'Three sleds set out at dawn in fine drizzling rain: Fritz and Strauss on one, joined the night before by a young Turk, his wife, four children, and luggage on two others.[[p08-s22]][[p08-s23]][[p08-s24]]',
-        'They climbed steadily into the dreaded mountains at a walk until around 10 a.m., after 22 km, when they halted before the gendarmerie in Türkali. Ahead rose the high mountains they had to cross, which Fritz calls the Tahir Mountains.[[p08-s25]][[p08-s27]][[p10-s14]] The driver telephoned Tahir, 18 km away, and was told the road was clear. They drove on.[[p08-s28]][[p08-s29]]',
+        'They climbed steadily into the dreaded mountains at a walk until around 10 a.m., after 22 km, when they halted before the gendarmerie in Türkali. Ahead rose the high mountains they had to cross, which Fritz calls the {{tahir-mountains|Tahir Mountains}}.[[p08-s25]][[p08-s27]][[p10-s14]] The driver telephoned Tahir, 18 km away, and was told the road was clear. They drove on.[[p08-s28]][[p08-s29]]',
       ],
-      journalRefs: ['tahir-mountains'],
     },
     {
       id: 'tahir-whiteout', kind: 'leg', title: 'Below the Tahir Crest', date: 'Jan 1, 1940', detail: 'turned back',

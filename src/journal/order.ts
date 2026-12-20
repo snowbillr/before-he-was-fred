@@ -4,14 +4,14 @@ import type { JournalEntry, SectionId } from './model'
 
 /**
  * Every journal id a step points at, in reading order and without repeats: the border banner's
- * stamp (it sits above the text), inline `{{id|text}}` mentions in its paragraphs, then its
- * context note, then the card's `journalRefs`. This is the one place that knows where references
- * come from, so the index and collecting agree.
+ * stamp (it sits above the text), then inline `{{id|text}}` mentions in its paragraphs and its
+ * context note. Field Notes and badges alike are linked only by mentions; stamps only by the banner.
+ * This is the one place that knows where references come from, so the index and collecting agree.
  */
-export function stepReferences(step: Partial<Pick<Step, 'journalRefs' | 'paragraphs' | 'context' | 'borderEvent'>>): string[] {
+export function stepReferences(step: Partial<Pick<Step, 'paragraphs' | 'context' | 'borderEvent'>>): string[] {
   const text = [...(step.paragraphs ?? []), ...(step.context?.paragraphs ?? [])]
   const stamp = step.borderEvent?.stamp ? [step.borderEvent.stamp] : []
-  return [...new Set([...stamp, ...text.flatMap(mentionedIds), ...(step.journalRefs ?? [])])]
+  return [...new Set([...stamp, ...text.flatMap(mentionedIds)])]
 }
 
 export interface JournalIndex {
@@ -47,9 +47,4 @@ export function buildJournalIndex(chapters: Chapter[], entries: JournalEntry[]):
     order.set(entry.section, [...(order.get(entry.section) ?? []), entry])
   }
   return { firstSeen, collectsAt, order }
-}
-
-/** The entries a step points at, in the order it lists them; unknown ids are skipped. */
-export function stepJournalEntries(step: { journalRefs?: string[] }, entries: JournalEntry[]) {
-  return (step.journalRefs ?? []).flatMap((id) => entries.filter((entry) => entry.id === id).slice(0, 1))
 }

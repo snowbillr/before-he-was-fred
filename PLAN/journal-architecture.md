@@ -189,3 +189,4 @@ Each step leaves the site working and is its own PR.
 - **The full letter:** the journal links to it ("Fritz's letter"), in addition to the finale's "Read the Full Letter".
 - **Roadside Villages:** linked only from the first card where it comes up. That saves 21 card links, and it happens in step 1.
 - **Letter presentation:** a centered dialog in the same frame as the journal, not a side panel.
+- **Field Notes are linked inline (round 2):** `journalRefs` and the card's "Field Note · …" buttons are gone. A Field Note is linked like every other entry, by an inline `{{id|text}}` mention where the card's text comes to its topic, and the mention ends in a shared note glyph because notes have no badge. Stamps stay linked only by `borderEvent.stamp`.

@@ -120,7 +120,7 @@ export default {
       id: 'erzincan', kind: 'stop', at: 'erzincan', title: 'Four hours in Erzincan', date: 'About Jan 12, 1940',
       paragraphs: [
         'Their train stopped in Erzincan for four hours. Fritz and Strauss walked through the ruins of what he called a completely destroyed city. It would fill pages, he wrote, to describe what he saw.[[p14-s12]][[p14-s13]]',
-        'He wrote just enough to give a sense of it. Everything still lay as the earthquake had left it, because the bitter cold made clearing the rubble hard. He was told that of 18,000 inhabitants, more than 13,000 were dead.[[p14-s15]][[p14-s14]]',
+        'He wrote just enough to give a sense of it. Everything still lay as {{erzincan-relief|the earthquake}} had left it, because the bitter cold made clearing the rubble hard. He was told that of 18,000 inhabitants, more than 13,000 were dead.[[p14-s15]][[p14-s14]]',
       ],
       context: {
         title: 'Where and when',
@@ -130,15 +130,13 @@ export default {
           'The death toll of more than 13,000 is the figure Fritz was given for the city. Regional estimates put the toll at about 33,000.[[p14-s14]]',
         ],
       },
-      journalRefs: ['erzincan-relief'],
     },
     {
       id: 'erzincan-tents', kind: 'stop', at: 'erzincan', title: 'The tents', date: 'About Jan 12, 1940', steady: true,
       paragraphs: [
-        'The few relief workers available were caring for the injured, who were housed in tents until they could be moved—tents the bitter cold cut straight through.[[p14-s16]]',
+        'The few {{erzincan-relief|relief workers}} available were caring for the injured, who were housed in tents until they could be moved—tents the bitter cold cut straight through.[[p14-s16]]',
         '“The horror was written on our faces when we got back to the train,” Fritz wrote. “It couldn’t look any worse on a battlefield.”[[p14-s17]][[p14-s18]]',
       ],
-      journalRefs: ['erzincan-relief'],
     },
     {
       id: 'erzincan-to-cetinkaya', kind: 'leg', title: 'Erzincan → Çetinkaya', date: 'Jan 12–13, 1940',
@@ -171,7 +169,7 @@ export default {
       id: 'sivas', kind: 'stop', at: 'sivas', title: 'Sivas', date: 'Jan 13–14, 1940',
       paragraphs: [
         'The thermometer outside the station read −28 °C. When they went to the station police for their passports, the officers were “extremely friendly” and invited them to stay in their warm office.[[p14-s32]][[p14-s33]][[p14-s34]]',
-        'A 14-year-old boy from Erzincan was there too. He had lost his parents and three brothers in the earthquake; he alone had survived. On the tracks stood freight trains fitted out as makeshift hospitals for the injured from the earthquake zone.[[p14-s35]][[p14-s36]]',
+        'A 14-year-old boy from Erzincan was there too. He had lost his parents and three brothers in the earthquake; he alone had survived. On the tracks stood freight trains fitted out as {{erzincan-relief|makeshift hospitals}} for the injured from the earthquake zone.[[p14-s35]][[p14-s36]]',
         'The 2 a.m. connection never came. The police took them back to their old carriage, which was warm and full of sleepers. A policeman tapped seven waiting passengers on the shoulder to carry their luggage, and an officer cleared two benches for them. In the morning Fritz woke to find it standing alone on a siding, but the Ankara train hadn’t come yet.[[p14-s38]][[p14-s39]][[p14-s40]][[p14-s41]][[p14-s42]][[p14-s43]][[p14-s44]][[p14-s45]][[p14-s46]]',
       ],
       figure: {
@@ -180,7 +178,6 @@ export default {
         creator: 'Quintucket', source: 'https://commons.wikimedia.org/wiki/File:Sivas_Gar.jpg',
         license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', modern: true,
       },
-      journalRefs: ['erzincan-relief'],
     },
     {
       id: 'sivas-to-ankara', kind: 'leg', title: 'Sivas → Ankara', date: 'Jan 14–15, 1940',

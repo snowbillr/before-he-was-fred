@@ -17,7 +17,8 @@ export interface StampArt { country: string; place: string; date: string; ink: s
 
 /**
  * Every item in the reader's journal, told apart by `section`. Each lives in its own folder,
- * `src/journal/entries/<id>/entry.ts`, and a step points at it by that id (`journalRefs`).
+ * `src/journal/entries/<id>/entry.ts`. A card points at it by that id: an inline `{{id|text}}`
+ * mention in its text, or, for a Passport stamp, its `borderEvent.stamp`.
  */
 export interface JournalEntry {
   id: string
