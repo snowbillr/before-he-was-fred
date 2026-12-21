@@ -1056,8 +1056,9 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
 }
 
 @media (width < 1024px) {
-  /* Keep the map pinned above the story so cards scroll beneath it instead of covering it. */
-  :root { --map-height: 32svh; }
+  /* Keep the map pinned above the story so cards scroll beneath it instead of covering it.
+     About a quarter of a phone screen: at least 150px on short screens, at most 280px on tall tablets. */
+  :root { --map-height: clamp(150px, 26svh, 280px); }
   .map { z-index: 15; bottom: auto; height: var(--map-height); width: 100%; border-bottom: 1px solid var(--color-line); box-shadow: 0 6px 18px rgb(28 25 23 / .14); }
   /* Stacked: only the counters, as a small label in the map's lower right corner (the date is on
      the card). It sits above the map's edge, clear of the cards scrolling beneath it. */
