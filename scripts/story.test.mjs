@@ -13,7 +13,7 @@ import { buildJournalIndex, stepReferences } from '../src/journal/order.ts'
 import { CPI_U, DEFAULT_PRESET, LETTER_PRESETS, TOMAN_PER_LIRA_BAZARGAN, convertCurrency, converterStart, formatCompactNumber, formatModernUsd, formatUsd, isCurrencyCode } from '../src/journal/money/currency.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
-import { chapterOverviewEndpoints, coverMapProjection, coverMapSize, frameMap, layoutMapPlaces, orthographicInvert, stepPoints } from '../src/story/mapGeometry.ts'
+import { chapterOverviewEndpoints, coverMapProjection, frameMap, layoutMapPlaces, orthographicInvert, stepPoints } from '../src/story/mapGeometry.ts'
 import { validateJournal } from './journal.mjs'
 import { legsKm, summarizeRouteDistances } from '../src/story/routeDistances.ts'
 import { distanceLabel, formatDistance, formatElapsed, journeyKey, journeyProgress, parseStepTime } from '../src/story/journeyProgress.ts'
@@ -975,12 +975,13 @@ test('inactive cover captions size the shared slot without exposing their credit
 test('the wide cover layout reserves vertical room for large text without excluding ultrawide screens', () => {
   const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
 
-  assert.match(css, /@media \(min-width: 1100px\) and \(min-height: 700px\) and \(min-height: 35em\) and \(min-aspect-ratio: 7\/5\)\s*\{\s*\.cover\s*\{/)
+  // An em height floor grows with the reader's default font size; 5/4 takes in 1024×768 and ~1100px windows.
+  assert.match(css, /@media \(min-width: 1000px\) and \(min-height: 36em\) and \(min-aspect-ratio: 5\/4\)\s*\{\s*\.cover\s*\{/)
 })
 
 test('the stacked tablet cover gives remaining height to the globe and centers the print', () => {
   const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
-  const tablet = css.split('@media (min-width: 43em) and (max-width: 1099px) and (min-height: 40em) {')[1]?.split('@media')[0]
+  const tablet = css.split('@media (min-width: 43em) and (min-height: 40em) and (not ((min-width: 1000px) and (min-height: 36em) and (min-aspect-ratio: 5/4))) {')[1]?.split('@media')[0]
 
   assert.ok(tablet)
   assert.match(tablet, /grid-template-rows: minmax\(clamp\([^)]+\), 1fr\) auto auto;/)
@@ -1077,7 +1078,7 @@ test('the early story cards set up the people, luggage, and events they referenc
   assert.match(bazargan, /he said two Turkish planes had crashed .* walked among the wreckage/)
 })
 
-test('the cover route spans the globe and clears the title and the floating print', async () => {
+test('the cover route fits every screen size, clear of the Journal button, the title and the print', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { journey } = await server.ssrLoadModule('/src/story/journey.ts')
@@ -1103,24 +1104,55 @@ test('the cover route spans the globe and clears the title and the floating prin
       assert.deepEqual(end, start, `chapters ${previous.id} and ${current.id} share a boundary coordinate`)
       assert.ok(journey.some(([lon, lat]) => lon === start[0] && lat === start[1]), `the route includes the start of chapter ${current.id}`)
     }
-    const projection = coverMapProjection()
-    for (const point of journey) {
-      const [x, y] = projection(point)
-      assert.ok(x > 120 && x < 930 && y > 70 && y < 285)
-    }
     const route = { type: 'LineString', coordinates: journey }
-    const [[left, top], [right, bottom]] = geoPath(projection).bounds(route)
-    assert.ok(left > 120 && right < 930 && right - left > 750)
-    assert.ok(top > 70 && bottom < 285)
-    assert.ok(bottom / coverMapSize[1] < .46, 'the route stays above the title and the print')
-    const projected = []
-    projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey[0])
-    projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey.at(-1))
-    assert.equal(projected.length, 2)
-    assert.ok(projected[0][0] > projected[1][0], 'the route runs from Tehran in the east to New York Harbor in the west')
-    const rightSide = coverMapProjection().clipExtent([[coverMapSize[0] * .68, 0], coverMapSize])
-    const [, [, rightSideBottom]] = geoPath(rightSide).bounds(route)
-    assert.ok(Number.isFinite(rightSideBottom) && rightSideBottom < coverMapSize[1] * .57)
+    // Phone, tablet, short laptop, the ~1100px window that used to squash the map, and a large desktop.
+    for (const [width, height] of [[375, 302], [390, 316], [768, 612], [1024, 768], [1100, 800], [1366, 650], [2560, 1440]]) {
+      const projection = coverMapProjection([width, height], route)
+      for (const point of journey) {
+        const [x, y] = projection(point)
+        assert.ok(x >= 0 && x <= width && y > 60 && y < height, `${point} is on the ${width}×${height} map`)
+      }
+      const [[left, top], [right, bottom]] = geoPath(projection).bounds(route)
+      assert.ok(left >= 24 && right <= width - 24, `the route leaves room for its labels at ${width}×${height}`)
+      assert.ok(right - left > width * .7, `the route spans the ${width}×${height} map`)
+      assert.ok(top >= 64, `the route clears the Journal button at ${width}×${height}`)
+      assert.ok(bottom <= height * .49, `the route stays above the title and the print at ${width}×${height}`)
+      const projected = []
+      projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey[0])
+      projection.stream({ point: (x, y) => projected.push([x, y]) }).point(...journey.at(-1))
+      assert.equal(projected.length, 2)
+      assert.ok(projected[0][0] > projected[1][0], 'the route runs from Tehran in the east to New York Harbor in the west')
+    }
+  } finally {
+    await server.close()
+  }
+})
+
+/** A WebP's pixel size from its header: lossy (VP8), lossless (VP8L) or extended (VP8X). */
+function webpSize(bytes) {
+  assert.equal(bytes.toString('ascii', 0, 4), 'RIFF')
+  assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+  const chunk = bytes.toString('ascii', 12, 16)
+  if (chunk === 'VP8X') return [1 + bytes.readUIntLE(24, 3), 1 + bytes.readUIntLE(27, 3)]
+  if (chunk === 'VP8L') {
+    const bits = bytes.readUInt32LE(21)
+    return [1 + (bits & 0x3fff), 1 + ((bits >> 14) & 0x3fff)]
+  }
+  assert.equal(chunk, 'VP8 ')
+  return [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff]
+}
+
+test('figures shown whole declare their real size, so the page does not jump when they load', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    const figures = chapters.flatMap((chapter) => chapter.steps.flatMap((step) => [step.figure, ...(step.additionalFigures ?? [])]))
+      .filter((figure) => figure?.width !== undefined || figure?.diagram)
+    assert.ok(figures.some((figure) => figure.diagram), 'the chapters have diagram figures to check')
+    for (const figure of figures) {
+      const file = new URL(`..${figure.src.split('?')[0].replace(/^\/before-he-was-fred/, '')}`, import.meta.url)
+      assert.deepEqual([figure.width, figure.height], webpSize(readFileSync(file)), figure.src)
+    }
   } finally {
     await server.close()
   }

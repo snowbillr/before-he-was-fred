@@ -31,6 +31,33 @@ function jumpTo(root: HTMLElement | null, index: number) {
   section.scrollIntoView({ block, behavior: 'instant' })
 }
 
+/**
+ * Jumps to a step and keeps it there while the page above it settles: web fonts rewrapping text
+ * and images arriving can change the height of earlier cards after the jump. The browser's own
+ * scroll anchoring doesn't cover it (Safari has none, and the finale card's animation turns it off
+ * in Chrome). Stops as soon as the reader scrolls, taps or types, or after a few seconds.
+ */
+function holdJump(root: HTMLElement | null, index: number) {
+  jumpTo(root, index)
+  if (!root || typeof ResizeObserver === 'undefined') return () => {}
+  let height = root.offsetHeight
+  const observer = new ResizeObserver(() => {
+    if (root.offsetHeight === height) return
+    height = root.offsetHeight
+    jumpTo(root, index)
+  })
+  observer.observe(root)
+  const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
+  const release = () => {
+    observer.disconnect()
+    clearTimeout(timer)
+    for (const type of inputs) window.removeEventListener(type, release, true)
+  }
+  const timer = setTimeout(release, 4000)
+  for (const type of inputs) window.addEventListener(type, release, { capture: true, passive: true })
+  return release
+}
+
 export function ChapterShell({ chapter, chapters, target, hash }: {
   chapter: Chapter
   chapters: Chapter[]
@@ -68,9 +95,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
     overlay.openJournal({ section: entry.section, entryId: entry.id }, trigger)
   }
 
-  useLayoutEffect(() => {
-    jumpTo(story.current, targetIndex)
-  }, [targetIndex, hash])
+  useLayoutEffect(() => holdJump(story.current, targetIndex), [targetIndex, hash])
 
   // Collect what this step first mentions once it is the active card. Steps skipped by a deep
   // link or the chapter menu never become active, so they don't back-fill.

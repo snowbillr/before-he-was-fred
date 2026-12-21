@@ -143,6 +143,8 @@ export default {
         license: 'Public domain',
         licenseUrl: publicDomain,
         diagram: true,
+        width: 1400,
+        height: 1817,
       },
       context: {
         title: 'From his naturalization papers',
@@ -184,6 +186,8 @@ export default {
         license: 'Public domain',
         licenseUrl: publicDomain,
         diagram: true,
+        width: 1534,
+        height: 2000,
       },
     },
     {
@@ -207,6 +211,8 @@ export default {
         license: 'Public domain',
         licenseUrl: publicDomain,
         diagram: true,
+        width: 1400,
+        height: 1817,
       },
       context: {
         title: 'Becoming Fred Reed',

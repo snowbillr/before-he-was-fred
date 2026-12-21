@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 import { Paragraph } from '../story/Paragraph'
-import { phoneLayout } from '../story/preferences'
+import { singlePageJournal } from '../story/preferences'
 import { citedLetterView } from '../story/model'
 import type { SentenceId } from '../story/model'
 import { letterStart } from '../story/overlay'
@@ -78,8 +78,9 @@ function useMoreBelow(first: RefObject<HTMLElement | null>, second: RefObject<HT
  * The reader's journal: an open booklet inside the shared overlay frame. Left page: the selected
  * entry, or the section intro. Right page: the section's contents in journey order, as a list
  * (Field Notes), a grid of badges or, styled as passport pages, a grid of stamps; at most 20 a
- * page. Below 640px one page shows at a time: the contents (choosing) or a reading page (the
- * intro or an entry), each with a way across to the other, and the ribbons become a tab grid.
+ * page. On phones (below 640px wide, or held sideways) one page shows at a time: the contents
+ * (choosing) or a reading page (the intro or an entry), each with a way across to the other, and
+ * the ribbons become a tab grid.
  */
 export default function Journal({ view, navigate, openLetter }: {
   view: JournalView
@@ -139,7 +140,7 @@ export default function Journal({ view, navigate, openLetter }: {
     const previous = shown.current
     const next = { section: section.id, page, pane, entryId: selected?.id }
     shown.current = next
-    const onPhone = phoneLayout.matches
+    const onPhone = singlePageJournal.matches
     if (!previous) {
       if (resume) {
         // Back from the letter: the same pages, scrolled where they were, focus where it was.
