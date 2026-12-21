@@ -1,5 +1,5 @@
 import type { JournalEntry } from '../../model'
-import agriTopography from './agri-topography.png'
+import tahirMap from './tahir-mountains-map.webp'
 
 export default {
   id: 'tahir-mountains',
@@ -10,13 +10,12 @@ export default {
     'The regional development agency SERKA’s Ağrı Discovery Guide lists Tahir among the northern mountain ranges. The Türkiye Culture Portal’s inventory places Tahir Gediği on Saç Dağı along the Erzurum–Eleşkirt road. These sources locate the regional feature, not the exact 1940 track, crest, or point where the travelers turned back in the whiteout.',
   ],
   figure: {
-    src: agriTopography,
-    alt: 'A relief map of Ağrı province showing mountains and valleys.',
-    caption: 'A modern relief map of Ağrı province (2022). It shows the mountains and plains of the province the travelers crossed.',
-    creator: 'Tschubby and GrandEscogriffe',
-    source: 'https://commons.wikimedia.org/wiki/File:A%C4%9Fr%C4%B1_topographic_location_map.png',
+    src: tahirMap,
+    alt: 'A relief map of the western part of Ağrı province, marked with the Tahir Mountains and the Tahir Pass west of Eleşkirt, and a dashed route from Karaköse through Eleşkirt and over the pass toward Horasan.',
+    caption: 'The Tahir Mountains and the Tahir Pass, where the road from Eleşkirt climbs toward Erzurum, on a modern relief map of Ağrı province. The dashed line follows the travelers’ route from Karaköse over the pass to Horasan, drawn through this site’s waypoints; the pass is placed approximately.',
+    creator: 'Tschubby and GrandEscogriffe (base map, 2022); labels and route added for this site', source: 'https://commons.wikimedia.org/wiki/File:A%C4%9Fr%C4%B1_topographic_location_map.png',
     license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
-    modern: true,
+    diagram: true,
   },
   sources: [
     { label: 'Serhat Development Agency (SERKA), Ağrı Turizm Keşif Rehberi (2012), PDF', url: 'https://www.serka.gov.tr/assets/upload/dosyalar/agri-turizm-kesif-rehberi.pdf' },

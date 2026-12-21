@@ -1,23 +1,21 @@
 import type { JournalEntry } from '../../model'
-import vulteeV11 from './vultee-v11.png'
+import turkishVultee from './turkish-vultee-v11gb.webp'
 
 export default {
   id: 'april-1939-plane-crashes',
   section: 'notes',
   title: 'The April 1939 Turkish Plane Crashes',
   paragraphs: [
-    'On Saturday, April 29, 1939, two Turkish military planes came down on their way home from the wedding celebrations of Iran’s Crown Prince Mohammad Reza Pahlavi and Princess Fawzia of Egypt. The Izmir paper Yeni Asır reported that heavy fog closed in around the planes over Tabriz. Istanbul’s İkdam reported that two airmen died on Iranian territory. Exactly where each plane came down is not known.',
+    'On Saturday, April 29, 1939, two Turkish military planes came down on their way home from the wedding celebrations of Iran’s Crown Prince Mohammad Reza Pahlavi and Princess Fawzia of Egypt. The Izmir paper Yeni Asır reported that heavy fog closed in around the planes over Tabriz. Istanbul’s İkdam reported that two airmen died on Iranian territory.',
     'The two men killed were mechanics, Ali Fethi Sülker and Sıddık Uyar. They were buried with military honors at Ağrı (Karaköse), in eastern Turkey, which is not where they died.',
-    'Eight months later, in December, Fritz’s chauffeur pointed out a mountainside on the approach to Tabriz where he said the planes had crashed.[[p02-s13]] At Bazargan, Fritz and Strauss walked among wreckage that Fritz identified as those same planes, waiting there for the Turks to collect it.[[p04-s21]] Neither the chauffeur’s story nor the wreckage at the border shows where the planes actually came down.',
+    'Eight months later, in December, Fritz’s chauffeur pointed out a mountainside on the approach to Tabriz where he said the planes had crashed.[[p02-s13]] At Bazargan, Fritz and Strauss walked among wreckage that Fritz identified as those same planes, waiting there for the Turks to collect it.[[p04-s21]]',
   ],
   figure: {
-    src: vulteeV11,
-    alt: 'Technical line drawing of an aircraft from above, from the side, and from the front.',
-    caption: 'A 1943 U.S. naval intelligence drawing of the Vultee V-11, one of the attack bombers the Turkish Air Force flew at the time.',
-    creator: 'U.S. Office of Naval Intelligence',
-    source: 'https://commons.wikimedia.org/wiki/File:Vultee_V-11_3-view_line_drawing.png',
-    license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-USGov-Military',
-    diagram: true,
+    src: turkishVultee,
+    alt: 'A single-engine monoplane with a long glazed canopy, a star and crescent on its tail, parked on a concrete apron beside open fields.',
+    caption: 'A Vultee V-11-GB attack bomber in Turkish Air Force markings, in a manufacturer’s photograph from the late 1930s. The V-11 was one of the types the Turkish Air Force flew at the time.',
+    creator: 'General Dynamics Convair Division photo / San Diego Air & Space Museum Archives (Ray Wagner Collection)', source: 'https://commons.wikimedia.org/wiki/File:Turkish_V-11-GB.jpg',
+    license: 'No known restrictions', licenseUrl: 'https://www.flickr.com/commons/usage/',
   },
   sources: [
     { label: 'Yeni Asır (Izmir), May 2, 1939, p. 3: fog over Tabriz (Gaste Arşivi)', url: 'https://www.gastearsivi.com/gazete/yeni_asir/1939-05-02/3' },

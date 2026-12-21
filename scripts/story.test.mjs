@@ -1579,12 +1579,14 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   }
 
   const dossierText = [...dossier.paragraphs, ...dossier.items.flatMap((item) => item.paragraphs)].join(' ')
-  for (const fact of ['1:57 a.m.', '23:57 UTC', '32,700', '33,000', 'more than 13,000', 'tents', 'freight trains']) {
+  assert.doesNotMatch(dossierText, /UTC|international catalogs|disagreement/, 'no aside about catalog time zones')
+  for (const fact of ['1:57 a.m.', '32,700', '33,000', 'more than 13,000', 'tents', 'freight trains']) {
     assert.ok(dossierText.includes(fact), `dossier should mention ${fact}`)
   }
   assert.equal(dossier.timeline, true, 'the dossier is drawn as a dated timeline')
   assert.ok(dossier.items.every((item) => item.date), 'every timeline item has a date')
-  assert.equal(dossier.additionalFigures, undefined, 'the modern seismic map is no longer shown')
+  assert.match(dossier.figure.src, /erzincan-ruins-1939/, 'a period photograph of the ruins leads the dossier')
+  assert.deepEqual(dossier.additionalFigures.map(({ src }) => src.split('/').pop()), ['vakit-1939-12-28.jpg'], 'the modern seismic map is no longer shown')
   const taslicay = ch3.steps.find(({ id }) => id === 'taslicay')
   assert.equal(taslicay.context, undefined, 'the earthquake is told in the Taşlıçay narrative, not a footer')
   assert.match(visibleText(taslicay.paragraphs.join(' ')), /earthquake destroyed the city of Erzincan/)
