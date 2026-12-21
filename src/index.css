@@ -1032,7 +1032,7 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
 @media (prefers-reduced-motion: reduce) {
   .collage-print { transition: none; }
 }
-@media (width < 1024px) {
+@media (width < 1024px) and ((height > 30em) or (orientation: portrait)) {
   /* The collage takes the whole screen behind the card, so the pinned map steps aside. */
   .finale-collage { z-index: 9; inset: 0; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 18svh; gap: 10px; padding: 8px; }
   .map { transition: background-color 900ms ease, opacity 1200ms ease, visibility 0s; }
@@ -1042,40 +1042,22 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
   body:has(.finale-collage[data-visible=true]) .step-section:not(.finale-section) .story-card { opacity: 0; }
   body:has(.finale-collage[data-visible=true]) :is(.map, .finale-veil) { opacity: 0; visibility: hidden; transition: opacity 1200ms ease, visibility 0s 1200ms; }
 }
-/* Side-by-side layout: the card waits unseen until the reader reaches it, then rises into place.
-   Stacked layouts keep it in view as it scrolls up under the map; there it lifts once active. */
-@media (prefers-reduced-motion: no-preference) and (width >= 1024px) {
+/* Side-by-side layout (desktops and sideways phones): the card waits unseen until the reader reaches
+   it, then rises into place. Stacked layouts keep it in view as it scrolls up under the map; there it lifts once active. */
+@media (prefers-reduced-motion: no-preference) and ((width >= 1024px) or ((height <= 30em) and (orientation: landscape))) {
   .story-card.finale { transition: opacity 1100ms ease, translate 1300ms cubic-bezier(.2, .7, .2, 1), scale 1300ms cubic-bezier(.2, .7, .2, 1); }
   .story-card.finale:not(.active) { opacity: 0; translate: 0 56px; scale: .96; }
   .story-card.finale .finale-portrait { transition: opacity 1000ms ease 450ms, translate 1200ms cubic-bezier(.2, .7, .2, 1) 450ms; }
   .story-card.finale:not(.active) .finale-portrait { opacity: 0; translate: 0 18px; }
 }
-@media (prefers-reduced-motion: no-preference) and (width < 1024px) {
+@media (prefers-reduced-motion: no-preference) and (width < 1024px) and ((height > 30em) or (orientation: portrait)) {
   .story-card.finale { transition: translate 900ms cubic-bezier(.2, .7, .2, 1), box-shadow 900ms ease; }
   .story-card.finale.active { translate: 0 -6px; box-shadow: 0 34px 90px rgb(28 25 23 / .28), 0 2px 6px rgb(28 25 23 / .08); }
 }
 
 @media (width < 1024px) {
-  /* Keep the map pinned above the story so cards scroll beneath it instead of covering it.
-     About a quarter of a phone screen: at least 150px on short screens, at most 280px on tall tablets. */
-  :root { --map-height: clamp(150px, 26svh, 280px); }
-  .map { z-index: 15; bottom: auto; height: var(--map-height); width: 100%; border-bottom: 1px solid var(--color-line); box-shadow: 0 6px 18px rgb(28 25 23 / .14); }
-  /* Stacked: only the counters, as a small label in the map's lower right corner (the date is on
-     the card). It sits above the map's edge, clear of the cards scrolling beneath it. */
-  .date-ticker {
-    z-index: 16;
-    top: calc(var(--map-height) - 6px);
-    right: 6px;
-    bottom: auto;
-    translate: 0 -100%;
-    padding: 0 7px;
-    border-radius: 3px;
-    background: rgb(253 251 247 / .82);
-  }
-  .date-ticker strong, .date-ticker-place, .journey-context { display: none; }
-  .journey-counters { margin: 0; font-size: 11px; line-height: 1.3; }
-  .journey-distance { padding: 4px 0; }
-  /* The Fred card fills the width here: its totals sit in the flow under it instead. */
+  /* Stacked and sideways-phone layouts: the Fred card fills the width, so its totals sit in the flow
+     under it instead of in the corner. */
   body:has(.finale-veil[data-visible=true]) .date-ticker { display: none; }
   .step-section.finale-section { flex-direction: column; align-items: center; }
   .finale-totals {
@@ -1095,6 +1077,27 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
     font-variant-numeric: tabular-nums;
   }
   .finale-totals .journey-route { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); }
+}
+@media (width < 1024px) and ((height > 30em) or (orientation: portrait)) {
+  /* Keep the map pinned above the story so cards scroll beneath it instead of covering it.
+     About a quarter of a phone screen: at least 150px on short screens, at most 280px on tall tablets. */
+  :root { --map-height: clamp(150px, 26svh, 280px); }
+  .map { z-index: 15; bottom: auto; height: var(--map-height); width: 100%; border-bottom: 1px solid var(--color-line); box-shadow: 0 6px 18px rgb(28 25 23 / .14); }
+  /* Stacked: only the counters, as a small label in the map's lower right corner (the date is on
+     the card). It sits above the map's edge, clear of the cards scrolling beneath it. */
+  .date-ticker {
+    z-index: 16;
+    top: calc(var(--map-height) - 6px);
+    right: 6px;
+    bottom: auto;
+    translate: 0 -100%;
+    padding: 0 7px;
+    border-radius: 3px;
+    background: rgb(253 251 247 / .82);
+  }
+  .date-ticker strong, .date-ticker-place, .journey-context { display: none; }
+  .journey-counters { margin: 0; font-size: 11px; line-height: 1.3; }
+  .journey-distance { padding: 4px 0; }
   /* Cards follow one another closely; the scroll margin lands a jumped-to card just below the map,
      with its section’s top just past the activation line (map bottom less the 12px padding),
      so a deep-linked card is the active one rather than the card before it. */
@@ -1180,4 +1183,26 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .map-pulse { display: none; }
+}
+
+/* Sideways phones (short and wide): the side-by-side layout, scaled down. The cards take the left
+   55% less a margin, which is where the map starts framing the route (see frameMap), and the map
+   gets the full screen height instead of a thin strip under the top bar. */
+@media (width < 1024px) and (height <= 30em) and (orientation: landscape) {
+  .step-section { min-height: 100svh; padding: 56px 16px 32px 20px; }
+  .story-card { max-width: calc(55vw - 40px); padding: 20px; }
+  .intro { padding-block: 56px 20px; }
+  .intro-card { max-width: calc(55vw - 40px); padding: 22px; }
+  .intro h1 { font-size: 30px; }
+  .intro-date { margin: 8px 0 12px; }
+  .intro-dek { font-size: 16px; line-height: 1.55; margin-bottom: 14px; }
+  .chapter-end { min-height: 60svh; }
+  /* "Continue" lines up with the cards, clear of the date in the corner. The Fred chapter's
+     buttons stay centred: the date is hidden there. */
+  .chapter-end:not(:has(.finale-actions)) { place-items: center start; padding-inline: 20px; }
+  .chapter-end:not(:has(.finale-actions)) a { max-width: calc(55vw - 40px); font-size: 16px; }
+  .date-ticker { right: 16px; bottom: 12px; }
+  .date-ticker strong { font-size: 22px; }
+  .date-ticker-place { font-size: 10px; }
+  .journey-counters { font-size: 11px; margin-top: 2px; }
 }
