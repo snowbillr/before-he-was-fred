@@ -371,7 +371,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
 /* The Journal button: top-bar type, with a small counter that pulses when it rises. */
 .journal-button { display: inline-flex; align-items: baseline; gap: .5em; padding: 6px 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--color-accent); white-space: nowrap; }
 .journal-button:hover { text-decoration: underline; text-underline-offset: 3px; }
-.journal-button-count { display: inline-block; padding: 1px 5px; border: 1px solid currentColor; border-radius: 3px; font-size: .9em; letter-spacing: .06em; animation: count-pulse .6s ease-out; }
+.journal-button-count { display: inline-block; padding: 3px 5px 0; border: 1px solid currentColor; border-radius: 3px; font-size: .9em; letter-spacing: .06em; animation: count-pulse .6s ease-out; }
 @keyframes count-pulse { from { background: var(--color-highlight); transform: scale(1.2); } to { background: transparent; transform: scale(1); } }
 /* The cover's Journal button sits where the chapter top bar puts it, with the same type, but the
    bar scrolls away with the cover and has no fade or site name. */
@@ -1172,7 +1172,7 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
   .topbar { gap: 8px; letter-spacing: .08em; }
   .topbar nav { gap: 6px; }
   .journal-button { gap: .35em; }
-  .journal-button-count { padding: 0 3px; }
+  .journal-button-count { padding: 3px 3px 0; }
   .scan.zoomed svg { height: 205px; }
   .scan.uncalibrated:not(.full) img { height: 205px; }
   .letter { --letter-pad: 16px; padding-bottom: 20px; }
