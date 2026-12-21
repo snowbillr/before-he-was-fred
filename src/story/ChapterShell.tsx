@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
+import { track } from '../analytics'
 import { cardJournal, getEntry, journalIndex } from '../journal'
 import { JournalButton } from '../journal/JournalButton'
 import { stepKey } from '../journal/order'
@@ -108,6 +109,15 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
   useEffect(() => {
     savePlace({ chapter: chapter.id, step: activeStepId })
   }, [chapter.id, activeStepId])
+
+  // How far readers get: each card they reach, and the end of each chapter.
+  useEffect(() => {
+    if (!activeStepId) return
+    const index = chapter.steps.findIndex(({ id }) => id === activeStepId)
+    const properties = { chapter: chapter.id, step: activeStepId, step_number: index + 1, step_count: chapter.steps.length }
+    track('step_viewed', properties)
+    if (index === chapter.steps.length - 1) track('chapter_finished', { chapter: chapter.id, last_chapter: !next })
+  }, [chapter, activeStepId, next])
 
   useEffect(() => {
     const sections = story.current?.querySelectorAll<HTMLElement>('[data-story-index]')

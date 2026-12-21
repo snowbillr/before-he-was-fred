@@ -8,6 +8,7 @@ A static React + TypeScript + Vite site. Most of the story is plain data; compon
 - **Journal:** `src/journal/entries/<id>/entry.ts`, one folder per entry (the folder name is the id), also found automatically. `src/journal/order.ts` works out which card collects each entry from the chapters, so nothing is declared per entry. `PLAN/journal-architecture.md` has the design.
 - **Letter:** the page data in `src/letter/pages/*.json` and the scans in `src/letter/scans/` are imported directly by `src/story/letter.ts`. Citations like `[[p08-s28]]` resolve against them, so don't make per-chapter copies.
 - **Story UI:** `src/story/` (`ChapterShell`, `StoryCard`, the map, the letter and journal dialogs). Routing is hash-based (`#/chapter/4/erzurum`), so step ids are URLs; keep them stable.
+- **Analytics:** `src/analytics.ts` sends PostHog events (`track(...)`), only in production builds with `VITE_POSTHOG_KEY` set (dev builds log them to the console). Pageviews follow hash changes; scrolling between cards sends `step_viewed`. If you rename an event or its properties, the PostHog dashboards built on it break.
 - **Reader state:** journal progress, the reader's place and preferences such as distance units live only in `localStorage` (`bhwf.*` keys), never in the URL.
 - **Checks:** `scripts/validate-chapters.mjs` and `scripts/journal.mjs` validate the data; `scripts/story.test.mjs` holds the tests. CI runs the same commands as "Before you finish" below on every PR.
 
@@ -29,6 +30,7 @@ A static React + TypeScript + Vite site. Most of the story is plain data; compon
 ## Journal
 - Stamps are linked from the border slip (`borderEvent.stamp`). Field Notes and badges are linked by inline `{{id|text}}` mentions.
 - `bhwfResetJournal()` in the browser console clears journal progress; `bhwfResetJournal({ place: true })` also clears the reader's place in the story.
+- `bhwfAnalytics(false)` in the browser console stops that browser sending analytics (so your own reading doesn't count); `bhwfAnalytics(true)` turns it back on.
 
 ## Before you finish
 - `npm run validate:chapters`, `npm test`, `npm run lint`, `npx tsc -b` and `npm run build` must all pass.

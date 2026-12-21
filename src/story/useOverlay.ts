@@ -1,4 +1,5 @@
 import { startTransition, useCallback, useReducer, useRef, useState } from 'react'
+import { track } from '../analytics'
 import { overlayReducer } from './overlay'
 import type { JournalView, LetterView, OverlayAction } from './overlay'
 
@@ -10,7 +11,10 @@ export function useOverlay() {
   const [overlay, dispatchNow] = useReducer(overlayReducer, null)
   const [used, setUsed] = useState(false)
   const trigger = useRef<HTMLElement | null>(null)
-  const dispatch = useCallback((action: OverlayAction) => startTransition(() => dispatchNow(action)), [])
+  const dispatch = useCallback((action: OverlayAction) => {
+    trackOpen(action)
+    startTransition(() => dispatchNow(action))
+  }, [])
   const open = useCallback((action: OverlayAction, from: HTMLElement) => {
     trigger.current = from
     setUsed(true)
@@ -31,3 +35,16 @@ export function useOverlay() {
 }
 
 export type OverlayState = ReturnType<typeof useOverlay>
+
+/** Opening the letter or the journal, from wherever: a card, the finale, or inside the journal. */
+function trackOpen(action: OverlayAction) {
+  if (action.type === 'open-letter') {
+    track('letter_opened', {
+      start: action.view.key,
+      via: action.view.cited ? 'citation' : 'full letter',
+      from: action.returnTo ? 'journal' : 'story',
+    })
+  } else if (action.type === 'open-journal') {
+    track('journal_opened', { section: action.view.section, entry: action.view.entryId })
+  }
+}
