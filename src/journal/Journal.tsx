@@ -17,7 +17,11 @@ import { Stamp } from './Stamp'
 import { journalPane, journalTurn, playTurn } from './turn'
 import type { JournalPane } from './turn'
 
+import './journal-variants.css'
+
 const { order, firstSeen } = journalIndex
+/** PROTOTYPE (journal redesign options): `?jd=a|b|c` picks a design direction. Removed once one is chosen. */
+const variant = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('jd')
 const sectionOrder = sections.map(({ id }) => id)
 const noCitation = () => {}
 
@@ -117,6 +121,8 @@ export default function Journal({ view, navigate, openLetter }: {
   const page = Math.min(Math.max(view.page ?? selectedPage, 0), pageCount - 1)
   const slots = isGrid ? entries.slice(page * SLOTS_PER_PAGE, (page + 1) * SLOTS_PER_PAGE) : entries
   const pageView = isGrid ? { page } : {}
+  const sectionIndex = sectionOrder.indexOf(section.id)
+  const leftFolio = (sectionIndex * 30 + (selected ? entries.indexOf(selected) + 1 : 0)) * 2 + 2
   const contentsName = section.layout === 'stamps' ? 'Passport' : isGrid ? 'Badges' : 'Contents'
   const introName = SectionWidget ? 'Introduction and converter' : 'Introduction'
   // Choosing the entry that's already open closes it, back to the section's intro.
@@ -184,7 +190,7 @@ export default function Journal({ view, navigate, openLetter }: {
   }
 
   return (
-    <div className="journal" data-pane={pane} data-layout={section.layout}>
+    <div className="journal" data-pane={pane} data-layout={section.layout} data-jd={variant ?? undefined}>
       <nav className="journal-ribbons" aria-label="Journal sections">
         {sections.map((item) => {
           const { found: count, unread: fresh, total } = progressOf(item.id)
@@ -200,6 +206,7 @@ export default function Journal({ view, navigate, openLetter }: {
       </nav>
       <div className="journal-spread" ref={spread}>
         <section className="journal-page journal-left" ref={left} aria-labelledby="overlay-title">
+          {variant && <p className="journal-runninghead" aria-hidden="true"><span>Journal</span><span>{section.title}</span></p>}
           {/* Phones only: the way back from a reading page to the contents. */}
           <button type="button" className="journal-back" onClick={toContents}>
             ← {contentsName}
@@ -221,8 +228,10 @@ export default function Journal({ view, navigate, openLetter }: {
           )}
           {/* Keyed apart from the entry above: a shared key made React keep every old entry (#64). */}
           {SectionWidget && <SectionWidget key={`widget-${selected?.id ?? 'intro'}`} entry={selected} />}
+          {variant && <p className="journal-folio" aria-hidden="true">{leftFolio}</p>}
         </section>
         <section className="journal-page journal-right" ref={right} aria-labelledby="journal-contents-title">
+          {variant && <p className="journal-runninghead" aria-hidden="true"><span>{contentsName}</span><span>{progress.found} of {progress.total} found</span></p>}
           <h2 id="journal-contents-title" className="journal-contents-title">
             {section.title !== contentsName && <span className="journal-contents-section">{section.title} · </span>}{contentsName}
           </h2>
@@ -304,6 +313,7 @@ export default function Journal({ view, navigate, openLetter }: {
                 Fritz’s letter →
               </button>
             </p>
+            {variant && <p className="journal-folio" aria-hidden="true">{leftFolio + 1}</p>}
           </div>
         </section>
       </div>

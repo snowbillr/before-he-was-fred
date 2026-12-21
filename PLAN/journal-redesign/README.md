@@ -1,0 +1,90 @@
+# Journal redesign: options
+
+Feedback round 2, items 1 and 2: the journal feels clunky, and the 2-column grid of white boxes in entries like Buses has to go. This folder has the "before" screenshots, a critique, and three prototype directions. Each direction keeps the book and replaces the boxes.
+
+**Status:** waiting for a direction to be chosen. The prototypes run behind a temporary flag: add `?jd=a`, `?jd=b` or `?jd=c` before the `#`, e.g. `http://localhost:5173/before-he-was-fred/?jd=a#/chapter/2/tabriz`, then open the journal. All prototype CSS is in `src/journal/journal-variants.css` and scoped to the flag, so the site without the flag is unchanged. Once a direction is chosen, the flag and the variants not picked will be removed.
+
+Screenshots are 1440×900 (desktop) and 390×844 (phone). Every entry is collected, and four are left unread so the dots show. [`shoot.mjs`](shoot.mjs) regenerates them.
+
+## What makes it feel clunky
+
+Desktop, as it is now:
+
+| Field Notes | Buses |
+|---|---|
+| ![](before/desktop-1-notes-contents.webp) | ![](before/desktop-4b-buses-scrolled.webp) |
+| **Getting There grid** | **Passport** |
+| ![](before/desktop-3-transport-grid.webp) | ![](before/desktop-7-passport.webp) |
+
+1. **The ribbons crowd the book.** Seven ribbons run the full height of the right edge, almost touching each other, and they butt straight against the paper. The cover shows 18 px on the left and none on the right, so the book looks pushed against the frame. The labels are vertical (head-tilt reading), and the counts and unread dots squeeze in beside them. This is the "no space between the sections and the border" the feedback noticed.
+2. **It reads as web boxes, not paper.** Item boxes (Buses, Trains, Skat, Sixty-Six), badge slots, the converter's priced items and, on phones, the "Introduction" button are all white bordered rectangles. On a cream page they look like UI cards stuck to the paper. In the 2-column item grid the boxes take whatever height their text needs, so the columns are ragged (Buses: one tall, one short, then one alone). Each box has a narrow measure of about 30 characters, which makes the text hard to read.
+3. **Too many small red labels.** Before the reader reaches any text, the left page has the red kicker "JOURNAL", the title, the red "5 OF 5 FOUND", and on the right the red "CONTENTS" or "BADGES". Every one of them is the same 12 px typewriter in red capitals, so none of them leads.
+4. **Unbalanced density.** The left page holds a wall of text (Skat, Buses, Money with its converter) while the right page is mostly empty below a short list or grid, with "Fritz's letter →" alone at the foot. Nothing marks the pages as pages: there are no running heads or folios and no margins beyond the padding, so it looks like two scrolling panels with a shadow between them.
+5. **Page turns.** A new section slides the whole spread 14 px sideways, which reads as a panel swap rather than a turn. A new entry just fades the left page. Both are fine, but with nothing else to say "book" they add little. (With reduced motion every turn is a short fade, which is correct.)
+6. **Phones.** The 3 × 3 tab grid (with Passport alone on the last row) takes about 180 px, over a fifth of the screen, before any content. Below it there's no book cue at all, just a cream page.
+
+Phone, as it is now:
+
+| Contents | Field Note | Buses | Money | Passport |
+|---|---|---|---|---|
+| ![](before/phone-1-notes-contents.webp) | ![](before/phone-2-fieldnote.webp) | ![](before/phone-4-buses.webp) | ![](before/phone-5b-money-intro.webp) | ![](before/phone-7-passport.webp) |
+
+Common to all three directions:
+
+* **The book gets air.** The cover shows evenly on every side, and the sections move to an edge where they don't press against the paper.
+* **No white boxes.** Entry items become ruled text in the page's own measure. Badges sit on the paper in a thin ring, with no card behind them, and the open one gets a red ring. The converter's priced items become a single-column price list with dotted leaders. The converter itself stays a panel, since it is a tool, but a lighter one.
+* **Fewer red labels.** The redundant "JOURNAL" kicker goes.
+
+## A · Index tabs on top
+
+Section tabs sit like file-folder index tabs along the top edge of the book. They share the row of the "Back to the map" button, so they cost no height. The open tab is paper-coloured and joins its page. Inactive tabs are dark cover cloth. Labels read horizontally, with the count beside them. Entry items become a **ruled, numbered list**: a hairline between items, a small red ring with the item's number hanging in the margin, a bold typewriter head and full-width text. On phones the tabs become one row of index tabs that scrolls sideways, about 40 px instead of 180 px.
+
+| Buses | Getting There grid | Money |
+|---|---|---|
+| ![](a/desktop-4b-buses-scrolled.webp) | ![](a/desktop-3-transport-grid.webp) | ![](a/desktop-5-money.webp) |
+| **Skat** | **Passport** | **Field Notes** |
+| ![](a/desktop-6-games-skat.webp) | ![](a/desktop-7-passport.webp) | ![](a/desktop-1-notes-contents.webp) |
+
+| Contents | Buses | Buses (scrolled) | Money | Passport |
+|---|---|---|---|---|
+| ![](a/phone-1-notes-contents.webp) | ![](a/phone-4-buses.webp) | ![](a/phone-4b-buses-scrolled.webp) | ![](a/phone-5b-money-intro.webp) | ![](a/phone-7-passport.webp) |
+
+*Tradeoff:* the most familiar and the most legible. Seven tabs just fit one row at 1180 px; at about 1024 px wide they would need smaller type or a shorter label ("Food" instead of "Food & Drink").
+
+## B · Field-journal page grid
+
+The pages are laid out like a printed field journal: wider outer margins, a faint red margin rule on the left page, a **running head** on each page ("JOURNAL · GETTING THERE", "BADGES · 13 OF 13 FOUND", which replaces the small red labels) and a **folio** (page number) at the foot. The sections become a **thumb index cut into the fore-edge**: paper-coloured tabs that are part of the page block, not red ribbons on the cover. The page edges show as a stack, and the open section's tab matches the page. Entry items use **side-heads**: the item's label (I., II., III.) sits in a margin column, and the text runs in the main measure beside it, with a dotted rule between items. On phones the sections become a single line of running index text across the top of the sheet (open one underlined), and the side-heads stack above their text.
+
+| Buses | Getting There grid | Money |
+|---|---|---|
+| ![](b/desktop-4b-buses-scrolled.webp) | ![](b/desktop-3-transport-grid.webp) | ![](b/desktop-5-money.webp) |
+| **Skat** | **Passport** | **Field Notes** |
+| ![](b/desktop-6-games-skat.webp) | ![](b/desktop-7-passport.webp) | ![](b/desktop-1-notes-contents.webp) |
+
+| Contents | Buses | Buses (scrolled) | Money | Passport |
+|---|---|---|---|---|
+| ![](b/phone-1-notes-contents.webp) | ![](b/phone-4-buses.webp) | ![](b/phone-4b-buses-scrolled.webp) | ![](b/phone-5b-money-intro.webp) | ![](b/phone-7-passport.webp) |
+
+*Tradeoff:* the most "book" of the three and the calmest, but the thumb-index labels are still vertical, and the folios are decorative (the journal has no real page numbers; the prototype derives them from the section and entry).
+
+## C · Bookmark ribbons below, run-in facts
+
+The sections are silk bookmark ribbons that **hang out of the bottom of the book**, each its own muted colour with a forked tail. The open section's ribbon hangs longest. Labels read horizontally. The paper has even cover margins on three sides. Entry items become **run-in heads**, like a diarist's notes: a small `* * *` break, then "**The night bus to Khoy** — Out of Tabriz they rode…" as continuous paragraphs. That is the most compact option and has no grid at all. The converter's priced items read across as one line of a menu card. On phones the ribbons become a bar along the bottom of the sheet, within reach of the thumb, which leaves the whole top of the screen for the page.
+
+| Buses | Getting There grid | Money |
+|---|---|---|
+| ![](c/desktop-4b-buses-scrolled.webp) | ![](c/desktop-3-transport-grid.webp) | ![](c/desktop-5-money.webp) |
+| **Skat** | **Passport** | **Field Notes** |
+| ![](c/desktop-6-games-skat.webp) | ![](c/desktop-7-passport.webp) | ![](c/desktop-1-notes-contents.webp) |
+
+| Contents | Buses | Buses (scrolled) | Money | Passport |
+|---|---|---|---|---|
+| ![](c/phone-1-notes-contents.webp) | ![](c/phone-4-buses.webp) | ![](c/phone-4b-buses-scrolled.webp) | ![](c/phone-5b-money-intro.webp) | ![](c/phone-7-passport.webp) |
+
+*Tradeoff:* the most playful, and the run-in heads suit short items well, but long items (Skat's rules) lose the at-a-glance structure a separate head gives. The colours introduce a palette the site doesn't otherwise use; it could be all oxblood shades instead.
+
+## Mixing
+
+The parts are independent: tabs/ribbons (A top, B fore-edge, C bottom), page furniture (B's running heads and folios), and item style (A numbered list, B side-heads, C run-in). For example, A's top tabs with B's running heads and side-heads would work.
+
+All the other screenshots, the same pages for each option, are in `before/`, `a/`, `b/` and `c/`.
