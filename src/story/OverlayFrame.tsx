@@ -48,7 +48,11 @@ export function OverlayFrame({ open, kind, onClose, onClosed, closeLabel, back, 
   return (
     <dialog ref={dialog} className={`overlay overlay-${kind ?? 'closed'}`} aria-labelledby="overlay-title"
       onCancel={(event) => { event.preventDefault(); onClose() }}
-      onClick={(event) => { if (event.target === event.currentTarget) onClose() }}>
+      onClick={(event) => {
+        // The backdrop, or a box the content marks as open backdrop (the space under the journal's cover).
+        const target = event.target as Element
+        if (target === event.currentTarget || target.hasAttribute('data-overlay-backdrop')) onClose()
+      }}>
       <div className="overlay-inner">
         <div className="overlay-actions">
           <button type="button" ref={closeButton} className="overlay-action" onClick={onClose}>× {closeLabel}</button>

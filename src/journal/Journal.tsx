@@ -185,13 +185,21 @@ export default function Journal({ view, navigate, openLetter }: {
 
   return (
     <div className="journal" data-pane={pane} data-layout={section.layout}>
-      <nav className="journal-ribbons" aria-label="Journal sections">
+      {/* The ribbons hang below the book. The nav's own box is the open space under the cover, so a
+          click there (not on a ribbon) closes the journal like a backdrop click. */}
+      <nav className="journal-ribbons" aria-label="Journal sections" data-overlay-backdrop="">
         {sections.map((item) => {
           const { found: count, unread: fresh, total } = progressOf(item.id)
           return (
             <button key={item.id} type="button" className="journal-ribbon" aria-current={item.id === section.id ? 'true' : undefined}
               onClick={() => navigate({ section: item.id })}>
-              {item.label} <span className="journal-ribbon-count" aria-hidden="true">{count}/{total}</span>
+              {/* Phones: an icon and a short word; the full name stays in the accessible name. */}
+              <svg className="journal-ribbon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}
+                strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                <path d={item.icon} />
+              </svg>
+              <span className="journal-ribbon-short" aria-hidden="true">{item.short}</span>
+              <span className="journal-ribbon-label">{item.label}</span> <span className="journal-ribbon-count" aria-hidden="true">{count}/{total}</span>
               {fresh > 0 && <span className="unread-dot" aria-hidden="true" />}
               <span className="sr-only">, {count} of {total} found{fresh > 0 ? `, ${fresh} unread` : ''}</span>
             </button>
@@ -213,7 +221,6 @@ export default function Journal({ view, navigate, openLetter }: {
               }} />
           ) : (
             <div className="journal-intro">
-              <p className="kicker">Journal</p>
               <h2 id="overlay-title" tabIndex={-1}>{section.title}</h2>
               <p className="journal-progress">{progress.found} of {progress.total} found</p>
               {section.intro.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={noCitation} inJournal />)}

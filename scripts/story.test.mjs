@@ -648,8 +648,13 @@ test('a card mentions its Field Note inline, with the note glyph, and the entry 
     assert.match(open, /data-pane="entry"/)
     assert.ok(open.includes(`<h2 id="overlay-title" tabindex="-1">${entry.title}</h2>`))
     assert.match(open, new RegExp(`data-entry="${entry.id}" aria-current="true"`))
-    assert.match(open, /aria-current="true">Field Notes <span class="journal-ribbon-count" aria-hidden="true">1\/\d+<\/span>/)
+    assert.match(open, /aria-current="true">(?:(?!<\/button>).)*?<span class="journal-ribbon-label">Field Notes<\/span> <span class="journal-ribbon-count" aria-hidden="true">1\/\d+<\/span>/)
     assert.match(open, /Fritz’s letter/)
+    // Phones show an icon and a short word on each ribbon; both are hidden from screen readers, which hear the full name.
+    assert.match(open, /<svg class="journal-ribbon-icon"[^>]*aria-hidden="true"/)
+    assert.match(open, /<span class="journal-ribbon-short" aria-hidden="true">Speech<\/span><span class="journal-ribbon-label">Languages<\/span>/)
+    // The ribbons' row is the open space below the cover, where a click closes the journal.
+    assert.match(open, /<nav class="journal-ribbons" aria-label="Journal sections" data-overlay-backdrop="">/)
     const contents = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
     assert.match(contents, /data-pane="contents"/)
     assert.match(contents, /<h2 id="overlay-title" tabindex="-1">Field Notes<\/h2>/)
@@ -704,10 +709,10 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     assert.match(open, /data-entry="kebab" data-unread="true"><svg class="badge" data-state="collected"/)
     // Newly found and not yet opened: a dot on the badge (with words) and on the section ribbon.
     assert.match(open, /Kebab<\/span>[\s\S]*?<span class="unread-dot"><span class="sr-only">, unread<\/span><\/span><\/button>/)
-    assert.match(open, /Food &amp; Drink <span class="journal-ribbon-count" aria-hidden="true">2\/36<\/span><span class="unread-dot" aria-hidden="true"><\/span><span class="sr-only">, 2 of 36 found, 2 unread<\/span>/)
+    assert.match(open, /<span class="journal-ribbon-label">Food &amp; Drink<\/span> <span class="journal-ribbon-count" aria-hidden="true">2\/36<\/span><span class="unread-dot" aria-hidden="true"><\/span><span class="sr-only">, 2 of 36 found, 2 unread<\/span>/)
     assert.match(open, /<svg class="badge entry-badge" data-state="collected"[\s\S]+<h2 id="overlay-title" tabindex="-1">Doogh<\/h2>/)
     assert.match(open, /“Dukh”/)
-    assert.match(open, /aria-current="true">Food &amp; Drink <span class="journal-ribbon-count" aria-hidden="true">2\/36<\/span>/)
+    assert.match(open, /aria-current="true">(?:(?!<\/button>).)*?<span class="journal-ribbon-label">Food &amp; Drink<\/span> <span class="journal-ribbon-count" aria-hidden="true">2\/36<\/span>/)
     // Inside the journal, a mention of an entry not yet found stays plain text.
     const kebab = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', entryId: 'kebab' } }))
     assert.match(kebab, /<span role="button" tabindex="0" class="mention" data-collected="true"[^>]*><span class="mention-tail">doogh/)
@@ -824,7 +829,7 @@ test('a border banner opens the journal at its stamp, which the Passport grid sh
     assert.equal((open.match(/data-state="silhouette"/g) ?? []).length, 6)
     assert.match(open, /<svg class="stamp entry-stamp" data-state="collected" data-shape="oval"[^>]*role="img" aria-label="GREECE EXIT stamp: PIRAEUS, 22 JAN 1940"/)
     assert.match(open, /<h2 id="overlay-title" tabindex="-1">Greece: exit, Piraeus<\/h2>/)
-    assert.match(open, /aria-current="true">Passport <span class="journal-ribbon-count" aria-hidden="true">2\/8<\/span>/)
+    assert.match(open, /aria-current="true">(?:(?!<\/button>).)*?<span class="journal-ribbon-label">Passport<\/span> <span class="journal-ribbon-count" aria-hidden="true">2\/8<\/span>/)
     resetJournal()
 
     // The stamp's words are real SVG text, and every shape renders them.

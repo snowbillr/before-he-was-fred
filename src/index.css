@@ -630,42 +630,108 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .letter { --letter-pad: 28px; flex: 1; min-height: 0; overflow: auto; padding: 6px var(--letter-pad) 28px; overscroll-behavior: contain; }
 .letter > h2 { font: 700 22px/1.2 var(--font-typewriter); }
 
-/* The journal: an open booklet with an oxblood cover edge and section ribbons on the outer edge. */
-.overlay-journal { width: min(1180px, calc(100vw - 48px)); background: var(--journal-cover); border-color: var(--journal-cover); }
-.overlay-journal .overlay-actions { padding-inline: 22px; }
+/*
+ * The journal: a leather-bound book, open flat, its two pages exactly the same width. Silk ribbons
+ * come out from under the pages, cross the cover's bottom edge and hang below the book, one per
+ * section. The dialog's own box is transparent: `.overlay-inner::before` paints the cover and stops
+ * `--journal-hang` short of the dialog's foot, which leaves room for the ribbons. That open space is
+ * the ribbon nav's own box, marked `data-overlay-backdrop`, so a click there closes the journal.
+ */
+.overlay-journal {
+  --journal-hang: 76px;
+  --journal-margin: 22px;
+  --journal-strip: 16px;
+  width: min(1212px, calc(100vw - 16px));
+  height: min(978px, calc(100dvh - 8px));
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+.overlay-journal .overlay-inner { position: relative; isolation: isolate; margin-inline: 16px; }
+/* Leather: grain (an inline noise filter), rubbed lighter corners, a darker rim and a deep shadow on the backdrop. */
+.overlay-journal .overlay-inner::before {
+  content: ''; position: absolute; z-index: -1; inset: 0 0 var(--journal-hang); border-radius: 7px;
+  background-color: #4d1813;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .62 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 0 0, rgb(214 150 110 / .34), transparent 90px),
+    radial-gradient(circle at 100% 0, rgb(214 150 110 / .34), transparent 90px),
+    radial-gradient(circle at 0 100%, rgb(214 150 110 / .3), transparent 90px),
+    radial-gradient(circle at 100% 100%, rgb(214 150 110 / .3), transparent 90px),
+    radial-gradient(ellipse at 50% 40%, #5e1f17, #3a110d 80%);
+  box-shadow: inset 0 1px 0 rgb(255 220 190 / .16), inset 0 -3px 0 rgb(0 0 0 / .45), inset 0 0 0 1px rgb(0 0 0 / .4),
+    0 30px 60px -10px rgb(0 0 0 / .6), 0 8px 18px rgb(0 0 0 / .35);
+}
+/* A blind-stamped rule pressed into the leather, inset from the edge. */
+.overlay-journal .overlay-inner::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none; border-radius: 4px;
+  inset: 8px 8px calc(var(--journal-hang) + 8px);
+  border: 1px solid rgb(0 0 0 / .45); box-shadow: 0 1px 0 rgb(255 220 190 / .1), inset 0 1px 0 rgb(255 220 190 / .1);
+}
+.overlay-journal .overlay-actions { padding-inline: var(--journal-margin); }
 .overlay-journal .overlay-action { color: var(--journal-paper); }
-/* One row the height of the frame (not of the content), so only the pages scroll, never the dialog. */
-.journal { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); padding: 4px 0 18px 18px; }
+/* The pages fill the frame's height (so only they scroll, never the dialog); the last row is the hang. */
+.journal {
+  flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) var(--journal-hang);
+  row-gap: var(--journal-strip); padding: 0 var(--journal-margin);
+}
 .journal-spread {
+  position: relative; z-index: 2; grid-row: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   min-height: 0;
   background: var(--journal-paper);
   border-radius: 3px;
-  box-shadow: inset 0 0 0 1px rgb(74 20 20 / .25), 0 2px 0 rgb(0 0 0 / .25);
+  /* The page block: stacked page edges below and beside the paper. */
+  box-shadow: inset 0 0 0 1px rgb(74 20 20 / .25),
+    0 1px 0 #ebe3d2, 0 2px 0 #d3c7b0, 0 3px 0 #eae1cf, 0 4px 0 #cbbfa6, 0 5px 0 #e4dbc8, 0 6px 0 #c8bba1, 0 7px 4px rgb(0 0 0 / .5),
+    2px 0 0 #e2d8c4, 3px 0 0 #c9bda5, -2px 0 0 #e2d8c4, -3px 0 0 #c9bda5;
 }
-.journal-page { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 26px 30px 30px; }
-.journal-left { box-shadow: inset -18px 0 22px -20px rgb(74 20 20 / .55); }
-.journal-right { box-shadow: inset 18px 0 22px -20px rgb(74 20 20 / .55); display: flex; flex-direction: column; }
-.journal-spread { grid-column: 1; grid-row: 1; }
-.journal-ribbons { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 6px; padding-top: 34px; }
+.journal-page { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 32px 40px 30px; }
+/* The gutter: each page darkens toward the spine. */
+.journal-left { box-shadow: inset -26px 0 26px -22px rgb(60 20 10 / .6); }
+.journal-right { box-shadow: inset 26px 0 26px -22px rgb(60 20 10 / .6); display: flex; flex-direction: column; }
+
+/* Ribbons: oxblood linen with a gilt stitch down each side; the open section's ribbon is cream and hangs longest. */
+.journal-ribbons { grid-row: 2; position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-start; gap: 8px; }
 .journal-ribbon {
-  writing-mode: vertical-rl;
-  /* Room at the top for the unread dot, clear of the label. */
-  padding: 18px 9px 20px;
-  background: #7c2d2d;
-  color: var(--journal-paper);
-  font: 13px/1 var(--font-typewriter);
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  --gilt: #c9a24e;
+  --weave-a: rgb(0 0 0 / .16);
+  --weave-b: rgb(255 255 255 / .07);
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
+  /* Starts under the paper (6px), crosses the cover's strip, then hangs. */
+  margin-top: calc(-6px - var(--journal-strip)); height: 82px; min-width: 100px; padding: 0 10px 15px;
+  color: #f6efe1; font: 11px/1.2 var(--font-typewriter); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+  background-color: #6e1f1f;
+  background-image:
+    linear-gradient(var(--gilt), var(--gilt)), linear-gradient(var(--gilt), var(--gilt)),
+    repeating-linear-gradient(90deg, var(--weave-a) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, var(--weave-b) 0 1px, transparent 1px 3px);
+  background-size: 1.5px 100%, 1.5px 100%, auto, auto;
+  background-position: 4px 0, calc(100% - 4px) 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 9px), 0 100%);
+  transition: height .18s ease-out;
 }
-.journal-ribbon[aria-current=true] { background: var(--color-accent-2); padding-left: 12px; }
-.journal-ribbon:focus-visible { outline-color: var(--journal-paper); outline-offset: -4px; }
+/* The shadow where the ribbon comes out from under the page. */
+.journal-ribbon::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, transparent 6px, rgb(0 0 0 / .45) 6px, transparent 20px); }
+.journal-ribbon:hover { height: 88px; }
+.journal-ribbon[aria-current=true] {
+  height: 96px; background-color: #efe5cf; color: #7a1717;
+  --gilt: #b8893a; --weave-a: rgb(68 52 40 / .08); --weave-b: rgb(255 255 255 / .2);
+}
+/* Inside the shape: clip-path would cut an outline drawn outside it. */
+.journal-ribbon:focus-visible { outline: 2px solid var(--journal-paper); outline-offset: -6px; }
+.journal-ribbon[aria-current=true]:focus-visible { outline-color: #7a1717; }
+.journal-ribbon-count { color: #e3cf9c; letter-spacing: .06em; }
+.journal-ribbon[aria-current=true] .journal-ribbon-count { color: #6b4f1d; }
+/* Phones only. */
+.journal-ribbon-icon, .journal-ribbon-short { display: none; }
+
 .journal-intro h2, .entry-body h2 { font: 700 30px/1.15 var(--font-typewriter); margin: 5px 0 14px; }
 .journal-intro p:not(.kicker) { font-size: 17px; line-height: 1.6; color: var(--color-ink-2); }
 .journal-intro p + p { margin-top: 10px; }
+/* The section is named by the open ribbon; the entry's kicker would only repeat it. */
+.journal .entry-body > .kicker { display: none; }
 .journal-back { display: none; }
 .journal-contents-title { font: 12px/1.5 var(--font-typewriter); letter-spacing: .2em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 10px; }
 .journal-contents { list-style: none; }
@@ -688,15 +754,15 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .journal-contents-blank { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-bottom: 1px dotted rgb(68 64 60 / .35); font-size: 16px; line-height: 1.35; }
 .journal-contents-blank .journal-contents-entry { min-height: 1.35em; }
 .journal-intro p.journal-progress { font: 12px/1.5 var(--font-typewriter); letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent); margin: -6px 0 14px; }
-.journal-ribbon-count { font-size: 11px; letter-spacing: .06em; opacity: .85; }
 /* Unread: a small ink-red dot, like a fresh mark in the margin. The words are in sr-only text. */
 .unread-dot { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 1.5px var(--journal-paper, var(--color-paper)); vertical-align: .15em; }
 .journal-contents-entry .unread-dot { margin-left: 8px; }
 .journal-slot button { position: relative; }
-.journal-slot .unread-dot { position: absolute; top: 6px; right: 6px; }
-/* On the red ribbons the dot is paper-coloured. */
-.journal-ribbon { position: relative; }
-.journal-ribbon .unread-dot { position: absolute; top: 5px; left: calc(50% - 3px); width: 6px; height: 6px; background: var(--journal-paper); box-shadow: none; }
+/* On the badge's ring, at its top-right shoulder. */
+.journal-slot .unread-dot { position: absolute; top: 10px; right: calc(50% - 26px); }
+/* On a ribbon the dot is gilt, above the label (red on the cream open ribbon). */
+.journal-ribbon .unread-dot { position: absolute; bottom: 46px; left: calc(50% - 3px); width: 6px; height: 6px; background: #e3c27a; box-shadow: none; }
+.journal-ribbon[aria-current=true] .unread-dot { background: var(--color-accent); }
 .journal-button .unread-dot { align-self: center; margin-left: -.2em; }
 /* Foot of the contents page: the letter link. */
 .journal-footer { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
@@ -715,29 +781,32 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
     repeating-radial-gradient(ellipse at 50% 115%, transparent 0 7px, rgb(20 83 45 / .045) 7px 8px),
     repeating-radial-gradient(ellipse at 50% -15%, transparent 0 9px, rgb(30 58 138 / .035) 9px 10px),
     #eef0e2;
+  box-shadow: inset 0 0 0 1px rgb(20 83 45 / .2),
+    0 1px 0 #e6e8d8, 0 2px 0 #c9ccb6, 0 3px 0 #e4e6d5, 0 4px 0 #c2c5ad, 0 5px 0 #dfe1cf, 0 6px 0 #c2c5ad, 0 7px 4px rgb(0 0 0 / .5),
+    2px 0 0 #dfe1cf, 3px 0 0 #c2c5ad, -2px 0 0 #dfe1cf, -3px 0 0 #c2c5ad;
 }
 .journal[data-layout=stamps] .journal-contents-title { padding-bottom: 6px; border-bottom: 1px solid rgb(20 83 45 / .3); }
 .journal-grid.journal-grid-stamps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
-.journal-grid-stamps .journal-slot button, .journal-grid-stamps .journal-slot-blank { padding: 8px 8px 9px; background: transparent; border-color: transparent; }
-.journal-grid-stamps .journal-slot-blank { border-color: rgb(68 64 60 / .14); }
+.journal-grid-stamps .journal-slot button, .journal-grid-stamps .journal-slot-blank { padding: 8px 8px 9px; background: transparent; border: 1px solid transparent; border-radius: 4px; }
+.journal-grid-stamps .journal-slot-blank { border-color: rgb(68 64 60 / .14); border-style: dashed; }
 .journal-grid-stamps .journal-slot button:hover { border-color: rgb(153 27 27 / .45); background: rgb(255 255 255 / .35); }
 .journal-grid-stamps .journal-slot button[aria-current=true] { border-color: var(--color-accent); background: rgb(255 255 255 / .5); box-shadow: inset 0 0 0 1px var(--color-accent); }
 /* Sized to the frame's height so all eight stamps (four rows) fit the page without scrolling. */
-.journal-grid-stamps .stamp { width: clamp(96px, calc((min(900px, 100dvh - 48px) - 440px) / 3.1), 168px); margin-inline: auto; }
+.journal-grid-stamps .stamp { width: clamp(96px, calc((min(978px, 100dvh - 8px) - 76px - 16px - 440px) / 3.1), 168px); margin-inline: auto; }
 .journal-grid-stamps .journal-slot-label { font-size: 13px; }
 .entry-stamp { width: min(260px, 80%); margin: 6px 0 12px; }
-/* Badge grid: four slots a row, at most twenty a page. */
-.journal-grid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+/* Badge grid: four a row, at most twenty a page, each badge drawn on the paper in a thin ring (no card). */
+.journal-grid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 10px; }
 .journal-slot { min-width: 0; }
 .journal-slot button, .journal-slot-blank {
   display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; height: 100%;
-  padding: 10px 4px 8px; border: 1px solid rgb(68 64 60 / .2); border-radius: 4px; background: rgb(255 255 255 / .4); text-align: center;
+  padding: 10px 4px 8px; border-radius: 6px; text-align: center;
 }
-.journal-slot-blank { border-style: dashed; background: transparent; }
-.journal-slot .badge { width: 40px; height: 40px; }
-.journal-slot button:hover { border-color: var(--color-accent); }
+.journal-slot .badge { width: 50px; height: 50px; padding: 8px; border-radius: 50%; border: 1px solid rgb(68 64 60 / .22); }
+.journal-slot-blank .badge { border-style: dashed; }
+.journal-slot button:hover { background: rgb(153 27 27 / .05); }
 .journal-slot button:hover .journal-slot-label { text-decoration: underline; }
-.journal-slot button[aria-current=true] { border-color: var(--color-accent); background: rgb(153 27 27 / .08); box-shadow: inset 0 0 0 1px var(--color-accent); }
+.journal-slot button[aria-current=true] .badge { color: var(--color-accent); border-color: var(--color-accent); box-shadow: 0 0 0 3px rgb(153 27 27 / .12); }
 .journal-slot button[aria-current=true] .journal-slot-label { color: var(--color-accent); font-weight: bold; }
 .journal-slot-label { font-size: 13px; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
 .journal-slot-chapter { font: 10px var(--font-typewriter); color: var(--color-muted); letter-spacing: .08em; }
@@ -755,11 +824,14 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .counting-card ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px 12px; margin-top: 8px; list-style: none; padding: 0; }
 .counting-card li { font-size: 16px; line-height: 1.3; }
 .counting-card-digit { display: block; font: bold 18px/1.2 var(--font-typewriter); }
-.entry-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
-.entry-items li { padding: 12px; list-style: decimal inside; border: 1px solid rgb(68 64 60 / .18); background: rgb(255 255 255 / .45); }
-.entry-items li::marker, .entry-items h3 { font: bold 14px/1.4 var(--font-typewriter); color: var(--color-accent); }
-.entry-items h3 { display: inline; }
-.entry-items h3 + p { margin-top: 6px; }
+/* An entry's items: run-in heads after a small break, like a diarist's notes, in the page's own measure. */
+.entry-items { margin-top: 22px; list-style: none; }
+.entry-items::before { content: '*  *  *'; white-space: pre; display: block; margin-bottom: 12px; text-align: center; color: var(--color-accent); font: 16px var(--font-typewriter); }
+.entry-items li + li { margin-top: 14px; }
+.entry-items h3 { display: inline; font: bold 14px/1 var(--font-typewriter); color: var(--color-accent); }
+.entry-items h3::after { content: ' — '; color: var(--color-muted); font-weight: normal; }
+.entry-items h3 + p { display: inline; }
+.entry-items li > p + p { margin-top: 10px; }
 .entry-timeline { position: relative; margin: 22px 0 0; padding: 0 0 0 26px; list-style: none; }
 .entry-timeline::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px; border-left: 2px solid rgb(153 27 27 / .35); }
 .entry-timeline li { position: relative; padding-bottom: 18px; }
@@ -1026,26 +1098,30 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
   .border-event-link { align-items: flex-end; }
   .border-event-body { padding-right: 6px; }
   .border-event-ink { width: 92px; margin: 0 -16px -12px -8px; }
-  .entry-items { grid-template-columns: 1fr; }
-  .journal-grid { gap: 8px; }
-  .journal-slot .badge { width: 34px; height: 34px; }
+  .journal-grid { gap: 4px 8px; }
+  .journal-slot .badge { width: 44px; height: 44px; padding: 7px; }
   .journal-slot-label { font-size: 12px; }
   /* Phones: the overlay is a full-screen sheet; the journal shows one page at a time. */
   .overlay, .overlay-journal { width: 100%; height: 100dvh; max-width: 100%; max-height: 100dvh; border: 0; border-radius: 0; }
   .overlay-actions { padding-inline: 16px; }
-  .journal { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); padding: 0; }
-  .journal-spread { grid-row: 2; }
-  /* Six tabs in a 3 × 2 grid: every section stays in view and big enough to tap. */
-  .journal-ribbons { grid-column: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px 12px 8px; }
-  .journal-ribbon {
-    writing-mode: horizontal-tb; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    min-height: 44px; padding: 6px 4px; clip-path: none; border-radius: 3px; font-size: 11px; letter-spacing: .08em; text-align: center;
-  }
-  .journal-ribbon[aria-current=true] { padding-left: 4px; box-shadow: inset 0 -3px 0 var(--journal-paper); }
-  .journal-ribbon-count { font-size: 10px; }
-  .journal-ribbon .unread-dot { top: 5px; left: auto; right: 6px; }
-  .journal-spread { grid-template-columns: 1fr; border-radius: 0; }
-  .journal-page { padding: 16px 18px 26px; box-shadow: none; }
+  /* The book still ends above the screen's foot, with leather showing around the page, so it reads as a book. */
+  .overlay-journal { --journal-hang: 60px; --journal-margin: 14px; --journal-strip: 12px; }
+  .overlay-journal .overlay-inner { margin-inline: 0; }
+  .overlay-journal .overlay-inner::before { border-radius: 0 0 6px 6px; }
+  .overlay-journal .overlay-inner::after { display: none; }
+  .overlay-journal .overlay-actions { padding: 6px 20px 2px; }
+  .journal-spread { grid-template-columns: 1fr; border-radius: 2px; }
+  .journal-page { padding: 16px 16px 26px; box-shadow: none; }
+  /* All seven ribbons fit the width: an icon and a short word each, nothing to scroll. */
+  .journal-ribbons { gap: 3px; justify-content: space-between; }
+  .journal-ribbon { flex: 1 1 0; min-width: 44px; height: 66px; padding: 0 2px 12px; gap: 3px; letter-spacing: 0; }
+  .journal-ribbon:hover { height: 66px; }
+  .journal-ribbon[aria-current=true] { height: 78px; }
+  .journal-ribbon-icon { display: block; flex: none; width: 20px; height: 20px; }
+  .journal-ribbon-short { display: block; font-size: 8px; line-height: 1; }
+  .journal-ribbon-label, .journal-ribbon-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* The unread dot on the icon's shoulder, like a badge, clear of the gilt. */
+  .journal-ribbon .unread-dot { bottom: 37px; left: calc(50% + 6px); width: 7px; height: 7px; }
   /* One page at a time: the contents (choosing) or a reading page (an entry, or the section intro). */
   .journal[data-pane=contents] .journal-left, .journal:not([data-pane=contents]) .journal-right { display: none; }
   .journal-spread { grid-template-rows: none; grid-auto-rows: max-content; overflow: auto; overscroll-behavior: contain; }
@@ -1053,14 +1129,20 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
   .journal-page[data-more] { mask-image: none; }
   .journal-contents-section { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
   .journal-back { display: inline-block; margin-bottom: 6px; color: var(--color-accent); font: 14px var(--font-typewriter); padding: 8px 0; }
+  /* The way to the section intro: a ruled line on the page, not a box. */
   .journal-to-intro {
-    display: flex; align-items: baseline; gap: 10px; width: 100%; margin-bottom: 14px; padding: 11px 12px;
-    border: 1px solid rgb(153 27 27 / .35); border-radius: 4px; background: rgb(255 255 255 / .45); text-align: left;
+    display: flex; align-items: baseline; gap: 10px; width: 100%; margin-bottom: 14px; padding: 12px 2px;
+    border-block: 1px dotted rgb(153 27 27 / .45); text-align: left;
     color: var(--color-accent); font: 14px var(--font-typewriter); letter-spacing: .04em;
   }
   .journal-to-intro > :first-child { flex: 1; }
   .journal-to-intro-progress { font-size: 11px; color: var(--color-muted); letter-spacing: .08em; }
   .journal-grid-stamps .stamp { width: 100%; max-width: 150px; }
+}
+@media (width < 375px) {
+  /* Small Androids (360px): every ribbon label one size down together, so "Passport", the longest, fits inside the gilt. */
+  .overlay-journal { --journal-margin: 12px; }
+  .journal-ribbon-short { font-size: 7px; letter-spacing: -.02em; }
 }
 @media (width <= 460px) {
   /* Room for the Journal button: the chapter menu shortens to "Ch. 1 of 6". */
