@@ -341,3 +341,31 @@
   .journal[data-jd=c][data-rib] .journal-ribbon[aria-current=true] { height: 70px; padding: 0 10px 12px; }
   .journal[data-jd=c][data-rib] .journal-ribbon .unread-dot { bottom: auto; top: 19px; left: calc(50% - 3px); right: auto; }
 }
+
+/* ═════════════ Round 3 ═════════════ */
+/* 6 · Palette 5's colours (oxblood, gilt stitch, cream when open) with palette 2's linen weave. */
+.journal[data-jd=c][data-rib="6"] .journal-ribbon {
+  --gilt: #c9a24e;
+  --weave-a: rgb(0 0 0 / .16);
+  --weave-b: rgb(255 255 255 / .07);
+  background-color: #6e1f1f; color: #f6efe1;
+  background-image:
+    linear-gradient(var(--gilt), var(--gilt)), linear-gradient(var(--gilt), var(--gilt)),
+    repeating-linear-gradient(90deg, var(--weave-a) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, var(--weave-b) 0 1px, transparent 1px 3px);
+  background-size: 1.5px 100%, 1.5px 100%, auto, auto;
+  background-position: 4px 0, calc(100% - 4px) 0, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+.journal[data-jd=c][data-rib="6"] .journal-ribbon-count { color: #e3cf9c; }
+.journal[data-jd=c][data-rib="6"] .journal-ribbon[aria-current=true] {
+  background-color: #efe5cf; color: #7a1717; --gilt: #b8893a; --weave-a: rgb(68 52 40 / .08); --weave-b: rgb(255 255 255 / .2);
+}
+.journal[data-jd=c][data-rib="6"] .journal-ribbon[aria-current=true] .journal-ribbon-count { color: #6b4f1d; }
+.journal[data-jd=c][data-rib="6"] .journal-ribbon .unread-dot { background: #e3c27a; }
+.journal[data-jd=c][data-rib="6"] .journal-ribbon[aria-current=true] .unread-dot { background: #991b1b; }
+/* Linen is matte: no silk sheen, only the shadow where the ribbon leaves the page. */
+.journal[data-jd=c][data-rib="6"] .journal-ribbon::after { background: linear-gradient(to bottom, rgb(0 0 0 / .45), transparent 12px); }
+
+/* Equal pages: the base spread gives the left page 1.15fr; a bound book's pages are the same width. */
+.journal[data-jd=c][data-rib] .journal-spread { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

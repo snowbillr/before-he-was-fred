@@ -124,3 +124,24 @@ Both covers also give the paper a visible **page block** (stacked page edges und
 | Money | ![](round-2/cover-cloth-desktop-money.webp) | ![](round-2/cover-leather-desktop-money.webp) |
 | Passport | ![](round-2/cover-cloth-desktop-passport.webp) | ![](round-2/cover-leather-desktop-passport.webp) |
 | Phone | ![](round-2/cover-cloth-phone-buses.webp) | ![](round-2/cover-leather-phone-buses.webp) |
+
+## Round 3: leather cover with linen gilt ribbons
+
+The user picked the **leather** cover, and for the ribbons **palette 5's colours with palette 2's linen texture**. Flags: `?jd=c&rib=6&cover=leather`. The phone ribbons are unchanged and on hold while their discoverability is discussed.
+
+* **Ribbon 6:** oxblood ribbons with a gilt stitch line down each side and a woven linen texture, matte, without the silk sheen. The open one is cream linen with the gilt and a red label. Label contrast is the same as palette 5 (AA, about 6:1 or better).
+* **Equal pages:** the left page was wider because the base spread was set to `grid-template-columns: 1.15fr 1fr`. That was a deliberate 15% extra for the reading page, and it showed. Round 3 uses `1fr 1fr`. The page-edge stack and the gutter shadows are box-shadows and add no width. Measured with Playwright ([`measure-pages.cjs`](measure-pages.cjs), reduced motion so no turn is mid-slide), on Getting There, Money and Passport:
+
+| Viewport | Left page | Right page | Gutter x | Cover centre x |
+|---|---|---|---|---|
+| 1440 | 568.00 | 568.00 | 712.50 | 712.50 |
+| 1180 | 544.00 | 544.00 | 582.50 | 582.50 |
+| 1024 | 466.00 | 466.00 | 504.50 | 504.50 |
+
+  The current site, for comparison, at 1440: left 602.27, right 523.72, gutter at 743.77 against a cover centre of 712.50.
+
+| Buses | Money |
+|---|---|
+| ![](round-3/leather-rib6-desktop-buses.webp) | ![](round-3/leather-rib6-desktop-money.webp) |
+| **Passport** | **Phone (ribbons on hold)** |
+| ![](round-3/leather-rib6-desktop-passport.webp) | ![](round-3/leather-rib6-phone-buses.webp) |

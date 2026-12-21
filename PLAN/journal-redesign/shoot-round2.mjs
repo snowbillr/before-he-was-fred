@@ -1,13 +1,18 @@
 // Round 2 screenshots (direction C: ribbon palettes and covers). Run `npx vite --port 5199` first, then:
-//   NODE_PATH=$(npm root -g) node PLAN/journal-redesign/shoot-round2.mjs <outDir>
+//   NODE_PATH=$(npm root -g) node PLAN/journal-redesign/shoot-round2.mjs <outDir> [2|3]
 import { createRequire } from 'node:module'
 import fs from 'node:fs'
 const { chromium } = createRequire(import.meta.url)('playwright')
 const outDir = process.argv[2] ?? 'shots-r2'
+const round = process.argv[3] ?? '2'
 fs.mkdirSync(outDir, { recursive: true })
 const ids = fs.readdirSync(new URL('../../src/journal/entries', import.meta.url))
 const base = 'http://localhost:5199/before-he-was-fred/'
-const shots = [
+const shots = round === '3' ? [
+  ...[['buses', 'Getting There', 'buses'], ['money', 'Money', null], ['passport', 'Passport', null]].map(([name, section, entry]) =>
+    [`leather-rib6-desktop-${name}`, '?jd=c&rib=6&cover=leather', 'desktop', section, entry]),
+  ['leather-rib6-phone-buses', '?jd=c&rib=6&cover=leather', 'phone', 'Getting There', 'buses'],
+] : [
   // [name, query, size, section, entry]
   ...['1', '2', '5'].flatMap((rib) => [
     [`rib${rib}-cloth-desktop-buses`, `?jd=c&rib=${rib}&cover=cloth`, 'desktop', 'Getting There', 'buses'],
