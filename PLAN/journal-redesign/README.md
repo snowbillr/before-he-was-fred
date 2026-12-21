@@ -2,7 +2,7 @@
 
 Feedback round 2, items 1 and 2: the journal feels clunky, and the 2-column grid of white boxes in entries like Buses has to go. This folder has the "before" screenshots, a critique, and three prototype directions. Each direction keeps the book and replaces the boxes.
 
-**Status:** waiting for a direction to be chosen. The prototypes run behind a temporary flag: add `?jd=a`, `?jd=b` or `?jd=c` before the `#`, e.g. `http://localhost:5173/before-he-was-fred/?jd=a#/chapter/2/tabriz`, then open the journal. All prototype CSS is in `src/journal/journal-variants.css` and scoped to the flag, so the site without the flag is unchanged. Once a direction is chosen, the flag and the variants not picked will be removed.
+**Status:** round 1 picked direction C, with on-theme colours. Round 2, below, waits for a choice of ribbon palette and cover. The prototypes run behind a temporary flag: add `?jd=a`, `?jd=b` or `?jd=c` before the `#`, e.g. `http://localhost:5173/before-he-was-fred/?jd=a#/chapter/2/tabriz`, then open the journal. All prototype CSS is in `src/journal/journal-variants.css` and scoped to the flag, so the site without the flag is unchanged. Once a direction is chosen, the flag and the variants not picked will be removed.
 
 Screenshots are 1440×900 (desktop) and 390×844 (phone). Every entry is collected, and four are left unread so the dots show. [`shoot.mjs`](shoot.mjs) regenerates them.
 
@@ -88,3 +88,39 @@ The sections are silk bookmark ribbons that **hang out of the bottom of the book
 The parts are independent: tabs/ribbons (A top, B fore-edge, C bottom), page furniture (B's running heads and folios), and item style (A numbered list, B side-heads, C run-in). For example, A's top tabs with B's running heads and side-heads would work.
 
 All the other screenshots, the same pages for each option, are in `before/`, `a/`, `b/` and `c/`.
+
+## Round 2: direction C, ribbon palettes and covers
+
+The user picked C but found the rainbow ribbons off theme. This round keeps C's layout and adds three changes:
+
+* **The ribbons hang outside the book.** The dialog's own box is transparent now, and the cover is painted by `.overlay-inner::before`, which stops `--hang` (76 px; 60 px on phones) short of the dialog's foot. The ribbons come out from under the paper, cross the cover's bottom edge and fall over the dimmed page below. The open section's ribbon hangs longest.
+* **Three palettes.**
+* **Two cover treatments.**
+
+Flags: `?jd=c&rib=1|2|5&cover=cloth|leather` (a `cover` flag on its own uses palette 1). [`shoot-round2.mjs`](shoot-round2.mjs) regenerates the shots.
+
+Prototype caveat: a click on the open space below the cover doesn't close the dialog yet. The final build would handle that.
+
+### Ribbon palettes (cloth cover)
+
+| | Desktop, Buses spread | Phone |
+|---|---|---|
+| **1 · All one red.** Oxblood silk (`#6e1f1f`, a shade lighter than the cover) with a soft sheen; the open ribbon turns accent red. Paper-coloured labels and unread dots. | ![](round-2/rib1-cloth-desktop-buses.webp) | ![](round-2/rib1-cloth-phone-buses.webp) |
+| **2 · Cream linen.** `#e3dac7` with a fine weave and dark ink labels; the open ribbon turns accent red with light text. Red unread dots. | ![](round-2/rib2-cloth-desktop-buses.webp) | ![](round-2/rib2-cloth-phone-buses.webp) |
+| **5 · Red with a gilt edge.** Oxblood with a thin gilt stitch line (`#c9a24e`) down each side; the open ribbon is cream with the same gilt and red label. Gold unread dots. | ![](round-2/rib5-cloth-desktop-buses.webp) | ![](round-2/rib5-cloth-phone-buses.webp) |
+
+The label text passes WCAG AA in every state, about 6:1 or better (the counts included; e.g. 1 open: `#f6efe1` on `#a11d1d`; 2: `#57493f` on `#e3dac7`; 5 open: `#6b4f1d` on `#efe5cf`).
+
+**My pick: 5.** It stays in the site's red, and the gilt makes the ribbons read as bookbinding rather than UI. The cream open ribbon marks the current section more clearly than a brighter red does, and it echoes the paper it comes out of.
+
+### Covers (palette 5)
+
+Both covers also give the paper a visible **page block** (stacked page edges under the spread) and a deeper **gutter shadow**. Both use only CSS gradients and one inline SVG noise filter, with no image files, and add no motion.
+
+| | Cloth (restrained) | Leather (richer) |
+|---|---|---|
+| | Book-cloth weave on oxblood, a slight bevel (light top edge, dark bottom), a soft shadow on the backdrop. | Grained, darker leather with rubbed lighter corners, a vignette, a blind-stamped rule inset around the edge, and a deeper shadow. The page block also shows at the sides. |
+| Buses | ![](round-2/cover-cloth-desktop-buses.webp) | ![](round-2/cover-leather-desktop-buses.webp) |
+| Money | ![](round-2/cover-cloth-desktop-money.webp) | ![](round-2/cover-leather-desktop-money.webp) |
+| Passport | ![](round-2/cover-cloth-desktop-passport.webp) | ![](round-2/cover-leather-desktop-passport.webp) |
+| Phone | ![](round-2/cover-cloth-phone-buses.webp) | ![](round-2/cover-leather-phone-buses.webp) |

@@ -21,7 +21,11 @@ import './journal-variants.css'
 
 const { order, firstSeen } = journalIndex
 /** PROTOTYPE (journal redesign options): `?jd=a|b|c` picks a design direction. Removed once one is chosen. */
-const variant = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('jd')
+const flags = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search)
+const variant = flags.get('jd')
+/** Round 2 (direction C): `rib=1|2|5` ribbon palette, `cover=cloth|leather` cover treatment; either hangs the ribbons outside the book. */
+const cover = flags.get('cover')
+const ribbonPalette = flags.get('rib') ?? (cover ? '1' : null)
 const sectionOrder = sections.map(({ id }) => id)
 const noCitation = () => {}
 
@@ -190,7 +194,8 @@ export default function Journal({ view, navigate, openLetter }: {
   }
 
   return (
-    <div className="journal" data-pane={pane} data-layout={section.layout} data-jd={variant ?? undefined}>
+    <div className="journal" data-pane={pane} data-layout={section.layout} data-jd={variant ?? undefined}
+      data-rib={ribbonPalette ?? undefined} data-cover={cover ?? undefined}>
       <nav className="journal-ribbons" aria-label="Journal sections">
         {sections.map((item) => {
           const { found: count, unread: fresh, total } = progressOf(item.id)

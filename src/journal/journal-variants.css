@@ -201,3 +201,143 @@
   .journal[data-jd=c] .journal-ribbon[aria-current=true] { padding: 8px 10px 22px; box-shadow: inset 0 6px 6px -4px rgb(0 0 0 / .4); }
   .journal[data-jd=c] .journal-ribbon .unread-dot { top: 5px; right: 4px; }
 }
+
+/* ═════════════ Round 2 (direction C): ribbons outside the book, palettes, covers ═════════════
+ * `?jd=c&rib=1|2|5&cover=cloth|leather`. The dialog's own box turns transparent; the cover is
+ * painted by `.overlay-inner::before`, which stops `--hang` short of the dialog's bottom, so the
+ * ribbons come out from under the paper, cross the cover's bottom edge and hang over the backdrop.
+ */
+.overlay-journal:has(.journal[data-rib]) {
+  --hang: 76px;
+  --cover-side: 16px;
+  width: min(1212px, calc(100vw - 16px));
+  height: min(978px, calc(100dvh - 8px));
+  background: transparent; border: 0; box-shadow: none; border-radius: 0;
+}
+.overlay-journal:has(.journal[data-rib]) .overlay-inner { position: relative; isolation: isolate; }
+.overlay-journal:has(.journal[data-rib]) .overlay-inner::before {
+  content: ''; position: absolute; z-index: -1; inset: 0 var(--cover-side) var(--hang); border-radius: 5px;
+  background: var(--journal-cover);
+  box-shadow: 0 26px 50px -10px rgb(0 0 0 / .55), 0 6px 14px rgb(0 0 0 / .3);
+}
+.overlay-journal:has(.journal[data-rib]) .overlay-actions { padding-inline: calc(var(--cover-side) + 22px); }
+.journal[data-jd=c][data-rib] { padding: 0 calc(var(--cover-side) + 22px); grid-template-rows: minmax(0, 1fr) auto; }
+.journal[data-jd=c][data-rib] .journal-spread { z-index: 2; }
+/* The ribbon row: the cover's bottom border (22px), then the hang below the book. */
+.journal[data-jd=c][data-rib] .journal-ribbons {
+  height: calc(22px + var(--hang)); margin-top: -6px; padding: 0; gap: 8px; align-items: flex-start; z-index: 1;
+}
+.journal[data-jd=c][data-rib] .journal-ribbon {
+  justify-content: flex-end; height: 84px; min-width: 100px; padding: 0 10px 15px; filter: none;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 9px), 0 100%);
+  box-shadow: none; transition: height .18s ease-out;
+}
+.journal[data-jd=c][data-rib] .journal-ribbon:hover { height: 89px; padding-bottom: 15px; }
+.journal[data-jd=c][data-rib] .journal-ribbon[aria-current=true] { height: 104px; padding: 0 10px 15px; filter: none; }
+.journal[data-jd=c][data-rib] .journal-ribbon .unread-dot { top: auto; bottom: 46px; left: calc(50% - 3px); right: auto; }
+.journal[data-jd=c][data-rib] .journal-ribbon-count { opacity: 1; }
+/* Silk: a soft sheen across the width and a shadow where it comes out from under the page. */
+.journal[data-jd=c][data-rib] .journal-ribbon::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgb(0 0 0 / .45), transparent 12px),
+    linear-gradient(90deg, rgb(0 0 0 / .14), rgb(255 255 255 / .07) 38%, transparent 60%, rgb(0 0 0 / .14));
+}
+
+/* 1 · All one red: oxblood silk, a shade lighter than the cover; the open ribbon turns accent red. */
+.journal[data-jd=c][data-rib="1"] .journal-ribbon { background-color: #6e1f1f; color: #f6efe1; }
+.journal[data-jd=c][data-rib="1"] .journal-ribbon-count { color: #e9d9c2; }
+.journal[data-jd=c][data-rib="1"] .journal-ribbon[aria-current=true] { background-color: #a11d1d; }
+.journal[data-jd=c][data-rib="1"] .journal-ribbon .unread-dot { background: #f6efe1; }
+
+/* 2 · Cream linen with ink labels; the open ribbon turns accent red with light text. */
+.journal[data-jd=c][data-rib="2"] .journal-ribbon {
+  background-color: #e3dac7; color: #2b2522;
+  background-image: repeating-linear-gradient(90deg, rgb(68 52 40 / .07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / .18) 0 1px, transparent 1px 3px);
+}
+.journal[data-jd=c][data-rib="2"] .journal-ribbon-count { color: #57493f; }
+.journal[data-jd=c][data-rib="2"] .journal-ribbon[aria-current=true] { background-color: #991b1b; color: #f6efe1; }
+.journal[data-jd=c][data-rib="2"] .journal-ribbon[aria-current=true] .journal-ribbon-count { color: #f0dccb; }
+.journal[data-jd=c][data-rib="2"] .journal-ribbon .unread-dot { background: #991b1b; }
+.journal[data-jd=c][data-rib="2"] .journal-ribbon[aria-current=true] .unread-dot { background: #f6efe1; }
+.journal[data-jd=c][data-rib="2"] .journal-ribbon:focus-visible { outline-color: #991b1b; }
+
+/* 5 · Oxblood with a gilt stitched edge; the open ribbon is cream with the same gilt. */
+.journal[data-jd=c][data-rib="5"] .journal-ribbon {
+  --gilt: #c9a24e;
+  background-color: #6e1f1f; color: #f6efe1;
+  background-image:
+    linear-gradient(var(--gilt), var(--gilt)), linear-gradient(var(--gilt), var(--gilt));
+  background-size: 1.5px 100%, 1.5px 100%;
+  background-position: 4px 0, calc(100% - 4px) 0;
+  background-repeat: no-repeat;
+}
+.journal[data-jd=c][data-rib="5"] .journal-ribbon-count { color: #e3cf9c; }
+.journal[data-jd=c][data-rib="5"] .journal-ribbon[aria-current=true] { background-color: #efe5cf; color: #7a1717; --gilt: #b8893a; }
+.journal[data-jd=c][data-rib="5"] .journal-ribbon[aria-current=true] .journal-ribbon-count { color: #6b4f1d; }
+.journal[data-jd=c][data-rib="5"] .journal-ribbon .unread-dot { background: #e3c27a; }
+.journal[data-jd=c][data-rib="5"] .journal-ribbon[aria-current=true] .unread-dot { background: #991b1b; }
+
+/* Page block: stacked page edges under the paper, so the paper reads as many leaves. */
+.journal[data-cover] .journal-spread {
+  box-shadow: inset 0 0 0 1px rgb(74 20 20 / .2),
+    0 1px 0 #ebe3d2, 0 2px 0 #d3c7b0, 0 3px 0 #eae1cf, 0 4px 0 #cbbfa6, 0 5px 0 #e4dbc8, 0 6px 3px rgb(0 0 0 / .4),
+    1px 0 0 #e2d8c4, -1px 0 0 #e2d8c4;
+}
+.journal[data-cover][data-layout=stamps] .journal-spread { box-shadow: inset 0 0 0 1px rgb(20 83 45 / .2), 0 1px 0 #e6e8d8, 0 2px 0 #c9ccb6, 0 3px 0 #e4e6d5, 0 4px 0 #c2c5ad, 0 5px 0 #dfe1cf, 0 6px 3px rgb(0 0 0 / .4); }
+/* A deeper gutter where the pages meet the spine. */
+.journal[data-cover] .journal-left { box-shadow: inset -26px 0 26px -22px rgb(60 20 10 / .6); }
+.journal[data-cover] .journal-right { box-shadow: inset 26px 0 26px -22px rgb(60 20 10 / .6); }
+
+/* Cloth (restrained): book cloth weave, a slight bevel on the boards. */
+.overlay-journal:has(.journal[data-cover=cloth]) .overlay-inner::before {
+  background-color: #4a1414;
+  background-image:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / .035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / .09) 0 1px, transparent 1px 3px),
+    linear-gradient(165deg, #5a1a1a, #431212 55%, #3a0f0f);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), inset 1px 0 0 rgb(255 255 255 / .06), inset 0 -2px 0 rgb(0 0 0 / .35), inset -1px 0 0 rgb(0 0 0 / .3),
+    0 26px 50px -10px rgb(0 0 0 / .55), 0 6px 14px rgb(0 0 0 / .3);
+}
+
+/* Leather (richer): grained, darker at the edges, rubbed corners, a blind-stamped rule. */
+.overlay-journal:has(.journal[data-cover=leather]) .overlay-inner::before {
+  border-radius: 7px;
+  background-color: #4d1813;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .62 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 0 0, rgb(214 150 110 / .34), transparent 90px),
+    radial-gradient(circle at 100% 0, rgb(214 150 110 / .34), transparent 90px),
+    radial-gradient(circle at 0 100%, rgb(214 150 110 / .3), transparent 90px),
+    radial-gradient(circle at 100% 100%, rgb(214 150 110 / .3), transparent 90px),
+    radial-gradient(ellipse at 50% 40%, #5e1f17, #3a110d 80%);
+  box-shadow: inset 0 1px 0 rgb(255 220 190 / .16), inset 0 -3px 0 rgb(0 0 0 / .45), inset 0 0 0 1px rgb(0 0 0 / .4),
+    0 30px 60px -10px rgb(0 0 0 / .6), 0 8px 18px rgb(0 0 0 / .35);
+}
+.overlay-journal:has(.journal[data-cover=leather]) .overlay-inner::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none; border-radius: 4px;
+  inset: 8px calc(var(--cover-side) + 8px) calc(var(--hang) + 8px);
+  border: 1px solid rgb(0 0 0 / .45); box-shadow: 0 1px 0 rgb(255 220 190 / .1), inset 0 1px 0 rgb(255 220 190 / .1);
+}
+.journal[data-cover=leather] .journal-spread {
+  box-shadow: inset 0 0 0 1px rgb(74 20 20 / .25),
+    0 1px 0 #ebe3d2, 0 2px 0 #d3c7b0, 0 3px 0 #eae1cf, 0 4px 0 #cbbfa6, 0 5px 0 #e4dbc8, 0 6px 0 #c8bba1, 0 7px 4px rgb(0 0 0 / .5),
+    2px 0 0 #e2d8c4, 3px 0 0 #c9bda5, -2px 0 0 #e2d8c4, -3px 0 0 #c9bda5;
+}
+
+@media (width <= 640px) {
+  /* Phones: the sheet still ends above the screen's foot, so the ribbons hang out over the dimmed page. */
+  .overlay-journal:has(.journal[data-rib]) { --hang: 60px; --cover-side: 0px; width: 100%; height: 100dvh; }
+  .overlay-journal:has(.journal[data-rib]) .overlay-inner::before { border-radius: 0 0 6px 6px; }
+  .overlay-journal:has(.journal[data-cover=leather]) .overlay-inner::after { display: none; }
+  .overlay-journal:has(.journal[data-rib]) .overlay-actions { padding-inline: 16px; }
+  .journal[data-jd=c][data-rib] { padding: 0 8px; }
+  .journal[data-jd=c][data-rib] .journal-spread { border-radius: 2px; }
+  .journal[data-jd=c][data-rib] .journal-ribbons {
+    height: calc(18px + var(--hang)); margin-top: -6px; padding: 0 6px; gap: 5px; background: none; overflow-x: auto; overflow-y: hidden;
+  }
+  .journal[data-jd=c][data-rib] .journal-ribbon { height: 60px; min-width: 0; padding: 0 10px 12px; font-size: 10px; }
+  .journal[data-jd=c][data-rib] .journal-ribbon:hover { height: 60px; padding: 0 10px 12px; }
+  .journal[data-jd=c][data-rib] .journal-ribbon[aria-current=true] { height: 70px; padding: 0 10px 12px; }
+  .journal[data-jd=c][data-rib] .journal-ribbon .unread-dot { bottom: auto; top: 19px; left: calc(50% - 3px); right: auto; }
+}
