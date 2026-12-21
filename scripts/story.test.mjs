@@ -6,7 +6,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
-import { chapterHref, citationDescription, citedLetterView, citationLabel, citationPages, citationPattern, groupCitations, coverHref, isCoverHash, isWaterPalette, mentionedIds, parseChapterHash, resolveChapterEnd, stepActivationLine, stepScrollBlock, tokenize } from '../src/story/model.ts'
+import { chapterHref, chapterLetterView, citationDescription, citedLetterView, citationLabel, citationPages, citationPattern, groupCitations, coverHref, isCoverHash, isWaterPalette, mentionedIds, parseChapterHash, resolveChapterEnd, stepActivationLine, stepScrollBlock, tokenize } from '../src/story/model.ts'
 import { overlayReducer } from '../src/story/overlay.ts'
 import { journalPane, journalTurn } from '../src/journal/turn.ts'
 import { buildJournalIndex, stepReferences } from '../src/journal/order.ts'
@@ -165,6 +165,18 @@ test('tokenize reads {{entry-id|text}} mentions beside citations and leaves malf
 test('a citation opens the scrolling letter at the page of its earliest cited sentence', () => {
   assert.deepEqual(citedLetterView(['p15-s01', 'p14-s49']), { key: 'page-14', cited: ['p15-s01', 'p14-s49'] })
   assert.deepEqual(citedLetterView(['p20-s01']), { key: 'page-20', cited: ['p20-s01'] })
+})
+
+test('each chapter intro opens the letter at the first sentence its first card cites', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    assert.deepEqual(chapters.map((chapter) => chapterLetterView(chapter).cited[0]),
+      ['p01-s05', 'p02-s18', 'p05-s04', 'p10-s35', 'p15-s20', 'p20-s13'])
+    assert.deepEqual(chapterLetterView(chapters[2]), { key: 'page-5', cited: ['p05-s04'], via: 'chapter start' })
+  } finally {
+    await server.close()
+  }
 })
 
 test('one overlay at a time: a citation from the journal returns to the same journal view', () => {
@@ -649,7 +661,7 @@ test('a card mentions its Field Note inline, with the note glyph, and the entry 
     assert.ok(open.includes(`<h2 id="overlay-title" tabindex="-1">${entry.title}</h2>`))
     assert.match(open, new RegExp(`data-entry="${entry.id}" aria-current="true"`))
     assert.match(open, /aria-current="true">(?:(?!<\/button>).)*?<span class="journal-ribbon-label">Field Notes<\/span> <span class="journal-ribbon-count" aria-hidden="true">1\/\d+<\/span>/)
-    assert.match(open, /Fritz’s letter/)
+    assert.doesNotMatch(open, /Fritz’s letter|journal-letter-link/)
     // Phones show an icon and a short word on each ribbon; both are hidden from screen readers, which hear the full name.
     assert.match(open, /<svg class="journal-ribbon-icon"[^>]*aria-hidden="true"/)
     assert.match(open, /<span class="journal-ribbon-short" aria-hidden="true">Speech<\/span><span class="journal-ribbon-label">Languages<\/span>/)
@@ -1757,7 +1769,7 @@ test('on phones the intro and converter stay reachable with nothing found; the j
     const contents = renderToStaticMarkup(createElement(Journal, { view: { section: 'money' } }))
     assert.match(contents, /data-pane="contents"/)
     assert.match(contents, /<button type="button" class="journal-to-intro"><span>Introduction and converter<\/span><span class="journal-to-intro-progress">0 of 9 found<\/span>/)
-    assert.match(contents, /Fritz’s letter/)
+    assert.doesNotMatch(contents, /Fritz’s letter|journal-letter-link/)
     const intro = renderToStaticMarkup(createElement(Journal, { view: { section: 'money', pane: 'intro' } }))
     assert.match(intro, /data-pane="intro"/)
     assert.match(intro, /<button type="button" class="journal-back">← Badges<\/button>[\s\S]+<h2 id="overlay-title" tabindex="-1">Money<\/h2>[\s\S]+Currency Converter/)

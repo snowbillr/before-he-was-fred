@@ -513,6 +513,9 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .intro h1 { font-size: clamp(40px, 4.4vw, 64px); line-height: 1.05; font-weight: 700; }
 .intro-date { color: var(--color-ink-2); font-size: 15px; margin: 13px 0 20px; }
 .intro-dek { font-size: 18px; line-height: 1.65; color: var(--color-ink-2); margin-bottom: 22px; }
+/* Opens the letter where the chapter starts; set like the cover's letter link. */
+.intro-letter { display: block; margin: -8px 0 18px; padding: 6px 0; color: var(--color-accent); font: 15px/1.3 var(--font-typewriter); text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.intro-letter:hover { text-decoration-thickness: 2px; }
 .scroll-hint { font: 11px var(--font-typewriter); color: var(--color-ink-2); letter-spacing: .2em; text-transform: uppercase; }
 .story-card h2 { font-size: clamp(25px, 3vw, 30px); line-height: 1.13; font-weight: 700; }
 .transport { color: var(--color-ink-2); font-size: 14px; margin-top: 6px; }
@@ -788,13 +791,11 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .journal-ribbon[aria-current=true] .unread-dot { background: var(--color-accent); }
 .journal-button .unread-dot { align-self: center; margin-left: -.2em; }
 /* Foot of the contents page: the letter link. */
-.journal-footer { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
 /* Phone-only page switches and the section name on the contents page; wider screens show both pages. */
 .journal-to-intro { display: none; }
 .journal-contents-section { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* A page with more below the fold fades out at the bottom edge, so the cut-off row reads as "scroll". */
 .journal-page[data-more] { mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), rgb(0 0 0 / .25)); }
-.journal-letter-link button { color: var(--color-accent); font: 14px var(--font-typewriter); padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; }
 .entry-heading-badge { display: flex; align-items: center; gap: 14px; margin: 5px 0 14px; }
 .entry-heading-badge h2 { margin: 0; }
 .entry-badge { flex: none; width: 52px; height: 52px; padding: 7px; border: 1px solid rgb(153 27 27 / .35); border-radius: 50%; color: var(--color-accent); background: rgb(255 255 255 / .5); }
@@ -1204,6 +1205,7 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
   .intro h1 { font-size: 30px; }
   .intro-date { margin: 8px 0 12px; }
   .intro-dek { font-size: 16px; line-height: 1.55; margin-bottom: 14px; }
+  .intro-letter { margin: -4px 0 12px; font-size: 14px; }
   .chapter-end { min-height: 60svh; }
   /* "Continue" lines up with the cards, clear of the date in the corner. The Fred chapter's
      buttons stay centred: the date is hidden there. */

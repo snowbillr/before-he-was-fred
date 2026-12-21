@@ -159,6 +159,16 @@ const citationSentence = (id: SentenceId) => Number(id.slice(5))
 export const citedLetterView = (cited: SentenceId[]): LetterView =>
   ({ key: `page-${Math.min(...cited.map(citationPage))}`, cited })
 
+/**
+ * Where a chapter starts in the letter: the first sentence its first card cites, marked so the
+ * letter opens with it on the reading line.
+ */
+export function chapterLetterView(chapter: Chapter): LetterView {
+  const first = chapter.steps[0].paragraphs.flatMap(tokenize).find((token) => token.kind === 'cite')
+  if (!first) throw new Error(`Chapter ${chapter.id}: its first card cites no letter sentence`)
+  return { ...citedLetterView([first.id]), via: 'chapter start' }
+}
+
 /** The distinct letter pages a citation group cites, in ascending order. */
 export function citationPages(ids: SentenceId[]) {
   return [...new Set(ids.map(citationPage))].sort((a, b) => a - b)

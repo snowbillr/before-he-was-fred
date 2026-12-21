@@ -4,7 +4,6 @@ import { Paragraph } from '../story/Paragraph'
 import { singlePageJournal } from '../story/preferences'
 import { citedLetterView } from '../story/model'
 import type { SentenceId } from '../story/model'
-import { letterStart } from '../story/overlay'
 import type { JournalResume, JournalView, LetterView } from '../story/overlay'
 import { Badge } from './Badge'
 import type { BadgeState } from './Badge'
@@ -92,7 +91,6 @@ export default function Journal({ view, navigate, openLetter }: {
   const right = useRef<HTMLElement>(null)
   const spread = useRef<HTMLDivElement>(null)
   const grid = useRef<HTMLOListElement>(null)
-  const letterLink = useRef<HTMLButtonElement>(null)
   useMoreBelow(left, right)
   const shown = useRef<{ section: JournalView['section']; page: number; pane: JournalPane; entryId?: string } | undefined>(undefined)
   const section = getSection(view.section)
@@ -152,7 +150,7 @@ export default function Journal({ view, navigate, openLetter }: {
         restoreScroll(spread.current, resume.scroll.spread)
         const citation = resume.citationIndex === undefined ? undefined
           : left.current?.querySelectorAll<HTMLButtonElement>('.citation')[resume.citationIndex]
-        ;(citation ?? letterLink.current)?.focus({ preventScroll: true })
+        citation?.focus({ preventScroll: true })
       } else {
         right.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' })
       }
@@ -309,13 +307,6 @@ export default function Journal({ view, navigate, openLetter }: {
             })}
           </ol>
           )}
-          <div className="journal-footer">
-            <p className="journal-letter-link">
-              <button type="button" ref={letterLink} onClick={() => openLetter(letterStart, here())}>
-                Fritz’s letter →
-              </button>
-            </p>
-          </div>
         </section>
       </div>
     </div>
