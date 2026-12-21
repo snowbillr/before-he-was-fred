@@ -1,4 +1,5 @@
 import type { JournalEntry } from '../../model'
+import pasinlerSheet from './pasinler-sheet-1941-tahir.webp'
 import tahirMap from './tahir-mountains-map.webp'
 
 export default {
@@ -17,6 +18,14 @@ export default {
     license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
     diagram: true,
   },
+  additionalFigures: [{
+    src: pasinlerSheet,
+    alt: 'Detail of an old topographic map with brown contours: the main road climbs from Velibaba Pass past Hedik and the Kız Kasan Pass over Saç Hill to the village of Tahir, with an arrow marked Eleşkirt at the edge.',
+    caption: 'The road over the mountains on a map of the time: from the Velibaba Pass past Hedik, over Saç Hill by the Kız Kasan Pass, down to the village of Tahir and on toward Eleşkirt. Detail of the Pasinler sheet, compiled by the British War Office in 1941 and reprinted by the U.S. Army Map Service in 1943.',
+    creator: 'Geographical Section, General Staff (War Office), 1941; U.S. Army Map Service, 1943; University of Texas Libraries', source: 'https://maps.lib.utexas.edu/maps/ams/turkey/',
+    license: 'Public domain', licenseUrl: 'https://maps.lib.utexas.edu/maps/faq.html',
+    diagram: true,
+  }],
   sources: [
     { label: 'Serhat Development Agency (SERKA), Ağrı Turizm Keşif Rehberi (2012), PDF', url: 'https://www.serka.gov.tr/assets/upload/dosyalar/agri-turizm-kesif-rehberi.pdf' },
     { label: 'Türkiye Kültür Portalı, Tahir Geçidi Şehitliği (culture inventory, Ağrı)', url: 'https://kulturportali.gov.tr/turkiye/agri/kulturenvanteri/tahir-gecidi-sehitligi' },
