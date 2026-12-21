@@ -19,11 +19,18 @@ export interface MapView {
   offset: Coordinate
 }
 
-export const coverMapSize: Coordinate = [1000, 625]
-
-export function coverMapProjection() {
-  return geoOrthographic().rotate([12, -38]).scale(560).translate([505, 250])
-    .clipExtent([[0, 0], coverMapSize])
+/**
+ * The cover map's projection, fitted to the map's actual size in CSS pixels so it is never stretched.
+ * The route fills the top half of the box (the rest fades out under the title), clear of the
+ * Journal button above it and with room for the endpoint labels beside it.
+ */
+export function coverMapProjection([width, height]: Coordinate, route: GeoJSON.LineString) {
+  const inset = Math.max(24, width * .1)
+  const top = 64
+  const bottom = Math.max(top + 40, height * .48)
+  return geoOrthographic().rotate([12, -38])
+    .fitExtent([[inset, top], [width - inset, bottom]], route)
+    .clipExtent([[0, 0], [width, height]])
 }
 
 /**

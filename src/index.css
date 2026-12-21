@@ -85,7 +85,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .cover-map {
   position: relative;
   z-index: -1;
-  height: clamp(8.75rem, 32vw, 14rem);
+  height: clamp(10rem, 42vw, 15rem);
   pointer-events: none;
 }
 .cover-map svg {
@@ -99,16 +99,18 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .cover-map .map-sea { opacity: .5; }
 .cover-map .map-land { opacity: .68; }
 .cover-map .map-border { opacity: .65; }
+/* The map is drawn in CSS pixels, so its lines grow a little on large screens. */
+.cover-map .map-graticule { stroke-width: max(.6px, .05vw); }
 .cover-route, .cover-map-pin { stroke: var(--color-accent); }
 .cover-route { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.cover-route { stroke-width: 2.5; opacity: .8; animation: trace-cover-route 4.8s linear both; }
-.cover-map-pin { fill: var(--color-paper); opacity: .75; }
+.cover-route { stroke-width: clamp(2px, .2vw, 4.5px); opacity: .8; animation: trace-cover-route 4.8s linear both; }
+.cover-map-pin { fill: var(--color-paper); opacity: .75; stroke-width: clamp(1px, .1vw, 2px); }
 .cover-map-label {
   fill: var(--color-ink-2);
   stroke: var(--color-paper);
   stroke-width: 3;
   paint-order: stroke;
-  font: 17px var(--font-typewriter);
+  font: clamp(13px, .4rem + .7vw, 28px) var(--font-typewriter);
 }
 @keyframes trace-cover-route {
   from { stroke-dasharray: 1; stroke-dashoffset: 1; }
@@ -136,6 +138,8 @@ html:has(.cover) { scrollbar-gutter: auto; }
   text-underline-offset: 3px;
 }
 .cover-letter:hover { text-decoration-thickness: 2px; }
+/* On phones the link wraps under the button: line it up with the text instead of indenting it. */
+@media (max-width: 26em) { .cover-letter { margin-left: 0; padding-inline: 0; } }
 .cover-begin {
   display: inline-flex;
   align-items: center;
@@ -210,21 +214,14 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .cover-portrait figcaption { margin-top: 8px; font-size: .875rem; line-height: 1.3; }
 .cover-portrait small { display: block; margin-top: 6px; font: 10px/1.35 var(--font-typewriter); }
 .cover-portrait a { text-decoration: underline; }
-@media (max-width: 680px) {
-  .cover-map-label { font-size: 28px; }
-  .cover-map svg g:last-child .cover-map-label {
-    text-anchor: middle;
-    transform: translateY(10px);
-  }
-}
-@media (min-width: 43em) and (max-width: 1099px) and (min-height: 40em) {
+/* Tablets, and desktop windows too tall and narrow for the side-by-side cover below. */
+@media (min-width: 43em) and (min-height: 40em) and (not ((min-width: 1000px) and (min-height: 36em) and (min-aspect-ratio: 5/4))) {
   .cover {
     grid-template-rows: minmax(clamp(14rem, 32svh, 25rem), 1fr) auto auto;
     justify-items: center;
   }
   .cover-map { justify-self: stretch; height: auto; }
   .cover-map svg { height: 170%; }
-  .cover-map-label { font-size: 21px; }
   .cover-header { width: min(88%, 36rem); margin: 0 0 24px; text-align: center; }
   .cover h1 { font-size: clamp(3rem, min(7.5vw, 8svh), 4.5rem); }
   .cover-dek { margin-inline: auto; }
@@ -248,7 +245,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
     .cover-figure figcaption { margin: 0; }
     .cover-portrait {
       display: grid;
-      grid-template-columns: clamp(7rem, 18svh, 10rem) min(60%, 16rem);
+      grid-template-columns: clamp(7rem, 18svh, 10rem) min(16rem, 45vw);
       align-items: center;
       gap: .75rem;
       width: auto;
@@ -257,7 +254,8 @@ html:has(.cover) { scrollbar-gutter: auto; }
     .cover-portrait figcaption { margin: 0; }
   }
 }
-@media (min-width: 1100px) and (min-height: 700px) and (min-height: 35em) and (min-aspect-ratio: 7/5) {
+/* Desktops and landscape tablets: the map fills the cover, with the portrait beside the title. */
+@media (min-width: 1000px) and (min-height: 36em) and (min-aspect-ratio: 5/4) {
   .cover {
     grid-template: 48svh auto / minmax(0, 1fr) auto;
     align-items: center;
@@ -297,7 +295,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
   .cover-carousel-image { height: auto; min-height: 0; }
   .cover-carousel-image img { position: absolute; inset: 0; }
   .cover-figure figcaption { font-size: clamp(.8125rem, 1.65vh, .875rem); }
-  .cover-portrait { grid-area: 2 / 2; width: clamp(13rem, 22vw, 18rem); margin: 0; rotate: 3deg; }
+  .cover-portrait { grid-area: 2 / 2; width: clamp(12rem, min(22vw, 36svh), 18rem); margin: 0; rotate: 3deg; }
   .cover-portrait figcaption { font-size: clamp(.8125rem, 1.65vh, .875rem); }
 }
 
