@@ -1,6 +1,6 @@
 import type { JournalEntry } from '../../model'
 import skatJacks from './skat-jacks.svg'
-import unterOfAcorns from './unter-of-acorns-1870.webp'
+import unterOfAcorns from './unter-of-acorns-1870-upper.webp'
 
 export default {
   id: 'skat',
@@ -33,9 +33,9 @@ export default {
     license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', diagram: true,
   },
   additionalFigures: [{
-    src: unterOfAcorns, alt: 'An old German-suited playing card, the Unter of Acorns: a double-ended figure in a green hat with acorn suit marks',
-    caption: 'The Unter of Acorns, the highest jack in German-suited Skat, from a German-suited deck of about 1870 (Bibliothèque nationale de France). Fritz finally got his Skat game aboard the Conte di Savoia.',
+    src: unterOfAcorns, alt: 'The upper half of an old German-suited playing card, the Unter of Acorns: a young man in a green hat holding a staff, beside an acorn suit mark',
+    caption: 'The Unter of Acorns, the highest jack in German-suited Skat, from a German-suited deck of about 1870 (Bibliothèque nationale de France; the upper half of the double-ended card). Fritz finally got his Skat game aboard the Conte di Savoia.',
     creator: 'Unknown card maker / Bibliothèque nationale de France', source: 'https://commons.wikimedia.org/wiki/File:Ni%C5%BCnik_%C5%BCo%C5%82%C4%99dny_z_wzoru_wuntuberskiego.png',
-    license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', diagram: true,
   }],
 } satisfies JournalEntry

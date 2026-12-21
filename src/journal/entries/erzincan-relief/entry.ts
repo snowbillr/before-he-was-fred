@@ -1,4 +1,6 @@
 import type { JournalEntry } from '../../model'
+import ruins from './erzincan-ruins-1939.webp'
+import saltRuins from './salt-anatolia-ruins-1939.webp'
 import vakitFrontPage from './vakit-1939-12-28.jpg'
 
 export default {
@@ -6,7 +8,7 @@ export default {
   section: 'notes',
   title: 'The 1939 Erzincan Earthquake',
   paragraphs: [
-    'The earthquake struck at 1:57 a.m. local time on December 27, 1939. International catalogs such as the USGS list it as 23:57 UTC on December 26; that is the same moment, not a disagreement about the date.',
+    'The earthquake struck at 1:57 a.m. local time on December 27, 1939.',
     'Fritz was not there. He passed through the city about sixteen days later, and only in hindsight did he write that without their delays they would have landed “right in the middle of the earthquake.”[[p07-s03]][[p07-s04]]',
   ],
   timeline: true,
@@ -50,6 +52,20 @@ export default {
     },
   ],
   figure: {
+    src: ruins,
+    alt: 'A field of rubble and broken walls in a town, with a few damaged buildings and a fortress wall standing behind.',
+    caption: 'Erzincan in ruins after the earthquake of December 1939. About sixteen days after the quake, Fritz walked through the destroyed city during a four-hour stop.',
+    creator: 'Unknown photographer; Marmara University collection, via the “1939 Events Collage” on Wikimedia Commons', source: 'https://commons.wikimedia.org/wiki/File:1939_Events_Collage_V_1.1.jpg',
+    license: 'PD-Turkey', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Turkey',
+  },
+  additionalFigures: [{
+    src: saltRuins,
+    alt: 'Soldiers and townspeople stand beside the wreckage of collapsed timber-and-mud houses under bare winter trees, above a printed caption in French.',
+    caption: '“Central Anatolia covered with ruins by the earthquake of December 27”: one of three press photographs on a page captioned in French, from the SALT Research archive in Istanbul.',
+    creator: 'Unknown photographer (photo no. 39.671); SALT Research, FFTDOC01423A3', source: 'https://archives.saltresearch.org/handle/123456789/26001',
+    license: 'Rights status unknown', licenseUrl: 'https://archives.saltresearch.org/handle/123456789/26001',
+    diagram: true,
+  }, {
     src: vakitFrontPage,
     alt: 'Masthead and banner headline from the front page of the Istanbul newspaper Vakit, dated Thursday, 28 Birincikânun 1939.',
     caption: 'Vakit (Istanbul), Thursday, December 28, 1939, the day after the earthquake: masthead and headline only, translated above. The masthead’s “Birincikânun” is the old Turkish name for December, although Commons catalogs the scan as January. The page reports the first, early casualty figures.',
@@ -57,7 +73,7 @@ export default {
     source: 'https://commons.wikimedia.org/wiki/File:Vakit_1939_birincikanun_28.pdf',
     license: 'PD-Turkey', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Turkey',
     diagram: true,
-  },
+  }],
   sources: [
     { label: 'USGS, Historic Earthquakes: Erzincan, Turkey, 1939 December 26 23:57 UTC (archived page)', url: 'https://webarchive.library.unt.edu/web/20090509190328/http://earthquake.usgs.gov/regional/world/events/1939_12_26.php' },
     { label: 'Tanfer Emin Tunç and Gökhan Tunç, “Transferring Technical Knowledge to Turkey: American Engineers, Scientific Experts, and the Erzincan Earthquake of 1939,” Notes and Records 76, no. 3 (2022): 387–406', url: 'https://doi.org/10.1098/rsnr.2020.0054' },

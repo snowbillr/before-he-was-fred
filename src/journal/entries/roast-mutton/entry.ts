@@ -4,7 +4,7 @@ export default {
   id: 'roast-mutton',
   section: 'food',
   title: 'Roast mutton',
-  icon: { paths: 'M13.2 12.8C15.8 10.2 16 6 13.8 4S7.8 2.2 5.2 4.8 2 10.2 4 12.4s6.6 2.9 9.2.4ZM13.2 12.8l4.3 4.3M17 15.6a1.5 1.5 0 1 1 2.4 1.9 1.5 1.5 0 1 1-1.9 2.4' },
+  icon: { paths: 'M2.5 20h19M15.6 9.9C12.8 7.4 4.6 7.8 3.6 13.6c-.6 3.4 2 5.3 5.2 5 3.6-.3 6.3-3.1 8.1-5.4ZM15.6 9.9l3.1-3.1M16.9 13.2l3.1-3.1M18.7 6.8a1.4 1.4 0 1 1 1.9 1.9 1.4 1.4 0 1 1-.6 1.4M7.2 11.6l2.6 2.6M10.2 10.6l2.8 2.8M5.6 14.6l1.8 1.8' },
   paragraphs: [
     'On the first day of the sled journey from Karaköse, after 35 km, they reached Eleşkirt, which Fritz typed “Alaskirt.”[[p08-s10]] There they ate roasted legs of mutton, “the only edible thing in the local kitchen.”[[p08-s11]]',
   ],

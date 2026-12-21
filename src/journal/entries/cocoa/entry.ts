@@ -13,6 +13,6 @@ export default {
     src: cadburyCocoa, alt: 'A drawing of a snowy inn yard where a woman hands a steaming cup up to passengers on a horse-drawn coach, above the words Cadbury’s Cocoa',
     caption: 'An advertisement for Cadbury’s Cocoa drawn by Cecil Aldin, from The Illustrated London News, January 20, 1900: winter travelers are handed a hot cup at a snowy inn.',
     creator: 'Cecil Aldin', source: 'https://commons.wikimedia.org/wiki/File:Cadbury_cocoa_ad_1900.jpg',
-    license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Art',
+    license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Art', diagram: true,
   },
 } satisfies JournalEntry

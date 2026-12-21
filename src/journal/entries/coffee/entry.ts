@@ -1,5 +1,5 @@
 import type { JournalEntry } from '../../model'
-import ataturkCoffee from './ataturk-coffee-1930.webp'
+import cezve from './turkish-coffee-cezve.webp'
 
 export default {
   id: 'coffee',
@@ -11,9 +11,9 @@ export default {
     'Coffee turns up again aboard the Egitto out of Piraeus. The food was not up to the “luxury steamer,” and they were so starved that they ordered coffee with buttered {{rolls|rolls}}.[[p20-s07]][[p20-s08]]',
   ],
   figure: {
-    src: ataturkCoffee, alt: 'Atatürk, in a dark suit and hat, sips from a small coffee cup beside a small white table',
-    caption: 'Mustafa Kemal Atatürk drinking Turkish coffee on June 2, 1930.',
-    creator: 'Unknown photographer', source: 'https://commons.wikimedia.org/wiki/File:Atat%C3%BCrk_drinking_Turkish_coffee,_1930.jpg',
-    license: 'PD-Turkey', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Turkey',
+    src: cezve, alt: 'Foamy Turkish coffee being poured from a hammered copper cezve into a small flowered porcelain cup on a saucer',
+    caption: 'Turkish coffee poured from a copper cezve, the small long-handled pot it is brewed in, into the cup it is drunk from. Modern photograph, cropped.',
+    creator: 'Müslüm Bayburs', source: 'https://commons.wikimedia.org/wiki/File:T%C3%BCrk_Kahvesi_-_Bakir_Cezve.jpg',
+    license: 'CC BY-SA 3.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', modern: true,
   },
 } satisfies JournalEntry

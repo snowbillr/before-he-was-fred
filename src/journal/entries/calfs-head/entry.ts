@@ -1,5 +1,5 @@
 import type { JournalEntry } from '../../model'
-import calfsHead from './caillebotte-calfs-head.webp'
+import calfsHead from './caillebotte-calfs-head-full.webp'
 
 export default {
   id: 'calfs-head',
@@ -11,9 +11,9 @@ export default {
     'Their host snipped off scraps of meat with a pocketknife, which they ate “with hunger and disgust”; the provisions they had bought in Karaköse were running out.[[p09-s28]]',
   ],
   figure: {
-    src: calfsHead, alt: 'A painting of a skinned, pale calf’s head hanging from a hook against a grey-blue wall',
-    caption: 'Gustave Caillebotte, Calf’s Head and Ox Tongue (detail), about 1882 (Art Institute of Chicago): a French butcher’s-shop still life.',
+    src: calfsHead, alt: 'A painting of a skinned, pale calf’s head hanging from a hook against a grey-blue wall, beside an ox tongue on another hook',
+    caption: 'Gustave Caillebotte, Calf’s Head and Ox Tongue, about 1882 (Art Institute of Chicago): a French butcher’s-shop still life, with the skinned calf’s head on the right.',
     creator: 'Gustave Caillebotte / Art Institute of Chicago', source: 'https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Calf%27s_Head_and_Ox_Tongue_-_1999.561_-_Art_Institute_of_Chicago.jpg',
-    license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Art',
+    license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Art', diagram: true,
   },
 } satisfies JournalEntry

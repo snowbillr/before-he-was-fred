@@ -19,7 +19,7 @@ export default {
   },
   additionalFigures: [{
     src: fruitStall, alt: 'Men in turbans and caps sit in front of a market stall heaped with melons and baskets of goods',
-    caption: 'A fruit and dry-goods stall in Persia, photographed by Antoin Sevruguin, who worked in Tehran until his death in 1933. Fritz’s pistachios came from home in Tehran, carried in his briefcase.',
+    caption: 'A fruit and dry-goods stall in Persia, before 1933. Fritz’s pistachios came from home in Tehran, carried in his briefcase.',
     creator: 'Antoin Sevruguin', source: 'https://commons.wikimedia.org/wiki/File:Antoin_Sevruguin_fruitseller.jpg',
     license: 'Public domain', licenseUrl: 'https://commons.wikimedia.org/wiki/File:Antoin_Sevruguin_fruitseller.jpg',
   }],
