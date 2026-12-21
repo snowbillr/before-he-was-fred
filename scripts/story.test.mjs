@@ -1128,6 +1128,36 @@ test('the cover route fits every screen size, clear of the Journal button, the t
   }
 })
 
+/** A WebP's pixel size from its header: lossy (VP8), lossless (VP8L) or extended (VP8X). */
+function webpSize(bytes) {
+  assert.equal(bytes.toString('ascii', 0, 4), 'RIFF')
+  assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
+  const chunk = bytes.toString('ascii', 12, 16)
+  if (chunk === 'VP8X') return [1 + bytes.readUIntLE(24, 3), 1 + bytes.readUIntLE(27, 3)]
+  if (chunk === 'VP8L') {
+    const bits = bytes.readUInt32LE(21)
+    return [1 + (bits & 0x3fff), 1 + ((bits >> 14) & 0x3fff)]
+  }
+  assert.equal(chunk, 'VP8 ')
+  return [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff]
+}
+
+test('figures shown whole declare their real size, so the page does not jump when they load', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    const figures = chapters.flatMap((chapter) => chapter.steps.flatMap((step) => [step.figure, ...(step.additionalFigures ?? [])]))
+      .filter((figure) => figure?.width !== undefined || figure?.diagram)
+    assert.ok(figures.some((figure) => figure.diagram), 'the chapters have diagram figures to check')
+    for (const figure of figures) {
+      const file = new URL(`..${figure.src.split('?')[0].replace(/^\/before-he-was-fred/, '')}`, import.meta.url)
+      assert.deepEqual([figure.width, figure.height], webpSize(readFileSync(file)), figure.src)
+    }
+  } finally {
+    await server.close()
+  }
+})
+
 test('step jumps align tall cards to the top while centering shorter cards on desktop', () => {
   assert.equal(stepScrollBlock({ index: -1, stacked: false, viewportHeight: 900, cardHeight: 500 }), 'start')
   assert.equal(stepScrollBlock({ index: 0, stacked: true, viewportHeight: 844, cardHeight: 500 }), 'start')

@@ -10,11 +10,17 @@ const https = /^https:\/\//
 export const isSlug = (value) => typeof value === 'string' && slug.test(value)
 export const filled = (value) => typeof value === 'string' && value.trim().length > 0
 
-export function validateFigure(figure, path, check) {
+/** `sized`: the figure sits in a chapter card, where an image arriving late would move the card the reader is on. */
+export function validateFigure(figure, path, check, { sized = false } = {}) {
   const { src, alt, caption, creator, source, license: rights, licenseUrl } = figure ?? {}
   check([src, alt, caption, creator].every(filled) && https.test(source) &&
     https.test(licenseUrl) && LICENSES.includes(rights), path, 'figure needs an image, alt text, caption, creator, source and open license')
   check(figure?.diagram === undefined || typeof figure.diagram === 'boolean', path, 'figure.diagram must be a boolean')
+  const size = [figure?.width, figure?.height]
+  check(size.every((value) => value === undefined) || size.every((value) => Number.isInteger(value) && value > 0), path,
+    'figure.width and figure.height must both be positive whole numbers of pixels')
+  check(!sized || !figure?.diagram || size.every((value) => value !== undefined), path,
+    'a diagram figure needs width and height, so its space is held before the image loads')
 }
 
 export function validateCitations(paragraph, path, { citationPattern, getCitation }, check) {

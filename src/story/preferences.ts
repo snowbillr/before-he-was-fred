@@ -10,8 +10,10 @@ function media(query: string): MediaQueryList {
 export const reducedMotion = media('(prefers-reduced-motion: reduce)')
 /** The map pins above the story instead of beside it. */
 export const stackedLayout = media('(width < 1024px)')
-/** The journal and the letter show one page at a time; matches their CSS breakpoint. */
+/** The letter stacks its scan above the text; matches its CSS breakpoint. */
 export const phoneLayout = media('(width <= 640px)')
+/** The journal shows one page at a time, on phones either way up; matches its CSS breakpoint. */
+export const singlePageJournal = media('(width <= 640px), (height <= 30em)')
 
 function useMedia(query: MediaQueryList) {
   return useSyncExternalStore((listener) => {

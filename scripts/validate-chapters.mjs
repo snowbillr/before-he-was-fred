@@ -75,10 +75,10 @@ try {
         check(filled(step.transport.label) && step.transport.modes.length > 0 &&
           step.transport.modes.every((mode) => allowedModes.has(mode)), path, 'invalid transport')
       }
-      if (step.figure) validateFigure(step.figure, path, check)
+      if (step.figure) validateFigure(step.figure, path, check, { sized: true })
       if (step.additionalFigures !== undefined) {
         check(Array.isArray(step.additionalFigures), path, 'additionalFigures must be an array')
-        if (Array.isArray(step.additionalFigures)) step.additionalFigures.forEach((figure, index) => validateFigure(figure, `${path}/additional figure ${index + 1}`, check))
+        if (Array.isArray(step.additionalFigures)) step.additionalFigures.forEach((figure, index) => validateFigure(figure, `${path}/additional figure ${index + 1}`, check, { sized: true }))
       }
       check(step.paragraphs.length > 0 && step.paragraphs.every(filled), path, 'narrative paragraphs must not be empty')
       for (const paragraph of [...step.paragraphs, ...(step.context?.paragraphs ?? [])]) {
