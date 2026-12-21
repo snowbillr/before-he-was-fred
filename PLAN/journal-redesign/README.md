@@ -145,3 +145,23 @@ The user picked the **leather** cover, and for the ribbons **palette 5's colours
 | ![](round-3/leather-rib6-desktop-buses.webp) | ![](round-3/leather-rib6-desktop-money.webp) |
 | **Passport** | **Phone (ribbons on hold)** |
 | ![](round-3/leather-rib6-desktop-passport.webp) | ![](round-3/leather-rib6-phone-buses.webp) |
+
+(Fix after the first round-3 push: the equal-pages rule had also applied on phones and put both pages side by side there. It is now desktop only (`width > 640px`), and `round-3/leather-rib6-phone-buses.webp` has been retaken.)
+
+### Phone navigation (`&m=1…5`)
+
+These are mock-ups of how to make the sections easier to discover on a phone than the sideways-scrolling ribbons. They all use the leather cover and rib 6: `?jd=c&rib=6&cover=leather&m=1`, and so on. Screenshots are the Buses entry at 390×844 ([`shoot-mobile.mjs`](shoot-mobile.mjs)).
+
+| 1 · All seven fit | 2 · Two staggered rows | 3 · Scroll hint | 4 · Sections ribbon (closed) | 4 · (open) | 5 · Thumb index |
+|---|---|---|---|---|---|
+| ![](round-3/mobile/m1-buses.webp) | ![](round-3/mobile/m2-buses.webp) | ![](round-3/mobile/m3-buses.webp) | ![](round-3/mobile/m4-buses.webp) | ![](round-3/mobile/m4-buses-open.webp) | ![](round-3/mobile/m5-buses.webp) |
+
+1. **All seven fit, with icons.** Seven narrower ribbons (about 49 px wide, 66 px hanging; the open one 78 px), each with an icon and a short label: Notes, Travel, Food, Languages, Money, Games, Passport. Nothing scrolls. The full name and count are still there for screen readers. "LANGUAGES" is the tightest fit, at 8 px type.
+2. **Two staggered rows.** Full labels and counts. Notes, Food, Money and Passport hang short in front; Getting There, Languages and Games hang longer from behind them, in the gaps, so reading left to right still follows section order. It costs about 40 px more height under the book than option 1.
+3. **Visible scroll hint.** The same scrolling row as before, but the ribbon cut off at the right edge fades out, a cream chevron sits on it, and on first open the row nudges left and back once (1.2 s; none with `prefers-reduced-motion`, which is why the screenshot is still). The chevron doesn't yet hide at the end of the row.
+4. **One ribbon that opens the rest.** A single cream "Sections · Getting There ▾" ribbon hangs below the book. Tapping it opens a contents card of all seven sections (icon, name, count, unread dot, the current one marked), set on the book's paper above the ribbon. Choosing one closes it. This is the tidiest look, but it hides the other sections behind a tap, and the card isn't yet modal (no Esc or outside tap to close).
+5. **Thumb index (my alternative).** Like a dictionary's thumb index, small linen tabs with icons stick out of the page's outer edge, down the right-hand side. All seven are always in view, at your thumb, and nothing hangs below the book, so the page gets the full height back. The page is about 42 px narrower, and the tabs are 36 × 54 px (42 px wide when open), just under the 44 px guideline.
+
+**My pick: 1.** It keeps the ribbons hanging out of the book like the desktop, shows every section at once without a tap or a scroll, and the icons match the badges' drawing style. 5 is the strongest non-ribbon option.
+
+All five show the dimmed story through the gap below the sheet. With the ribbons hanging there the space can look busy; the final version could darken it further on phones.

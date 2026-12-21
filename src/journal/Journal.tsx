@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { Paragraph } from '../story/Paragraph'
 import { phoneLayout } from '../story/preferences'
@@ -26,6 +26,18 @@ const variant = flags.get('jd')
 /** Round 2 (direction C): `rib=1|2|5` ribbon palette, `cover=cloth|leather` cover treatment; either hangs the ribbons outside the book. */
 const cover = flags.get('cover')
 const ribbonPalette = flags.get('rib') ?? (cover ? '1' : null)
+/** Round 3 phone navigation mock-ups: `m=1|2|3|4|5`. */
+const phoneNav = flags.get('m')
+/** Prototype only (m=1, m=5): a 24×24 stroke icon and a short label for each section. */
+const sectionMarks: Record<string, { short: string; paths: string }> = {
+  notes: { short: 'Notes', paths: 'M3 6.5c3-1.5 6-1.5 9 0v12c-3-1.5-6-1.5-9 0ZM21 6.5c-3-1.5-6-1.5-9 0v12c3-1.5 6-1.5 9 0Z' },
+  transport: { short: 'Travel', paths: 'M3 16v-3.5l2.5-4.5h8l3.5 4.5h3.5V16ZM9.5 8v4.5M4 12.5h13M5.5 16.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M14.5 16.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0' },
+  food: { short: 'Food', paths: 'M7.5 6.5h9c0 2-1.7 3-1.7 4.3 0 1.2 2.2 2.2 2.2 4.6a2.6 2.6 0 0 1-2.6 2.6H9.6A2.6 2.6 0 0 1 7 15.4c0-2.4 2.2-3.4 2.2-4.6 0-1.3-1.7-2.3-1.7-4.3ZM8.2 14h7.6M3.5 20.5h17M10.5 4.5c-.6-.8.6-1.6 0-2.4M13.5 4.5c-.6-.8.6-1.6 0-2.4' },
+  languages: { short: 'Languages', paths: 'M4 5.5h16v10H10l-4 3.5v-3.5H4ZM8 9.5h8M8 12.5h5' },
+  money: { short: 'Money', paths: 'M18.5 12a6.5 6.5 0 1 1-13 0a6.5 6.5 0 1 1 13 0ZM15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0Z' },
+  games: { short: 'Games', paths: 'M6 3.5h12v17H6ZM12 7.5c-2.2 2.2-3.8 3.3-3.8 5a2 2 0 0 0 3.4 1.4L11 16.5h2l-.6-2.6a2 2 0 0 0 3.4-1.4c0-1.7-1.6-2.8-3.8-5Z' },
+  stamps: { short: 'Passport', paths: 'M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17ZM12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10ZM9.5 12h5' },
+}
 const sectionOrder = sections.map(({ id }) => id)
 const noCitation = () => {}
 
@@ -94,6 +106,7 @@ export default function Journal({ view, navigate, openLetter }: {
   navigate: (view: JournalView) => void
   openLetter: (view: LetterView, returnTo: JournalView) => void
 }) {
+  const [fanOpen, setFanOpen] = useState(false)
   const left = useRef<HTMLElement>(null)
   const right = useRef<HTMLElement>(null)
   const spread = useRef<HTMLDivElement>(null)
@@ -195,14 +208,26 @@ export default function Journal({ view, navigate, openLetter }: {
 
   return (
     <div className="journal" data-pane={pane} data-layout={section.layout} data-jd={variant ?? undefined}
-      data-rib={ribbonPalette ?? undefined} data-cover={cover ?? undefined}>
-      <nav className="journal-ribbons" aria-label="Journal sections">
+      data-rib={ribbonPalette ?? undefined} data-cover={cover ?? undefined} data-m={phoneNav ?? undefined}>
+      {phoneNav === '4' && (
+        <button type="button" className="journal-fan-toggle" aria-expanded={fanOpen} onClick={() => setFanOpen(!fanOpen)}>
+          <span className="journal-fan-label">Sections</span> <span className="journal-fan-current">{section.label}</span>
+          <span aria-hidden="true">{fanOpen ? ' ▴' : ' ▾'}</span>
+        </button>
+      )}
+      <nav className="journal-ribbons" aria-label="Journal sections" data-open={phoneNav === '4' ? fanOpen : undefined}>
         {sections.map((item) => {
           const { found: count, unread: fresh, total } = progressOf(item.id)
           return (
             <button key={item.id} type="button" className="journal-ribbon" aria-current={item.id === section.id ? 'true' : undefined}
-              onClick={() => navigate({ section: item.id })}>
-              {item.label} <span className="journal-ribbon-count" aria-hidden="true">{count}/{total}</span>
+              onClick={() => { setFanOpen(false); navigate({ section: item.id }) }}>
+              {phoneNav && (
+                <svg className="journal-ribbon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d={sectionMarks[item.id]?.paths} />
+                </svg>
+              )}
+              {phoneNav && <span className="journal-ribbon-short" aria-hidden="true">{sectionMarks[item.id]?.short}</span>}
+              {phoneNav ? <span className="journal-ribbon-label">{item.label}</span> : item.label} <span className="journal-ribbon-count" aria-hidden="true">{count}/{total}</span>
               {fresh > 0 && <span className="unread-dot" aria-hidden="true" />}
               <span className="sr-only">, {count} of {total} found{fresh > 0 ? `, ${fresh} unread` : ''}</span>
             </button>
