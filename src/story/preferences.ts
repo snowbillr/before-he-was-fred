@@ -8,8 +8,9 @@ function media(query: string): MediaQueryList {
 }
 
 export const reducedMotion = media('(prefers-reduced-motion: reduce)')
-/** The map pins above the story instead of beside it. */
-export const stackedLayout = media('(width < 1024px)')
+/** The map pins above the story instead of beside it. Sideways phones (landscape, at most 30em
+ *  tall) keep the side-by-side layout, where the map can use the full screen height. Matches the CSS. */
+export const stackedLayout = media('(width < 1024px) and ((height > 30em) or (orientation: portrait))')
 /** The letter stacks its scan above the text; matches its CSS breakpoint. */
 export const phoneLayout = media('(width <= 640px)')
 /** The journal shows one page at a time, on phones either way up; matches its CSS breakpoint. */

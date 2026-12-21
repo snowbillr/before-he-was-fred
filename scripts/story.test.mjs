@@ -999,6 +999,24 @@ test('the landscape tablet print uses an intrinsic photo column beside a stable 
   assert.match(landscape, /\.cover-carousel-image img \{ width: auto; \}/)
 })
 
+test('sideways phones keep the side-by-side story layout, and the CSS and JS agree on the switch', () => {
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+  const prefs = readFileSync(new URL('../src/story/preferences.ts', import.meta.url), 'utf8')
+  const stacked = '(width < 1024px) and ((height > 30em) or (orientation: portrait))'
+  const sideways = '(width < 1024px) and (height <= 30em) and (orientation: landscape)'
+
+  assert.ok(prefs.includes(`stackedLayout = media('${stacked}')`))
+  assert.ok(css.includes(`@media ${stacked} {\n  /* Keep the map pinned above the story`))
+  assert.ok(css.includes(`@media (prefers-reduced-motion: no-preference) and ${stacked} {`))
+  assert.ok(css.includes('@media (prefers-reduced-motion: no-preference) and ((width >= 1024px) or ((height <= 30em) and (orientation: landscape))) {'))
+  // No story rule still switches on width alone, which would stack sideways phones again.
+  assert.doesNotMatch(css, /@media \(width < 1024px\) and \(height > 30em\)/)
+  const block = css.split(`@media ${sideways} {`)[1]?.split('@media')[0]
+  assert.ok(block)
+  assert.match(block, /\.story-card \{ max-width: calc\(55vw - 40px\);/)
+  assert.match(block, /\.intro-card \{ max-width: calc\(55vw - 40px\);/)
+})
+
 test('chapter and step hashes round trip without a server rewrite', () => {
   assert.deepEqual(parseChapterHash(chapterHref(3)), { chapter: 3, step: undefined })
   assert.deepEqual(parseChapterHash(chapterHref(3, 'failed-crossing')), { chapter: 3, step: 'failed-crossing' })
