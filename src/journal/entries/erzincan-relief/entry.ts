@@ -1,5 +1,6 @@
 import type { JournalEntry } from '../../model'
 import ruins from './erzincan-ruins-1939.webp'
+import saltRuins from './salt-anatolia-ruins-1939.webp'
 import vakitFrontPage from './vakit-1939-12-28.jpg'
 
 export default {
@@ -58,6 +59,13 @@ export default {
     license: 'PD-Turkey', licenseUrl: 'https://commons.wikimedia.org/wiki/Template:PD-Turkey',
   },
   additionalFigures: [{
+    src: saltRuins,
+    alt: 'Soldiers and townspeople stand beside the wreckage of collapsed timber-and-mud houses under bare winter trees, above a printed caption in French.',
+    caption: '“Central Anatolia covered with ruins by the earthquake of December 27”: one of three press photographs on a page captioned in French, from the SALT Research archive in Istanbul.',
+    creator: 'Unknown photographer (photo no. 39.671); SALT Research, FFTDOC01423A3', source: 'https://archives.saltresearch.org/handle/123456789/26001',
+    license: 'Rights status unknown', licenseUrl: 'https://archives.saltresearch.org/handle/123456789/26001',
+    diagram: true,
+  }, {
     src: vakitFrontPage,
     alt: 'Masthead and banner headline from the front page of the Istanbul newspaper Vakit, dated Thursday, 28 Birincikânun 1939.',
     caption: 'Vakit (Istanbul), Thursday, December 28, 1939, the day after the earthquake: masthead and headline only, translated above. The masthead’s “Birincikânun” is the old Turkish name for December, although Commons catalogs the scan as January. The page reports the first, early casualty figures.',

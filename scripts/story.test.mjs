@@ -1586,7 +1586,7 @@ test('Erzincan opens on arrival, holds the same frame for the tents, and shares 
   assert.equal(dossier.timeline, true, 'the dossier is drawn as a dated timeline')
   assert.ok(dossier.items.every((item) => item.date), 'every timeline item has a date')
   assert.match(dossier.figure.src, /erzincan-ruins-1939/, 'a period photograph of the ruins leads the dossier')
-  assert.deepEqual(dossier.additionalFigures.map(({ src }) => src.split('/').pop()), ['vakit-1939-12-28.jpg'], 'the modern seismic map is no longer shown')
+  assert.deepEqual(dossier.additionalFigures.map(({ src }) => src.split('/').pop()), ['salt-anatolia-ruins-1939.webp', 'vakit-1939-12-28.jpg'], 'the modern seismic map is no longer shown')
   const taslicay = ch3.steps.find(({ id }) => id === 'taslicay')
   assert.equal(taslicay.context, undefined, 'the earthquake is told in the Taşlıçay narrative, not a footer')
   assert.match(visibleText(taslicay.paragraphs.join(' ')), /earthquake destroyed the city of Erzincan/)

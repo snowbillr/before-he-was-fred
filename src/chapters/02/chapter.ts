@@ -1,5 +1,6 @@
 import type { Chapter } from '../../story/model'
 import araratPhoto from './ararat.jpg'
+import foodStallPhoto from './istanbul-food-stall-1890.webp'
 import julfaRoadPhoto from './julfa-road.jpg'
 import kebabPhoto from './kebab-cook.jpg'
 import makuEngraving from './maku.jpg'
@@ -159,6 +160,15 @@ export default {
         'They drove on at dark to Bayazit, now Doğubayazıt. The restaurant had menus and white tablecloths, but Fritz and Strauss went into the kitchen, peered into the twenty or so pots on the stove, and pointed to what they wanted.[[p04-s34]][[p04-s35]][[p04-s36]]',
         'The snow thickened after supper. Another 25 kilometers brought them to a small village already deep in snow, which Fritz called “Kizildice.”[[p04-s37]][[p04-s38]] They would have to find out whether the trucks could go any farther.',
       ],
+      figure: {
+        src: foodStallPhoto,
+        alt: 'A food seller in a fez and apron stands under an awning at his street stall, with stacks of ring-shaped bread, loaves and pans of food in front of him.',
+        caption: 'A food stall on an Istanbul street, about 1890, with stacked bread and pans of ready food set out where customers could see them (photochrom print).',
+        creator: 'Photoglob Co. / Detroit Publishing Co., Library of Congress',
+        source: 'https://www.loc.gov/item/2001699448/',
+        license: 'Public domain',
+        licenseUrl: 'https://www.loc.gov/rr/print/res/114_detr.html',
+      },
     },
   ],
 } satisfies Chapter
