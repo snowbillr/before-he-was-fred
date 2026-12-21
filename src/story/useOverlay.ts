@@ -41,7 +41,7 @@ function trackOpen(action: OverlayAction) {
   if (action.type === 'open-letter') {
     track('letter_opened', {
       start: action.view.key,
-      via: action.view.cited ? 'citation' : 'full letter',
+      via: action.view.via ?? (action.view.cited ? 'citation' : 'full letter'),
       from: action.returnTo ? 'journal' : 'story',
     })
   } else if (action.type === 'open-journal') {

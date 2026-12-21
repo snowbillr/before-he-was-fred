@@ -13,7 +13,7 @@ import { OverlayHost } from './OverlayHost'
 import { savePlace } from './readerPlace'
 import { useOverlay } from './useOverlay'
 import { StoryCard } from './StoryCard'
-import { chapterHref, citedLetterView, coverHref, finaleIndex as findFinale, resolveChapterEnd, stepActivationLine, stepScrollBlock } from './model'
+import { chapterHref, chapterLetterView, citedLetterView, coverHref, finaleIndex as findFinale, resolveChapterEnd, stepActivationLine, stepScrollBlock } from './model'
 import type { Chapter } from './model'
 import { stackedLayout, useReducedMotion } from './preferences'
 
@@ -193,6 +193,10 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             <h1>{chapter.title}</h1>
             <p className="intro-date">{chapter.date}</p>
             <p className="intro-dek">{chapter.dek}</p>
+            <button type="button" className="intro-letter" aria-haspopup="dialog"
+              onClick={(event) => overlay.openLetter(chapterLetterView(chapter), event.currentTarget)}>
+              Read this chapter in Fritz’s letter
+            </button>
             <a className="scroll-hint" href={chapterHref(chapter.id, chapter.steps[0].id)} onClick={(event) => followLink(event, 0)}>Scroll ↓</a>
           </article>
         </section>

@@ -19,8 +19,9 @@ export type JournalResume = { scroll: { left: number; right: number; spread: num
  * The whole letter as one scroll, opened at the page `key`. From a citation, `cited` holds the cited
  * sentences (a run of adjacent citations): they stay marked, and the first is on the reading line.
  */
-export type LetterView = { key: string; cited?: SentenceId[] }
-/** The letter from its first page: "Read the Full Letter", the cover and the journal's letter link. */
+/** `via` names, for analytics, a way in that isn't a citation or the full letter (a chapter's start). */
+export type LetterView = { key: string; cited?: SentenceId[]; via?: 'chapter start' }
+/** The letter from its first page: "Read the Full Letter" and the cover. */
 export const letterStart: LetterView = { key: 'page-1' }
 export type Overlay =
   | { kind: 'letter'; view: LetterView; returnTo?: JournalView }
