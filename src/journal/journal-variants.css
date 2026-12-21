@@ -476,3 +476,22 @@
   .journal[data-jd=c][data-m="5"] .journal-ribbon .unread-dot { top: 4px; right: 4px; left: auto; }
 }
 @keyframes ribbon-nudge { 0%, 100% { transform: none; } 35% { transform: translateX(-30px); } 65% { transform: translateX(-8px); } }
+
+/* ═════════════ Round 4: option 1 refinements (phones) ═════════════ */
+@media (width <= 640px) {
+  /* More of the leather shows around the page, so the sheet reads as a book. */
+  .journal[data-jd=c][data-rib][data-lab] { padding: 0 14px; }
+  .overlay-journal:has(.journal[data-lab]) .overlay-actions { padding: 6px 20px 2px; }
+  .journal[data-lab] .journal-page { padding-inline: 16px; }
+  .journal[data-jd=c][data-m="1"][data-lab] .journal-ribbons { padding: 0; gap: 3px; }
+  /* The unread dot sits on the icon's top-right shoulder, clear of the gilt stitching. */
+  .journal[data-jd=c][data-m="1"][data-lab] .journal-ribbon .unread-dot { top: auto; bottom: 37px; left: calc(50% + 6px); right: auto; width: 7px; height: 7px; }
+  /* (d) every label one step smaller and tighter, so the full "Languages" fits. */
+  .journal[data-m="1"][data-lab=d] .journal-ribbon-short { font-size: 7px; letter-spacing: -.03em; }
+}
+@media (width < 375px) {
+  /* Small Androids (360px): every short label one size down, so "Passport" (the longest) fits beside the gilt. */
+  .journal[data-m="1"][data-lab] .journal-ribbon-short { font-size: 7px; letter-spacing: -.02em; }
+  .journal[data-m="1"][data-lab=d] .journal-ribbon-short { font-size: 6.2px; letter-spacing: -.05em; }
+  .journal[data-jd=c][data-rib][data-lab] { padding: 0 12px; }
+}

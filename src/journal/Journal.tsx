@@ -28,6 +28,9 @@ const cover = flags.get('cover')
 const ribbonPalette = flags.get('rib') ?? (cover ? '1' : null)
 /** Round 3 phone navigation mock-ups: `m=1|2|3|4|5`. */
 const phoneNav = flags.get('m')
+/** Round 4: `lab=a|b|c|d|e`, the short label for Languages on phones. */
+const languagesLabel = flags.get('lab')
+const languagesShort: Record<string, string> = { a: 'Lang.', b: 'Words', c: 'Tongues', d: 'Languages', e: 'Speech' }
 /** Prototype only (m=1, m=5): a 24×24 stroke icon and a short label for each section. */
 const sectionMarks: Record<string, { short: string; paths: string }> = {
   notes: { short: 'Notes', paths: 'M3 6.5c3-1.5 6-1.5 9 0v12c-3-1.5-6-1.5-9 0ZM21 6.5c-3-1.5-6-1.5-9 0v12c3-1.5 6-1.5 9 0Z' },
@@ -208,7 +211,8 @@ export default function Journal({ view, navigate, openLetter }: {
 
   return (
     <div className="journal" data-pane={pane} data-layout={section.layout} data-jd={variant ?? undefined}
-      data-rib={ribbonPalette ?? undefined} data-cover={cover ?? undefined} data-m={phoneNav ?? undefined}>
+      data-rib={ribbonPalette ?? undefined} data-cover={cover ?? undefined} data-m={phoneNav ?? undefined}
+      data-lab={languagesLabel ?? undefined}>
       {phoneNav === '4' && (
         <button type="button" className="journal-fan-toggle" aria-expanded={fanOpen} onClick={() => setFanOpen(!fanOpen)}>
           <span className="journal-fan-label">Sections</span> <span className="journal-fan-current">{section.label}</span>
@@ -226,7 +230,11 @@ export default function Journal({ view, navigate, openLetter }: {
                   <path d={sectionMarks[item.id]?.paths} />
                 </svg>
               )}
-              {phoneNav && <span className="journal-ribbon-short" aria-hidden="true">{sectionMarks[item.id]?.short}</span>}
+              {phoneNav && (
+                <span className="journal-ribbon-short" aria-hidden="true">
+                  {item.id === 'languages' && languagesLabel ? languagesShort[languagesLabel] : sectionMarks[item.id]?.short}
+                </span>
+              )}
               {phoneNav ? <span className="journal-ribbon-label">{item.label}</span> : item.label} <span className="journal-ribbon-count" aria-hidden="true">{count}/{total}</span>
               {fresh > 0 && <span className="unread-dot" aria-hidden="true" />}
               <span className="sr-only">, {count} of {total} found{fresh > 0 ? `, ${fresh} unread` : ''}</span>

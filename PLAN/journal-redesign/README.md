@@ -165,3 +165,29 @@ These are mock-ups of how to make the sections easier to discover on a phone tha
 **My pick: 1.** It keeps the ribbons hanging out of the book like the desktop, shows every section at once without a tap or a scroll, and the icons match the badges' drawing style. 5 is the strongest non-ribbon option.
 
 All five show the dimmed story through the gap below the sheet. With the ribbons hanging there the space can look busy; the final version could darken it further on phones.
+
+## Round 4: phone option 1, refined
+
+The user picked phone option 1 (all seven ribbons fit, with icons and short labels), with three changes. Flags: `?jd=c&rib=6&cover=leather&m=1&lab=a|b|c|d|e`. Screenshots are the Buses entry at 390 and 360 px wide, at 2× ([`shoot-round4.mjs`](shoot-round4.mjs), which also measures every label against its ribbon).
+
+1. **The Languages label.** Five candidates:
+   - (a) "Lang."
+   - (b) "Words"
+   - (c) "Tongues"
+   - (d) "Languages", with *every* label set one step smaller and tighter (7 px; 6.2 px below 375 px wide)
+   - (e) "Speech", my suggestion: a plain six-letter word, about the size of "Travel" and "Games"
+
+   At 360 px, "Passport" overflowed too, in every variant. So below 375 px all labels drop one size (8 → 7 px), the same for every ribbon. With that, nothing overflows at either width. The script prints label width against space; the tightest are "Passport" 31/36 px and (d) "Languages" 31/36 px at 360. (d)'s 6.2 px type is very small, which is its cost.
+2. **The unread dot** now sits on the icon's top-right shoulder, like a notification badge, clear of the gilt stitching. Languages is left unread in these shots to show it.
+3. **More leather around the page:** the cover shows 14 px each side (12 px below 375 px wide), with the "Back to the map" row as the top margin (about 38 px). The text measure stays about 330 px at 390 (about 300 px at 360).
+
+All labels, both widths (top five rows 390 px, bottom five 360 px):
+
+![](round-4/ribbon-bars-all.webp)
+
+| | (a) Lang. | (b) Words | (c) Tongues | (d) Languages, all smaller | (e) Speech |
+|---|---|---|---|---|---|
+| 390 | ![](round-4/lab-a-390.webp) | ![](round-4/lab-b-390.webp) | ![](round-4/lab-c-390.webp) | ![](round-4/lab-d-390.webp) | ![](round-4/lab-e-390.webp) |
+| 360 | ![](round-4/lab-a-360.webp) | ![](round-4/lab-b-360.webp) | ![](round-4/lab-c-360.webp) | ![](round-4/lab-d-360.webp) | ![](round-4/lab-e-360.webp) |
+
+**My pick: (e) "Speech"** or (b) "Words". Both are whole words at the shared size. "Lang." is the only abbreviation among the labels, "Tongues" sounds archaic, and (d) shrinks every label to save one.
