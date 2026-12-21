@@ -27,9 +27,11 @@ export function CoverPage({ chapters }: { chapters: Chapter[] }) {
         <h1>Before He Was Fred</h1>
         <p className="cover-subtitle">From Tehran to Times Square</p>
         <p className="cover-dek">On Christmas Day, Fritz Riesenfeld began a letter to the parents he’d left in Tehran. Follow his journey from Iran to America in his own words.</p>
-        <a className="cover-begin" href={chapterHref(chapters[0].id)}>Begin the journey <span aria-hidden="true">→</span></a>
-        <button type="button" className="cover-letter" aria-haspopup="dialog"
-          onClick={(event) => overlay.openLetter(letterStart, event.currentTarget)}>Read Fritz’s letter</button>
+        <div className="cover-actions">
+          <a className="cover-begin" href={chapterHref(chapters[0].id)}>Begin the journey <span aria-hidden="true">→</span></a>
+          <button type="button" className="cover-letter" aria-haspopup="dialog"
+            onClick={(event) => overlay.openLetter(letterStart, event.currentTarget)}>Read Fritz’s letter</button>
+        </div>
       </header>
       <FritzPortrait className="cover-portrait" />
       <OverlayHost state={overlay} closeLabel="Close" />
