@@ -396,9 +396,26 @@ html:has(.cover) { scrollbar-gutter: auto; }
   text-transform: none;
   letter-spacing: .025em;
 }
-.chapter-menu ol { list-style: decimal; padding-left: 24px; margin-block: 8px 12px; }
-.chapter-menu a { display: block; padding: 6px 0; }
-.chapter-menu [aria-current] { color: var(--color-accent); font-weight: bold; }
+/* Chapters are the rows; the open chapter's steps hang under it, smaller and quieter, on a rule. */
+.chapter-menu a { display: block; }
+.chapter-menu-chapter + .chapter-menu-chapter { border-top: 1px solid var(--color-line); }
+.chapter-menu .chapter-menu-title { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; font-size: 15px; color: var(--color-ink); }
+.chapter-menu-number { flex: none; width: 1.6em; font-size: 11px; letter-spacing: .12em; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.chapter-menu-chapter.current .chapter-menu-title { font-weight: bold; }
+.chapter-menu-chapter.current .chapter-menu-number { color: var(--color-accent); }
+.chapter-menu ol {
+  list-style: decimal;
+  margin: 0 0 12px calc(.8em + 3px);
+  padding-left: 30px;
+  border-left: 1px solid var(--color-line);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.chapter-menu li::marker { font-size: 11px; color: var(--color-muted); }
+.chapter-menu li a { padding: 4px 0; color: var(--color-ink-2); }
+.chapter-menu li a:hover { color: var(--color-ink); }
+.chapter-menu li a[aria-current] { color: var(--color-accent); font-weight: bold; }
+.chapter-menu li:has(> a[aria-current])::marker { color: var(--color-accent); }
 .progress { position: absolute; inset: 0 0 auto; height: 2px; background: var(--color-line); }
 .progress span { display: block; height: 100%; background: var(--color-accent); transition: width 700ms; }
 .date-ticker { position: fixed; z-index: 20; right: 36px; bottom: 24px; text-align: right; pointer-events: none; font-family: var(--font-typewriter); }
