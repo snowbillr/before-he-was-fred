@@ -2110,3 +2110,19 @@ test('inside a chapter the map hides stops ahead of the reader; only the overvie
   assert.ok(shown.has('ankara'))
   assert.ok(shown.has('erzurum'), 'stops already reached stay on the map')
 })
+
+test('analytics reads hash routes as paths, so Web analytics can tell the chapters apart', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { virtualPath } = await server.ssrLoadModule('/src/analytics.ts')
+    const base = '/before-he-was-fred/'
+    const site = 'https://snowbillr.github.io/before-he-was-fred/'
+    assert.equal(virtualPath(site, base), base)
+    assert.equal(virtualPath(`${site}#/`, base), base)
+    assert.equal(virtualPath(`${site}#/chapter/4`, base), '/before-he-was-fred/chapter/4')
+    assert.equal(virtualPath(`${site}#/chapter/4/erzurum`, base), '/before-he-was-fred/chapter/4/erzurum')
+    assert.equal(virtualPath(`${site}?ref=x#/chapter/2/`, base), '/before-he-was-fred/chapter/2')
+  } finally {
+    await server.close()
+  }
+})

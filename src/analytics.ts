@@ -1,4 +1,4 @@
-import type { PostHog } from 'posthog-js'
+import type { CaptureResult, PostHog } from 'posthog-js'
 
 /**
  * Visitor analytics through PostHog, so we can see how far readers get, which Field Notes they
@@ -8,7 +8,9 @@ import type { PostHog } from 'posthog-js'
  *
  * The routes are hashes (`#/chapter/4/erzurum`), which PostHog's automatic pageviews don't follow,
  * so pageviews are sent here on every hash change. Scrolling between cards doesn't change the hash;
- * the story sends `step_viewed` for that.
+ * the story sends `step_viewed` for that. Web analytics groups pages by path, which never changes
+ * here, so every event's `$pathname` is rewritten from the hash: `#/chapter/4/erzurum` reads as
+ * `/before-he-was-fred/chapter/4/erzurum`.
  */
 
 const key = import.meta.env.VITE_POSTHOG_KEY as string | undefined
@@ -43,8 +45,10 @@ function send(event: AnalyticsEvent | '$pageview', properties?: Properties) {
     return
   }
   try {
-    if (client) client.capture(event, properties)
-    else queue?.push([event, properties])
+    // Stamped now: events sent before PostHog loads are captured later, perhaps on another route.
+    const stamped = { ...properties, route: currentPath() }
+    if (client) client.capture(event, stamped)
+    else queue?.push([event, stamped])
   } catch { /* analytics must never break the story */ }
 }
 
@@ -58,6 +62,36 @@ export function setAnalyticsOptOut(optOut: boolean) {
   }
   if (client) apply()
   else loaded.then(apply)
+}
+
+/** The path a hash route reads as in PostHog: the site's base path, then the route. */
+export function virtualPath(url: string, base: string) {
+  const hash = url.includes('#') ? url.slice(url.indexOf('#') + 1) : ''
+  const route = hash.replace(/^\/+|\/+$/g, '')
+  return route ? `${base.replace(/\/+$/, '')}/${route}` : base
+}
+
+/** The virtual path of the last pageview, for the "previous page" PostHog records with the next one. */
+let pagePath: string | undefined
+
+const currentPath = () => virtualPath(window.location.href, import.meta.env.BASE_URL)
+
+/**
+ * Gives every event its route's path. PostHog drops the hash from `$current_url`, so events it
+ * captures itself (page leaves, clicks) take the route the page is on now; ours carry the `route`
+ * they were sent from.
+ */
+function rewritePaths(event: CaptureResult | null): CaptureResult | null {
+  const properties = event?.properties
+  if (!event || !properties) return event
+  properties.$pathname = typeof properties.route === 'string' ? properties.route : currentPath()
+  if (event.event === '$pageview') {
+    if ('$prev_pageview_pathname' in properties) properties.$prev_pageview_pathname = pagePath
+    pagePath = properties.$pathname
+  } else if (event.event === '$pageleave' && '$prev_pageview_pathname' in properties) {
+    properties.$prev_pageview_pathname = pagePath
+  }
+  return event
 }
 
 let resolveLoaded = () => {}
@@ -74,6 +108,7 @@ if (enabled) {
       capture_pageview: false, // sent above, on hash changes too
       capture_pageleave: true,
       person_profiles: 'always',
+      before_send: rewritePaths,
     })
     client = posthog
     for (const [event, properties] of queue ?? []) posthog.capture(event, properties)
