@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 import { Paragraph } from '../story/Paragraph'
 import { phoneLayout } from '../story/preferences'
@@ -17,30 +17,7 @@ import { Stamp } from './Stamp'
 import { journalPane, journalTurn, playTurn } from './turn'
 import type { JournalPane } from './turn'
 
-import './journal-variants.css'
-
 const { order, firstSeen } = journalIndex
-/** PROTOTYPE (journal redesign options): `?jd=a|b|c` picks a design direction. Removed once one is chosen. */
-const flags = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search)
-const variant = flags.get('jd')
-/** Round 2 (direction C): `rib=1|2|5` ribbon palette, `cover=cloth|leather` cover treatment; either hangs the ribbons outside the book. */
-const cover = flags.get('cover')
-const ribbonPalette = flags.get('rib') ?? (cover ? '1' : null)
-/** Round 3 phone navigation mock-ups: `m=1|2|3|4|5`. */
-const phoneNav = flags.get('m')
-/** Round 4: `lab=a|b|c|d|e`, the short label for Languages on phones. */
-const languagesLabel = flags.get('lab')
-const languagesShort: Record<string, string> = { a: 'Lang.', b: 'Words', c: 'Tongues', d: 'Languages', e: 'Speech' }
-/** Prototype only (m=1, m=5): a 24×24 stroke icon and a short label for each section. */
-const sectionMarks: Record<string, { short: string; paths: string }> = {
-  notes: { short: 'Notes', paths: 'M3 6.5c3-1.5 6-1.5 9 0v12c-3-1.5-6-1.5-9 0ZM21 6.5c-3-1.5-6-1.5-9 0v12c3-1.5 6-1.5 9 0Z' },
-  transport: { short: 'Travel', paths: 'M3 16v-3.5l2.5-4.5h8l3.5 4.5h3.5V16ZM9.5 8v4.5M4 12.5h13M5.5 16.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M14.5 16.5a2 2 0 1 0 4 0 2 2 0 1 0-4 0' },
-  food: { short: 'Food', paths: 'M7.5 6.5h9c0 2-1.7 3-1.7 4.3 0 1.2 2.2 2.2 2.2 4.6a2.6 2.6 0 0 1-2.6 2.6H9.6A2.6 2.6 0 0 1 7 15.4c0-2.4 2.2-3.4 2.2-4.6 0-1.3-1.7-2.3-1.7-4.3ZM8.2 14h7.6M3.5 20.5h17M10.5 4.5c-.6-.8.6-1.6 0-2.4M13.5 4.5c-.6-.8.6-1.6 0-2.4' },
-  languages: { short: 'Languages', paths: 'M4 5.5h16v10H10l-4 3.5v-3.5H4ZM8 9.5h8M8 12.5h5' },
-  money: { short: 'Money', paths: 'M18.5 12a6.5 6.5 0 1 1-13 0a6.5 6.5 0 1 1 13 0ZM15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0Z' },
-  games: { short: 'Games', paths: 'M6 3.5h12v17H6ZM12 7.5c-2.2 2.2-3.8 3.3-3.8 5a2 2 0 0 0 3.4 1.4L11 16.5h2l-.6-2.6a2 2 0 0 0 3.4-1.4c0-1.7-1.6-2.8-3.8-5Z' },
-  stamps: { short: 'Passport', paths: 'M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17ZM12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10ZM9.5 12h5' },
-}
 const sectionOrder = sections.map(({ id }) => id)
 const noCitation = () => {}
 
@@ -109,7 +86,6 @@ export default function Journal({ view, navigate, openLetter }: {
   navigate: (view: JournalView) => void
   openLetter: (view: LetterView, returnTo: JournalView) => void
 }) {
-  const [fanOpen, setFanOpen] = useState(false)
   const left = useRef<HTMLElement>(null)
   const right = useRef<HTMLElement>(null)
   const spread = useRef<HTMLDivElement>(null)
@@ -141,8 +117,6 @@ export default function Journal({ view, navigate, openLetter }: {
   const page = Math.min(Math.max(view.page ?? selectedPage, 0), pageCount - 1)
   const slots = isGrid ? entries.slice(page * SLOTS_PER_PAGE, (page + 1) * SLOTS_PER_PAGE) : entries
   const pageView = isGrid ? { page } : {}
-  const sectionIndex = sectionOrder.indexOf(section.id)
-  const leftFolio = (sectionIndex * 30 + (selected ? entries.indexOf(selected) + 1 : 0)) * 2 + 2
   const contentsName = section.layout === 'stamps' ? 'Passport' : isGrid ? 'Badges' : 'Contents'
   const introName = SectionWidget ? 'Introduction and converter' : 'Introduction'
   // Choosing the entry that's already open closes it, back to the section's intro.
@@ -210,32 +184,22 @@ export default function Journal({ view, navigate, openLetter }: {
   }
 
   return (
-    <div className="journal" data-pane={pane} data-layout={section.layout} data-jd={variant ?? undefined}
-      data-rib={ribbonPalette ?? undefined} data-cover={cover ?? undefined} data-m={phoneNav ?? undefined}
-      data-lab={languagesLabel ?? undefined}>
-      {phoneNav === '4' && (
-        <button type="button" className="journal-fan-toggle" aria-expanded={fanOpen} onClick={() => setFanOpen(!fanOpen)}>
-          <span className="journal-fan-label">Sections</span> <span className="journal-fan-current">{section.label}</span>
-          <span aria-hidden="true">{fanOpen ? ' ▴' : ' ▾'}</span>
-        </button>
-      )}
-      <nav className="journal-ribbons" aria-label="Journal sections" data-open={phoneNav === '4' ? fanOpen : undefined}>
+    <div className="journal" data-pane={pane} data-layout={section.layout}>
+      {/* The ribbons hang below the book. The nav's own box is the open space under the cover, so a
+          click there (not on a ribbon) closes the journal like a backdrop click. */}
+      <nav className="journal-ribbons" aria-label="Journal sections" data-overlay-backdrop="">
         {sections.map((item) => {
           const { found: count, unread: fresh, total } = progressOf(item.id)
           return (
             <button key={item.id} type="button" className="journal-ribbon" aria-current={item.id === section.id ? 'true' : undefined}
-              onClick={() => { setFanOpen(false); navigate({ section: item.id }) }}>
-              {phoneNav && (
-                <svg className="journal-ribbon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d={sectionMarks[item.id]?.paths} />
-                </svg>
-              )}
-              {phoneNav && (
-                <span className="journal-ribbon-short" aria-hidden="true">
-                  {item.id === 'languages' && languagesLabel ? languagesShort[languagesLabel] : sectionMarks[item.id]?.short}
-                </span>
-              )}
-              {phoneNav ? <span className="journal-ribbon-label">{item.label}</span> : item.label} <span className="journal-ribbon-count" aria-hidden="true">{count}/{total}</span>
+              onClick={() => navigate({ section: item.id })}>
+              {/* Phones: an icon and a short word; the full name stays in the accessible name. */}
+              <svg className="journal-ribbon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6}
+                strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                <path d={item.icon} />
+              </svg>
+              <span className="journal-ribbon-short" aria-hidden="true">{item.short}</span>
+              <span className="journal-ribbon-label">{item.label}</span> <span className="journal-ribbon-count" aria-hidden="true">{count}/{total}</span>
               {fresh > 0 && <span className="unread-dot" aria-hidden="true" />}
               <span className="sr-only">, {count} of {total} found{fresh > 0 ? `, ${fresh} unread` : ''}</span>
             </button>
@@ -244,7 +208,6 @@ export default function Journal({ view, navigate, openLetter }: {
       </nav>
       <div className="journal-spread" ref={spread}>
         <section className="journal-page journal-left" ref={left} aria-labelledby="overlay-title">
-          {variant && <p className="journal-runninghead" aria-hidden="true"><span>Journal</span><span>{section.title}</span></p>}
           {/* Phones only: the way back from a reading page to the contents. */}
           <button type="button" className="journal-back" onClick={toContents}>
             ← {contentsName}
@@ -258,7 +221,6 @@ export default function Journal({ view, navigate, openLetter }: {
               }} />
           ) : (
             <div className="journal-intro">
-              <p className="kicker">Journal</p>
               <h2 id="overlay-title" tabIndex={-1}>{section.title}</h2>
               <p className="journal-progress">{progress.found} of {progress.total} found</p>
               {section.intro.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={noCitation} inJournal />)}
@@ -266,10 +228,8 @@ export default function Journal({ view, navigate, openLetter }: {
           )}
           {/* Keyed apart from the entry above: a shared key made React keep every old entry (#64). */}
           {SectionWidget && <SectionWidget key={`widget-${selected?.id ?? 'intro'}`} entry={selected} />}
-          {variant && <p className="journal-folio" aria-hidden="true">{leftFolio}</p>}
         </section>
         <section className="journal-page journal-right" ref={right} aria-labelledby="journal-contents-title">
-          {variant && <p className="journal-runninghead" aria-hidden="true"><span>{contentsName}</span><span>{progress.found} of {progress.total} found</span></p>}
           <h2 id="journal-contents-title" className="journal-contents-title">
             {section.title !== contentsName && <span className="journal-contents-section">{section.title} · </span>}{contentsName}
           </h2>
@@ -351,7 +311,6 @@ export default function Journal({ view, navigate, openLetter }: {
                 Fritz’s letter →
               </button>
             </p>
-            {variant && <p className="journal-folio" aria-hidden="true">{leftFolio + 1}</p>}
           </div>
         </section>
       </div>

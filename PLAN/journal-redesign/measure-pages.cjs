@@ -2,7 +2,7 @@
 const { chromium } = require('playwright')
 ;(async () => {
   const b = await chromium.launch()
-  for (const [q, label] of [['', 'current site (no flag)'], ['?jd=c&rib=6&cover=leather', 'round 3']]) {
+  for (const [q, label] of [['', 'final']]) {
     for (const width of [1440, 1180, 1024]) {
       const ctx = await b.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
       const p = await ctx.newPage(); await p.goto('http://localhost:5199/before-he-was-fred/' + q + '#/chapter/2/tabriz'); await p.waitForTimeout(1000)

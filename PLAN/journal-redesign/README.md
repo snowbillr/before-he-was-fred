@@ -1,12 +1,39 @@
-# Journal redesign: options
+# Journal redesign
 
-Feedback round 2, items 1 and 2: the journal feels clunky, and the 2-column grid of white boxes in entries like Buses has to go. This folder has the "before" screenshots, a critique, and three prototype directions. Each direction keeps the book and replaces the boxes.
+Feedback round 2, items 1 and 2: the journal felt clunky, and the 2-column grid of white boxes in entries like Buses had to go. This folder holds the critique, the four prototype rounds that led to the design, and the final screenshots.
 
-**Status:** round 1 picked direction C, with on-theme colours. Round 2, below, waits for a choice of ribbon palette and cover. The prototypes run behind a temporary flag: add `?jd=a`, `?jd=b` or `?jd=c` before the `#`, e.g. `http://localhost:5173/before-he-was-fred/?jd=a#/chapter/2/tabriz`, then open the journal. All prototype CSS is in `src/journal/journal-variants.css` and scoped to the flag, so the site without the flag is unchanged. Once a direction is chosen, the flag and the variants not picked will be removed.
+**Status: built.** The final design is the default, with no flags. The prototype flags (`?jd`, `rib`, `cover`, `m`, `lab`) and `src/journal/journal-variants.css` are gone. The round screenshots below show prototypes, so their flags no longer work.
 
-Screenshots are 1440×900 (desktop) and 390×844 (phone). Every entry is collected, and four are left unread so the dots show. [`shoot.mjs`](shoot.mjs) regenerates them.
+## Final design
 
-## What makes it feel clunky
+| Field Notes | Buses |
+|---|---|
+| ![](final/desktop-field-notes.webp) | ![](final/desktop-buses.webp) |
+| **Money** | **Skat** |
+| ![](final/desktop-money.webp) | ![](final/desktop-skat.webp) |
+| **Passport** | |
+| ![](final/desktop-passport.webp) | |
+
+| | Buses | Money | Passport |
+|---|---|---|---|
+| 390 px | ![](final/phone-390-buses.webp) | ![](final/phone-390-money.webp) | ![](final/phone-390-passport.webp) |
+| 360 px | ![](final/phone-360-buses.webp) | ![](final/phone-360-money.webp) | ![](final/phone-360-passport.webp) |
+
+* **A leather-bound book.** The cover is grained leather, CSS only: an inline SVG noise filter plus gradients, no image files. It has rubbed lighter corners, a blind-stamped rule inset around the edge, and a deep shadow on the dimmed page. The paper shows a page block (stacked page edges) and a gutter shadow toward the spine. The dialog's own box is transparent, and `.overlay-inner::before` paints the cover.
+* **Equal pages.** The two pages are exactly the same width (`1fr 1fr`; it used to be `1.15fr 1fr`), and the gutter sits on the cover's centre line. Measured with [`measure-pages.cjs`](measure-pages.cjs): 568 / 568 px at 1440, 544 / 544 at 1180, 466 / 466 at 1024.
+* **Ribbons hang below the book.** One ribbon per section comes out from under the paper, crosses the cover's bottom edge and hangs over the dimmed page. They are oxblood linen with a gilt stitch down each side; the open section's ribbon is cream and hangs longest. Unread dots are gilt (red on the cream ribbon). The ribbon labels pass WCAG AA, at about 6:1 or better.
+* **The open space closes the journal.** The ribbon row's own box is the space under the cover. It is marked `data-overlay-backdrop`, and `OverlayFrame` closes on a click there as it does on the backdrop. Ribbons, the cover and the pages don't close it. Escape, focus return and keyboard order are unchanged: the ribbons still come first after the close button.
+* **No white boxes.** Entry items (Buses, Trains, Skat, Sixty-Six) have run-in heads after a small `* * *` break, in the page's own measure. Badges are drawn on the paper in a thin ring, with no card; the open one gets a red ring, and an unread dot sits on the ring's shoulder. The converter's priced items read across as a menu line. The phone "Introduction" link is a ruled line, not a box. The redundant "Journal" kicker and the entry's section kicker are gone; the open ribbon names the section.
+* **Phones.** The sheet keeps 14 px of leather on each side (12 px below 375 px wide) and still ends above the screen's foot, so the ribbons hang out of it. All seven fit across with no scrolling. Each has an icon, drawn like the badges, and a short word: Notes, Travel, Food, Speech, Money, Games, Passport. The full names stay in the accessible names ("Languages, 5 of 5 found"). The unread dot sits on the icon's shoulder. Below 375 px wide every short label drops one size together. Ribbons are at least 44 px wide and tall.
+* **Motion.** Ribbons lengthen on hover over 0.18 s. Page turns are unchanged. With `prefers-reduced-motion` everything is instant.
+
+Screenshots: [`shoot-final.mjs`](shoot-final.mjs). Every entry is collected, and skat, poker, tahir-mountains, cocoa and german are unread.
+
+## Round 1: critique and three directions
+
+The before screenshots are 1440×900 (desktop) and 390×844 (phone). Every entry is collected, and four are left unread so the dots show. [`shoot.mjs`](shoot.mjs) took them, along with the round 1 prototypes, which used `?jd=a|b|c` before the `#`.
+
+### What makes it feel clunky
 
 Desktop, as it is now:
 
@@ -35,7 +62,7 @@ Common to all three directions:
 * **No white boxes.** Entry items become ruled text in the page's own measure. Badges sit on the paper in a thin ring, with no card behind them, and the open one gets a red ring. The converter's priced items become a single-column price list with dotted leaders. The converter itself stays a panel, since it is a tool, but a lighter one.
 * **Fewer red labels.** The redundant "JOURNAL" kicker goes.
 
-## A · Index tabs on top
+### A · Index tabs on top
 
 Section tabs sit like file-folder index tabs along the top edge of the book. They share the row of the "Back to the map" button, so they cost no height. The open tab is paper-coloured and joins its page. Inactive tabs are dark cover cloth. Labels read horizontally, with the count beside them. Entry items become a **ruled, numbered list**: a hairline between items, a small red ring with the item's number hanging in the margin, a bold typewriter head and full-width text. On phones the tabs become one row of index tabs that scrolls sideways, about 40 px instead of 180 px.
 
@@ -51,7 +78,7 @@ Section tabs sit like file-folder index tabs along the top edge of the book. The
 
 *Tradeoff:* the most familiar and the most legible. Seven tabs just fit one row at 1180 px; at about 1024 px wide they would need smaller type or a shorter label ("Food" instead of "Food & Drink").
 
-## B · Field-journal page grid
+### B · Field-journal page grid
 
 The pages are laid out like a printed field journal: wider outer margins, a faint red margin rule on the left page, a **running head** on each page ("JOURNAL · GETTING THERE", "BADGES · 13 OF 13 FOUND", which replaces the small red labels) and a **folio** (page number) at the foot. The sections become a **thumb index cut into the fore-edge**: paper-coloured tabs that are part of the page block, not red ribbons on the cover. The page edges show as a stack, and the open section's tab matches the page. Entry items use **side-heads**: the item's label (I., II., III.) sits in a margin column, and the text runs in the main measure beside it, with a dotted rule between items. On phones the sections become a single line of running index text across the top of the sheet (open one underlined), and the side-heads stack above their text.
 
@@ -67,7 +94,7 @@ The pages are laid out like a printed field journal: wider outer margins, a fain
 
 *Tradeoff:* the most "book" of the three and the calmest, but the thumb-index labels are still vertical, and the folios are decorative (the journal has no real page numbers; the prototype derives them from the section and entry).
 
-## C · Bookmark ribbons below, run-in facts
+### C · Bookmark ribbons below, run-in facts
 
 The sections are silk bookmark ribbons that **hang out of the bottom of the book**, each its own muted colour with a forked tail. The open section's ribbon hangs longest. Labels read horizontally. The paper has even cover margins on three sides. Entry items become **run-in heads**, like a diarist's notes: a small `* * *` break, then "**The night bus to Khoy** — Out of Tabriz they rode…" as continuous paragraphs. That is the most compact option and has no grid at all. The converter's priced items read across as one line of a menu card. On phones the ribbons become a bar along the bottom of the sheet, within reach of the thumb, which leaves the whole top of the screen for the page.
 
@@ -83,7 +110,7 @@ The sections are silk bookmark ribbons that **hang out of the bottom of the book
 
 *Tradeoff:* the most playful, and the run-in heads suit short items well, but long items (Skat's rules) lose the at-a-glance structure a separate head gives. The colours introduce a palette the site doesn't otherwise use; it could be all oxblood shades instead.
 
-## Mixing
+### Mixing
 
 The parts are independent: tabs/ribbons (A top, B fore-edge, C bottom), page furniture (B's running heads and folios), and item style (A numbered list, B side-heads, C run-in). For example, A's top tabs with B's running heads and side-heads would work.
 

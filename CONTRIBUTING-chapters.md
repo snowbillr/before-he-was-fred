@@ -22,7 +22,7 @@ Chapter 3 is the first consumer of the production story components. Build the ot
 
 ## The journal
 
-The reader's journal is a booklet that opens in the same dialog as the letter. It has seven sections, defined once in [`src/journal/sections.ts`](src/journal/sections.ts) (order, ribbon label, intro text, layout and any section widget):
+The reader's journal is a booklet that opens in the same dialog as the letter. It has seven sections, defined once in [`src/journal/sections.ts`](src/journal/sections.ts) (order, ribbon label, the short word and icon its ribbon shows on phones, intro text, layout and any section widget):
 
 | Section | `section` | Right page | Each entry needs |
 | --- | --- | --- | --- |
