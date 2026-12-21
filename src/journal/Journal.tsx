@@ -11,6 +11,7 @@ import type { BadgeState } from './Badge'
 import { EntryBody } from './EntryBody'
 import { getEntry, journalIndex } from './index'
 import { markRead, useCollected, useUnread } from './progress'
+import { track } from '../analytics'
 import type { JournalEntry } from './model'
 import { getSection, sections, SLOTS_PER_PAGE } from './sections'
 import { Stamp } from './Stamp'
@@ -133,8 +134,10 @@ export default function Journal({ view, navigate, openLetter }: {
   // Showing an entry, whether chosen here or from a mention in the story, marks it read.
   const selectedId = selected?.id
   useEffect(() => {
-    if (selectedId) markRead(selectedId)
-  }, [selectedId])
+    if (!selectedId) return
+    markRead(selectedId)
+    track('journal_entry_viewed', { entry: selectedId, section: section.id })
+  }, [selectedId, section.id])
 
   useLayoutEffect(() => {
     const previous = shown.current

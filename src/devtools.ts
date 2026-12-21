@@ -1,3 +1,4 @@
+import { setAnalyticsOptOut } from './analytics'
 import { PROGRESS_KEY, READ_KEY, resetJournal } from './journal/progress'
 import { PLACE_KEY } from './story/place'
 
@@ -24,8 +25,19 @@ export function bhwfResetJournal({ place = false, reload = true }: ResetJournalO
   if (reload) window.location.reload()
 }
 
-declare global {
-  interface Window { bhwfResetJournal: typeof bhwfResetJournal }
+/**
+ * Stops this browser sending analytics, so your own reading doesn't count: run `bhwfAnalytics(false)`
+ * in the devtools console (remembered across visits), or `bhwfAnalytics(true)` to send again.
+ */
+export function bhwfAnalytics(on: boolean) {
+  setAnalyticsOptOut(!on)
 }
 
-if (typeof window !== 'undefined') window.bhwfResetJournal = bhwfResetJournal
+declare global {
+  interface Window { bhwfResetJournal: typeof bhwfResetJournal; bhwfAnalytics: typeof bhwfAnalytics }
+}
+
+if (typeof window !== 'undefined') {
+  window.bhwfResetJournal = bhwfResetJournal
+  window.bhwfAnalytics = bhwfAnalytics
+}

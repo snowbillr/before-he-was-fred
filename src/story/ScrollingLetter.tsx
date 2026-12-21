@@ -1,5 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react'
 import type { CSSProperties, RefObject } from 'react'
+import { track } from '../analytics'
 import { letterBook } from './letter'
 import { formatMissingPages } from './letterBook'
 import type { LetterBookItem } from './letterBook'
@@ -11,6 +12,8 @@ type MissingItem = Extract<LetterBookItem, { kind: 'missing' }>
 
 /** How far down the scroller the reading line sits: below the sticky scan strip on phones. */
 const readingLine = (phone: boolean) => phone ? .62 : .3
+/** How long a letter page must stay current to count as read rather than scrolled past. */
+const pageReadDelay = 5000
 const headingId = (key: string) => `letter-${key}`
 const noSentences: readonly string[] = []
 const chipLabel = (item: LetterBookItem) =>
@@ -137,6 +140,18 @@ export function ScrollingLetter({ scroller, startKey, cited }: {
       pending.forEach((timer) => window.clearTimeout(timer))
     }
   }, [scroller])
+
+  // A page counts as read once it has stayed the current page for a few seconds, once per opening.
+  const counted = useRef(new Set<string>())
+  useEffect(() => {
+    const item = letterBook.items[letterBook.getBookIndex(current)]
+    if (item?.kind !== 'page' || counted.current.has(current)) return
+    const timer = window.setTimeout(() => {
+      counted.current.add(current)
+      track('letter_page_viewed', { page: item.page.page })
+    }, pageReadDelay)
+    return () => window.clearTimeout(timer)
+  }, [current])
 
   const jumpTo = (key: string) => {
     const section = scroller.current?.querySelector<HTMLElement>(`[data-page-key="${key}"]`)
