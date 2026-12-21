@@ -132,8 +132,11 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
               if ((event.target as HTMLElement).closest('a') && menu.current) menu.current.open = false
             }}>
               {chapters.map((entry) => (
-                <div key={entry.id}>
-                  <a href={chapterHref(entry.id)} onClick={(event) => followLink(event, -1)}>{entry.id}. {entry.title}</a>
+                <div key={entry.id} className={entry.id === chapter.id ? 'chapter-menu-chapter current' : 'chapter-menu-chapter'}>
+                  <a className="chapter-menu-title" href={chapterHref(entry.id)} onClick={(event) => followLink(event, -1)}
+                    aria-current={entry.id === chapter.id ? 'page' : undefined}>
+                    <span className="chapter-menu-number">{entry.id}</span>{entry.title}
+                  </a>
                   {entry.id === chapter.id && <ol>{entry.steps.map((item, index) => (
                     <li key={item.id}><a href={chapterHref(entry.id, item.id)} onClick={(event) => followLink(event, index, true)}
                       aria-current={active === index ? 'step' : undefined}>{item.title}</a></li>
