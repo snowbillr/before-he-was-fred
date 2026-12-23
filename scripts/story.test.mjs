@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import { geoOrthographic, geoPath } from 'd3-geo'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { feature, mesh } from 'topojson-client'
 import { createServer } from 'vite'
 import { chapterFigures } from '../src/story/coverFigures.ts'
 import { chapterHref, chapterLetterView, citationDescription, citedLetterView, citationLabel, citationPages, citationPattern, groupCitations, coverHref, isCoverHash, isWaterPalette, mentionedIds, parseChapterHash, resolveChapterEnd, stepActivationLine, stepScrollBlock, tokenize } from '../src/story/model.ts'
@@ -17,6 +19,9 @@ import { chapterOverviewEndpoints, coverMapProjection, frameMap, layoutMapPlaces
 import { validateJournal } from './journal.mjs'
 import { legsKm, summarizeRouteDistances } from '../src/story/routeDistances.ts'
 import { distanceLabel, formatDistance, formatElapsed, journeyKey, journeyProgress, parseStepTime } from '../src/story/journeyProgress.ts'
+import { fineReliefWeight, tileCorner, tileKey, tilesInView } from '../src/story/terrain.ts'
+import { around, cutOut, viewBounds } from '../src/story/atlasRegion.ts'
+import { terrainTiles } from './map-data/terrain-tiles.mjs'
 import { createPreference } from '../src/story/preferences.ts'
 
 async function loadStory() {
@@ -1986,6 +1991,56 @@ test('the relief layer inverts the chapter map projection exactly like d3', () =
       }
     }
   }
+})
+
+test('every card the map zooms in on has its fine relief built', async () => {
+  const chapters = await loadAllChapters()
+  const missing = [...terrainTiles(chapters)].filter(([key]) =>
+    !existsSync(new URL(`../src/assets/map/terrain/${key}.webp`, import.meta.url)))
+  assert.deepEqual(missing, [], 'run scripts/map-data/build-terrain.py (see its header)')
+})
+
+test('terrain tiles are named by their south-west corner and cover the whole view', () => {
+  for (const [lon, lat, key] of [[42.43, 39.86, 'E42N38'], [-73.9, 40.7, 'W74N40'], [-0.1, 40, 'W2N40'], [42, 38, 'E42N38']]) {
+    assert.equal(tileKey(lon, lat), key)
+    const [west, south] = tileCorner(key)
+    assert.ok(west <= lon && lon < west + 2 && south <= lat && lat < south + 2)
+  }
+  const degrees = (perDegree) => ({ center: [42.45, 39.83], scale: perDegree * 180 / Math.PI, offset: [1000, 440] })
+  const stop = degrees(600)
+  const tiles = new Set(tilesInView(stop, 1440, 900))
+  const invert = orthographicInvert(stop)
+  for (let x = 0; x <= 1440; x += 20) for (let y = 0; y <= 900; y += 20) assert.ok(tiles.has(tileKey(...invert(x, y))))
+  assert.equal(fineReliefWeight(stop, 1440), 1)
+  // Wide views keep the coarse relief alone and load no tiles.
+  assert.deepEqual(tilesInView(degrees(100), 1440, 900), [])
+})
+
+test('close-up maps drawn from a cut-out of the atlas match the whole atlas', async () => {
+  const world = JSON.parse(readFileSync(createRequire(import.meta.url).resolve('world-atlas/countries-50m.json'), 'utf8'))
+  const hydro = JSON.parse(readFileSync(new URL('../src/assets/map/hydro.json', import.meta.url), 'utf8'))
+  const areas = { land: feature(world, world.objects.land), lakes: feature(hydro, hydro.objects.lakes) }
+  const lines = { rivers: feature(hydro, hydro.objects.rivers), borders: mesh(world, world.objects.countries, (a, b) => a !== b) }
+  let compared = 0
+  for (const chapter of await loadAllChapters()) for (const step of chapter.steps) {
+    for (const [width, height, stacked] of [[390, 220, true], [1440, 900, false]]) {
+      const view = frameMap(stepPoints(chapter, step), width, height, false, stacked)
+      const bounds = viewBounds(view, width, height)
+      if (!bounds) continue
+      const cut = around(bounds)
+      const path = geoPath(geoOrthographic().rotate([-view.center[0], -view.center[1]]).scale(view.scale)
+        .translate(view.offset).clipAngle(90).clipExtent([[-12, -12], [width + 12, height + 12]]))
+      const where = `chapter ${chapter.id}/${step.id} at ${width}px`
+      for (const [name, layer] of Object.entries(areas)) {
+        assert.ok(Math.abs(path.area(layer) - path.area(cutOut(layer, cut))) < 5, `${name}, ${where}`)
+      }
+      for (const [name, layer] of Object.entries(lines)) {
+        assert.ok(Math.abs(path.measure(layer) - path.measure(cutOut(layer, cut))) < 1, `${name}, ${where}`)
+      }
+      compared++
+    }
+  }
+  assert.ok(compared > 50, `only ${compared} close-up views`)
 })
 
 test('every link that leaves the site opens in a new tab; site navigation stays in the same tab', () => {

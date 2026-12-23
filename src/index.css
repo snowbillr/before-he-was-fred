@@ -326,7 +326,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .map { position: fixed; inset: 0; overflow: hidden; background: var(--color-map-sea); transition: background-color 900ms ease; }
 .map svg { display: block; }
 .map-overlay, .map-relief { position: absolute; inset: 0; }
-.map-relief { width: 100%; height: 100%; mix-blend-mode: soft-light; pointer-events: none; }
+.map-relief { width: 100%; height: 100%; mix-blend-mode: soft-light; opacity: .85; pointer-events: none; }
 .map-relief[hidden] { display: none; }
 .map-sea { fill: var(--color-map-sea); transition: fill 900ms ease; }
 .map-land { fill: var(--color-map-land); }
