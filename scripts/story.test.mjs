@@ -17,6 +17,8 @@ import { chapterOverviewEndpoints, coverMapProjection, frameMap, layoutMapPlaces
 import { validateJournal } from './journal.mjs'
 import { legsKm, summarizeRouteDistances } from '../src/story/routeDistances.ts'
 import { distanceLabel, formatDistance, formatElapsed, journeyKey, journeyProgress, parseStepTime } from '../src/story/journeyProgress.ts'
+import { contourWeights, fineReliefWeight, tileCorner, tileKey, tilesInView } from '../src/story/terrain.ts'
+import { terrainTiles } from './map-data/terrain-tiles.mjs'
 import { createPreference } from '../src/story/preferences.ts'
 
 async function loadStory() {
@@ -1986,6 +1988,31 @@ test('the relief layer inverts the chapter map projection exactly like d3', () =
       }
     }
   }
+})
+
+test('every card the map zooms in on has its fine relief and contours built', async () => {
+  const chapters = await loadAllChapters()
+  const missing = [...terrainTiles(chapters)].filter(([key]) => ['webp', 'json'].some((extension) =>
+    !existsSync(new URL(`../src/assets/map/terrain/${key}.${extension}`, import.meta.url))))
+  assert.deepEqual(missing, [], 'run scripts/map-data/build-terrain.py (see its header)')
+})
+
+test('terrain tiles are named by their south-west corner and cover the whole view', () => {
+  for (const [lon, lat, key] of [[42.43, 39.86, 'E42N38'], [-73.9, 40.7, 'W74N40'], [-0.1, 40, 'W2N40'], [42, 38, 'E42N38']]) {
+    assert.equal(tileKey(lon, lat), key)
+    const [west, south] = tileCorner(key)
+    assert.ok(west <= lon && lon < west + 2 && south <= lat && lat < south + 2)
+  }
+  const degrees = (perDegree) => ({ center: [42.45, 39.83], scale: perDegree * 180 / Math.PI, offset: [1000, 440] })
+  const stop = degrees(600)
+  const tiles = new Set(tilesInView(stop, 1440, 900))
+  const invert = orthographicInvert(stop)
+  for (let x = 0; x <= 1440; x += 20) for (let y = 0; y <= 900; y += 20) assert.ok(tiles.has(tileKey(...invert(x, y))))
+  assert.equal(fineReliefWeight(stop, 1440), 1)
+  assert.deepEqual(contourWeights(stop), { major: 1, minor: 1 })
+  // Wide views keep the coarse relief alone and load no tiles.
+  assert.deepEqual(tilesInView(degrees(100), 1440, 900), [])
+  assert.deepEqual(contourWeights(degrees(100)), { major: 0, minor: 0 })
 })
 
 test('every link that leaves the site opens in a new tab; site navigation stays in the same tab', () => {

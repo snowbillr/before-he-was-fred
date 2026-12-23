@@ -1,14 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import regions from '../assets/map/relief.json'
 import detailUrl from '../assets/map/relief-detail.jpg'
 import wideUrl from '../assets/map/relief-wide.jpg'
 import { orthographicInvert } from './mapGeometry'
 import type { MapView } from './mapGeometry'
+import { CONTOUR_UNITS, TILE_DEGREES, fineReliefWeight, pixelsPerDegree, tileCorner, tileKey } from './terrain'
 
 /**
  * Hillshading for the chapter maps, from Natural Earth's 1:50m shaded relief (public domain;
  * see scripts/map-data/build-relief.py). Each texture is a greyscale equirectangular crop
  * where 128 is flat ground or water; the map blends it over the land with `soft-light`.
+ * Close-up views use finer tiles instead, loaded as the story needs them (see terrain.ts).
  */
 interface Texture {
   data: Uint8Array
@@ -42,6 +44,87 @@ async function loadTexture(url: string, bounds: { west: number; south: number; e
   return { data, width, height, ppd: width / (bounds.east - bounds.west), ...bounds }
 }
 
+/** A fine tile at full, half and quarter size, so a view it is too detailed for doesn't sparkle. */
+type FineTile = Texture[]
+
+function halve(texture: Texture): Texture {
+  const width = texture.width >> 1
+  const height = texture.height >> 1
+  const data = new Uint8Array(width * height)
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * texture.width + x) * 2
+      data[y * width + x] = (texture.data[i] + texture.data[i + 1] + texture.data[i + texture.width] + texture.data[i + texture.width + 1] + 2) >> 2
+    }
+  }
+  return { ...texture, data, width, height, ppd: texture.ppd / 2 }
+}
+
+/** Contour lines as [metres, longitude/latitude pairs]. */
+export type ContourLine = [metres: number, points: Float64Array]
+
+const tileUrls = import.meta.glob<string>('../assets/map/terrain/*.{webp,json}', { eager: true, query: '?url', import: 'default' })
+
+async function loadFineTile(key: string): Promise<FineTile> {
+  const [west, south] = tileCorner(key)
+  // The image has a margin of one pixel all round, for joining its neighbours without a seam.
+  const margin = 1 / 300
+  const full = await loadTexture(tileUrls[`../assets/map/terrain/${key}.webp`], {
+    west: west - margin, south: south - margin, east: west + TILE_DEGREES + margin, north: south + TILE_DEGREES + margin,
+  })
+  const half = halve(full)
+  return [full, half, halve(half)]
+}
+
+async function loadContours(key: string): Promise<ContourLine[]> {
+  const response = await fetch(tileUrls[`../assets/map/terrain/${key}.json`])
+  if (!response.ok) throw new Error(`${response.status}`)
+  const [west, south] = tileCorner(key)
+  const north = south + TILE_DEGREES
+  const lines = await response.json() as [number, number[]][]
+  return lines.map(([metres, steps]) => {
+    const points = new Float64Array(steps.length)
+    let x = 0
+    let y = 0
+    for (let i = 0; i < steps.length; i += 2) {
+      x += steps[i]
+      y += steps[i + 1]
+      points[i] = west + x / CONTOUR_UNITS * TILE_DEGREES
+      points[i + 1] = north - y / CONTOUR_UNITS * TILE_DEGREES
+    }
+    return [metres, points]
+  })
+}
+
+/** Loads tiles once each and hands out those that have arrived, as a new map whenever one does. */
+function tileStore<T>(kind: string, extension: string, load: (key: string) => Promise<T>) {
+  const requested = new Set<string>()
+  const listeners = new Set<() => void>()
+  let tiles: ReadonlyMap<string, T> = new Map()
+  const request = (key: string) => {
+    if (requested.has(key) || !tileUrls[`../assets/map/terrain/${key}.${extension}`]) return
+    requested.add(key)
+    load(key).then((tile) => {
+      tiles = new Map(tiles).set(key, tile)
+      for (const listener of listeners) listener()
+    }).catch((error: Error) => {
+      requested.delete(key)
+      console.warn(`Could not load the ${kind} ${key}: ${error.message}`)
+    })
+  }
+  const subscribe = (listener: () => void) => {
+    listeners.add(listener)
+    return () => listeners.delete(listener)
+  }
+  return function useTiles(keys: string[]) {
+    useEffect(() => keys.forEach(request), [keys])
+    return useSyncExternalStore(subscribe, () => tiles)
+  }
+}
+
+export const useFineRelief = tileStore('relief', 'webp', loadFineTile)
+export const useContours = tileStore('contours', 'json', loadContours)
+
 let cached: Promise<Relief> | undefined
 
 export function useRelief() {
@@ -64,7 +147,6 @@ export function useRelief() {
 }
 
 const NEUTRAL = 128
-const radians = Math.PI / 180
 
 /** Bilinear sample of a texture at a point it covers. */
 function bilinear(texture: Texture, lon: number, lat: number) {
@@ -97,8 +179,8 @@ const GRID = 8
  * The inverse projection is exact on a grid every GRID pixels and interpolated in between,
  * which is invisible at this softness and keeps a frame of the fly-to animation cheap.
  */
-export function drawRelief(canvas: HTMLCanvasElement, relief: Relief, view: MapView, width: number, height: number,
-  resolution: number, land: string) {
+export function drawRelief(canvas: HTMLCanvasElement, relief: Relief, fine: ReadonlyMap<string, FineTile>, view: MapView,
+  width: number, height: number, resolution: number, land: string) {
   const w = Math.max(1, Math.round(width * resolution))
   const h = Math.max(1, Math.round(height * resolution))
   if (canvas.width !== w) canvas.width = w
@@ -115,9 +197,29 @@ export function drawRelief(canvas: HTMLCanvasElement, relief: Relief, view: MapV
     out[at + 1] = point ? point[1] : NaN
   }
   const [detail, wide] = relief
+  const fineWeight = fineReliefWeight(view, width)
+  // The size of tile with a source pixel for each canvas pixel, or nearly.
+  const detailRatio = 300 / (pixelsPerDegree(view) * resolution)
+  const level = detailRatio < 1.5 ? 0 : detailRatio < 3 ? 1 : 2
+  // Neighbouring pixels are nearly always in the same tile, so look it up only on leaving one.
+  let tile: Texture | undefined
+  let tileWest = NaN
+  let tileSouth = NaN
+  const coarseShade = (lon: number, lat: number) => covers(detail, lon, lat) ? bilinear(detail, lon, lat)
+    : covers(wide, lon, lat) ? bilinear(wide, lon, lat) : NEUTRAL
+  /** The fine tile, or the coarse relief where there is none or it hasn't arrived. */
+  const fineShade = (lon: number, lat: number) => {
+    if (!(lon >= tileWest && lon < tileWest + TILE_DEGREES && lat >= tileSouth && lat < tileSouth + TILE_DEGREES)) {
+      tileWest = Math.floor(lon / TILE_DEGREES) * TILE_DEGREES
+      tileSouth = Math.floor(lat / TILE_DEGREES) * TILE_DEGREES
+      tile = fine.get(tileKey(lon, lat))?.[level]
+    }
+    return tile ? bilinear(tile, lon, lat) : coarseShade(lon, lat)
+  }
   const shade = (lon: number, lat: number) => {
-    const v = (covers(detail, lon, lat) ? bilinear(detail, lon, lat)
-      : covers(wide, lon, lat) ? bilinear(wide, lon, lat) : NEUTRAL) | 0
+    let v = fineWeight < 1 ? coarseShade(lon, lat) * (1 - fineWeight) : 0
+    if (fineWeight > 0) v += fineShade(lon, lat) * fineWeight
+    v |= 0
     return (255 << 24) | (v << 16) | (v << 8) | v
   }
 
@@ -166,16 +268,4 @@ export function drawRelief(canvas: HTMLCanvasElement, relief: Relief, view: MapV
   context.setTransform(resolution, 0, 0, resolution, 0, 0)
   context.fill(new Path2D(land))
   context.restore()
-}
-
-/**
- * How strongly to blend the relief, from the span of longitude the map shows. The source is
- * 1/30 degree per pixel, so zoomed in to a town it would stretch into blotches that read as
- * stained paper rather than terrain: full strength at regional views (12 degrees or more
- * across), fading out completely by 4 degrees, where the coast, rivers and lakes carry the map.
- */
-export function reliefStrength(scale: number, width: number) {
-  const span = width / (scale * radians)
-  const t = Math.min(1, Math.max(0, Math.log(span / 4) / Math.log(12 / 4)))
-  return 0.85 * t
 }
