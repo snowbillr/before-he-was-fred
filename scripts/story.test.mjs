@@ -184,6 +184,27 @@ test('each chapter intro opens the letter at the first sentence its first card c
   }
 })
 
+test('each chapter intro quotes one letter sentence word for word', async () => {
+  for (const chapter of await loadAllChapters()) {
+    const [, text, id] = /^“(.+)”\[\[(p\d{2}-s\d{2})\]\]$/.exec(chapter.quote) ?? []
+    assert.ok(id, `chapter ${chapter.id}: “…” and one citation`)
+    assert.equal(text, page(id.slice(1, 3)).sentences.find((sentence) => sentence.id === id).en, `chapter ${chapter.id}`)
+  }
+})
+
+test('a chapter’s first card shows its picture before the text; other cards after it', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    const { StoryCard } = await server.ssrLoadModule('/src/story/StoryCard.tsx')
+    const card = (opening) => renderToStaticMarkup(createElement(StoryCard, { chapter: chapters[0], step: chapters[0].steps[0], opening }))
+    assert.match(card(true), /^(?:(?!<figure).)*<figure(?:(?!<figure).)*class="narrative"(?:(?!<figure).)*$/s)
+    assert.match(card(false), /^(?:(?!<figure).)*class="narrative"(?:(?!<figure).)*<figure(?:(?!<figure).)*$/s)
+  } finally {
+    await server.close()
+  }
+})
+
 test('one overlay at a time: a citation from the journal returns to the same journal view', () => {
   const journal = { section: 'notes', entryId: 'erzincan-relief', resume: { scroll: { left: 420, right: 0, spread: 0 }, citationIndex: 3 } }
   let state = overlayReducer(null, { type: 'open-journal', view: { section: 'notes', entryId: 'erzincan-relief' } })
@@ -637,7 +658,7 @@ test('a card mentions its Field Note inline, with the note glyph, and the entry 
     const entry = journalEntries.find(({ id }) => id === notesMentionedBy(step, journalEntries)[0])
     const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, openEntry: () => {} }))
     const body = renderToStaticMarkup(createElement(EntryBody, { entry }))
-    const tehran = chapters[0].steps.find(({ id }) => id === 'tehran')
+    const tehran = chapters[0].steps.find(({ id }) => id === 'tehran-departure')
     const tehranCard = renderToStaticMarkup(createElement(StoryCard, { chapter: chapters[0], step: tehran }))
     assert.ok(tehranCard.includes('aria-label="Letter page 2, sentences 11 and 18">p. 2</button>'), 'one link for [[p02-s11]][[p02-s18]]')
     assert.ok(tehranCard.includes('aria-label="Letter pages 1, 4: page 1, sentence 22; page 4, sentences 11–12">pp. 1, 4</button>'))
@@ -1118,9 +1139,9 @@ test('Piraeus keeps its noon-ship entry point and the story marks the missing pa
 test('the early story cards set up the people, luggage, and events they reference', async () => {
   const [departure, frontier] = await loadAllChapters()
   const prose = (chapter, id) => visibleText(chapter.steps.find((step) => step.id === id).paragraphs.join(' '))
-  const tehran = prose(departure, 'tehran')
-  assert.match(tehran, /friends he had made there\. He was also grateful .* parents out of .*Nazi Germany/)
-  assert.match(tehran, /Strauss, a fellow dentist.*luggage .* earlier bus/)
+  assert.match(prose(departure, 'tehran'), /^Fritz Riesenfeld was 27, a dentist from Berlin/)
+  assert.match(prose(departure, 'tehran-farewell'), /friends he had made there\. He was also grateful .* parents out of .*Nazi Germany/)
+  assert.match(prose(departure, 'tehran-departure'), /Strauss, a fellow dentist.*luggage .* earlier bus/)
   assert.match(prose(departure, 'qazvin'), /^Fritz and Strauss/)
   const tabriz = prose(frontier, 'tabriz')
   assert.match(tabriz, /shoes that had been hurting his feet/)
@@ -1937,7 +1958,7 @@ test('Languages, Money, Getting There and Games: badges collected in journey ord
   assert.equal(entry('turkish').figure, undefined)
   assert.doesNotMatch(entry('turkish').paragraphs.join(' '), /neither the list/)
   // German and Persian gather their later moments; Turkish carries the 1–10 counting card.
-  assert.deepEqual(firstSeen.get('german'), { chapter: 1, step: 'tehran' })
+  assert.deepEqual(firstSeen.get('german'), { chapter: 1, step: 'tehran-farewell' })
   assert.deepEqual(firstSeen.get('persian'), { chapter: 2, step: 'bazargan' })
   assert.match(entry('german').paragraphs.join(' '), /Prosit Neujahr[\s\S]+railway official/)
   assert.match(entry('persian').paragraphs.join(' '), /Salam aleikum[\s\S]+Ismael[\s\S]+hotel keepers/)
@@ -2072,7 +2093,7 @@ test('every step has a valid journey time, and times never go backwards through 
       previousId = id
     }
   }
-  const first = chapters[0].steps[0]
+  const first = chapters[0].steps.find(({ kind }) => kind === 'leg')
   assert.equal(first.time, '1939-12-19T17:00', 'the journey clock starts at the departure from Tehran, 5 p.m.')
   assert.equal(first.timeApprox, undefined)
 })
@@ -2092,14 +2113,17 @@ test('the journey counters only grow, and hold their totals after New York', asy
     km = point.km
     hours = point.hours
   }
+  const departure = points.findIndex(({ step }) => step.kind === 'leg')
+  for (const { step, point } of points.slice(0, departure)) {
+    assert.deepEqual(point, { km: 0, hours: 0, approximate: false, ended: false }, `${step.id}: the clock hasn’t started`)
+  }
   for (const [index, { step, point }] of points.entries()) {
     if (step.kind !== 'leg') continue
     const next = points[index + 1]
-    const nextHours = (parseStepTime(next.step.time) - parseStepTime(points[0].step.time)) / 3_600_000
+    const nextHours = (parseStepTime(next.step.time) - parseStepTime(points[departure].step.time)) / 3_600_000
     assert.equal(point.hours, nextHours, `${step.id}: a leg's elapsed time is its end, when the next step begins`)
     if (next.step.kind === 'stop') assert.equal(point.km, next.point.km, `${step.id}: a leg's distance is its end`)
   }
-  assert.deepEqual(points[0].point, { km: 0, hours: 0, approximate: false, ended: false })
   assert.equal(progress.get(journeyKey(1, 'tehran-to-qazvin')).hours, 2.5, 'the first leg ends at Qazvin, 7:30 p.m.')
   const total = summarizeRouteDistances(chapters).km
   assert.equal(Math.round(km), total, 'the running total ends at the route total')

@@ -10,7 +10,8 @@ export default {
   id: 2,
   title: 'The Persian Frontier',
   date: 'Dec 21–23, 1939',
-  dek: 'In Tabriz, Fritz and Strauss hire a truck to take them all the way to the Black Sea. They wire home from the frontier and cross into Turkey, where the snow keeps falling until there’s doubt the truck can go on.',
+  quote: '“It had begun to snow and, as we drove on, the snow became ever denser.”[[p04-s37]]',
+  dek: 'In Tabriz, Fritz and Strauss hire a truck to take them all the way to the Black Sea. They cross into Turkey, where the snow keeps falling until there’s doubt the truck can go on.',
   waypoints: {
     tabriz: { label: 'Tabriz', coordinates: [46.2738, 38.0962] },
     khoy: { label: 'Khoy', coordinates: [44.9521, 38.5524] },

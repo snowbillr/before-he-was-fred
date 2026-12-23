@@ -17,12 +17,14 @@ const borderEventLabels: Record<BorderEvent['kind'], string> = {
   arrival: 'International arrival',
 }
 
-export function StoryCard({ step, chapter, active, stamp, finale = false, openLetter, openEntry }: {
+export function StoryCard({ step, chapter, active, stamp, opening = false, finale = false, openLetter, openEntry }: {
   step: Step
   chapter: Chapter
   active: boolean
   /** The Passport entry the border slip names (`borderEvent.stamp`): inked on the slip, which links to it. */
   stamp?: JournalEntry
+  /** A chapter's first card: its picture comes before the text, to ease the reader in. */
+  opening?: boolean
   /** The journey's last card: it rises centred over the dimmed map, with Fritz's portrait on top. */
   finale?: boolean
   openLetter: OpenCitation
@@ -40,10 +42,11 @@ export function StoryCard({ step, chapter, active, stamp, finale = false, openLe
       <h2 id={`title-${step.id}`}>{step.title}</h2>
       {step.kind === 'leg' && <p className="transport">{step.transport.label}</p>}
       {step.borderEvent && <VisaSlip event={step.borderEvent} stamp={stamp} openEntry={openEntry} />}
+      {opening && step.figure && <FigureView figure={step.figure} />}
       <div className="narrative">
         {step.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} openEntry={openEntry} />)}
       </div>
-      {step.figure && <FigureView figure={step.figure} />}
+      {!opening && step.figure && <FigureView figure={step.figure} />}
       {step.additionalFigures?.map((figure) => <FigureView key={figure.source} figure={figure} />)}
       {step.context && (
         <aside className="context">
