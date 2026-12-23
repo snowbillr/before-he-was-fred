@@ -207,7 +207,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
 /* The cover's print: Fritz's photograph and signature from his 1940 Declaration of Intention. */
 .cover-portrait {
   width: min(70%, 15rem);
-  margin: 0 7vw clamp(26px, 5vh, 48px) auto;
+  margin: 0 auto clamp(26px, 5vh, 48px);
   padding: 12px;
   rotate: 2deg;
   border: 1px solid var(--color-map-border);
@@ -260,13 +260,14 @@ html:has(.cover) { scrollbar-gutter: auto; }
     .cover-portrait figcaption { margin: 0; }
   }
 }
-/* Desktops and landscape tablets: the map fills the cover, with the portrait beside the title. */
+/* Desktops and landscape tablets: the map fills the cover, with the portrait beside the title.
+   The title and portrait stay together in a centred 80rem block, however wide the screen. */
 @media (min-width: 1000px) and (min-height: 36em) and (min-aspect-ratio: 5/4) {
   .cover {
     grid-template: 48svh auto / minmax(0, 1fr) auto;
     align-items: center;
-    column-gap: 5vw;
-    padding: 0 6vw 5svh 5vw;
+    column-gap: min(5vw, 4rem);
+    padding: 0 max(6vw, 50% - 40rem) 5svh max(5vw, 50% - 40rem);
   }
   .cover::before {
     position: absolute;
@@ -274,7 +275,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
     inset: 0;
     content: '';
     pointer-events: none;
-    background: radial-gradient(ellipse 72% 52% at 10% 73%, var(--color-paper) 12%, transparent 100%);
+    background: radial-gradient(ellipse 72% 52% at max(10%, 50% - 35rem) 73%, var(--color-paper) 12%, transparent 100%);
   }
   .cover-header { grid-area: 2 / 1; margin: 0; }
   .cover h1 { font-size: clamp(3rem, min(6vw, 9.5vh), 5.7rem); }
