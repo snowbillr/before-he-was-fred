@@ -260,6 +260,23 @@ html:has(.cover) { scrollbar-gutter: auto; }
     .cover-portrait figcaption { margin: 0; }
   }
 }
+/* Phones held sideways, and other short windows: a shorter map, with the portrait beside the title. */
+@media (min-width: 35em) and (height < 36em) and (orientation: landscape) {
+  .cover {
+    grid-template: auto 1fr / minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: min(5vw, 4rem);
+    padding: 0 max(5vw, 50% - 40rem) 20px;
+  }
+  .cover-map { grid-area: 1 / 1 / auto / -1; height: 10.5rem; margin-inline: calc(-1 * max(5vw, 50vw - 40rem)); }
+  .cover-map svg { height: 200%; }
+  .cover-header { grid-area: 2 / 1; margin: 0; }
+  .cover h1 { margin-top: 4px; font-size: clamp(2rem, 5.5vw, 3.5rem); }
+  .cover-subtitle { margin-top: 6px; }
+  .cover-dek { max-width: 60ch; margin-top: 6px; font-size: 1rem; }
+  .cover-portrait { grid-area: 2 / 2; width: clamp(10rem, 24vw, 13rem); margin: 0; padding: 10px; }
+  .cover-portrait figcaption { font-size: .8125rem; }
+}
 /* Desktops and landscape tablets: the map fills the cover, with the portrait beside the title.
    The title and portrait stay together in a centred 80rem block, however wide the screen. */
 @media (min-width: 1000px) and (min-height: 36em) and (min-aspect-ratio: 5/4) {

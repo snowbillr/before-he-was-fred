@@ -999,6 +999,15 @@ test('the cover keeps the title and print together on ultrawide screens and cent
   assert.match(css, /\n\.cover-portrait \{[^}]*margin: 0 auto /)
 })
 
+test('phones held sideways show the print beside the title', () => {
+  const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
+  const sideways = css.split('@media (min-width: 35em) and (height < 36em) and (orientation: landscape) {')[1]?.split('@media')[0]
+
+  assert.ok(sideways)
+  assert.match(sideways, /\.cover-header \{ grid-area: 2 \/ 1;/)
+  assert.match(sideways, /\.cover-portrait \{ grid-area: 2 \/ 2;/)
+})
+
 test('the stacked tablet cover gives remaining height to the globe and centers the print', () => {
   const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
   const tablet = css.split('@media (min-width: 43em) and (min-height: 40em) and (not ((min-width: 1000px) and (min-height: 36em) and (min-aspect-ratio: 5/4))) {')[1]?.split('@media')[0]
