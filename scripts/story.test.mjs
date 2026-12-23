@@ -192,19 +192,6 @@ test('each chapter intro quotes one letter sentence word for word', async () => 
   }
 })
 
-test('a chapter’s first card shows its picture before the text; other cards after it', async () => {
-  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
-  try {
-    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
-    const { StoryCard } = await server.ssrLoadModule('/src/story/StoryCard.tsx')
-    const card = (opening) => renderToStaticMarkup(createElement(StoryCard, { chapter: chapters[0], step: chapters[0].steps[0], opening }))
-    assert.match(card(true), /^(?:(?!<figure).)*<figure(?:(?!<figure).)*class="narrative"(?:(?!<figure).)*$/s)
-    assert.match(card(false), /^(?:(?!<figure).)*class="narrative"(?:(?!<figure).)*<figure(?:(?!<figure).)*$/s)
-  } finally {
-    await server.close()
-  }
-})
-
 test('one overlay at a time: a citation from the journal returns to the same journal view', () => {
   const journal = { section: 'notes', entryId: 'erzincan-relief', resume: { scroll: { left: 420, right: 0, spread: 0 }, citationIndex: 3 } }
   let state = overlayReducer(null, { type: 'open-journal', view: { section: 'notes', entryId: 'erzincan-relief' } })
