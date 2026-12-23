@@ -63,7 +63,8 @@ function halve(texture: Texture): Texture {
 /** Contour lines as [metres, longitude/latitude pairs]. */
 export type ContourLine = [metres: number, points: Float64Array]
 
-const tileUrls = import.meta.glob<string>('../assets/map/terrain/*.{webp,json}', { eager: true, query: '?url', import: 'default' })
+// Not inlined: Vite would put every small tile into the main script.
+const tileUrls = import.meta.glob<string>('../assets/map/terrain/*.{webp,json}', { eager: true, query: '?url&no-inline', import: 'default' })
 
 async function loadFineTile(key: string): Promise<FineTile> {
   const [west, south] = tileCorner(key)
