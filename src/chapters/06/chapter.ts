@@ -14,7 +14,8 @@ export default {
   id: 6,
   title: 'The Atlantic Crossing',
   date: 'Jan 24–Feb 1, 1940',
-  dek: 'About five weeks after leaving his parents in Tehran, Fritz sails from Naples aboard the Conte di Savoia. There are cards with fellow emigrants, days of seasickness, and the sight his letter ends on: Manhattan rising out of the haze. Three weeks later, in Brooklyn, he finishes the letter he began in the snow.',
+  quote: '“The sea was only lightly rippled as we approached the holy land.”[[p20-s37]]',
+  dek: 'Fritz sails from Naples aboard the Conte di Savoia, bound for New York. Three weeks after they land, in Brooklyn, he finishes the letter he began in the snow.',
   finale: true,
   waypoints: {
     naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },

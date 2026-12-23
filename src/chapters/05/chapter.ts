@@ -12,7 +12,8 @@ export default {
   id: 5,
   title: 'The Race to Naples',
   date: 'Jan 16–24, 1940',
-  dek: 'Fritz and Strauss reach Istanbul safely and arrange passage to Naples. Then their ship sails while they wait for permission to leave Turkey, putting their passage on the New York liner in doubt.',
+  quote: '“At the bridge we checked our luggage and went on to meet further adventures.”[[p15-s22]]',
+  dek: 'Fritz and Strauss reach Istanbul safely and arrange passage to Naples. Then their ship sails while they wait for permission to leave Turkey.',
   waypoints: {
     haydarpasa: { label: 'Haydarpaşa Terminal', coordinates: [29.0192, 40.9969] },
     galata: { label: 'Galata', coordinates: [28.9744, 41.0225] },

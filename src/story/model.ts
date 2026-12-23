@@ -84,6 +84,8 @@ export interface Chapter {
   id: number
   title: string
   date: string
+  /** A line of Fritz's own, set large on the intro card: his exact words in “…”, then its `[[p01-s17]]` citation. */
+  quote: string
   dek: string
   finale?: boolean
   waypoints: Record<string, Waypoint>

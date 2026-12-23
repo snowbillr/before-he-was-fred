@@ -12,7 +12,8 @@ export default {
   id: 4,
   title: 'Through Earthquake Ruins',
   date: 'Jan 7–16, 1940',
-  dek: 'Over the pass at last, they reach the railway, but the line west runs through Erzincan, where an earthquake struck on the very night the snow held them back. The city is in ruins, and every new delay now threatens the journey itself.',
+  quote: '“God knows how long we will still be stuck here.”[[p12-s15]]',
+  dek: 'Over the pass at last, they reach the railway, but the line west runs through Erzincan, where an earthquake struck on the very night the snow held them back.',
   waypoints: {
     delal: { label: 'Delal', coordinates: [42.2500, 39.8500], approximate: true },
     horasan: { label: 'Horasan', coordinates: [42.1733, 40.0450] },

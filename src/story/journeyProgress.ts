@@ -38,7 +38,9 @@ export function journeyProgress(chapters: Chapter[]) {
   const steps = chapters.flatMap((chapter) => chapter.steps.map((step) => ({ chapter, step })))
   const lastLeg = steps.findLastIndex(({ step }) => step.kind === 'leg')
   const endIndex = lastLeg + 1 < steps.length ? lastLeg + 1 : lastLeg
-  const start = steps.length ? parseStepTime(steps[0].step.time) : 0
+  // The clock starts at the departure; the cards in Tehran before it read zero.
+  const departure = steps.find(({ step }) => step.kind === 'leg') ?? steps[0]
+  const start = departure ? parseStepTime(departure.step.time) : 0
   const points = new Map<string, JourneyPoint>()
   let km = 0
   let final: JourneyPoint | undefined
@@ -46,9 +48,10 @@ export function journeyProgress(chapters: Chapter[]) {
     km += stepKm(step, chapter.waypoints)
     // A leg reads "as of its end": its distance and its time are the next step's arrival.
     const asOf = step.kind === 'leg' && steps[index + 1] ? steps[index + 1].step : step
+    const hours = Math.max(0, (parseStepTime(asOf.time) - start) / 3_600_000)
     const point = final
       ? { ...final, ended: true }
-      : { km, hours: (parseStepTime(asOf.time) - start) / 3_600_000, approximate: Boolean(asOf.timeApprox), ended: false }
+      : { km, hours, approximate: hours > 0 && Boolean(asOf.timeApprox), ended: false }
     if (index === endIndex) final = point
     points.set(journeyKey(chapter.id, step.id), point)
   }

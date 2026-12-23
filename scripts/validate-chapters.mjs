@@ -42,7 +42,8 @@ try {
     const label = `chapter ${chapter.id}`
     check(Number.isInteger(chapter.id) && chapter.id >= 1 && chapter.id <= 6 && !byId.has(chapter.id), label, 'invalid or duplicate id')
     byId.add(chapter.id)
-    check([chapter.title, chapter.date, chapter.dek].every(filled), label, 'title, date and dek are required')
+    check([chapter.title, chapter.date, chapter.quote, chapter.dek].every(filled), label, 'title, date, quote and dek are required')
+    totalReferences += validateCitations(chapter.quote ?? '', `${label}/quote`, citations, check)
     check(chapter.finale === undefined || typeof chapter.finale === 'boolean', label, 'finale must be a boolean')
     check(Object.keys(chapter.waypoints).length > 0, label, 'no waypoints')
     for (const [id, waypoint] of Object.entries(chapter.waypoints)) {

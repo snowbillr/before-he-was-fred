@@ -6,7 +6,8 @@ export default {
   id: 3,
   title: 'The Tahir Pass Blizzard',
   date: 'Dec 23, 1939 – Jan 6, 1940',
-  dek: 'For two weeks the snow decides everything. Their truck breaks an axle, the plan to reach the Black Sea collapses, and the only way on is by horse sled over the Tahir Pass, where a whiteout comes close to killing them. Snowbound on Christmas Day, Fritz begins his letter home.',
+  quote: '“Far and wide only mountains and vast amounts of snow.”[[p05-s38]]',
+  dek: 'Their truck breaks an axle, and the only way on is by horse sled over the Tahir Pass. Snowbound on Christmas Day, Fritz begins his letter home.',
   waypoints: {
     kizildize: { label: 'Kızıldize', coordinates: [43.8300, 39.6300], approximate: true },
     taslicay: { label: 'Taşlıçay', coordinates: [43.3556, 39.6328] },

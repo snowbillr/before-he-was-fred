@@ -10,6 +10,7 @@ import { FinaleBackdrop } from './FinaleBackdrop'
 import { Globe } from './Globe'
 import { letterStart } from './overlay'
 import { OverlayHost } from './OverlayHost'
+import { Paragraph } from './Paragraph'
 import { savePlace } from './readerPlace'
 import { useOverlay } from './useOverlay'
 import { StoryCard } from './StoryCard'
@@ -192,6 +193,9 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             <p className="kicker">Chapter {chapter.id}</p>
             <h1>{chapter.title}</h1>
             <p className="intro-date">{chapter.date}</p>
+            <blockquote className="intro-quote">
+              <Paragraph text={chapter.quote} openLetter={(sentenceIds, trigger) => overlay.openLetter(citedLetterView(sentenceIds), trigger)} />
+            </blockquote>
             <p className="intro-dek">{chapter.dek}</p>
             <button type="button" className="intro-letter" aria-haspopup="dialog"
               onClick={(event) => overlay.openLetter(chapterLetterView(chapter), event.currentTarget)}>
