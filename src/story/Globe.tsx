@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo'
+import { around, contains, cutOut, viewBounds } from './atlasRegion'
+import type { Bounds } from './atlasRegion'
 import { journeyBefore } from './journey'
 import { frameMap, layoutMapPlaces, stepPoints } from './mapGeometry'
 import type { MapView } from './mapGeometry'
@@ -104,6 +106,28 @@ function ActiveLeg({ path, modes, still }: { path: string; modes: Transport[]; s
   )
 }
 
+type Atlas = NonNullable<ReturnType<typeof useAtlas>>
+const layers = (atlas: Atlas, cut?: Bounds) => {
+  const layer = <T extends Parameters<typeof cutOut>[0]>(whole: T) => cut ? cutOut(whole, cut) : whole
+  return {
+    land: layer(atlas.land), borders: layer(atlas.borders), rivers: layer(atlas.rivers),
+    lakes: layer(atlas.lakes), graticule: layer(graticule),
+  }
+}
+
+/** The map layers to draw for a view: cut out around it when it is a close one, else whole. */
+function useLayers(atlas: Atlas | undefined, view: MapView, width: number, height: number) {
+  const bounds = width > 0 ? viewBounds(view, width, height) : undefined
+  // Keep one cut-out while the view stays inside it, so most frames of a flight reuse it.
+  const [cut, setCut] = useState<Bounds>()
+  let current = bounds && cut
+  if (bounds && !(cut && contains(cut, bounds))) {
+    current = around(bounds)
+    setCut(current)
+  }
+  return useMemo(() => atlas && layers(atlas, current), [atlas, current])
+}
+
 export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: number; reduced: boolean }) {
   const map = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
@@ -137,6 +161,7 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
     .flatMap((view) => tilesInView(view, width, height)), [active, chapter, frame, height, target, width])
   const fine = useFineRelief(tiles)
   const view = useAnimatedView(target, reduced || steady)
+  const shown = useLayers(atlas, view, width, height)
   const projection = geoOrthographic().rotate([-view.center[0], -view.center[1]])
     .scale(view.scale).translate(view.offset).clipAngle(90).clipExtent([[-12, -12], [width + 12, height + 12]])
   const draw = geoPath(projection)
@@ -149,7 +174,7 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
 
   // Half resolution while the globe flies between steps; the relief is soft, and it keeps
   // each frame cheap. Full resolution once it settles.
-  const landPath = atlas ? draw(atlas.land) ?? '' : ''
+  const landPath = shown ? draw(shown.land) ?? '' : ''
   useLayoutEffect(() => {
     if (relief && landPath && reliefCanvas.current && width > 0) {
       drawRelief(reliefCanvas.current, relief, fine, view, width, height, moving ? 0.5 : 1, landPath)
@@ -160,8 +185,8 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
     <div ref={map} className="map" data-water={step?.water} data-steady={steady ? 'true' : undefined} aria-hidden="true">
       {width > 0 && <svg className="map-base" width={width} height={height}>
         <path className="map-sea" d={draw({ type: 'Sphere' }) ?? ''} />
-        <path className="map-graticule" d={draw(graticule) ?? ''} />
-        {atlas && <>
+        <path className="map-graticule" d={draw(shown?.graticule ?? graticule) ?? ''} />
+        {shown && <>
           <defs><path id={landId} d={landPath} /></defs>
           {/* Engraved water lines: concentric strokes of the coastline, each cut back by the sea. */}
           {[3, 2, 1].map((ring) => (
@@ -171,13 +196,13 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
             </g>
           ))}
           <use href={`#${landId}`} className="map-land" />
-          <path className="map-lake" d={draw(atlas.lakes) ?? ''} />
-          <path className="map-river" d={draw(atlas.rivers) ?? ''} />
+          <path className="map-lake" d={draw(shown.lakes) ?? ''} />
+          <path className="map-river" d={draw(shown.rivers) ?? ''} />
         </>}
       </svg>}
       <canvas ref={reliefCanvas} className="map-relief" hidden={!relief || !landPath} />
       {width > 0 && <svg className="map-overlay" width={width} height={height}>
-        {atlas && <path className="map-border" d={draw(atlas.borders) ?? ''} />}
+        {shown && <path className="map-border" d={draw(shown.borders) ?? ''} />}
         {travelled.length > 1 && <path className="journey-route" d={line(travelled)} />}
         {chapter.steps.map((item, i) => item.kind === 'leg' && (active === -1 || i < active) &&
           <path key={item.id} className={active === -1 ? 'route-done route-overview' : 'route-done'} d={line(stepPoints(chapter, item))} />)}
