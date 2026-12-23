@@ -74,20 +74,39 @@ async function loadFineTile(key: string): Promise<FineTile> {
   return [full, half, halve(half)]
 }
 
-/** Loads tiles once each and hands out those that have arrived, as a new map whenever one does. */
+/**
+ * Loads tiles once each and hands out those that have arrived, as a new map each time. The map
+ * redraws for every hand-out, so tiles that arrive close together are handed out together: once
+ * nothing is left to wait for, or every 200 ms on a slow connection.
+ */
 function fineReliefStore() {
   const requested = new Set<string>()
   const listeners = new Set<() => void>()
   let tiles: ReadonlyMap<string, FineTile> = new Map()
+  let arrived: [string, FineTile][] = []
+  let loading = 0
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const handOut = () => {
+    clearTimeout(timer)
+    timer = undefined
+    if (arrived.length === 0) return
+    tiles = new Map([...tiles, ...arrived])
+    arrived = []
+    for (const listener of listeners) listener()
+  }
   const request = (key: string) => {
     if (requested.has(key) || !tileUrls[`../assets/map/terrain/${key}.webp`]) return
     requested.add(key)
+    loading++
     loadFineTile(key).then((tile) => {
-      tiles = new Map(tiles).set(key, tile)
-      for (const listener of listeners) listener()
+      arrived.push([key, tile])
     }).catch((error: Error) => {
       requested.delete(key)
       console.warn(`Could not load the relief ${key}: ${error.message}`)
+    }).finally(() => {
+      loading--
+      if (loading === 0) handOut()
+      else timer ??= setTimeout(handOut, 200)
     })
   }
   const subscribe = (listener: () => void) => {
