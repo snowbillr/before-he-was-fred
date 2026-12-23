@@ -61,7 +61,6 @@
   --color-map-ripple-marmara: #9fb4c3;
   --color-map-water: #c9d3d4;
   --color-map-river: #8fa3ab;
-  --color-map-contour: #94703f;
   --font-typewriter: "Special Elite", "Courier New", monospace;
   --font-story: "Old Standard TT", Georgia, serif;
 }
@@ -329,12 +328,6 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .map-overlay, .map-relief { position: absolute; inset: 0; }
 .map-relief { width: 100%; height: 100%; mix-blend-mode: soft-light; opacity: .85; pointer-events: none; }
 .map-relief[hidden] { display: none; }
-.map-contour { fill: none; stroke: var(--color-map-contour); stroke-width: .7; stroke-opacity: .2; stroke-linejoin: round; }
-.map-contour-major { stroke-width: 1; stroke-opacity: .34; }
-@media (prefers-reduced-motion: no-preference) {
-  .map-contours { animation: contours-in 500ms ease-out both; }
-}
-@keyframes contours-in { from { opacity: 0; } }
 .map-sea { fill: var(--color-map-sea); transition: fill 900ms ease; }
 .map-land { fill: var(--color-map-land); }
 .map-graticule { fill: none; stroke: var(--color-map-graticule); stroke-width: .6; transition: stroke 900ms ease; }

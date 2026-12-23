@@ -4,7 +4,7 @@ import detailUrl from '../assets/map/relief-detail.jpg'
 import wideUrl from '../assets/map/relief-wide.jpg'
 import { orthographicInvert } from './mapGeometry'
 import type { MapView } from './mapGeometry'
-import { CONTOUR_UNITS, TILE_DEGREES, fineReliefWeight, pixelsPerDegree, tileCorner, tileKey } from './terrain'
+import { TILE_DEGREES, fineReliefWeight, pixelsPerDegree, tileCorner, tileKey } from './terrain'
 
 /**
  * Hillshading for the chapter maps, from Natural Earth's 1:50m shaded relief (public domain;
@@ -60,11 +60,8 @@ function halve(texture: Texture): Texture {
   return { ...texture, data, width, height, ppd: texture.ppd / 2 }
 }
 
-/** Contour lines as [metres, longitude/latitude pairs]. */
-export type ContourLine = [metres: number, points: Float64Array]
-
 // Not inlined: Vite would put every small tile into the main script.
-const tileUrls = import.meta.glob<string>('../assets/map/terrain/*.{webp,json}', { eager: true, query: '?url&no-inline', import: 'default' })
+const tileUrls = import.meta.glob<string>('../assets/map/terrain/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 
 async function loadFineTile(key: string): Promise<FineTile> {
   const [west, south] = tileCorner(key)
@@ -77,40 +74,20 @@ async function loadFineTile(key: string): Promise<FineTile> {
   return [full, half, halve(half)]
 }
 
-async function loadContours(key: string): Promise<ContourLine[]> {
-  const response = await fetch(tileUrls[`../assets/map/terrain/${key}.json`])
-  if (!response.ok) throw new Error(`${response.status}`)
-  const [west, south] = tileCorner(key)
-  const north = south + TILE_DEGREES
-  const lines = await response.json() as [number, number[]][]
-  return lines.map(([metres, steps]) => {
-    const points = new Float64Array(steps.length)
-    let x = 0
-    let y = 0
-    for (let i = 0; i < steps.length; i += 2) {
-      x += steps[i]
-      y += steps[i + 1]
-      points[i] = west + x / CONTOUR_UNITS * TILE_DEGREES
-      points[i + 1] = north - y / CONTOUR_UNITS * TILE_DEGREES
-    }
-    return [metres, points]
-  })
-}
-
 /** Loads tiles once each and hands out those that have arrived, as a new map whenever one does. */
-function tileStore<T>(kind: string, extension: string, load: (key: string) => Promise<T>) {
+function fineReliefStore() {
   const requested = new Set<string>()
   const listeners = new Set<() => void>()
-  let tiles: ReadonlyMap<string, T> = new Map()
+  let tiles: ReadonlyMap<string, FineTile> = new Map()
   const request = (key: string) => {
-    if (requested.has(key) || !tileUrls[`../assets/map/terrain/${key}.${extension}`]) return
+    if (requested.has(key) || !tileUrls[`../assets/map/terrain/${key}.webp`]) return
     requested.add(key)
-    load(key).then((tile) => {
+    loadFineTile(key).then((tile) => {
       tiles = new Map(tiles).set(key, tile)
       for (const listener of listeners) listener()
     }).catch((error: Error) => {
       requested.delete(key)
-      console.warn(`Could not load the ${kind} ${key}: ${error.message}`)
+      console.warn(`Could not load the relief ${key}: ${error.message}`)
     })
   }
   const subscribe = (listener: () => void) => {
@@ -123,8 +100,7 @@ function tileStore<T>(kind: string, extension: string, load: (key: string) => Pr
   }
 }
 
-export const useFineRelief = tileStore('relief', 'webp', loadFineTile)
-export const useContours = tileStore('contours', 'json', loadContours)
+export const useFineRelief = fineReliefStore()
 
 let cached: Promise<Relief> | undefined
 

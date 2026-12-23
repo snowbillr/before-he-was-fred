@@ -1,6 +1,6 @@
 # Terrain data credits
 
-The tiles here are derived (hillshading and contour lines) from the
+The tiles here are hillshading derived from the
 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) open dataset by Mapzen/Tilezen,
 built by `scripts/map-data/build-terrain.py`. Its sources in the regions used:
 

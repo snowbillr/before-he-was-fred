@@ -17,7 +17,7 @@ import { chapterOverviewEndpoints, coverMapProjection, frameMap, layoutMapPlaces
 import { validateJournal } from './journal.mjs'
 import { legsKm, summarizeRouteDistances } from '../src/story/routeDistances.ts'
 import { distanceLabel, formatDistance, formatElapsed, journeyKey, journeyProgress, parseStepTime } from '../src/story/journeyProgress.ts'
-import { contourWeights, fineReliefWeight, tileCorner, tileKey, tilesInView } from '../src/story/terrain.ts'
+import { fineReliefWeight, tileCorner, tileKey, tilesInView } from '../src/story/terrain.ts'
 import { terrainTiles } from './map-data/terrain-tiles.mjs'
 import { createPreference } from '../src/story/preferences.ts'
 
@@ -1990,10 +1990,10 @@ test('the relief layer inverts the chapter map projection exactly like d3', () =
   }
 })
 
-test('every card the map zooms in on has its fine relief and contours built', async () => {
+test('every card the map zooms in on has its fine relief built', async () => {
   const chapters = await loadAllChapters()
-  const missing = [...terrainTiles(chapters)].filter(([key]) => ['webp', 'json'].some((extension) =>
-    !existsSync(new URL(`../src/assets/map/terrain/${key}.${extension}`, import.meta.url))))
+  const missing = [...terrainTiles(chapters)].filter(([key]) =>
+    !existsSync(new URL(`../src/assets/map/terrain/${key}.webp`, import.meta.url)))
   assert.deepEqual(missing, [], 'run scripts/map-data/build-terrain.py (see its header)')
 })
 
@@ -2009,10 +2009,8 @@ test('terrain tiles are named by their south-west corner and cover the whole vie
   const invert = orthographicInvert(stop)
   for (let x = 0; x <= 1440; x += 20) for (let y = 0; y <= 900; y += 20) assert.ok(tiles.has(tileKey(...invert(x, y))))
   assert.equal(fineReliefWeight(stop, 1440), 1)
-  assert.deepEqual(contourWeights(stop), { major: 1, minor: 1 })
   // Wide views keep the coarse relief alone and load no tiles.
   assert.deepEqual(tilesInView(degrees(100), 1440, 900), [])
-  assert.deepEqual(contourWeights(degrees(100)), { major: 0, minor: 0 })
 })
 
 test('every link that leaves the site opens in a new tab; site navigation stays in the same tab', () => {

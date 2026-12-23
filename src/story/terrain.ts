@@ -2,13 +2,11 @@ import { orthographicInvert } from './mapGeometry.ts'
 import type { MapView } from './mapGeometry'
 
 /**
- * Which terrain the chapter map shows at which zoom. The fine relief and the contour lines come
- * in square tiles named by their south-west corner (`E42N38`), built by
+ * Which terrain the chapter map shows at which zoom. The fine relief comes in
+ * square tiles named by their south-west corner (`E42N38`), built by
  * scripts/map-data/build-terrain.py for every place the story zooms in on.
  */
 export const TILE_DEGREES = 2
-/** Contour coordinates are whole numbers, this many to a tile side, from its north-west corner. */
-export const CONTOUR_UNITS = 4096
 
 const radians = Math.PI / 180
 
@@ -25,12 +23,6 @@ function fade(value: number, from: number, to: number) {
  * load a continent of tiles; closer in, it would stretch into blotches.
  */
 export const fineReliefWeight = (view: MapView, width: number) => 1 - fade(width / pixelsPerDegree(view), 5, 9)
-
-/** Contours fade in on close views only: first the 1000 m lines, then the 200 m lines between them. */
-export const contourWeights = (view: MapView) => ({
-  major: fade(pixelsPerDegree(view), 130, 260),
-  minor: fade(pixelsPerDegree(view), 260, 480),
-})
 
 export function tileKey(lon: number, lat: number) {
   const west = Math.floor(lon / TILE_DEGREES) * TILE_DEGREES

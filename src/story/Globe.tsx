@@ -5,8 +5,8 @@ import { frameMap, layoutMapPlaces, stepPoints } from './mapGeometry'
 import type { MapView } from './mapGeometry'
 import type { Chapter, Coordinate, Transport } from './model'
 import { useStackedLayout } from './preferences'
-import { drawRelief, useContours, useFineRelief, useRelief } from './relief'
-import { contourWeights, tilesInView } from './terrain'
+import { drawRelief, useFineRelief, useRelief } from './relief'
+import { tilesInView } from './terrain'
 import { useAtlas } from './useAtlas'
 
 const graticule = geoGraticule10()
@@ -104,40 +104,6 @@ function ActiveLeg({ path, modes, still }: { path: string; modes: Transport[]; s
   )
 }
 
-/** Contour lines for a settled view; they are left out while the map flies. */
-function Contours({ view, width, height, tiles }: { view: MapView; width: number; height: number; tiles: string[] }) {
-  const loaded = useContours(tiles)
-  const { major, minor } = contourWeights(view)
-  const paths = useMemo(() => {
-    const project = geoOrthographic().rotate([-view.center[0], -view.center[1]]).scale(view.scale).translate(view.offset)
-    const d = { major: '', minor: '' }
-    for (const key of tiles) {
-      for (const [metres, points] of loaded.get(key) ?? []) {
-        const kind = metres % 1000 === 0 ? 'major' : 'minor'
-        if (kind === 'minor' && minor === 0) continue
-        let line = ''
-        let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity
-        for (let i = 0; i < points.length; i += 2) {
-          const [x, y] = project([points[i], points[i + 1]])!
-          left = Math.min(left, x); right = Math.max(right, x)
-          top = Math.min(top, y); bottom = Math.max(bottom, y)
-          line += `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`
-        }
-        if (right > 0 && left < width && bottom > 0 && top < height) d[kind] += line
-      }
-    }
-    return d
-  }, [height, loaded, minor, tiles, view, width])
-  return (
-    <svg className="map-overlay map-contours" width={width} height={height}>
-      <path className="map-contour" d={paths.minor} style={{ opacity: minor }} />
-      <path className="map-contour map-contour-major" d={paths.major} style={{ opacity: major }} />
-    </svg>
-  )
-}
-
-const noTiles: string[] = []
-
 export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: number; reduced: boolean }) {
   const map = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
@@ -166,11 +132,10 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
     )
   }, [chapter, height, stacked, width])
   const target = useMemo(() => frame(active), [active, frame])
-  const tiles = useMemo(() => tilesInView(target, width, height), [height, target, width])
   // Fetch the next card's terrain along with this one's, so it is there when the map arrives.
-  const wantedTiles = useMemo(() => active + 1 < chapter.steps.length
-    ? [...tiles, ...tilesInView(frame(active + 1), width, height)] : tiles, [active, chapter, frame, height, tiles, width])
-  const fine = useFineRelief(wantedTiles)
+  const tiles = useMemo(() => [target, ...(active + 1 < chapter.steps.length ? [frame(active + 1)] : [])]
+    .flatMap((view) => tilesInView(view, width, height)), [active, chapter, frame, height, target, width])
+  const fine = useFineRelief(tiles)
   const view = useAnimatedView(target, reduced || steady)
   const projection = geoOrthographic().rotate([-view.center[0], -view.center[1]])
     .scale(view.scale).translate(view.offset).clipAngle(90).clipExtent([[-12, -12], [width + 12, height + 12]])
@@ -211,8 +176,6 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
         </>}
       </svg>}
       <canvas ref={reliefCanvas} className="map-relief" hidden={!relief || !landPath} />
-      {width > 0 && !moving && <Contours view={view} width={width} height={height}
-        tiles={contourWeights(view).major > 0 ? tiles : noTiles} />}
       {width > 0 && <svg className="map-overlay" width={width} height={height}>
         {atlas && <path className="map-border" d={draw(atlas.borders) ?? ''} />}
         {travelled.length > 1 && <path className="journey-route" d={line(travelled)} />}
