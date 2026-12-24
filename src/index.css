@@ -591,6 +591,7 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 }
 .narrative { margin-top: 18px; font-size: 17px; line-height: 1.75; }
 .narrative p + p, .context p + p { margin-top: 16px; }
+.narrative .story-figure { margin-block: 20px 24px; line-height: 1.5; }
 .citation { display: inline-block; padding: 3px 4px; font: bold 11px/1 var(--font-typewriter); color: var(--color-accent); white-space: nowrap; }
 .citation:hover { text-decoration: underline; }
 /* Inline journal mentions ("Accent + icon"): bold accent words, then the badge at full text size, level with the text. */

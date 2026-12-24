@@ -56,6 +56,9 @@ export interface BorderEvent {
   stamp?: string
 }
 
+/** A further picture on a card. `afterParagraph` sets it in the text, after that paragraph (1 is the first). */
+export type StepFigure = Figure & { afterParagraph?: number }
+
 interface BaseStep {
   id: string
   title: string
@@ -69,8 +72,11 @@ interface BaseStep {
   timeApprox?: boolean
   paragraphs: string[]
   figure?: Figure
-  /** Further pictures shown after the main figure, each with its own caption and credit. */
-  additionalFigures?: Figure[]
+  /**
+   * Further pictures, each with its own caption and credit. They follow the main figure, or sit in
+   * the text where `afterParagraph` says.
+   */
+  additionalFigures?: StepFigure[]
   context?: { title: string; paragraphs: string[]; sources?: { label: string; url: string }[] }
   borderEvent?: BorderEvent
   water?: WaterPalette

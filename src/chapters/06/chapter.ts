@@ -208,7 +208,8 @@ export default {
       paragraphs: [
         'In March 1945, Fritz petitioned for citizenship as “Fritz Liebman Riesenfeld, also known as Fred Liebman Reed,” and asked the court to make the new name his own. He listed himself as stateless, once of Germany. The dental surgeon of 1940 was by then a dental student, starting over. That August he took the oath of allegiance.',
         'Fritz Riesenfeld had become Fred Reed. During the Korean War he enlisted in the US Army, as his brothers had before him. He served as a dentist in Korea and Japan and reached the rank of captain. In April 1955 the Army, Navy, Air Force Journal announced a son born in Tokyo on March 26 to “Capt and Mrs Fred L Reed.”',
-        'He went on to be a successful dentist in New York and a renowned philatelist. In June 1952 The American Philatelist published his article “The Netherlands—The First Issue,” about that country’s first stamps. In February 1956 Linn’s Weekly Stamp News reported that “Dr. Fred L. Reed was elected president of the New York chapter of the Netherlands and Colonies Philatelists.” Strauss would have laughed: on the road out of Tehran he had urged Fritz, at every difficult spot, to check whether he could still gather up a few of his stamps.[[p02-s12]]',
+        'He went on to be a successful dentist in New York and a renowned philatelist. In June 1952 The American Philatelist published his article “The Netherlands—The First Issue,” about that country’s first stamps.',
+        'In February 1956 Linn’s Weekly Stamp News reported that “Dr. Fred L. Reed was elected president of the New York chapter of the Netherlands and Colonies Philatelists.” Strauss would have laughed: on the road out of Tehran he had urged Fritz, at every difficult spot, to check whether he could still gather up a few of his stamps.[[p02-s12]]',
         'Fred and Lottie had two sons and four grandchildren, and today there are great-grandchildren too. All of them are here because, in the winter of 1939, a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
       ],
       figure: {
@@ -226,6 +227,7 @@ export default {
       additionalFigures: [
         {
           src: birthNotice,
+          afterParagraph: 2,
           alt: 'A printed birth notice headed Reed: born at Tokyo, Japan, 26 March, to Capt and Mrs Fred L Reed, a son.',
           caption: 'The birth notice for Fred and Lottie’s son in the Army, Navy, Air Force Journal of April 16, 1955. It gives Fred’s rank as captain.',
           creator: 'Army, Navy, Air Force Journal',
@@ -239,6 +241,7 @@ export default {
         },
         {
           src: stampArticle,
+          afterParagraph: 3,
           alt: 'A printed paragraph that begins: In the June 1952 issue of The American Philatelist, Fred L. Reed writing under the title The Netherlands, The First Issue, states in part. It goes on to quote him on color proofs of the 5, 10 and 15 cents stamps.',
           caption: 'Fred’s article on the first Dutch stamps, quoted in The Essay-Proof Journal in January 1954. He describes trial printings of the stamps in different shades of blue and brick red.',
           creator: 'The Essay-Proof Society',
@@ -251,6 +254,7 @@ export default {
         },
         {
           src: stampSociety,
+          afterParagraph: 4,
           alt: 'The start of a newspaper item headlined Dr. Fred Reed Heads Netherlands Group',
           caption: 'The report of Fred’s election, on the front page of Linn’s Weekly Stamp News, February 20, 1956.',
           creator: 'Linn’s Weekly Stamp News',
