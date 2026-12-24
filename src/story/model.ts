@@ -25,6 +25,8 @@ export interface Figure {
   licenseUrl: string
   modern?: boolean
   diagram?: boolean
+  /** A narrow newspaper cutting: shown smaller than the card, so its print isn't blown up. */
+  clipping?: boolean
   /**
    * The image's size in pixels. Required for a diagram, which is shown whole rather than cropped to
    * 4:3, so the page can hold its space before it loads instead of jumping when it arrives.

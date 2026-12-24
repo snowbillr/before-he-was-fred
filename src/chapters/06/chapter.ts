@@ -5,9 +5,9 @@ import manhattanSkylinePhoto from './manhattan-skyline.jpg'
 import ernestPayroll from './ernest-riesenfeld-payroll-1943.webp'
 import fritzDeclaration from './fritz-declaration-of-intention-1940.webp'
 import fredPetition from './fred-reed-naturalization-petition-1945.webp'
-import birthNotice from './army-navy-air-force-journal-births-1955.webp'
+import birthNotice from './reed-birth-notice-1955.webp'
 import stampArticle from './essay-proof-journal-fred-reed-1954.webp'
-import stampSociety from './linns-fred-reed-netherlands-1956.webp'
+import stampSociety from './linns-fred-reed-election-1956.webp'
 
 const naturalizationPapers = 'https://snowbillr.github.io/before-he-was-fred/documents/fritz-riesenfeld-naturalization-papers.pdf'
 
@@ -226,15 +226,16 @@ export default {
       additionalFigures: [
         {
           src: birthNotice,
-          alt: 'A printed column of birth notices from the Army Navy Air Force Journal, 16 April 1955. The last one shown is headed Reed, born at Tokyo, Japan, 26 March, to Capt and Mrs Fred L Reed, a son.',
-          caption: 'The birth notice for Fred and Lottie’s son, at the bottom of this column in the Army, Navy, Air Force Journal of April 16, 1955. It gives Fred’s rank as captain.',
+          alt: 'A printed birth notice headed Reed: born at Tokyo, Japan, 26 March, to Capt and Mrs Fred L Reed, a son.',
+          caption: 'The birth notice for Fred and Lottie’s son in the Army, Navy, Air Force Journal of April 16, 1955. It gives Fred’s rank as captain.',
           creator: 'Army, Navy, Air Force Journal',
           source: armyJournal,
           license: 'Rights status unknown',
           licenseUrl: armyJournal,
           diagram: true,
-          width: 846,
-          height: 1243,
+          clipping: true,
+          width: 820,
+          height: 118,
         },
         {
           src: stampArticle,
@@ -250,15 +251,16 @@ export default {
         },
         {
           src: stampSociety,
-          alt: 'A newspaper item headlined Dr. Fred Reed Heads Netherlands Group',
+          alt: 'The start of a newspaper item headlined Dr. Fred Reed Heads Netherlands Group',
           caption: 'The report of Fred’s election, on the front page of Linn’s Weekly Stamp News, February 20, 1956.',
           creator: 'Linn’s Weekly Stamp News',
           source: linnsStampNews,
           license: 'Rights status unknown',
           licenseUrl: linnsStampNews,
           diagram: true,
+          clipping: true,
           width: 688,
-          height: 1098,
+          height: 430,
         },
       ],
       context: {

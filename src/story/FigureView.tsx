@@ -3,7 +3,7 @@ import type { Figure } from './model'
 
 export function FigureView({ figure }: { figure: Figure }) {
   return (
-    <figure className={figure.diagram ? 'story-figure diagram' : 'story-figure'}>
+    <figure className={['story-figure', figure.diagram && 'diagram', figure.clipping && 'clipping'].filter(Boolean).join(' ')}>
       <div>{figure.modern && !figure.diagram && <span>Today</span>}<img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} loading="lazy"
         style={figure.width && figure.height ? { aspectRatio: `${figure.width} / ${figure.height}` } : undefined} /></div>
       <figcaption>
