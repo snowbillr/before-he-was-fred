@@ -76,6 +76,7 @@ export default {
     foggia: { label: 'Foggia', coordinates: [15.5431, 41.4622] },
     naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },
   },
+  features: ['conte-di-savoia'],
   steps: [
     {
       id: 'haydarpasa-to-galata', kind: 'leg', title: 'Haydarpaşa → Galata', date: 'Jan 16, 1940', time: '1940-01-16T08:00', timeApprox: true, detail: 'After 7 a.m.',

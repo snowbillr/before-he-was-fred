@@ -32,6 +32,7 @@ export default {
     tahir: { label: 'Tahir', coordinates: [42.4380, 39.8640] },
     delal: { label: 'Delal', coordinates: [42.2500, 39.8500], approximate: true },
   },
+  features: ['tahir-mountains', 'calfs-head', 'erzincan-relief'],
   steps: [
     {
       id: 'kizildize', kind: 'stop', at: 'kizildize', title: 'Kızıldize', date: 'Dec 23–24, 1939', time: '1939-12-23T22:00', timeApprox: true,

@@ -105,6 +105,11 @@ export interface Chapter {
   quoteScan: { german: string; strips: { src: string; width: number; height: number }[] }
   dek: string
   finale?: boolean
+  /**
+   * Journal entries the recap at the chapter's end offers first. Each is first mentioned in this
+   * chapter and has a figure. The finale has no recap.
+   */
+  features?: string[]
   waypoints: Record<string, Waypoint>
   steps: Step[]
 }

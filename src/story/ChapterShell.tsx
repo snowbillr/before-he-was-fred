@@ -2,13 +2,17 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent } from 'react'
 import { track } from '../analytics'
 import { cardJournal, getEntry, journalIndex } from '../journal'
+import { ChapterRecap } from '../journal/ChapterRecap'
+import { EntryPreview } from '../journal/EntryPreview'
 import { JournalButton } from '../journal/JournalButton'
 import { stepKey } from '../journal/order'
 import { collect } from '../journal/progress'
+import { useEntryPreview } from '../journal/useEntryPreview'
 import { DateTicker, FinaleTotals } from './DateTicker'
 import { FinaleBackdrop } from './FinaleBackdrop'
 import { Globe } from './Globe'
 import { letterStart } from './overlay'
+import type { JournalVia } from './overlay'
 import { OverlayHost } from './OverlayHost'
 import { Paragraph } from './Paragraph'
 import { savePlace } from './readerPlace'
@@ -89,13 +93,17 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
     }
   }
 
-  // A card's Field Note button or inline mention always opens its entry, collecting it if need be.
-  const openEntry = (id: string, trigger: HTMLElement) => {
+  const { preview, ...previews } = useEntryPreview(hash)
+
+  // Whatever leads to an entry from the story always shows it, collecting it if need be.
+  const openEntry = (via: JournalVia) => (id: string, trigger: HTMLElement) => {
     const entry = getEntry(id)
     if (!entry) return
     collect([id])
-    overlay.openJournal({ section: entry.section, entryId: entry.id }, trigger)
+    previews.close()
+    overlay.openJournal({ section: entry.section, entryId: entry.id }, via, trigger)
   }
+  const mentionMouse = { hover: previews.hover, click: openEntry('mention') }
 
   useLayoutEffect(() => holdJump(story.current, targetIndex), [targetIndex, hash])
 
@@ -182,7 +190,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             </div>
           </details>
           {next && <a className="chapter-neighbor" href={chapterHref(next.id)} aria-label={`Next chapter: ${next.title}`}>→</a>}
-          <JournalButton onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, trigger)} />
+          <JournalButton onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, 'button', trigger)} />
         </nav>
       </header>
       <p className="sr-only" aria-live="polite" aria-atomic="true">{step ? `${step.title}, ${step.date}` : chapter.title}</p>
@@ -214,11 +222,12 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             <StoryCard step={item} chapter={chapter} active={active === index} {...cardJournal(item)}
               finale={index === finaleIndex}
               openLetter={(sentenceIds, trigger) => overlay.openLetter(citedLetterView(sentenceIds), trigger)}
-              openEntry={openEntry} />
+              openEntry={openEntry('stamp')} previewEntry={previews.press} mentionMouse={mentionMouse} />
             {index === finaleIndex && <FinaleTotals chapters={chapters} chapter={chapter} step={item} />}
           </section>
         ))}
         <footer className="chapter-end">
+          {!chapter.finale && <ChapterRecap chapter={chapter} openEntry={openEntry('recap')} />}
           {chapterEnd.kind === 'next' ? (
             <a href={chapterHref(chapterEnd.chapter.id)}>Continue: {chapterEnd.chapter.title} →</a>
           ) : chapterEnd.kind === 'finale' ? (
@@ -231,6 +240,10 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             <a href={chapterHref(chapter.id)} onClick={(event) => followLink(event, -1)}>Return to the chapter start ↑</a>
           )}
         </footer>
+        {preview && (
+          <EntryPreview entry={preview.entry} trigger={preview.trigger} takeFocus={preview.by === 'press'} onClose={previews.close}
+            onHold={previews.hold} onLeave={previews.leave} onOpen={() => openEntry('preview')(preview.entry.id, preview.trigger)} />
+        )}
       </main>
       <OverlayHost state={overlay} closeLabel="Back to the map" />
     </>

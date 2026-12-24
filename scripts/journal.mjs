@@ -151,6 +151,9 @@ export function validateJournal(chapters, entries, sections, citations) {
   const referenced = new Set()
   const bannered = new Set()
   const stamps = new Map()
+  const featured = new Set()
+  const firstChapter = new Map()
+  const byId = new Map(entries.map((entry) => [entry?.id, entry]))
   for (const entry of entries) {
     if (layouts.get(entry?.section) === 'stamps') stamps.set(entry.id, entry)
   }
@@ -170,8 +173,21 @@ export function validateJournal(chapters, entries, sections, citations) {
       }
       // Mentions and border stamps make a card collect an entry (the same rule the site uses).
       const refs = { paragraphs: step.paragraphs, context: step.context, borderEvent: typeof step.borderEvent?.stamp === 'string' ? step.borderEvent : undefined }
-      for (const id of stepReferences(refs)) referenced.add(id)
+      for (const id of stepReferences(refs)) {
+        if (!referenced.has(id)) firstChapter.set(id, chapter.id)
+        referenced.add(id)
+      }
       if (refs.borderEvent) bannered.add(refs.borderEvent.stamp)
+    }
+  }
+  for (const chapter of chapters) {
+    check(!chapter.finale || !chapter.features, `chapter ${chapter.id}/features`, 'the finale has no recap to feature entries in')
+    for (const id of chapter.features ?? []) {
+      const path = `chapter ${chapter.id}/features`
+      check(byId.has(id) && firstChapter.get(id) === chapter.id, path, `${JSON.stringify(id)} must be an entry first linked in this chapter`)
+      check(byId.get(id)?.figure !== undefined, path, `${id} needs a figure for its picture`)
+      check(!featured.has(id), path, `${id} is already featured`)
+      featured.add(id)
     }
   }
   for (const [paragraph, path] of texts) validateMentions(paragraph, path, known, check)
