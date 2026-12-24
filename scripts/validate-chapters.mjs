@@ -44,6 +44,9 @@ try {
     byId.add(chapter.id)
     check([chapter.title, chapter.date, chapter.quote, chapter.dek].every(filled), label, 'title, date, quote and dek are required')
     totalReferences += validateCitations(chapter.quote ?? '', `${label}/quote`, citations, check)
+    check(filled(chapter.quoteScan?.german) && chapter.quoteScan.strips?.length > 0 &&
+      chapter.quoteScan.strips.every(({ src, width, height }) => filled(src) && width > 0 && height > 0),
+    label, 'quoteScan needs its German text and strips with a src, width and height')
     check(chapter.finale === undefined || typeof chapter.finale === 'boolean', label, 'finale must be a boolean')
     check(Object.keys(chapter.waypoints).length > 0, label, 'no waypoints')
     for (const [id, waypoint] of Object.entries(chapter.waypoints)) {

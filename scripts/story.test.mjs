@@ -194,6 +194,15 @@ test('each chapter intro quotes the letter word for word, marking any cut with �
     assert.ok(letter.includes(text), `chapter ${chapter.id}: not in the cited sentences`)
     assert.equal(quoted.startsWith('…'), !letter.startsWith(text), `chapter ${chapter.id}: … marks a cut start`)
     assert.equal(quoted.endsWith('…'), !letter.endsWith(text), `chapter ${chapter.id}: … marks a cut end`)
+    // The strips above it show the same sentence in German; the letter data marks unreadable letters with [?].
+    const typed = [...cites.matchAll(/p(\d{2})-s\d{2}/g)]
+      .map(([id, number]) => page(number).sentences.find((sentence) => sentence.id === id).de).join(' ')
+      .replace('heil[?] gen', 'heiligen')
+    const { german } = chapter.quoteScan
+    const germanText = german.replace(/^…|…$/g, '')
+    assert.ok(typed.includes(germanText), `chapter ${chapter.id}: the German is not in the cited sentences`)
+    assert.equal(german.startsWith('…'), !typed.startsWith(germanText), `chapter ${chapter.id}: … marks a cut German start`)
+    assert.equal(german.endsWith('…'), !typed.endsWith(germanText), `chapter ${chapter.id}: … marks a cut German end`)
   }
 })
 

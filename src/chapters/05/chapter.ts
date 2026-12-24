@@ -7,12 +7,25 @@ import naplesVesuvius from './naples-vesuvius.jpg'
 import piraeusHarbour from './piraeus-harbour.jpg'
 import salonikaLane from './salonika-lane.jpg'
 import simplonOrientMap from './simplon-orient-map.jpg'
+import quoteStrip1 from './quote-1.webp'
+import quoteStrip2 from './quote-2.webp'
+import quoteStrip3 from './quote-3.webp'
+import quoteStrip4 from './quote-4.webp'
 
 export default {
   id: 5,
   title: 'The Race to Naples',
   date: 'Jan 16–24, 1940',
   quote: '“…the prelude to an unimaginable theater began.”[[p16-s03]]',
+  quoteScan: {
+    german: '…der Auftakt eines unvorstellbaren Theaters begann.',
+    strips: [
+      { src: quoteStrip1, width: 118, height: 56 },
+      { src: quoteStrip2, width: 428, height: 42 },
+      { src: quoteStrip3, width: 498, height: 42 },
+      { src: quoteStrip4, width: 517, height: 42 },
+    ],
+  },
   dek: 'Fritz and Strauss reach Istanbul safely and arrange passage to Naples. Then their ship sails while they wait for permission to leave Turkey.',
   waypoints: {
     haydarpasa: { label: 'Haydarpaşa Terminal', coordinates: [29.0192, 40.9969] },

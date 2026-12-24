@@ -1,12 +1,25 @@
 import type { Chapter } from '../../story/model'
 import villageFlags from './anatolian-village-flags-schwarzenbach.webp'
 import eleskirtMap from './eleskirt-karakilise-map-1914.webp'
+import quoteStrip1 from './quote-1.webp'
+import quoteStrip2 from './quote-2.webp'
+import quoteStrip3 from './quote-3.webp'
+import quoteStrip4 from './quote-4.webp'
 
 export default {
   id: 3,
   title: 'The Tahir Pass Blizzard',
   date: 'Dec 23, 1939 – Jan 6, 1940',
   quote: '“Far and wide only mountains and vast amounts of snow.”[[p05-s38]]',
+  quoteScan: {
+    german: 'Weit und breit nur Berge und Unmengen Schnee.',
+    strips: [
+      { src: quoteStrip1, width: 288, height: 56 },
+      { src: quoteStrip2, width: 171, height: 56 },
+      { src: quoteStrip3, width: 435, height: 56 },
+      { src: quoteStrip4, width: 541, height: 56 },
+    ],
+  },
   dek: 'Their truck breaks an axle, and the only way on is by horse sled over the Tahir Pass. Snowbound on Christmas Day, Fritz begins his letter home.',
   waypoints: {
     kizildize: { label: 'Kızıldize', coordinates: [43.8300, 39.6300], approximate: true },

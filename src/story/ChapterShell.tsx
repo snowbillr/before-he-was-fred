@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { MouseEvent } from 'react'
+import type { CSSProperties, MouseEvent } from 'react'
 import { track } from '../analytics'
 import { cardJournal, getEntry, journalIndex } from '../journal'
 import { JournalButton } from '../journal/JournalButton'
@@ -194,6 +194,11 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             <h1>{chapter.title}</h1>
             <p className="intro-date">{chapter.date}</p>
             <blockquote className="intro-quote">
+              <div className="quote-strips" role="img" lang="de" aria-label={chapter.quoteScan.german}>
+                {chapter.quoteScan.strips.map(({ src, width, height }) => (
+                  <img key={src} src={src} alt="" width={width} height={height} style={{ '--strip-width': width } as CSSProperties} />
+                ))}
+              </div>
               <Paragraph text={chapter.quote} openLetter={(sentenceIds, trigger) => overlay.openLetter(citedLetterView(sentenceIds), trigger)} />
             </blockquote>
             <p className="intro-dek">{chapter.dek}</p>

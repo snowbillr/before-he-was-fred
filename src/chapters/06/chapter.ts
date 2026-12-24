@@ -8,6 +8,12 @@ import fredPetition from './fred-reed-naturalization-petition-1945.webp'
 import birthNotice from './reed-birth-notice-1955.webp'
 import stampArticle from './essay-proof-journal-fred-reed-1954.webp'
 import stampSociety from './linns-fred-reed-election-1956.webp'
+import quoteStrip1 from './quote-1.webp'
+import quoteStrip2 from './quote-2.webp'
+import quoteStrip3 from './quote-3.webp'
+import quoteStrip4 from './quote-4.webp'
+import quoteStrip5 from './quote-5.webp'
+import quoteStrip6 from './quote-6.webp'
 
 const naturalizationPapers = 'https://snowbillr.github.io/before-he-was-fred/documents/fritz-riesenfeld-naturalization-papers.pdf'
 
@@ -22,6 +28,17 @@ export default {
   title: 'The Atlantic Crossing',
   date: 'Jan 24–Feb 1, 1940',
   quote: '“The sea was only lightly rippled as we approached the holy land.”[[p20-s37]]',
+  quoteScan: {
+    german: 'Die See war nur leicht gekräuselt, als wir uns dem heiligen Lande näherten.',
+    strips: [
+      { src: quoteStrip1, width: 610, height: 56 },
+      { src: quoteStrip2, width: 763, height: 56 },
+      { src: quoteStrip3, width: 457, height: 56 },
+      { src: quoteStrip4, width: 343, height: 56 },
+      { src: quoteStrip5, width: 353, height: 56 },
+      { src: quoteStrip6, width: 374, height: 56 },
+    ],
+  },
   dek: 'Fritz sails from Naples aboard the Conte di Savoia, bound for New York. Three weeks after they land, in Brooklyn, he finishes the letter he began in the snow.',
   finale: true,
   waypoints: {
