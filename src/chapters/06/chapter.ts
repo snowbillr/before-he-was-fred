@@ -200,7 +200,7 @@ export default {
       steady: true,
       paragraphs: [
         'In March 1945, Fritz petitioned for citizenship as “Fritz Liebman Riesenfeld, also known as Fred Liebman Reed,” and asked the court to make the new name his own. He listed himself as stateless, once of Germany. The dental surgeon of 1940 was by then a dental student, starting over. That August he took the oath of allegiance.',
-        'Fritz Riesenfeld had become Fred Reed. During the Korean War he enlisted in the US Army, as his brothers had before him. He served as a dentist in Korea and Japan and reached the rank of captain.',
+        'Fritz Riesenfeld had become Fred Reed. During the Korean War he enlisted in the US Army, as his brothers had before him. He served as a dentist in Korea and Japan and reached the rank of captain. In April 1955 the Army, Navy, Air Force Journal announced a son born in Tokyo on March 26 to “Capt and Mrs Fred L Reed.”',
         'He went on to be a successful dentist in New York and a renowned philatelist. Strauss would have laughed: on the road out of Tehran he had urged Fritz, at every difficult spot, to check whether he could still gather up a few of his stamps.[[p02-s12]]',
         'Fred and Lottie had two sons and four grandchildren, and today there are great-grandchildren too. All of them are here because, in the winter of 1939, a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
       ],
@@ -220,7 +220,10 @@ export default {
         title: 'Becoming Fred Reed',
         paragraphs: [
           'Petition for Naturalization No. 510944, U.S. District Court, Southern District of New York, filed March 14, 1945, with the affidavits of witnesses Josef P. Mendl and Julius Plaut. The oath of allegiance is dated in August 1945. He arrived in 1940 as Fritz Riesenfeld; the name Fred Reed became his with citizenship.',
-          'His army service in Korea and Japan, and his rank, come from family memory.',
+          'That Fred enlisted, and served as an Army dentist in Korea and Japan, comes from family memory. The birth notice, in the Army, Navy, Air Force Journal of April 16, 1955 (Vol. 92, No. 33), records his rank and places the family in Tokyo. The family has confirmed that the notice is theirs.',
+        ],
+        sources: [
+          { label: 'Army, Navy, Air Force Journal, April 16, 1955 (archive.org)', url: 'https://archive.org/details/sim_armed-forces-journal_1955-04-16_92_33' },
         ],
       },
     },
