@@ -12,7 +12,7 @@ export default {
   id: 4,
   title: 'Through Earthquake Ruins',
   date: 'Jan 7–16, 1940',
-  quote: '“God knows how long we will still be stuck here.”[[p12-s15]]',
+  quote: '“The horror was written on our faces when we got back to the train.”[[p14-s17]]',
   dek: 'Over the pass at last, they reach the railway, but the line west runs through Erzincan, where an earthquake struck on the very night the snow held them back.',
   waypoints: {
     delal: { label: 'Delal', coordinates: [42.2500, 39.8500], approximate: true },
@@ -136,7 +136,7 @@ export default {
       id: 'erzincan-tents', kind: 'stop', at: 'erzincan', title: 'The tents', date: 'About Jan 12, 1940', time: '1940-01-12T19:00', timeApprox: true, steady: true,
       paragraphs: [
         'The few {{erzincan-relief|relief workers}} available were caring for the injured, who were housed in tents until they could be moved—tents the bitter cold cut straight through.[[p14-s16]]',
-        '“The horror was written on our faces when we got back to the train,” Fritz wrote. “It couldn’t look any worse on a battlefield.”[[p14-s17]][[p14-s18]]',
+        '“The horror was written on our faces when we got back to the train,” Fritz wrote. “It cannot look worse on a battlefield either.”[[p14-s17]][[p14-s18]]',
       ],
     },
     {

@@ -12,7 +12,7 @@ export default {
   id: 5,
   title: 'The Race to Naples',
   date: 'Jan 16–24, 1940',
-  quote: '“At the bridge we checked our luggage and went on to meet further adventures.”[[p15-s22]]',
+  quote: '“…the prelude to an unimaginable theater began.”[[p16-s03]]',
   dek: 'Fritz and Strauss reach Istanbul safely and arrange passage to Naples. Then their ship sails while they wait for permission to leave Turkey.',
   waypoints: {
     haydarpasa: { label: 'Haydarpaşa Terminal', coordinates: [29.0192, 40.9969] },
@@ -109,7 +109,7 @@ export default {
       paragraphs: [
         'The police threatened court and penalties because Fritz and Strauss had missed the 24-hour registration deadline and had already been in Turkey more than 14 days.[[p16-s01]] The next morning Fritz shuffled to the station in one shoe and one galosh.[[p16-s03]] After hours of forms and lunch breaks, a judge adjourned their case to January 26. Through a travel agent sent by Goldenberg, Fritz protested that snowstorms and earthquakes were not their fault—and warned that further delays would cost them their chance to enter America and leave them stuck in Turkey for good.[[p16-s06]][[p16-s14]][[p16-s15]][[p16-s16]]',
         'That evening they told Goldenberg everything. He had already bought all their tickets, and he was confident that the appeal, a new hearing, the Italian visas and the money could all be managed in five hours the next day. Then they relaxed with the Goldenberg family “over a well-kept dinner in a pleasant circle.”[[p16-s19]][[p16-s20]][[p16-s21]][[p16-s24]]',
-        'At 9 a.m. the next day they were back at the police, racing to get an appeal heard before the Città di Bari was due to sail at 2 p.m.[[p16-s18]][[p16-s20]][[p16-s25]][[p16-s26]] At 11 a.m. the judge arrived only for papers to be missing; at 11:30 a.m. the brief hearing ended with the agent reporting a sentence of 14 days in prison and {{lira-fine|a 25-lira fine}}—then adding that the penalty was waived because it was their first offence.[[p16-s28]][[p16-s36]][[p16-s37]][[p16-s39]]',
+        'At 9 a.m. the next day they were back at the police, racing to get an appeal heard before the Città di Bari was due to sail at 2 p.m.[[p16-s18]][[p16-s20]][[p16-s25]][[p16-s26]] At 11 a.m. the judge arrived only for papers to be missing; at 11:30 a.m. the brief hearing ended with the agent reporting a sentence of 14 days in prison and {{lira-fine|a 25-lira fine}}.[[p16-s28]][[p16-s36]][[p16-s37]] Fritz and Strauss “just looked at each other uncomprehendingly, until I asked: What for?”[[p16-s38]] There was no answer, but after a while the agent added that the penalty was waived because it was their first offence.[[p16-s39]]',
         'The agent went to the harbour to try to hold the Città di Bari, but at 3 p.m. he came back saying the ship could wait no longer. It sailed without them.[[p17-s04]][[p17-s05]] A fingerprint mix-up with another Fritz whose father was also named Wilhelm cost more time until photos proved the other man was bald.[[p17-s06]][[p17-s07]] At 5:30 p.m. they finally had their exit visas—together with an expulsion order to leave Turkey that same day.[[p17-s08]]',
       ],
     },
@@ -187,7 +187,7 @@ export default {
       id: 'piraeus', kind: 'stop', at: 'piraeus', title: 'Piraeus', date: 'Jan 22, 1940, around noon', time: '1940-01-22T11:30',
       borderEvent: { kind: 'exit', title: 'Leaving Greece', detail: 'Fritz handled the formalities', stamp: 'greece-exit' },
       paragraphs: [
-        'When the letter resumes, Fritz and Strauss have learned that a ship for Brindisi is due to leave at noon.[[p20-s01]] Because it belonged to the same shipping line as the Città di Bari, Strauss exchanged their tickets at the harbour while Fritz handled the formalities.[[p20-s02]][[p20-s03]] Out of {{drachma|Greek money}}, Fritz paid the porters and the {{motorboat-and-tug|motorboat}} in {{dollars|dollars}}. Exhausted, they reached the {{egitto|Egitto}}—a sister ship of the one they had missed—at the last second, and a helpful steward showed them to their cabin.[[p20-s04]][[p20-s05]][[p20-s07]]',
+        'When the letter resumes, Fritz and Strauss have learned that a ship for Brindisi is due to leave at noon.[[p20-s01]] Because it belonged to the same shipping line as the Città di Bari, Strauss exchanged their tickets at the harbour while Fritz handled the formalities.[[p20-s02]][[p20-s03]] Out of {{drachma|Greek money}}, Fritz paid the porters and the {{motorboat-and-tug|motorboat}} in {{dollars|dollars}}.[[p20-s04]] “Half dead, we reached the ship at the last second,” he wrote, and a helpful steward showed them to their cabin.[[p20-s05]] She was the {{egitto|Egitto}}, a sister ship of the one they had missed.[[p20-s07]]',
       ],
       figure: {
         src: piraeusHarbour,

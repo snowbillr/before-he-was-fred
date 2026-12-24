@@ -184,11 +184,16 @@ test('each chapter intro opens the letter at the first sentence its first card c
   }
 })
 
-test('each chapter intro quotes one letter sentence word for word', async () => {
+test('each chapter intro quotes the letter word for word, marking any cut with …', async () => {
   for (const chapter of await loadAllChapters()) {
-    const [, text, id] = /^“(.+)”\[\[(p\d{2}-s\d{2})\]\]$/.exec(chapter.quote) ?? []
-    assert.ok(id, `chapter ${chapter.id}: “…” and one citation`)
-    assert.equal(text, page(id.slice(1, 3)).sentences.find((sentence) => sentence.id === id).en, `chapter ${chapter.id}`)
+    const [, quoted, cites] = /^“(.+)”((?:\[\[p\d{2}-s\d{2}\]\])+)$/.exec(chapter.quote) ?? []
+    assert.ok(cites, `chapter ${chapter.id}: a quotation, then its citations`)
+    const letter = [...cites.matchAll(/p(\d{2})-s\d{2}/g)]
+      .map(([id, number]) => page(number).sentences.find((sentence) => sentence.id === id).en).join(' ')
+    const text = quoted.replace(/^…|…$/g, '')
+    assert.ok(letter.includes(text), `chapter ${chapter.id}: not in the cited sentences`)
+    assert.equal(quoted.startsWith('…'), !letter.startsWith(text), `chapter ${chapter.id}: … marks a cut start`)
+    assert.equal(quoted.endsWith('…'), !letter.endsWith(text), `chapter ${chapter.id}: … marks a cut end`)
   }
 })
 
@@ -1104,7 +1109,7 @@ test('Chapter 4–5 cards carry the passport escort, foot-injury thread, and Egi
   assert.match(prose(4, 'erzurum-to-landslide'), /galoshes.*Dar-tschy/)
   assert.match(prose(4, 'eskisehir-to-haydarpasa'), /severe pain in his foot.*keep him from sleeping/)
   assert.match(prose(5, 'istanbul'), /rubber galosh.*university clinic.*deep abscess/)
-  assert.match(prose(5, 'piraeus'), /same shipping line as the Città di Bari.*Egitto(\}\})?—a sister ship/)
+  assert.match(prose(5, 'piraeus'), /same shipping line as the Città di Bari.*“Half dead, we reached the ship at the last second,”.*Egitto(\}\})?, a sister ship/)
 })
 
 test('Piraeus keeps its noon-ship entry point and the story marks the missing pages immediately before it', async () => {
@@ -1550,7 +1555,7 @@ test('Chapter 3 cards carry the truck, sled, storm and cold-feet story without f
   assert.match(text('broken-axle'), /Strauss’s cases/)
   assert.match(text('karakose'), /feet, which were frozen stiff/)
   assert.match(text('failed-crossing'), /Tahir Mountains/)
-  assert.match(text('tahir-whiteout'), /5 m ahead/)
+  assert.match(text('tahir-whiteout'), /5m ahead/)
   assert.match(text('tahir-whiteout'), /Over an hour/)
   assert.match(text('tahir-whiteout'), /up to his neck/)
   assert.match(text('turkali-retreat'), /rolled 3 m down the slope/)
