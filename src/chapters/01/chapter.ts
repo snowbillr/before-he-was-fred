@@ -9,6 +9,11 @@ import kenendehStation from './qazvin-road-kenendeh.webp'
 import qazvinTehranGate from './qazvin-tehran-gate.webp'
 import aliabadCaravanserai from './caravanserai-aliabad.webp'
 import elburzPassRoad from './elburz-pass-road-schwarzenbach.webp'
+import quoteStrip1 from './quote-1.webp'
+import quoteStrip2 from './quote-2.webp'
+import quoteStrip3 from './quote-3.webp'
+import quoteStrip4 from './quote-4.webp'
+import quoteStrip5 from './quote-5.webp'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 const schwarzenbach = 'Annemarie Schwarzenbach / Swiss National Library'
@@ -18,6 +23,16 @@ export default {
   title: 'Departure from Tehran',
   date: 'Dec 19–20, 1939',
   quote: '“We left Tehran in the twilight, I absorbed in my thoughts, looking back.”[[p01-s17]]',
+  quoteScan: {
+    german: 'Wir verliessen Teheran in der Dämmerung, ich mit meinen rückblickenden Gedanken beschäftigt.',
+    strips: [
+      { src: quoteStrip1, width: 655, height: 56 },
+      { src: quoteStrip2, width: 513, height: 56 },
+      { src: quoteStrip3, width: 427, height: 56 },
+      { src: quoteStrip4, width: 429, height: 56 },
+      { src: quoteStrip5, width: 616, height: 56 },
+    ],
+  },
   dek: 'Fritz leaves his parents in Tehran and sets out for the United States of America, overland, in the middle of winter.',
   waypoints: {
     tehran: { label: 'Tehran', coordinates: [51.3890, 35.6892] },

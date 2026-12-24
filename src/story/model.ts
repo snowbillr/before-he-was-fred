@@ -85,10 +85,16 @@ export interface Chapter {
   title: string
   date: string
   /**
-   * A line of Fritz's own, set large on the intro card: his exact words in quotation marks
+   * A line of Fritz's own, set in the typewriter face on the intro card: his exact words in quotation marks
    * (a leading or trailing … marks a cut sentence), then the citation: `[[p01-s08]]`.
    */
   quote: string
+  /**
+   * The same line as Fritz typed it, shown above the quote: strips cut from the letter scan by
+   * `scripts/cut-quotes.py`, one per short phrase, with their pixel sizes. `german` is what they
+   * say, for screen readers (… marks a cut sentence, as in `quote`).
+   */
+  quoteScan: { german: string; strips: { src: string; width: number; height: number }[] }
   dek: string
   finale?: boolean
   waypoints: Record<string, Waypoint>
