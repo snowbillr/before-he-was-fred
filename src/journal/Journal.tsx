@@ -305,11 +305,15 @@ export default function Journal({ view, navigate, openLetter }: {
             {entries.map((entry) => {
               const seen = firstSeen.get(entry.id)
               if (!found(entry.id) && entry.id !== selected?.id) return (
-                // A blank line until the reader passes the card where this entry first comes up.
+                // A redacted line until the reader passes the card where this entry first comes up.
                 <li key={entry.id} className="journal-contents-blank">
                   <button type="button" data-entry={entry.id} onClick={() => open(entry.id)}>
                     <span className="sr-only">Not yet found{seen ? ` — chapter ${seen.chapter}` : ''}</span>
-                    <span className="journal-contents-entry" aria-hidden="true" />
+                    <span className="journal-contents-entry" aria-hidden="true">
+                      {entry.title.split(/\s+/).map((word, index) => (
+                        <span key={index} className="journal-redacted" style={{ width: `${word.length * 0.5}em` }} />
+                      ))}
+                    </span>
                     {seen && <span className="journal-contents-chapter" aria-hidden="true">Ch. {seen.chapter}</span>}
                   </button>
                 </li>

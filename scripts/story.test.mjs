@@ -680,12 +680,13 @@ test('a card mentions its Field Note inline, with the note glyph, and the entry 
     assert.match(body, /<ol class="entry-timeline">[\s\S]+<p class="entry-timeline-date">Dec 27, 1939<\/p>/)
     assert.match(body, /<section class="entry-sources"[\s\S]+href="https:\/\/doi\.org\/10\.1098\/rsnr\.2020\.0054" target="_blank" rel="noopener noreferrer"/)
 
-    // Nothing found yet: every contents line is blank but for its chapter, though it can still be chosen.
+    // Nothing found yet: every contents line is redacted but for its chapter, though it can still be chosen.
     const blank = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
     assert.equal((blank.match(/data-entry="/g) ?? []).length, noteCount)
     assert.equal((blank.match(/class="journal-contents-blank"/g) ?? []).length, noteCount)
     assert.ok(blank.includes('<span class="sr-only">Not yet found — chapter 3</span>'))
     assert.ok(!blank.includes(`>${entry.title}<`))
+    assert.match(blank, /class="journal-redacted"/)
     assert.match(blank, new RegExp(`0 of ${noteCount} found`))
 
     // Opened early, past the spoiler warning: the entry and its own line show, and it still isn't found.

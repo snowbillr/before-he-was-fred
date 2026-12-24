@@ -852,10 +852,12 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .journal-contents button[aria-current=true] { color: var(--color-accent); font-weight: bold; }
 .journal-contents-entry { flex: 1; }
 .journal-contents-chapter { flex: none; font: 11px var(--font-typewriter); color: var(--color-muted); letter-spacing: .08em; }
-/* Not found yet: a blank ruled line with only the chapter it turns up in. */
+/* Not found yet: the title redacted, a grey bar for each word, beside the chapter it turns up in. */
 .journal-contents-blank button { align-items: center; }
 .journal-contents-blank button:hover { background: rgb(153 27 27 / .05); }
-.journal-contents-blank .journal-contents-entry { min-height: 1.35em; }
+.journal-contents-blank .journal-contents-entry { display: flex; flex-wrap: wrap; column-gap: .3em; }
+.journal-redacted { height: 1.35em; background: linear-gradient(rgb(68 64 60 / .26), rgb(68 64 60 / .26)) center / 100% .8em no-repeat; }
+.journal-contents-blank button:hover .journal-redacted { background-image: linear-gradient(rgb(153 27 27 / .4), rgb(153 27 27 / .4)); }
 .journal-intro p.journal-progress { font: 12px/1.5 var(--font-typewriter); letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent); margin: -6px 0 14px; }
 /* Unread: a small ink-red dot, like a fresh mark in the margin. The words are in sr-only text. */
 .unread-dot { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 0 1.5px var(--journal-paper, var(--color-paper)); vertical-align: .15em; }
