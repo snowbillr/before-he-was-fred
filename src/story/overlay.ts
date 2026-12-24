@@ -15,10 +15,11 @@ export type JournalView = {
   resume?: JournalResume
 }
 /**
- * How the journal was opened, for analytics: the header's Journal button, a mention's preview, a
+ * How the journal was opened, for analytics: the header's Journal button, a mouse click on a
+ * mention, a mention's preview, a
  * border slip's stamp, a card's featured strip or the recap at a chapter's end.
  */
-export type JournalVia = 'button' | 'preview' | 'stamp' | 'feature' | 'recap'
+export type JournalVia = 'button' | 'mention' | 'preview' | 'stamp' | 'feature' | 'recap'
 export type JournalResume = { scroll: { left: number; right: number; spread: number }; citationIndex?: number }
 /**
  * The whole letter as one scroll, opened at the page `key`. From a citation, `cited` holds the cited

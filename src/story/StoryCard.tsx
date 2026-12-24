@@ -8,7 +8,7 @@ import { FigureView } from './FigureView'
 import { FritzPortrait } from './FritzPortrait'
 import { Paragraph } from './Paragraph'
 import type { OpenCitation } from './Paragraph'
-import type { OpenEntry } from '../journal/Mention'
+import type { MentionMouse, OpenEntry } from '../journal/Mention'
 import type { JournalEntry } from '../journal/model'
 import type { BorderEvent, Chapter, Step } from './model'
 
@@ -19,7 +19,7 @@ const borderEventLabels: Record<BorderEvent['kind'], string> = {
   arrival: 'International arrival',
 }
 
-export function StoryCard({ step, chapter, active, stamp, finale = false, openLetter, openEntry, previewEntry, openFeature }: {
+export function StoryCard({ step, chapter, active, stamp, finale = false, openLetter, openEntry, previewEntry, mentionMouse, openFeature }: {
   step: Step
   chapter: Chapter
   active: boolean
@@ -30,8 +30,10 @@ export function StoryCard({ step, chapter, active, stamp, finale = false, openLe
   openLetter: OpenCitation
   /** Opens the journal at the border slip's stamp. */
   openEntry: OpenEntry
-  /** Shows an inline `{{id|text}}` mention's preview beside it. */
+  /** Shows an inline `{{id|text}}` mention's preview beside it, on a tap or from the keyboard. */
   previewEntry: OpenEntry
+  /** With a mouse, hovering a mention previews it and a click opens the journal. */
+  mentionMouse: MentionMouse
   /** Opens the journal at the card's featured entry. */
   openFeature: OpenEntry
 }) {
@@ -49,7 +51,7 @@ export function StoryCard({ step, chapter, active, stamp, finale = false, openLe
       <div className="narrative">
         {step.paragraphs.map((paragraph, index) => (
           <Fragment key={index}>
-            <Paragraph text={paragraph} openLetter={openLetter} openEntry={previewEntry} />
+            <Paragraph text={paragraph} openLetter={openLetter} openEntry={previewEntry} mentionMouse={mentionMouse} />
             {step.additionalFigures?.filter(({ afterParagraph }) => afterParagraph === index + 1)
               .map((figure) => <FigureView key={figure.source} figure={figure} />)}
           </Fragment>
@@ -61,7 +63,7 @@ export function StoryCard({ step, chapter, active, stamp, finale = false, openLe
       {step.context && (
         <aside className="context">
           <h3>{step.context.title}</h3>
-          {step.context.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} openEntry={previewEntry} />)}
+          {step.context.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} openEntry={previewEntry} mentionMouse={mentionMouse} />)}
           {step.context.sources && step.context.sources.length > 0 && (
             <p className="context-sources">Sources: {step.context.sources.map(({ label, url }, index) => (
               <span key={url}>{index > 0 && ' · '}<ExternalLink href={url}>{label}</ExternalLink></span>

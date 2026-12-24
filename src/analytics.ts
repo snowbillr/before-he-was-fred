@@ -22,9 +22,9 @@ export type AnalyticsEvent =
   | 'step_viewed'
   /** The reader reached the last card of a chapter. */
   | 'chapter_finished'
-  /** `via` says how: 'button', 'preview' (from a mention), 'stamp', 'feature' or 'recap'. */
+  /** `via` says how: 'button', 'mention' (a mouse click on one), 'preview', 'stamp', 'feature' or 'recap'. */
   | 'journal_opened'
-  /** A mention on a card was tapped and its preview shown, whether or not the journal followed. */
+  /** A mention's preview was shown on a card, `by` a 'press' (tap or keyboard) or a 'hover' of at least a second. */
   | 'journal_entry_previewed'
   /** A journal entry was shown, whether chosen in the journal or opened from the story. */
   | 'journal_entry_viewed'

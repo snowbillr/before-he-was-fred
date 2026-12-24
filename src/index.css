@@ -680,6 +680,10 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .chapter-recap-section { display: block; margin-bottom: 3px; }
 .chapter-end { display: grid; place-items: center; min-height: 38svh; text-align: center; padding: 20px; }
 .chapter-end a { pointer-events: auto; font: 19px/1.25 var(--font-typewriter); background: var(--color-accent); color: var(--color-paper); border-radius: 4px; padding: 15px 18px; }
+/* Side by side with the map, the recap and "Continue" line up with the cards, clear of the date in the corner. */
+@media (width >= 1024px) {
+  .chapter-end:not(:has(.finale-actions)) { place-items: center start; padding-inline: clamp(32px, 4.45vw, 80px) 32px; }
+}
 .finale-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .chapter-end .finale-letter {
   pointer-events: auto;

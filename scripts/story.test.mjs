@@ -668,7 +668,7 @@ test('a card mentions its Field Note inline, with the note glyph, and the entry 
     assert.equal(entry.id, 'erzincan-relief')
     assert.doesNotMatch(card, /story-field-note|Field Note ·/, 'no Field Note button: the note is linked in the text')
     // A Field Note has no badge, so its mention carries the shared note glyph (grey until collected).
-    assert.match(card, new RegExp(`class="mention" data-collected="false" aria-haspopup="dialog" title="Preview ${entry.title} from your journal">an <span class="mention-tail">earthquake<svg class="badge badge-inline" data-state="silhouette"[^>]*><path d="M6 3h9l4 4v14H6z`))
+    assert.match(card, new RegExp(`class="mention" data-collected="false" aria-haspopup="dialog" title="Open ${entry.title} in your journal">an <span class="mention-tail">earthquake<svg class="badge badge-inline" data-state="silhouette"[^>]*><path d="M6 3h9l4 4v14H6z`))
     assert.ok(body.includes(`<h2 id="overlay-title" tabindex="-1">${entry.title}</h2>`))
     assert.match(body, /vakit-1939-12-28\.jpg[\s\S]+PD-Turkey/)
     assert.ok(!body.includes('earthquakes-in-turkey'), 'the modern seismic map is no longer shown')
@@ -722,7 +722,7 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     const step = chapter.steps.find(({ id }) => id === 'khoy')
     const props = { chapter, step, previewEntry: () => {} }
     const before = renderToStaticMarkup(createElement(StoryCard, props))
-    assert.match(before, /<span role="button" tabindex="0" class="mention" data-collected="false" aria-haspopup="dialog" title="Preview Kebab from your journal"><span class="mention-tail">kebab<svg class="badge badge-inline" data-state="silhouette"/)
+    assert.match(before, /<span role="button" tabindex="0" class="mention" data-collected="false" aria-haspopup="dialog" title="Open Kebab in your journal"><span class="mention-tail">kebab<svg class="badge badge-inline" data-state="silhouette"/)
     assert.equal(before.includes('{{'), false)
     collect(['kebab', 'doogh'])
     const after = renderToStaticMarkup(createElement(StoryCard, props))
@@ -760,7 +760,7 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     assert.match(porridge, /<span class="mention" data-collected="false"><span class="mention-tail">yogurt/)
     // Multi-word mentions keep only their last word with the badge.
     const ch2 = renderToStaticMarkup(createElement(StoryCard, { ...props, step: chapter.steps.find(({ id }) => id === 'tabriz-to-khoy') }))
-    assert.match(ch2, /title="Preview Lavash from your journal">“hand <span class="mention-tail">towels\.”<svg/)
+    assert.match(ch2, /title="Open Lavash in your journal">“hand <span class="mention-tail">towels\.”<svg/)
     collect(journalEntries.map(({ id }) => id))
     const full = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', entryId: 'liners-menus' } }))
     assert.ok(full.includes('Page 2 of 2'), 'the page holding the selected badge opens')

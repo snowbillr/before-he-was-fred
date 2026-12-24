@@ -13,14 +13,19 @@ const MARGIN = 12
 /**
  * A small slip beside a mention on a story card: the entry's picture, title and opening lines, and
  * the way into the journal. It sits in the page (inside `.story`) so it scrolls with the text it
- * belongs to. Esc, a tap elsewhere or moving focus away closes it. It doesn't mark the entry read.
+ * belongs to. Esc, a tap elsewhere or moving focus away closes it; `useEntryPreview` closes a hovered one. It doesn't mark the entry read.
  */
-export function EntryPreview({ entry, trigger, onOpen, onClose }: {
+export function EntryPreview({ entry, trigger, takeFocus, onOpen, onClose, onHold, onLeave }: {
   entry: JournalEntry
   /** The mention it was opened from: it is placed by it, and focus returns there. */
   trigger: HTMLElement
+  /** Opened by a tap or the keyboard: focus moves in. Hovering leaves it where it was. */
+  takeFocus: boolean
   onOpen: () => void
   onClose: () => void
+  /** The mouse came onto the preview, or left it. */
+  onHold: () => void
+  onLeave: () => void
 }) {
   const root = useRef<HTMLDivElement>(null)
   const [position, setPosition] = useState<{ left: number; top: number }>()
@@ -49,10 +54,13 @@ export function EntryPreview({ entry, trigger, onOpen, onClose }: {
       })
     }
     place()
-    root.current?.focus({ preventScroll: true })
     window.addEventListener('resize', place)
     return () => window.removeEventListener('resize', place)
   }, [entry, trigger])
+
+  useLayoutEffect(() => {
+    if (takeFocus) root.current?.focus({ preventScroll: true })
+  }, [entry, trigger, takeFocus])
 
   useEffect(() => {
     const pointer = (event: PointerEvent) => {
@@ -62,8 +70,9 @@ export function EntryPreview({ entry, trigger, onOpen, onClose }: {
     }
     const key = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
+      const focused = root.current?.contains(document.activeElement)
       onClose()
-      trigger.focus({ preventScroll: true })
+      if (focused) trigger.focus({ preventScroll: true })
     }
     document.addEventListener('pointerdown', pointer)
     document.addEventListener('keydown', key)
@@ -76,6 +85,8 @@ export function EntryPreview({ entry, trigger, onOpen, onClose }: {
   return (
     <div ref={root} className="entry-preview" role="dialog" aria-labelledby="entry-preview-title" tabIndex={-1}
       style={position ?? { left: 0, top: 0, opacity: 0 }}
+      onPointerEnter={(event) => { if (event.pointerType === 'mouse') onHold() }}
+      onPointerLeave={(event) => { if (event.pointerType === 'mouse') onLeave() }}
       onBlur={(event) => {
         const next = event.relatedTarget
         if (next && !event.currentTarget.contains(next) && !trigger.contains(next)) onClose()

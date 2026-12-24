@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent } from 'react'
 import { track } from '../analytics'
 import { cardJournal, getEntry, journalIndex } from '../journal'
@@ -7,7 +7,7 @@ import { EntryPreview } from '../journal/EntryPreview'
 import { JournalButton } from '../journal/JournalButton'
 import { stepKey } from '../journal/order'
 import { collect } from '../journal/progress'
-import type { JournalEntry } from '../journal/model'
+import { useEntryPreview } from '../journal/useEntryPreview'
 import { DateTicker, FinaleTotals } from './DateTicker'
 import { FinaleBackdrop } from './FinaleBackdrop'
 import { Globe } from './Globe'
@@ -93,27 +93,17 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
     }
   }
 
-  // The preview open beside a mention; it belongs to the route it was opened on.
-  const [preview, setPreview] = useState<{ entry: JournalEntry; trigger: HTMLElement; hash: string } | null>(null)
-  const closePreview = useCallback(() => setPreview(null), [])
-  const openPreview = preview?.hash === hash ? preview : null
+  const { preview, ...previews } = useEntryPreview(hash)
 
   // Whatever leads to an entry from the story always shows it, collecting it if need be.
   const openEntry = (via: JournalVia) => (id: string, trigger: HTMLElement) => {
     const entry = getEntry(id)
     if (!entry) return
     collect([id])
-    setPreview(null)
+    previews.close()
     overlay.openJournal({ section: entry.section, entryId: entry.id }, via, trigger)
   }
-  const previewEntry = (id: string, trigger: HTMLElement) => {
-    const entry = getEntry(id)
-    if (!entry) return
-    if (openPreview?.trigger === trigger) return setPreview(null)
-    collect([id])
-    setPreview({ entry, trigger, hash })
-    track('journal_entry_previewed', { entry: id, section: entry.section })
-  }
+  const mentionMouse = { hover: previews.hover, click: openEntry('mention') }
 
   useLayoutEffect(() => holdJump(story.current, targetIndex), [targetIndex, hash])
 
@@ -232,7 +222,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             <StoryCard step={item} chapter={chapter} active={active === index} {...cardJournal(item)}
               finale={index === finaleIndex}
               openLetter={(sentenceIds, trigger) => overlay.openLetter(citedLetterView(sentenceIds), trigger)}
-              openEntry={openEntry('stamp')} previewEntry={previewEntry} openFeature={openEntry('feature')} />
+              openEntry={openEntry('stamp')} previewEntry={previews.press} mentionMouse={mentionMouse} openFeature={openEntry('feature')} />
             {index === finaleIndex && <FinaleTotals chapters={chapters} chapter={chapter} step={item} />}
           </section>
         ))}
@@ -250,9 +240,9 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             <a href={chapterHref(chapter.id)} onClick={(event) => followLink(event, -1)}>Return to the chapter start ↑</a>
           )}
         </footer>
-        {openPreview && (
-          <EntryPreview entry={openPreview.entry} trigger={openPreview.trigger} onClose={closePreview}
-            onOpen={() => openEntry('preview')(openPreview.entry.id, openPreview.trigger)} />
+        {preview && (
+          <EntryPreview entry={preview.entry} trigger={preview.trigger} takeFocus={preview.by === 'press'} onClose={previews.close}
+            onHold={previews.hold} onLeave={previews.leave} onOpen={() => openEntry('preview')(preview.entry.id, preview.trigger)} />
         )}
       </main>
       <OverlayHost state={overlay} closeLabel="Back to the map" />
