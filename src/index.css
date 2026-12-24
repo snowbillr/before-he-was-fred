@@ -446,7 +446,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .finale-totals { display: none; }
 .date-ticker-place { font-size: 12px; letter-spacing: .17em; text-transform: uppercase; color: var(--color-ink-2); }
 /* The journey counters: secondary to the date, fixed-width digits so the line doesn't jitter. */
-.journey-counters { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--color-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.journey-counters { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--color-ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .journey-distance {
   pointer-events: auto;
   padding: 2px 0;
