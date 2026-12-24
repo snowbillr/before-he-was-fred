@@ -18,7 +18,7 @@ export function Paragraph({ text, openLetter, openEntry, mentionMouse, inJournal
   mentionMouse?: MentionMouse
   /**
    * Inside the journal: a citation swaps the open dialog's content rather than opening one, and
-   * mentions of entries the reader hasn't found stay unlinked.
+   * mentions don't name entries the reader hasn't found.
    */
   inJournal?: boolean
 }) {
@@ -26,7 +26,7 @@ export function Paragraph({ text, openLetter, openEntry, mentionMouse, inJournal
     <p>{groupCitations(tokenize(text)).map((token, index) => {
       if (token.kind === 'text') return token.text
       if (token.kind === 'mention') {
-        return <Mention key={index} entryId={token.entryId} text={token.text} onOpen={openEntry} mouse={mentionMouse} hideUncollected={inJournal} />
+        return <Mention key={index} entryId={token.entryId} text={token.text} onOpen={openEntry} mouse={mentionMouse} inJournal={inJournal} />
       }
       return (
         <sup key={index}>

@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { Paragraph } from '../story/Paragraph'
-import { singlePageJournal } from '../story/preferences'
+import { journalSpoilers, singlePageJournal } from '../story/preferences'
 import { citedLetterView } from '../story/model'
 import type { SentenceId } from '../story/model'
 import type { JournalResume, JournalView, LetterView } from '../story/overlay'
@@ -13,6 +13,7 @@ import { markRead, useCollected, useUnread } from './progress'
 import { track } from '../analytics'
 import type { JournalEntry } from './model'
 import { getSection, sections, SLOTS_PER_PAGE } from './sections'
+import { SpoilerWarning } from './SpoilerWarning'
 import { Stamp } from './Stamp'
 import { journalPane, journalTurn, playTurn } from './turn'
 import type { JournalPane } from './turn'
@@ -120,9 +121,23 @@ export default function Journal({ view, navigate, openLetter }: {
   const contentsName = section.layout === 'stamps' ? 'Passport' : isGrid ? 'Badges' : 'Contents'
   const introName = SectionWidget ? 'Introduction and converter' : 'Introduction'
   // Choosing the entry that's already open closes it, back to the section's intro.
-  const open = (entryId: string) => navigate(entryId === selected?.id
-    ? { section: section.id, ...pageView, pane: 'intro' }
-    : { section: section.id, entryId, ...pageView })
+  const open = (entryId: string) => {
+    if (entryId === selected?.id) navigate({ section: section.id, ...pageView, pane: 'intro' })
+    else show({ section: section.id, entryId, ...pageView })
+  }
+  // An entry the story hasn't reached opens too, after a spoiler warning the reader accepts only once.
+  // It stays not found: reading its card is still what collects it.
+  const [warning, setWarning] = useState<JournalView>()
+  const show = (next: JournalView & { entryId: string }) => {
+    if (found(next.entryId) || journalSpoilers.get() === 'shown') navigate(next)
+    else setWarning(next)
+  }
+  const acceptSpoilers = () => {
+    journalSpoilers.set('shown')
+    track('journal_spoilers_accepted', { entry: warning?.entryId })
+    setWarning(undefined)
+    if (warning) navigate(warning)
+  }
   const toContents = () => navigate({ section: section.id, ...pageView })
   const turnTo = (next: number) => {
     if (next < 0 || next >= pageCount) return
@@ -219,7 +234,7 @@ export default function Journal({ view, navigate, openLetter }: {
               openEntry={(entryId) => {
                 // A mention can point into another section (a Money badge naming a Games one).
                 const entry = getEntry(entryId)
-                if (entry) navigate({ section: entry.section, entryId })
+                if (entry) show({ section: entry.section, entryId })
               }} />
           ) : (
             <div className="journal-intro">
@@ -248,15 +263,17 @@ export default function Journal({ view, navigate, openLetter }: {
                 {slots.map((entry) => {
                   const seen = firstSeen.get(entry.id)
                   const chapter = seen && <span className="journal-slot-chapter" aria-hidden="true">Ch. {seen.chapter}</span>
-                  if (!found(entry.id) || !(entry.icon || entry.stamp)) return (
+                  const current = entry.id === selected?.id
+                  if (!found(entry.id) && !current) return (
                     // A silhouette until the reader passes the card where this badge or stamp first comes up.
                     <li key={entry.id} className="journal-slot journal-slot-blank">
-                      <span className="sr-only">Not yet found{seen ? ` — chapter ${seen.chapter}` : ''}</span>
-                      <SlotArt entry={entry} state="silhouette" />
-                      {chapter}
+                      <button type="button" data-entry={entry.id} onClick={() => open(entry.id)}>
+                        <span className="sr-only">Not yet found{seen ? ` — chapter ${seen.chapter}` : ''}</span>
+                        <SlotArt entry={entry} state="silhouette" />
+                        {chapter}
+                      </button>
                     </li>
                   )
-                  const current = entry.id === selected?.id
                   return (
                     <li key={entry.id} className="journal-slot">
                       <button type="button" data-entry={entry.id} aria-current={current ? 'true' : undefined} onClick={() => open(entry.id)}
@@ -287,12 +304,14 @@ export default function Journal({ view, navigate, openLetter }: {
           <ol className="journal-contents">
             {entries.map((entry) => {
               const seen = firstSeen.get(entry.id)
-              if (!found(entry.id)) return (
+              if (!found(entry.id) && entry.id !== selected?.id) return (
                 // A blank line until the reader passes the card where this entry first comes up.
                 <li key={entry.id} className="journal-contents-blank">
-                  <span className="sr-only">Not yet found{seen ? ` — chapter ${seen.chapter}` : ''}</span>
-                  <span className="journal-contents-entry" aria-hidden="true" />
-                  {seen && <span className="journal-contents-chapter" aria-hidden="true">Ch. {seen.chapter}</span>}
+                  <button type="button" data-entry={entry.id} onClick={() => open(entry.id)}>
+                    <span className="sr-only">Not yet found{seen ? ` — chapter ${seen.chapter}` : ''}</span>
+                    <span className="journal-contents-entry" aria-hidden="true" />
+                    {seen && <span className="journal-contents-chapter" aria-hidden="true">Ch. {seen.chapter}</span>}
+                  </button>
                 </li>
               )
               return (
@@ -309,6 +328,7 @@ export default function Journal({ view, navigate, openLetter }: {
           )}
         </section>
       </div>
+      <SpoilerWarning open={warning !== undefined} onAccept={acceptSpoilers} onCancel={() => setWarning(undefined)} />
     </div>
   )
 }

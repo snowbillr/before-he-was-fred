@@ -60,6 +60,10 @@ export function createPreference<T extends string>(key: string, values: readonly
 
 const browserStorage = () => (typeof window === 'undefined' ? undefined : window.localStorage)
 
+/** Whether the reader has accepted the journal's spoiler warning; asked once, then remembered. */
+export const JOURNAL_SPOILERS_KEY = 'bhwf.journal.spoilers.v1'
+export const journalSpoilers = createPreference<'ask' | 'shown'>(JOURNAL_SPOILERS_KEY, ['ask', 'shown'], 'ask', browserStorage)
+
 /** Miles or kilometres in the date ticker; miles until the reader switches. */
 export const distanceUnit = createPreference<DistanceUnit>('bhwf.units.v1', ['mi', 'km'], 'mi', browserStorage)
 export const useDistanceUnit = () => useSyncExternalStore(distanceUnit.subscribe, distanceUnit.get, () => 'mi' as DistanceUnit)

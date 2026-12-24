@@ -104,12 +104,14 @@ export function createProgressStore(known: ReadonlySet<string>, storage: () => S
       save(PROGRESS_KEY, serializeProgress(collected))
       emit()
     },
-    /** The reader has opened this entry. Only collected entries are tracked. */
+    /** The reader has opened this entry. One opened before it's collected won't arrive unread. */
     markRead(id: string) {
-      if (!getUnread().has(id)) return
+      ensure()
+      if (!known.has(id) || read!.has(id)) return
       read = new Set([...read!, id])
-      unread = undefined
       save(READ_KEY, serializeProgress(read))
+      if (!collected!.has(id)) return // what's unread hasn't changed
+      unread = undefined
       emit()
     },
     /** Forgets everything collected. There's no control for it in the journal; tests start from it. */
