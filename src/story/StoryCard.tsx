@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { Stamp } from '../journal/Stamp'
 import { useCollected } from '../journal/progress'
 import { ExternalLink } from './ExternalLink'
@@ -41,10 +41,16 @@ export function StoryCard({ step, chapter, active, stamp, finale = false, openLe
       {step.kind === 'leg' && <p className="transport">{step.transport.label}</p>}
       {step.borderEvent && <VisaSlip event={step.borderEvent} stamp={stamp} openEntry={openEntry} />}
       <div className="narrative">
-        {step.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} openEntry={openEntry} />)}
+        {step.paragraphs.map((paragraph, index) => (
+          <Fragment key={index}>
+            <Paragraph text={paragraph} openLetter={openLetter} openEntry={openEntry} />
+            {step.additionalFigures?.filter(({ afterParagraph }) => afterParagraph === index + 1)
+              .map((figure) => <FigureView key={figure.source} figure={figure} />)}
+          </Fragment>
+        ))}
       </div>
       {step.figure && <FigureView figure={step.figure} />}
-      {step.additionalFigures?.map((figure) => <FigureView key={figure.source} figure={figure} />)}
+      {step.additionalFigures?.filter(({ afterParagraph }) => afterParagraph === undefined).map((figure) => <FigureView key={figure.source} figure={figure} />)}
       {step.context && (
         <aside className="context">
           <h3>{step.context.title}</h3>

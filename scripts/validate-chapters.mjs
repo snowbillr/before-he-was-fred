@@ -82,7 +82,13 @@ try {
       if (step.figure) validateFigure(step.figure, path, check, { sized: true })
       if (step.additionalFigures !== undefined) {
         check(Array.isArray(step.additionalFigures), path, 'additionalFigures must be an array')
-        if (Array.isArray(step.additionalFigures)) step.additionalFigures.forEach((figure, index) => validateFigure(figure, `${path}/additional figure ${index + 1}`, check, { sized: true }))
+        if (Array.isArray(step.additionalFigures)) step.additionalFigures.forEach((figure, index) => {
+          const figurePath = `${path}/additional figure ${index + 1}`
+          validateFigure(figure, figurePath, check, { sized: true })
+          const after = figure?.afterParagraph
+          check(after === undefined || (Number.isInteger(after) && after >= 1 && after <= step.paragraphs?.length), figurePath,
+            'afterParagraph must be the number of one of the card’s paragraphs')
+        })
       }
       check(step.paragraphs.length > 0 && step.paragraphs.every(filled), path, 'narrative paragraphs must not be empty')
       for (const paragraph of [...step.paragraphs, ...(step.context?.paragraphs ?? [])]) {

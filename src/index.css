@@ -601,6 +601,7 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 }
 .narrative { margin-top: 18px; font-size: 17px; line-height: 1.75; }
 .narrative p + p, .context p + p { margin-top: 16px; }
+.narrative .story-figure { margin-block: 20px 24px; line-height: 1.5; }
 .citation { display: inline-block; padding: 3px 4px; font: bold 11px/1 var(--font-typewriter); color: var(--color-accent); white-space: nowrap; }
 .citation:hover { text-decoration: underline; }
 /* Inline journal mentions ("Accent + icon"): bold accent words, then the badge at full text size, level with the text. */
@@ -624,6 +625,7 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .story-figure > div { position: relative; }
 .story-figure img { width: 100%; aspect-ratio: 4 / 3; max-height: 360px; object-fit: cover; border-radius: 2px; }
 .story-figure.diagram img { aspect-ratio: auto; max-height: none; object-fit: contain; }
+.story-figure.clipping > div { max-width: 340px; }
 .story-figure span { position: absolute; top: 7px; left: 7px; padding: 4px 6px; background: rgb(0 0 0 / .66); color: white; font: 10px var(--font-typewriter); text-transform: uppercase; }
 .story-figure figcaption { color: var(--color-ink-2); font-size: 14px; margin-top: 7px; }
 .story-figure small { display: block; font: 11px var(--font-typewriter); text-transform: uppercase; margin-top: 5px; }
