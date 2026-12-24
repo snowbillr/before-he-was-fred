@@ -7,12 +7,25 @@ import horasanPhoto from './horasan-narrow-gauge.jpg'
 import haydarpasaPhoto from './haydarpasa-station.jpg'
 import sivasPhoto from './sivas-station.jpg'
 import climatsCover from './climats-cover.webp'
+import quoteStrip1 from './quote-1.webp'
+import quoteStrip2 from './quote-2.webp'
+import quoteStrip3 from './quote-3.webp'
+import quoteStrip4 from './quote-4.webp'
 
 export default {
   id: 4,
   title: 'Through Earthquake Ruins',
   date: 'Jan 7–16, 1940',
   quote: '“The horror was written on our faces when we got back to the train.”[[p14-s17]]',
+  quoteScan: {
+    german: 'Das Grauen stand uns im Gesicht geschrieben, als wir zum Zuge zurückkamen.',
+    strips: [
+      { src: quoteStrip1, width: 683, height: 56 },
+      { src: quoteStrip2, width: 800, height: 56 },
+      { src: quoteStrip3, width: 505, height: 56 },
+      { src: quoteStrip4, width: 423, height: 56 },
+    ],
+  },
   dek: 'Over the pass at last, they reach the railway, but the line west runs through Erzincan, where an earthquake struck on the very night the snow held them back.',
   waypoints: {
     delal: { label: 'Delal', coordinates: [42.2500, 39.8500], approximate: true },

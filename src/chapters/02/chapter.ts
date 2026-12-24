@@ -5,12 +5,29 @@ import julfaRoadPhoto from './julfa-road.jpg'
 import kebabPhoto from './kebab-cook.jpg'
 import makuEngraving from './maku.jpg'
 import tabrizPhoto from './tabriz.jpg'
+import quoteStrip1 from './quote-1.webp'
+import quoteStrip2 from './quote-2.webp'
+import quoteStrip3 from './quote-3.webp'
+import quoteStrip4 from './quote-4.webp'
+import quoteStrip5 from './quote-5.webp'
+import quoteStrip6 from './quote-6.webp'
 
 export default {
   id: 2,
   title: 'The Persian Frontier',
   date: 'Dec 21–23, 1939',
   quote: '“It had begun to snow and, as we drove on, the snow became ever denser.”[[p04-s37]]',
+  quoteScan: {
+    german: 'Es hatte angefangen zu schneien und, als wir weiterfuhren, wurde der Schnee immer dichter.',
+    strips: [
+      { src: quoteStrip1, width: 674, height: 56 },
+      { src: quoteStrip2, width: 570, height: 56 },
+      { src: quoteStrip3, width: 276, height: 56 },
+      { src: quoteStrip4, width: 428, height: 56 },
+      { src: quoteStrip5, width: 553, height: 56 },
+      { src: quoteStrip6, width: 508, height: 56 },
+    ],
+  },
   dek: 'In Tabriz, Fritz and Strauss hire a truck to take them all the way to the Black Sea. They cross into Turkey, where the snow keeps falling until there’s doubt the truck can go on.',
   waypoints: {
     tabriz: { label: 'Tabriz', coordinates: [46.2738, 38.0962] },
