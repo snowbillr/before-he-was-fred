@@ -132,7 +132,6 @@ export default {
     },
     {
       id: 'erzincan', kind: 'stop', at: 'erzincan', title: 'Four hours in Erzincan', date: 'About Jan 12, 1940', time: '1940-01-12T18:00', timeApprox: true,
-      feature: { entry: 'erzincan-relief', hook: 'What did a newspaper report the day after the earthquake?' },
       paragraphs: [
         'Their train stopped in Erzincan for four hours. Fritz and Strauss walked through the ruins of what he called a completely destroyed city. It would fill pages, he wrote, to describe what he saw.[[p14-s12]][[p14-s13]]',
         'He wrote just enough to give a sense of it. Everything still lay as {{erzincan-relief|the earthquake}} had left it, because the bitter cold made clearing the rubble hard. He was told that of 18,000 inhabitants, more than 13,000 were dead.[[p14-s15]][[p14-s14]]',

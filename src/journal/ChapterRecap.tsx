@@ -25,11 +25,11 @@ export function ChapterRecap({ chapters, journey = false, openEntry }: {
         <>
           <p>{COUNT_WORDS[picks.length]} you haven’t opened yet:</p>
           <ul>
-            {picks.map((entry) => (
+            {picks.map(({ entry, hook }) => (
               <li key={entry.id}>
                 <button type="button" aria-haspopup="dialog" onClick={(event) => openEntry(entry.id, event.currentTarget)}>
                   <EntryThumb entry={entry} />
-                  <span><span className="chapter-recap-section">{getSection(entry.section).label}</span>{entry.title}</span>
+                  <span><span className="chapter-recap-section">{getSection(entry.section).label}</span>{entry.title}{hook && <span className="chapter-recap-hook">{hook}</span>}</span>
                 </button>
               </li>
             ))}

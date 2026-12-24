@@ -222,7 +222,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
             <StoryCard step={item} chapter={chapter} active={active === index} {...cardJournal(item)}
               finale={index === finaleIndex}
               openLetter={(sentenceIds, trigger) => overlay.openLetter(citedLetterView(sentenceIds), trigger)}
-              openEntry={openEntry('stamp')} previewEntry={previews.press} mentionMouse={mentionMouse} openFeature={openEntry('feature')} />
+              openEntry={openEntry('stamp')} previewEntry={previews.press} mentionMouse={mentionMouse} />
             {index === finaleIndex && <FinaleTotals chapters={chapters} chapter={chapter} step={item} />}
           </section>
         ))}

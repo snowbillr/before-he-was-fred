@@ -76,6 +76,9 @@ export default {
     foggia: { label: 'Foggia', coordinates: [15.5431, 41.4622] },
     naples: { label: 'Naples', coordinates: [14.2681, 40.8518] },
   },
+  features: [
+    { entry: 'conte-di-savoia', hook: 'Two lines on the ship’s passenger list: Strauss and Riesenfeld.' },
+  ],
   steps: [
     {
       id: 'haydarpasa-to-galata', kind: 'leg', title: 'Haydarpaşa → Galata', date: 'Jan 16, 1940', time: '1940-01-16T08:00', timeApprox: true, detail: 'After 7 a.m.',
@@ -258,7 +261,6 @@ export default {
     },
     {
       id: 'naples', kind: 'stop', at: 'naples', title: 'Naples', date: 'Jan 24, 1940, morning', time: '1940-01-24T06:30',
-      feature: { entry: 'conte-di-savoia', hook: 'Two lines on the ship’s passenger list: Strauss and Riesenfeld.' },
       paragraphs: [
         'Together again, they walked through the streets of Naples.[[p20-s19]][[p20-s20]] At the main post office Fritz tried to telephone Berlin. He had been looking forward to the call the whole trip, and was very disappointed when the official told him Germany was not accepting calls from abroad.[[p20-s21]][[p20-s22]]',
         'At nine they went to the shipping company in time to see the {{conte-di-savoia|Conte di Savoia}} come in—the New York liner they had feared losing since Istanbul.[[p20-s23]]',

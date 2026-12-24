@@ -1,6 +1,4 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { getEntry } from '../journal'
-import { EntryThumb } from '../journal/EntryThumb'
 import { Stamp } from '../journal/Stamp'
 import { useCollected } from '../journal/progress'
 import { ExternalLink } from './ExternalLink'
@@ -19,7 +17,7 @@ const borderEventLabels: Record<BorderEvent['kind'], string> = {
   arrival: 'International arrival',
 }
 
-export function StoryCard({ step, chapter, active, stamp, finale = false, openLetter, openEntry, previewEntry, mentionMouse, openFeature }: {
+export function StoryCard({ step, chapter, active, stamp, finale = false, openLetter, openEntry, previewEntry, mentionMouse }: {
   step: Step
   chapter: Chapter
   active: boolean
@@ -34,8 +32,6 @@ export function StoryCard({ step, chapter, active, stamp, finale = false, openLe
   previewEntry: OpenEntry
   /** With a mouse, hovering a mention previews it and a click opens the journal. */
   mentionMouse: MentionMouse
-  /** Opens the journal at the card's featured entry. */
-  openFeature: OpenEntry
 }) {
   const approximate = (step.kind === 'stop' ? [step.at] : [...new Set(step.path)])
     .map((id) => chapter.waypoints[id]).filter((waypoint) => waypoint.approximate)
@@ -59,7 +55,6 @@ export function StoryCard({ step, chapter, active, stamp, finale = false, openLe
       </div>
       {step.figure && <FigureView figure={step.figure} />}
       {step.additionalFigures?.filter(({ afterParagraph }) => afterParagraph === undefined).map((figure) => <FigureView key={figure.source} figure={figure} />)}
-      {step.feature && <FeatureStrip feature={step.feature} openEntry={openFeature} />}
       {step.context && (
         <aside className="context">
           <h3>{step.context.title}</h3>
@@ -73,22 +68,6 @@ export function StoryCard({ step, chapter, active, stamp, finale = false, openLe
       )}
       {approximate.length > 0 && <p className="approximate">Approximate {approximate.length === 1 ? 'location' : 'locations'}: {approximate.map(({ label }) => label).join(', ')}.</p>}
     </article>
-  )
-}
-
-/** The journal entry a card puts forward: its picture, a line to raise the question it answers, and the way in. */
-function FeatureStrip({ feature, openEntry }: { feature: NonNullable<Step['feature']>; openEntry: OpenEntry }) {
-  const entry = getEntry(feature.entry)
-  if (!entry) return null
-  return (
-    <button type="button" className="feature-strip" aria-haspopup="dialog" onClick={(event) => openEntry(entry.id, event.currentTarget)}>
-      <EntryThumb entry={entry} />
-      <span className="feature-strip-body">
-        <span className="feature-strip-label">From your journal</span>
-        <span className="feature-strip-hook">{feature.hook}</span>
-        <span className="feature-strip-title">{entry.title}<span aria-hidden="true">{'\u00a0'}→</span></span>
-      </span>
-    </button>
   )
 }
 
