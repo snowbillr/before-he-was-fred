@@ -17,7 +17,7 @@ export default {
   id: 1,
   title: 'Departure from Tehran',
   date: 'Dec 19–20, 1939',
-  quote: '“We left Tehran in the twilight, I occupied with my retrospective thoughts.”[[p01-s17]]',
+  quote: '“…when the car picked us up and the separation thereby became a certainty, it hit us especially hard.”[[p01-s08]]',
   dek: 'Fritz leaves his parents in Tehran and sets out for the United States of America, overland, in the middle of winter.',
   waypoints: {
     tehran: { label: 'Tehran', coordinates: [51.3890, 35.6892] },

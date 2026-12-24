@@ -6,7 +6,7 @@ export default {
   id: 3,
   title: 'The Tahir Pass Blizzard',
   date: 'Dec 23, 1939 – Jan 6, 1940',
-  quote: '“Far and wide only mountains and vast amounts of snow.”[[p05-s38]]',
+  quote: '“It was the end. We could not see 5m ahead.”[[p08-s40]][[p08-s41]]',
   dek: 'Their truck breaks an axle, and the only way on is by horse sled over the Tahir Pass. Snowbound on Christmas Day, Fritz begins his letter home.',
   waypoints: {
     kizildize: { label: 'Kızıldize', coordinates: [43.8300, 39.6300], approximate: true },
@@ -108,7 +108,7 @@ export default {
       steady: true,
       paragraphs: [
         'After a few hundred meters every track disappeared in deep snow. The men walked ahead to feel for the road—knee-deep meant they were still on it—while sharp ice crystals whipped into their faces. For hours they fought upward step by step, sweating despite the cold.[[p08-s30]][[p08-s31]][[p08-s32]][[p08-s33]][[p08-s34]][[p08-s36]]',
-        'Short of the ridge, around a bend, the storm knocked Fritz flat.[[p08-s37]][[p08-s38]] The horses stood stuck past their knees. “It was the end. We could not see 5 m ahead.” The storm howled, the children cried from the covered sled, and drivers and travelers alike were crusted in ice from head to foot.[[p08-s39]][[p08-s40]][[p08-s41]][[p08-s42]][[p08-s43]][[p08-s44]]',
+        'Short of the ridge, around a bend, the storm knocked Fritz flat.[[p08-s37]][[p08-s38]] The horses stood stuck past their knees. “It was the end. We could not see 5m ahead.” The storm howled, the children cried from the covered sled, and drivers and travelers alike were crusted in ice from head to foot.[[p08-s39]][[p08-s40]][[p08-s41]][[p08-s42]][[p08-s43]][[p08-s44]]',
         'One driver and Strauss went ahead into the whiteout to search for a way.[[p08-s45]] The driver came back. Strauss did not. Over an hour passed, Fritz sick with worry, while the horses were unharnessed.[[p08-s46]][[p08-s47]][[p08-s48]][[p08-s49]] At last Strauss crawled back on his belly, completely out of breath. He had sunk in up to his neck and lost a rubber overshoe.[[p08-s50]][[p08-s51]]',
       ],
     },
@@ -134,7 +134,7 @@ export default {
       id: 'tahir-crossing', kind: 'leg', title: 'Türkali → Tahir Pass → Tahir → Delal', date: 'Jan 6, 1940', time: '1940-01-06T06:00', detail: '6 a.m. – 8:30 p.m.',
       path: ['turkali', 'tahir-pass', 'tahir', 'delal'], transport: { label: 'On foot, then by horse sled', modes: ['foot', 'sled'] },
       paragraphs: [
-        'Fritz was awake from 1 a.m. listening for wind. At 4:30 he watched the stars fade and went to wake the driver; they set out at 6 a.m., “after a warm farewell from the gendarmes, who had shown us such friendly hospitality.”[[p10-s04]][[p10-s07]][[p10-s08]][[p10-s09]] Walking behind the luggage sled in clear sun, they passed the scene of the disaster, reached the pass of the Tahir Mountains after two hours, and walked two hours along the heights.[[p10-s10]][[p10-s11]][[p10-s14]]',
+        'Fritz was awake from 1 a.m. listening for wind. At 4:30 he watched the stars fade and went to wake the driver; they set out at 6 a.m., “after a warm farewell from the gendarmes, who had shown us such friendly hospitality.”[[p10-s04]][[p10-s07]][[p10-s08]][[p10-s09]] Walking behind the luggage sled in clear sun, they passed the scene of the disaster, reached the pass of the Tahir Mountains after two hours, and walked two hours along the heights.[[p10-s10]][[p10-s11]][[p10-s14]] “The same mountains that had beaten us back so cruelly,” Fritz wrote, “were now a thrilling experience for us.”[[p10-s15]]',
         'On the way down they could ride their luggage, gliding into the valley, until the sled suddenly slid over to Fritz’s side and he “lay relatively gently in the snow, the sled on top of me.” The sled carried on. Strauss, still aboard, launched into “one of his notorious pranks from his youth and did not notice that his audience was meanwhile crawling out of the snow 50m behind the sled.” Only Fritz’s shouting made the driver look round.[[p10-s16]][[p10-s17]][[p10-s18]]',
         'By 10 a.m. they had covered the 18 km to Tahir and were free. The gendarmes there received them “very nicely” and telephoned the news of their rescue back.[[p10-s20]][[p10-s21]] At the inn the whole village crowded in, “with mouths gaping and fingers stuck in them,” and on the strength of the word “Doctor” wanted their stomach and other ailments cured. Strauss “ceremoniously pulled out his pocketknife, flipped it open, and indicated to the people that they should undress.” The patients “preferred to slip away into the crowd.”[[p10-s22]][[p10-s23]][[p10-s24]][[p10-s25]]',
         'Walking on, worn out, they came to a road-workers’ house high on the road, and the workers asked them in. They served tea, {{lavash|flatbread}}, and {{honey|honey}}, had the travelers sign their guestbook “in first place,” and saw them off on their way; Strauss gave them his multi-tool.[[p10-s28]][[p10-s29]][[p10-s30]][[p10-s31]][[p10-s32]] “We constantly meet this rustic hospitality here,” Fritz wrote. “In other countries, where hands are held out at every possible and impossible opportunity, people should take an example from it.”[[p10-s33]][[p10-s34]] Then came another 20 km downhill by sled to Delal, arriving about 8:30 p.m.[[p10-s35]][[p09-s53]]',
