@@ -6,7 +6,7 @@ export default {
   id: 3,
   title: 'The Tahir Pass Blizzard',
   date: 'Dec 23, 1939 – Jan 6, 1940',
-  quote: '“It was the end. We could not see 5m ahead.”[[p08-s40]][[p08-s41]]',
+  quote: '“Far and wide only mountains and vast amounts of snow.”[[p05-s38]]',
   dek: 'Their truck breaks an axle, and the only way on is by horse sled over the Tahir Pass. Snowbound on Christmas Day, Fritz begins his letter home.',
   waypoints: {
     kizildize: { label: 'Kızıldize', coordinates: [43.8300, 39.6300], approximate: true },

@@ -187,7 +187,7 @@ export default {
       id: 'piraeus', kind: 'stop', at: 'piraeus', title: 'Piraeus', date: 'Jan 22, 1940, around noon', time: '1940-01-22T11:30',
       borderEvent: { kind: 'exit', title: 'Leaving Greece', detail: 'Fritz handled the formalities', stamp: 'greece-exit' },
       paragraphs: [
-        'When the letter resumes, Fritz and Strauss have learned that a ship for Brindisi is due to leave at noon.[[p20-s01]] Because it belonged to the same shipping line as the Città di Bari, Strauss exchanged their tickets at the harbour while Fritz handled the formalities.[[p20-s02]][[p20-s03]] Out of {{drachma|Greek money}}, Fritz paid the porters and the {{motorboat-and-tug|motorboat}} in {{dollars|dollars}}. Exhausted, they reached the {{egitto|Egitto}}—a sister ship of the one they had missed—at the last second, and a helpful steward showed them to their cabin.[[p20-s04]][[p20-s05]][[p20-s07]]',
+        'When the letter resumes, Fritz and Strauss have learned that a ship for Brindisi is due to leave at noon.[[p20-s01]] Because it belonged to the same shipping line as the Città di Bari, Strauss exchanged their tickets at the harbour while Fritz handled the formalities.[[p20-s02]][[p20-s03]] Out of {{drachma|Greek money}}, Fritz paid the porters and the {{motorboat-and-tug|motorboat}} in {{dollars|dollars}}.[[p20-s04]] “Half dead, we reached the ship at the last second,” he wrote, and a helpful steward showed them to their cabin.[[p20-s05]] She was the {{egitto|Egitto}}, a sister ship of the one they had missed.[[p20-s07]]',
       ],
       figure: {
         src: piraeusHarbour,

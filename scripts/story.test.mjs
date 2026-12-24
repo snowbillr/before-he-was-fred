@@ -1109,7 +1109,7 @@ test('Chapter 4–5 cards carry the passport escort, foot-injury thread, and Egi
   assert.match(prose(4, 'erzurum-to-landslide'), /galoshes.*Dar-tschy/)
   assert.match(prose(4, 'eskisehir-to-haydarpasa'), /severe pain in his foot.*keep him from sleeping/)
   assert.match(prose(5, 'istanbul'), /rubber galosh.*university clinic.*deep abscess/)
-  assert.match(prose(5, 'piraeus'), /same shipping line as the Città di Bari.*Egitto(\}\})?—a sister ship/)
+  assert.match(prose(5, 'piraeus'), /same shipping line as the Città di Bari.*“Half dead, we reached the ship at the last second,”.*Egitto(\}\})?, a sister ship/)
 })
 
 test('Piraeus keeps its noon-ship entry point and the story marks the missing pages immediately before it', async () => {
