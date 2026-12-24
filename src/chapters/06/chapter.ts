@@ -5,8 +5,13 @@ import manhattanSkylinePhoto from './manhattan-skyline.jpg'
 import ernestPayroll from './ernest-riesenfeld-payroll-1943.webp'
 import fritzDeclaration from './fritz-declaration-of-intention-1940.webp'
 import fredPetition from './fred-reed-naturalization-petition-1945.webp'
+import birthNotice from './army-navy-air-force-journal-births-1955.webp'
+import stampSociety from './linns-fred-reed-netherlands-1956.webp'
 
 const naturalizationPapers = 'https://snowbillr.github.io/before-he-was-fred/documents/fritz-riesenfeld-naturalization-papers.pdf'
+
+const armyJournal = 'https://archive.org/details/sim_armed-forces-journal_1955-04-16_92_33'
+const linnsStampNews = 'https://archive.org/details/sim_linns-stamp-news-weekly-news-and-marketplace_1956-02-20_28_50'
 
 const publicDomain = 'https://creativecommons.org/publicdomain/mark/1.0/'
 
@@ -201,7 +206,7 @@ export default {
       paragraphs: [
         'In March 1945, Fritz petitioned for citizenship as “Fritz Liebman Riesenfeld, also known as Fred Liebman Reed,” and asked the court to make the new name his own. He listed himself as stateless, once of Germany. The dental surgeon of 1940 was by then a dental student, starting over. That August he took the oath of allegiance.',
         'Fritz Riesenfeld had become Fred Reed. During the Korean War he enlisted in the US Army, as his brothers had before him. He served as a dentist in Korea and Japan and reached the rank of captain. In April 1955 the Army, Navy, Air Force Journal announced a son born in Tokyo on March 26 to “Capt and Mrs Fred L Reed.”',
-        'He went on to be a successful dentist in New York and a renowned philatelist. Strauss would have laughed: on the road out of Tehran he had urged Fritz, at every difficult spot, to check whether he could still gather up a few of his stamps.[[p02-s12]]',
+        'He went on to be a successful dentist in New York and a renowned philatelist. In February 1956 Linn’s Weekly Stamp News reported that “Dr. Fred L. Reed was elected president of the New York chapter of the Netherlands and Colonies Philatelists.” Strauss would have laughed: on the road out of Tehran he had urged Fritz, at every difficult spot, to check whether he could still gather up a few of his stamps.[[p02-s12]]',
         'Fred and Lottie had two sons and four grandchildren, and today there are great-grandchildren too. All of them are here because, in the winter of 1939, a 27-year-old dentist from Berlin made it through the snow, past the ruins, and onto his ship with a few hours to spare.',
       ],
       figure: {
@@ -216,14 +221,43 @@ export default {
         width: 1400,
         height: 1817,
       },
+      additionalFigures: [
+        {
+          src: birthNotice,
+          alt: 'A printed column of birth notices from the Army Navy Air Force Journal, 16 April 1955. The last one shown is headed Reed, born at Tokyo, Japan, 26 March, to Capt and Mrs Fred L Reed, a son.',
+          caption: 'The birth notice for Fred and Lottie’s son, at the bottom of this column in the Army, Navy, Air Force Journal of April 16, 1955. It gives Fred’s rank as captain.',
+          creator: 'Army, Navy, Air Force Journal',
+          source: armyJournal,
+          license: 'Rights status unknown',
+          licenseUrl: armyJournal,
+          diagram: true,
+          width: 846,
+          height: 1243,
+        },
+        {
+          src: stampSociety,
+          alt: 'A newspaper item headlined Dr. Fred Reed Heads Netherlands Group',
+          caption: 'The report of Fred’s election, on the front page of Linn’s Weekly Stamp News, February 20, 1956.',
+          creator: 'Linn’s Weekly Stamp News',
+          source: linnsStampNews,
+          license: 'Rights status unknown',
+          licenseUrl: linnsStampNews,
+          diagram: true,
+          width: 688,
+          height: 1098,
+        },
+      ],
       context: {
         title: 'Becoming Fred Reed',
         paragraphs: [
           'Petition for Naturalization No. 510944, U.S. District Court, Southern District of New York, filed March 14, 1945, with the affidavits of witnesses Josef P. Mendl and Julius Plaut. The oath of allegiance is dated in August 1945. He arrived in 1940 as Fritz Riesenfeld; the name Fred Reed became his with citizenship.',
           'That Fred enlisted, and served as an Army dentist in Korea and Japan, comes from family memory. The birth notice, in the Army, Navy, Air Force Journal of April 16, 1955 (Vol. 92, No. 33), records his rank and places the family in Tokyo. The family has confirmed that the notice is theirs.',
+          'The stamp society’s election was reported on the front page of Linn’s Weekly Stamp News on February 20, 1956 (Vol. 28, No. 50). The paper does not say more about Dr. Reed, but the family believes he is Fred. The Essay-Proof Journal quotes an article on the first stamps of the Netherlands, published under the name Fred L. Reed in the June 1952 American Philatelist.',
         ],
         sources: [
-          { label: 'Army, Navy, Air Force Journal, April 16, 1955 (archive.org)', url: 'https://archive.org/details/sim_armed-forces-journal_1955-04-16_92_33' },
+          { label: 'Army, Navy, Air Force Journal, April 16, 1955 (archive.org)', url: armyJournal },
+          { label: 'Linn’s Weekly Stamp News, February 20, 1956 (archive.org)', url: linnsStampNews },
+          { label: 'The Essay-Proof Journal, 1954 (archive.org)', url: 'https://archive.org/details/essayproofjourna11n1essa' },
         ],
       },
     },
