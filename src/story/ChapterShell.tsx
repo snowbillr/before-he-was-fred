@@ -227,7 +227,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
           </section>
         ))}
         <footer className="chapter-end">
-          <ChapterRecap chapters={chapter.finale ? chapters : [chapter]} journey={chapter.finale} openEntry={openEntry('recap')} />
+          {!chapter.finale && <ChapterRecap chapter={chapter} openEntry={openEntry('recap')} />}
           {chapterEnd.kind === 'next' ? (
             <a href={chapterHref(chapterEnd.chapter.id)}>Continue: {chapterEnd.chapter.title} →</a>
           ) : chapterEnd.kind === 'finale' ? (

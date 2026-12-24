@@ -38,9 +38,7 @@ export default {
     dogubayazit: { label: 'Doğubayazıt', coordinates: [44.0839, 39.5461] },
     kizildize: { label: 'Kızıldize', coordinates: [43.8300, 39.6300], approximate: true },
   },
-  features: [
-    { entry: 'chevrolet-truck', hook: 'What became of the truck that was to take them to the Black Sea?' },
-  ],
+  features: ['chevrolet-truck'],
   steps: [
     {
       id: 'tabriz', kind: 'stop', at: 'tabriz', title: 'Tabriz', date: 'Dec 21, 1939', time: '1939-12-21T12:00', timeApprox: true,

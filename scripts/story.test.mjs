@@ -2237,7 +2237,7 @@ test('analytics reads hash routes as paths, so Web analytics can tell the chapte
   }
 })
 
-test('the journal validator checks a chapter’s featured entries: first linked there, pictured, featured once, plain hook', () => {
+test('the journal validator checks a chapter’s featured entries: first linked there, pictured, featured once', () => {
   const citations = { citationPattern, getCitation: () => undefined }
   const figure = { src: 'x', alt: 'x', caption: 'x', creator: 'x', source: 'https://x', license: 'CC0 1.0', licenseUrl: 'https://x' }
   const sections = [{ id: 'notes', layout: 'contents' }]
@@ -2247,44 +2247,41 @@ test('the journal validator checks a chapter’s featured entries: first linked 
   ]
   const chapter = (id, text, features) => ({ id, features, steps: [{ id: 's', paragraphs: [text] }] })
   const issues = (...features) => validateJournal([chapter(1, '{{pictured|a}} {{plain|b}}', features), chapter(2, '{{pictured|a}}')], entries, sections, citations).issues
-  const good = { entry: 'pictured', hook: 'What was it?' }
+  const good = 'pictured'
   assert.deepEqual(issues(good), [])
   assert.match(validateJournal([chapter(1, '{{pictured|a}} {{plain|b}}'), chapter(2, '{{pictured|a}}', [good])], entries, sections, citations).issues.join(), /first linked in this chapter/)
-  assert.match(issues({ entry: 'nope', hook: 'x' }).join(), /first linked in this chapter/)
-  assert.match(issues({ entry: 'plain', hook: 'x' }).join(), /needs a figure/)
+  assert.match(issues('nope').join(), /first linked in this chapter/)
+  assert.match(issues('plain').join(), /needs a figure/)
   assert.match(issues(good, good).join(), /already featured/)
-  assert.match(issues({ entry: 'pictured', hook: 'What {{plain|b}}?' }).join(), /plain text/)
-  assert.match(issues({ entry: 'pictured', hook: ' ' }).join(), /plain text/)
 })
 
 test('the chapter recap counts that chapter’s finds and offers unread ones: featured, then pictured, then longest', () => {
   const entry = (id, size, figure) => ({ id, section: 'food', title: id, paragraphs: ['x'.repeat(size)], figure })
   const entries = [entry('long', 90), entry('short-pic', 5, {}), entry('long-pic', 50, {}), entry('star', 1, {}), entry('later', 99, {}), entry('missed', 99, {})]
-  const chapters = [{ id: 1, features: [{ entry: 'star', hook: 'x' }], steps: [] }, { id: 2, steps: [] }]
+  const chapter = { id: 1, features: ['star'], steps: [] }
   const firstSeen = new Map(entries.map(({ id }) => [id, { chapter: id === 'later' ? 2 : 1, step: 'a' }]))
   const collected = new Set(['long', 'short-pic', 'long-pic', 'star', 'later'])
-  const recap = (list, unread) => {
-    const { found, picks } = journalRecap({ chapters: list, entries, index: { firstSeen }, collected, unread: new Set(unread) })
-    return [found, picks.map(({ entry }) => entry.id)]
+  const recap = (unread) => {
+    const { found, picks } = journalRecap({ chapter, entries, index: { firstSeen }, collected, unread: new Set(unread) })
+    return [found, picks.map(({ id }) => id)]
   }
-  assert.deepEqual(recap([chapters[0]], collected), [4, ['star', 'long-pic', 'short-pic']])
-  assert.deepEqual(recap([chapters[0]], ['long', 'short-pic', 'later']), [4, ['short-pic', 'long']])
-  assert.deepEqual(recap([chapters[0]], []), [4, []])
-  assert.deepEqual(recap(chapters, collected), [5, ['star', 'later', 'long-pic']])
+  assert.deepEqual(recap(collected), [4, ['star', 'long-pic', 'short-pic']])
+  assert.deepEqual(recap(['long', 'short-pic', 'later']), [4, ['short-pic', 'long']])
+  assert.deepEqual(recap([]), [4, []])
 })
 
 test('the preview and the chapter recap render entries, and cards carry no featured strip', async () => {
   const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
   try {
     const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
-    const { getEntry, journalEntries } = await server.ssrLoadModule('/src/journal/index.ts')
+    const { getEntry } = await server.ssrLoadModule('/src/journal/index.ts')
     const { StoryCard } = await server.ssrLoadModule('/src/story/StoryCard.tsx')
     const { EntryPreview } = await server.ssrLoadModule('/src/journal/EntryPreview.tsx')
     const { ChapterRecap } = await server.ssrLoadModule('/src/journal/ChapterRecap.tsx')
     const { collect, markRead, resetJournal } = await server.ssrLoadModule('/src/journal/progress.ts')
     const step = chapters[2].steps.find(({ id }) => id === 'turkali')
     const card = renderToStaticMarkup(createElement(StoryCard, { chapter: chapters[2], step }))
-    assert.doesNotMatch(card, /feature-strip|What was dinner like/)
+    assert.doesNotMatch(card, /feature-strip/)
 
     // The preview is plain words: no citation or mention links to land on by accident.
     const preview = renderToStaticMarkup(createElement(EntryPreview, { entry: getEntry('kebab') }))
@@ -2293,17 +2290,14 @@ test('the preview and the chapter recap render entries, and cards carry no featu
     assert.doesNotMatch(preview, /\[\[|\{\{|class="citation"|class="mention"/)
 
     resetJournal()
-    const recap = () => renderToStaticMarkup(createElement(ChapterRecap, { chapters: [chapters[0]] }))
+    const recap = () => renderToStaticMarkup(createElement(ChapterRecap, { chapter: chapters[0] }))
     assert.equal(recap(), '', 'nothing found, no recap')
     collect(['borscht'])
     assert.match(recap(), /You found 1 thing in this chapter.*One you haven’t opened yet:.*Borscht/)
-    assert.doesNotMatch(recap(), /chapter-recap-hook/)
     markRead('borscht')
     assert.match(recap(), /You’ve opened every one\./)
     collect(['april-1939-plane-crashes'])
-    assert.match(recap(), /The April 1939 Turkish Plane Crashes<span class="chapter-recap-hook">What happened to the two planes/)
-    collect(journalEntries.map(({ id }) => id))
-    assert.match(renderToStaticMarkup(createElement(ChapterRecap, { chapters, journey: true })), /You found 81 things along the way/)
+    assert.match(recap(), /The April 1939 Turkish Plane Crashes<\/span><\/button>/)
     resetJournal()
   } finally {
     await server.close()

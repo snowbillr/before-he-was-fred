@@ -33,7 +33,7 @@ The reader's journal is a booklet that opens in the same dialog as the letter. I
 
 Getting There holds every vehicle the letter describes (the hired car, buses, the Chevrolet and Ford trucks, horse sleds, the horses, trains, the Orient Express, the Bosphorus ferry, the Piraeus motorboat and Corinth tug) and the three ships (Città di Bari, Egitto, Conte di Savoia). Games holds the games Fritz and Strauss played (Sixty-Six, playing cards, backgammon, poker, Skat). The Passport section keeps the internal id `'stamps'`; only its label and title say Passport.
 
-Every item is one type, `JournalEntry` in [`src/journal/model.ts`](src/journal/model.ts): an `id`, a `section`, a `title`, non-empty `paragraphs`, and optionally a `subtitle` (Fritz's own word, e.g. `“Dukh”`), ordered `items` (each a `label` and non-empty `paragraphs`), one `figure` plus `additionalFigures`, a `widget` (see below), and `sources` (a list of `{ label, url }` linking the outside sources behind the text; they open in a new tab). Every Field Note that draws on anything beyond the letter lists its sources. Set `timeline: true` and give each item a `date` to draw the items as a dated vertical timeline instead of numbered boxes. Paragraphs use the same rich text as cards: `[[p08-s28]]` citations and `{{id|text}}` mentions. Use the same figure attribution and rights fields as for story cards; journal figures are not part of the cover gallery. Keep the essential story on the card even when the journal is closed.
+Every item is one type, `JournalEntry` in [`src/journal/model.ts`](src/journal/model.ts): an `id`, a `section`, a `title`, non-empty `paragraphs`, and optionally a `subtitle` (Fritz's own word, e.g. `“Dukh”`), ordered `items` (each a `label` and non-empty `paragraphs`), one `figure` plus `additionalFigures`, a `thumbPosition` when the square thumbnail in previews and recaps should keep another part of the figure than the middle (`'top'`), a `widget` (see below), and `sources` (a list of `{ label, url }` linking the outside sources behind the text; they open in a new tab). Every Field Note that draws on anything beyond the letter lists its sources. Set `timeline: true` and give each item a `date` to draw the items as a dated vertical timeline instead of numbered boxes. Paragraphs use the same rich text as cards: `[[p08-s28]]` citations and `{{id|text}}` mentions. Use the same figure attribution and rights fields as for story cards; journal figures are not part of the cover gallery. Keep the essential story on the card even when the journal is closed.
 
 ### Where an entry lives
 
@@ -50,9 +50,9 @@ Every entry must be pointed at from at least one card, or it could never be coll
 
 ### The chapter recap
 
-Each chapter ends with a recap, worked out in [`src/journal/recap.ts`](src/journal/recap.ts): how many entries the reader found in the chapter and up to three they haven't opened (featured ones first, then pictured ones, then the longest). After the last card it looks back over the whole journey. A preview doesn't count as opening an entry.
+Each chapter but the last ends with a recap, worked out in [`src/journal/recap.ts`](src/journal/recap.ts): how many entries the reader found in the chapter and up to three they haven't opened (featured ones first, then pictured ones, then the longest). Each shows its picture (or its badge or stamp, when it has none) and title. A preview doesn't count as opening an entry.
 
-A chapter can choose what the recap offers first with `features: [{ entry, hook }]`, beside its `steps`. Each entry must be first linked in that chapter and have a `figure`. The hook shows under the entry's title and is plain text: a question the entry answers and the cards don't, never a claim the entry can't back up. Entries aren't put forward on the cards themselves.
+A chapter can choose what the recap offers first with `features: ['entry-id', …]`, beside its `steps`. Each entry must be first linked in that chapter and have a `figure`. Entries aren't put forward on the cards themselves.
 
 ### Collecting and order
 
@@ -82,7 +82,7 @@ A Getting There entry lists the legs that transport carried the travelers on, as
 - a citation doesn't resolve, a mention names an unknown entry or has no visible text, or a stray `[[`, `]]`, `{{` or `}}` is left after tokenizing
 - a step has no `time`, a `time` that isn't `YYYY-MM-DDTHH:MM`, one earlier than the step before it (in journey order), or a `timeApprox` that isn't a boolean
 - a step still has `journalRefs` (it no longer exists; mention the entry inline instead), a `borderEvent` has an unknown `kind`, no title or detail, or a `stamp` that isn't a Passport (`'stamps'`) entry
-- a chapter's `features` names an entry not first linked in that chapter, one with no figure or one already featured, or a `hook` is empty or has citations or mentions in it
+- a chapter's `features` names an entry not first linked in that chapter, one with no figure or one already featured, or the finale has `features`
 - an entry (a Field Note included) is never mentioned in card text, or a stamp is never named by a `borderEvent.stamp` (a mention alone doesn't count)
 
 `npm test` also checks the real chapters against the journal: every entry is pointed at by some card, every reference names an entry, every stamp is named by a banner, and every entry has exactly one collecting step. It doesn't mind which of the two ways links an entry.

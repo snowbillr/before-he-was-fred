@@ -42,10 +42,7 @@ export default {
     mianeh: { label: 'Mianeh', coordinates: [47.7121, 37.4173] },
     tabriz: { label: 'Tabriz', coordinates: [46.2738, 38.0962] },
   },
-  features: [
-    { entry: 'german-jewish-refuge', hook: 'How open was Iran to German Jews in the 1930s?' },
-    { entry: 'april-1939-plane-crashes', hook: 'What happened to the two planes, and who was aboard?' },
-  ],
+  features: ['german-jewish-refuge', 'april-1939-plane-crashes'],
   steps: [
     {
       id: 'tehran', kind: 'stop', at: 'tehran', title: 'Tehran', date: 'Dec 19, 1939', time: '1939-12-19T15:00', timeApprox: true,

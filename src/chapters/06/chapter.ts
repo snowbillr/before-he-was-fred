@@ -50,9 +50,6 @@ export default {
     'new-york-bight': { label: 'New York Bight', coordinates: [-73.8, 40.4], approximate: true },
     'new-york': { label: 'New York Harbor', coordinates: [-74.0280, 40.6750], approximate: true },
   },
-  features: [
-    { entry: 'skat', hook: 'How is Skat played, and why did Fritz have to wait so long for a game?' },
-  ],
   steps: [
     {
       id: 'naples-to-gibraltar',

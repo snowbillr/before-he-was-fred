@@ -6,7 +6,7 @@ import { Stamp } from './Stamp'
 export function EntryThumb({ entry }: { entry: JournalEntry }) {
   return (
     <span className="entry-thumb" aria-hidden="true">
-      {entry.figure ? <img src={entry.figure.src} alt="" loading="lazy" />
+      {entry.figure ? <img src={entry.figure.src} alt="" loading="lazy" style={{ objectPosition: entry.thumbPosition }} />
         : entry.stamp ? <Stamp art={entry.stamp} state="collected" decorative />
           : entry.icon ? <Badge icon={entry.icon} /> : null}
     </span>

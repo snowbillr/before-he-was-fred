@@ -35,6 +35,8 @@ export interface JournalEntry {
   sources?: { label: string; url: string }[]
   figure?: Figure
   additionalFigures?: Figure[]
+  /** Which part of the figure its square thumbnail keeps (CSS `object-position`); the middle by default. */
+  thumbPosition?: string
   /** An interactive piece the entry supplies itself, rendered after its paragraphs. */
   widget?: ComponentType<{ entry: JournalEntry }>
   /**

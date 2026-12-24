@@ -181,12 +181,12 @@ export function validateJournal(chapters, entries, sections, citations) {
     }
   }
   for (const chapter of chapters) {
-    for (const { entry: id, hook } of chapter.features ?? []) {
+    check(!chapter.finale || !chapter.features, `chapter ${chapter.id}/features`, 'the finale has no recap to feature entries in')
+    for (const id of chapter.features ?? []) {
       const path = `chapter ${chapter.id}/features`
       check(byId.has(id) && firstChapter.get(id) === chapter.id, path, `${JSON.stringify(id)} must be an entry first linked in this chapter`)
       check(byId.get(id)?.figure !== undefined, path, `${id} needs a figure for its picture`)
       check(!featured.has(id), path, `${id} is already featured`)
-      check(filled(hook) && !/\[\[|\{\{/.test(hook), path, 'a hook must be plain text')
       featured.add(id)
     }
   }
