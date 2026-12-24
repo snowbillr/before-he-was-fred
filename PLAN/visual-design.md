@@ -51,7 +51,7 @@ Mobile (< 1024 px):
 | Title | heading face, ~30 px, bold. Stops: the place. Legs: `A → B` (or `A → B → C`) |
 | Transport (legs) | `by three horse sleds, on foot`: 14 px, `muted`, right under the title |
 | Body | body face, 16 px, line-height 1.75, 16 px between paragraphs |
-| Citation | superscript `p. 8`: 10 px typewriter, `accent`, underline on hover. Opens the letter panel at that sentence ID |
+| Citation | superscript `p. 8`: 11 px typewriter thickened with a thin stroke, `accent`, underline on hover, in a tap area 30 px tall. Opens the letter panel at that sentence ID |
 | Media | full card width, `max-height: 360px`, `object-fit: cover`, 2 px radius. Modern photos get a `TODAY` tag (top-left, 10 px uppercase white on 60% black). Caption 13 px `ink-2`; credit line 10 px uppercase `muted` (creator · source · license) |
 | Border slip | optional (`borderEvent`), under the title. A "visa slip": cream paper (`#f6efe2`), 1 px faded-red border and a double red margin rule on the left. Left: the formality label (11 px typewriter, uppercase, `accent`), title (19 px typewriter, bold), detail (16 px body) and a dotted-rule line `Passport stamp · <title> →` (12 px typewriter, `accent`; no unread dot, as on the rest of the card). Right: the Passport stamp drawn by `Stamp.tsx` (~132 px; ~92 px and set low on phones), tilted a further −6° and hanging past the slip's right edge, `mix-blend-mode: multiply`. Not yet collected: the stamp's faint dashed silhouette. Collected while on screen: a 420 ms press (scale 1.6 → 1 with a small overshoot), none with `prefers-reduced-motion`. The whole slip is one button that opens the journal at the stamp |
 | Context note | optional. Top border `line`, 11 px uppercase `muted` title, 14 px `ink-2` body |

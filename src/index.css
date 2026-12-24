@@ -601,7 +601,10 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .narrative { margin-top: 18px; font-size: 17px; line-height: 1.75; }
 .narrative p + p, .context p + p { margin-top: 16px; }
 .narrative .story-figure { margin-block: 20px 24px; line-height: 1.5; }
-.citation { display: inline-block; padding: 3px 4px; font: bold 11px/1 var(--font-typewriter); color: var(--color-accent); white-space: nowrap; }
+/* The typewriter font has no bold cut and the browser's own barely shows at this size, so a thin stroke adds the weight. */
+.citation { position: relative; display: inline-block; padding: 3px 4px; font: bold 11px/1 var(--font-typewriter); -webkit-text-stroke: .45px currentColor; color: var(--color-accent); white-space: nowrap; }
+/* The area that takes a tap is a full line tall (30px); it reaches further down because the text is raised. */
+.citation::before { content: ""; position: absolute; inset: -4px 0 -9px; }
 .citation:hover { text-decoration: underline; }
 /* Inline journal mentions ("Accent + icon"): bold accent words, then the badge at full text size, level with the text. */
 .mention { font-weight: bold; color: var(--color-accent); }
