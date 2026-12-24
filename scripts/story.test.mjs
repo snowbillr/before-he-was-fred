@@ -470,7 +470,7 @@ test('the progress store collects once, tracks unread, and falls back to memory 
     store.collect(['c', 'unknown'])
     store.collect(undefined)
     store.markRead('c')
-    store.markRead('a')
+    store.markRead('unknown')
     assert.equal(changes, 0, 'nothing new, no change')
     assert.equal(store.getCollected(), before, 'the snapshot keeps its identity')
     assert.equal(store.getUnread(), unreadBefore, 'so does the unread snapshot')
@@ -493,6 +493,11 @@ test('the progress store collects once, tracks unread, and falls back to memory 
     newReader.collect(['a'])
     assert.deepEqual([...newReader.getUnread()], ['a'], 'a new reader’s first entry is unread')
     assert.deepEqual([...createProgressStore(known, () => freshStorage).getUnread()], ['a'], 'and stays unread after a reload')
+
+    newReader.markRead('b')
+    assert.deepEqual([...newReader.getCollected()], ['a'], 'opening an entry early doesn’t collect it')
+    newReader.collect(['b'])
+    assert.deepEqual([...newReader.getUnread()], ['a'], 'and it isn’t unread once collected')
 
     const blocked = createProgressStore(known, () => { throw new Error('SecurityError') })
     assert.equal(blocked.getCollected().size, 0)
@@ -675,13 +680,20 @@ test('a card mentions its Field Note inline, with the note glyph, and the entry 
     assert.match(body, /<ol class="entry-timeline">[\s\S]+<p class="entry-timeline-date">Dec 27, 1939<\/p>/)
     assert.match(body, /<section class="entry-sources"[\s\S]+href="https:\/\/doi\.org\/10\.1098\/rsnr\.2020\.0054" target="_blank" rel="noopener noreferrer"/)
 
-    // Nothing found yet: every contents line is blank but for its chapter, and none is a link.
+    // Nothing found yet: every contents line is redacted but for its chapter, though it can still be chosen.
     const blank = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
-    assert.equal((blank.match(/data-entry="/g) ?? []).length, 0)
+    assert.equal((blank.match(/data-entry="/g) ?? []).length, noteCount)
     assert.equal((blank.match(/class="journal-contents-blank"/g) ?? []).length, noteCount)
     assert.ok(blank.includes('<span class="sr-only">Not yet found — chapter 3</span>'))
     assert.ok(!blank.includes(`>${entry.title}<`))
+    assert.match(blank, /class="journal-redacted"/)
     assert.match(blank, new RegExp(`0 of ${noteCount} found`))
+
+    // Opened early, past the spoiler warning: the entry and its own line show, and it still isn't found.
+    const early = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes', entryId: entry.id } }))
+    assert.ok(early.includes(`<h2 id="overlay-title" tabindex="-1">${entry.title}</h2>`))
+    assert.equal((early.match(/class="journal-contents-blank"/g) ?? []).length, noteCount - 1)
+    assert.match(early, />0\/\d+<\/span>/)
 
     collect([entry.id])
     const open = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes', entryId: entry.id } }))
@@ -698,7 +710,7 @@ test('a card mentions its Field Note inline, with the note glyph, and the entry 
     const contents = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
     assert.match(contents, /data-pane="contents"/)
     assert.match(contents, /<h2 id="overlay-title" tabindex="-1">Field Notes<\/h2>/)
-    assert.equal((contents.match(/data-entry="/g) ?? []).length, 1)
+    assert.equal((contents.match(/class="journal-contents-blank"/g) ?? []).length, noteCount - 1)
     assert.match(contents, new RegExp(`1 of ${noteCount} found`))
     collect(journalEntries.map(({ id }) => id))
     const full = renderToStaticMarkup(createElement(Journal, { view: { section: 'notes' } }))
@@ -753,11 +765,11 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     assert.match(open, /<svg class="badge entry-badge" data-state="collected"[\s\S]+<h2 id="overlay-title" tabindex="-1">Doogh<\/h2>/)
     assert.match(open, /“Dukh”/)
     assert.match(open, /aria-current="true">(?:(?!<\/button>).)*?<span class="journal-ribbon-label">Food &amp; Drink<\/span> <span class="journal-ribbon-count" aria-hidden="true">2\/36<\/span>/)
-    // Inside the journal, a mention of an entry not yet found stays plain text.
+    // Inside the journal, a mention of an entry not yet found is a link that doesn't name it.
     const kebab = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', entryId: 'kebab' } }))
     assert.match(kebab, /<span role="button" tabindex="0" class="mention"[^>]*><span class="mention-tail">doogh/)
     const porridge = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', entryId: 'mutton-fat-porridge' } }))
-    assert.match(porridge, /flatbread, yogurt, and a porridge/)
+    assert.match(porridge, /title="Not yet found">/)
     // Multi-word mentions keep only their last word with the badge.
     const ch2 = renderToStaticMarkup(createElement(StoryCard, { ...props, step: chapter.steps.find(({ id }) => id === 'tabriz-to-khoy') }))
     assert.match(ch2, /title="Open Lavash in your journal">“hand <span class="mention-tail">towels\.”<svg/)

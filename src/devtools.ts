@@ -1,6 +1,7 @@
 import { setAnalyticsOptOut } from './analytics'
 import { PROGRESS_KEY, READ_KEY, resetJournal } from './journal/progress'
 import { PLACE_KEY } from './story/place'
+import { JOURNAL_SPOILERS_KEY, journalSpoilers } from './story/preferences'
 
 export interface ResetJournalOptions {
   /** Also forget the reader's last card, so the "welcome back" offer doesn't appear. */
@@ -10,14 +11,15 @@ export interface ResetJournalOptions {
 }
 
 /**
- * Clears journal progress (collected and read entries) from this browser and reloads, for testing
+ * Clears journal progress (collected and read entries, and the accepted spoiler warning) from this browser and reloads, for testing
  * collecting from scratch. Run `bhwfResetJournal()` in the devtools console, or
  * `bhwfResetJournal({ place: true })` to forget the reader's place too. Harmless, so it ships in
  * production builds. A chapter page collects its active card again as soon as it reloads.
  */
 export function bhwfResetJournal({ place = false, reload = true }: ResetJournalOptions = {}) {
-  const keys = place ? [PROGRESS_KEY, READ_KEY, PLACE_KEY] : [PROGRESS_KEY, READ_KEY]
+  const keys = place ? [PROGRESS_KEY, READ_KEY, JOURNAL_SPOILERS_KEY, PLACE_KEY] : [PROGRESS_KEY, READ_KEY, JOURNAL_SPOILERS_KEY]
   resetJournal() // the in-memory sets, for browsers whose storage throws
+  journalSpoilers.set('ask')
   try {
     for (const key of keys) window.localStorage.removeItem(key)
   } catch { /* storage blocked: only memory held progress */ }

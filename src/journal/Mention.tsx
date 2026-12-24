@@ -26,23 +26,23 @@ const FIELD_NOTE_GLYPH: BadgeIcon = { paths: 'M6 3h9l4 4v14H6z M15 3v4h4 M9 11h7
  * same whether or not the reader has collected the entry. With `onOpen` it is a link:
  * on a card it shows the entry's preview (with `mouse`, hovering does that and a click opens the
  * journal), inside the journal it turns to the entry;
- * without one it is not a link. Inside the journal, an entry not yet found is only its words.
+ * without one it is not a link. Inside the journal, an entry not yet found is a link too; the
+ * journal warns of spoilers before opening it.
  *
  * It is a `role="button"` span rather than a `<button>`: buttons are always atomic boxes, so a
  * mention that wraps would break inside its own box and strand the badge on a line of its own.
  */
-export function Mention({ entryId, text, onOpen, mouse, hideUncollected = false }: {
+export function Mention({ entryId, text, onOpen, mouse, inJournal = false }: {
   entryId: string
   text: string
   onOpen?: OpenEntry
   mouse?: MentionMouse
-  /** Inside the journal: don't link to an entry the reader hasn't found yet. */
-  hideUncollected?: boolean
+  /** Inside the journal: the tooltip doesn't name an entry the reader hasn't found yet. */
+  inJournal?: boolean
 }) {
   const collected = useCollected().has(entryId)
   const entry = getEntry(entryId)
   if (!entry) return text
-  if (hideUncollected && !collected) return text
   const icon = entry.icon ?? (entry.section === 'notes' ? FIELD_NOTE_GLYPH : undefined)
   // The last word and the badge never part at a line break.
   const split = text.trimEnd().search(/\S+$/)
@@ -66,7 +66,7 @@ export function Mention({ entryId, text, onOpen, mouse, hideUncollected = false 
   }
   return (
     <span role="button" tabIndex={0} className="mention" aria-haspopup="dialog"
-      title={mouse ? undefined : `Open ${entry.title} in your journal`} onClick={open}
+      title={mouse ? undefined : inJournal && !collected ? 'Not yet found' : `Open ${entry.title} in your journal`} onClick={open}
       onPointerEnter={hover(true)} onPointerLeave={hover(false)}
       onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') open(event) }}>
       {content}

@@ -28,6 +28,8 @@ export type AnalyticsEvent =
   | 'journal_entry_previewed'
   /** A journal entry was shown, whether chosen in the journal or opened from the story. */
   | 'journal_entry_viewed'
+  /** The reader accepted the one-time spoiler warning, to open `entry` before the story reached it. */
+  | 'journal_spoilers_accepted'
   | 'letter_opened'
   /** A letter page stayed the current page long enough to have been read, not just scrolled past. */
   | 'letter_page_viewed'
