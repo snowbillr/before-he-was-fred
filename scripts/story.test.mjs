@@ -12,6 +12,7 @@ import { chapterHref, chapterLetterView, citationDescription, citedLetterView, c
 import { overlayReducer } from '../src/story/overlay.ts'
 import { journalPane, journalTurn } from '../src/journal/turn.ts'
 import { buildJournalIndex, stepReferences } from '../src/journal/order.ts'
+import { journalRecap } from '../src/journal/recap.ts'
 import { CPI_U, DEFAULT_PRESET, LETTER_PRESETS, TOMAN_PER_LIRA_BAZARGAN, convertCurrency, converterStart, formatCompactNumber, formatModernUsd, formatUsd, isCurrencyCode } from '../src/journal/money/currency.ts'
 import { createLetterBook, formatMissingPages } from '../src/story/letterBook.ts'
 import { scanCrop, sentenceHighlights } from '../src/story/letterGeometry.ts'
@@ -657,7 +658,7 @@ test('a card mentions its Field Note inline, with the note glyph, and the entry 
     const chapter = chapters.find(({ id }) => id === 3)
     const step = chapter.steps.find(({ id }) => id === 'taslicay')
     const entry = journalEntries.find(({ id }) => id === notesMentionedBy(step, journalEntries)[0])
-    const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, openEntry: () => {} }))
+    const card = renderToStaticMarkup(createElement(StoryCard, { chapter, step, previewEntry: () => {} }))
     const body = renderToStaticMarkup(createElement(EntryBody, { entry }))
     const tehran = chapters[0].steps.find(({ id }) => id === 'tehran-departure')
     const tehranCard = renderToStaticMarkup(createElement(StoryCard, { chapter: chapters[0], step: tehran }))
@@ -667,7 +668,7 @@ test('a card mentions its Field Note inline, with the note glyph, and the entry 
     assert.equal(entry.id, 'erzincan-relief')
     assert.doesNotMatch(card, /story-field-note|Field Note ·/, 'no Field Note button: the note is linked in the text')
     // A Field Note has no badge, so its mention carries the shared note glyph (grey until collected).
-    assert.match(card, new RegExp(`class="mention" data-collected="false" aria-haspopup="dialog" title="Open ${entry.title} in your journal">an <span class="mention-tail">earthquake<svg class="badge badge-inline" data-state="silhouette"[^>]*><path d="M6 3h9l4 4v14H6z`))
+    assert.match(card, new RegExp(`class="mention" data-collected="false" aria-haspopup="dialog" title="Preview ${entry.title} from your journal">an <span class="mention-tail">earthquake<svg class="badge badge-inline" data-state="silhouette"[^>]*><path d="M6 3h9l4 4v14H6z`))
     assert.ok(body.includes(`<h2 id="overlay-title" tabindex="-1">${entry.title}</h2>`))
     assert.match(body, /vakit-1939-12-28\.jpg[\s\S]+PD-Turkey/)
     assert.ok(!body.includes('earthquakes-in-turkey'), 'the modern seismic map is no longer shown')
@@ -719,9 +720,9 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     resetJournal()
     const chapter = chapters.find(({ id }) => id === 2)
     const step = chapter.steps.find(({ id }) => id === 'khoy')
-    const props = { chapter, step, openEntry: () => {} }
+    const props = { chapter, step, previewEntry: () => {} }
     const before = renderToStaticMarkup(createElement(StoryCard, props))
-    assert.match(before, /<span role="button" tabindex="0" class="mention" data-collected="false" aria-haspopup="dialog" title="Open Kebab in your journal"><span class="mention-tail">kebab<svg class="badge badge-inline" data-state="silhouette"/)
+    assert.match(before, /<span role="button" tabindex="0" class="mention" data-collected="false" aria-haspopup="dialog" title="Preview Kebab from your journal"><span class="mention-tail">kebab<svg class="badge badge-inline" data-state="silhouette"/)
     assert.equal(before.includes('{{'), false)
     collect(['kebab', 'doogh'])
     const after = renderToStaticMarkup(createElement(StoryCard, props))
@@ -759,7 +760,7 @@ test('a mention renders as accent words with the badge, and the Food grid shows 
     assert.match(porridge, /<span class="mention" data-collected="false"><span class="mention-tail">yogurt/)
     // Multi-word mentions keep only their last word with the badge.
     const ch2 = renderToStaticMarkup(createElement(StoryCard, { ...props, step: chapter.steps.find(({ id }) => id === 'tabriz-to-khoy') }))
-    assert.match(ch2, /title="Open Lavash in your journal">“hand <span class="mention-tail">towels\.”<svg/)
+    assert.match(ch2, /title="Preview Lavash from your journal">“hand <span class="mention-tail">towels\.”<svg/)
     collect(journalEntries.map(({ id }) => id))
     const full = renderToStaticMarkup(createElement(Journal, { view: { section: 'food', entryId: 'liners-menus' } }))
     assert.ok(full.includes('Page 2 of 2'), 'the page holding the selected badge opens')
@@ -2231,6 +2232,80 @@ test('analytics reads hash routes as paths, so Web analytics can tell the chapte
     assert.equal(virtualPath(`${site}#/chapter/4`, base), '/before-he-was-fred/chapter/4')
     assert.equal(virtualPath(`${site}#/chapter/4/erzurum`, base), '/before-he-was-fred/chapter/4/erzurum')
     assert.equal(virtualPath(`${site}?ref=x#/chapter/2/`, base), '/before-he-was-fred/chapter/2')
+  } finally {
+    await server.close()
+  }
+})
+
+test('the journal validator checks a card’s featured entry: mentioned there, pictured, featured once, plain hook', () => {
+  const citations = { citationPattern, getCitation: () => undefined }
+  const figure = { src: 'x', alt: 'x', caption: 'x', creator: 'x', source: 'https://x', license: 'CC0 1.0', licenseUrl: 'https://x' }
+  const sections = [{ id: 'notes', layout: 'contents' }]
+  const entries = [
+    { id: 'pictured', section: 'notes', title: 'A', paragraphs: ['A.'], figure },
+    { id: 'plain', section: 'notes', title: 'B', paragraphs: ['B.'] },
+  ]
+  const issues = (...features) => validateJournal([{ id: 1, steps: features.map((feature, index) => (
+    { id: `s${index}`, paragraphs: index < 2 ? ['{{pictured|a}} {{plain|b}}'] : ['None.'], feature })) }], entries, sections, citations).issues
+  const good = { entry: 'pictured', hook: 'What was it?' }
+  assert.deepEqual(issues(good), [])
+  assert.match(issues(undefined, undefined, good).join(), /must be an entry the card mentions/)
+  assert.match(issues({ entry: 'nope', hook: 'x' }).join(), /must be an entry the card mentions/)
+  assert.match(issues({ entry: 'plain', hook: 'x' }).join(), /needs a figure/)
+  assert.match(issues(good, good).join(), /already featured/)
+  assert.match(issues({ entry: 'pictured', hook: 'What {{plain|b}}?' }).join(), /plain text/)
+  assert.match(issues({ entry: 'pictured', hook: ' ' }).join(), /plain text/)
+})
+
+test('the chapter recap counts that chapter’s finds and offers unread ones: featured, then pictured, then longest', () => {
+  const entry = (id, size, figure) => ({ id, section: 'food', title: id, paragraphs: ['x'.repeat(size)], figure })
+  const entries = [entry('long', 90), entry('short-pic', 5, {}), entry('long-pic', 50, {}), entry('star', 1, {}), entry('later', 99, {}), entry('missed', 99, {})]
+  const chapters = [{ id: 1, steps: [{ id: 'a', feature: { entry: 'star', hook: 'x' } }] }, { id: 2, steps: [] }]
+  const firstSeen = new Map(entries.map(({ id }) => [id, { chapter: id === 'later' ? 2 : 1, step: 'a' }]))
+  const collected = new Set(['long', 'short-pic', 'long-pic', 'star', 'later'])
+  const recap = (list, unread) => {
+    const { found, picks } = journalRecap({ chapters: list, entries, index: { firstSeen }, collected, unread: new Set(unread) })
+    return [found, picks.map(({ id }) => id)]
+  }
+  assert.deepEqual(recap([chapters[0]], collected), [4, ['star', 'long-pic', 'short-pic']])
+  assert.deepEqual(recap([chapters[0]], ['long', 'short-pic', 'later']), [4, ['short-pic', 'long']])
+  assert.deepEqual(recap([chapters[0]], []), [4, []])
+  assert.deepEqual(recap(chapters, collected), [5, ['star', 'later', 'long-pic']])
+})
+
+test('every chapter features one or two entries, and the strip, preview and recap render them', async () => {
+  const server = await createServer({ appType: 'custom', logLevel: 'error', server: { middlewareMode: true } })
+  try {
+    const { chapters } = await server.ssrLoadModule('/src/chapters/index.ts')
+    const { getEntry, journalEntries } = await server.ssrLoadModule('/src/journal/index.ts')
+    const { StoryCard } = await server.ssrLoadModule('/src/story/StoryCard.tsx')
+    const { EntryPreview } = await server.ssrLoadModule('/src/journal/EntryPreview.tsx')
+    const { ChapterRecap } = await server.ssrLoadModule('/src/journal/ChapterRecap.tsx')
+    const { collect, markRead, resetJournal } = await server.ssrLoadModule('/src/journal/progress.ts')
+    for (const chapter of chapters) {
+      const featuring = chapter.steps.filter(({ feature }) => feature)
+      assert.ok(featuring.length >= 1 && featuring.length <= 2, `chapter ${chapter.id} features ${featuring.length}`)
+    }
+    const step = chapters[2].steps.find(({ id }) => id === 'turkali')
+    const card = renderToStaticMarkup(createElement(StoryCard, { chapter: chapters[2], step }))
+    assert.match(card, /<button type="button" class="feature-strip" aria-haspopup="dialog">.*What was dinner like.*Calf’s head/)
+
+    // The preview is plain words: no citation or mention links to land on by accident.
+    const preview = renderToStaticMarkup(createElement(EntryPreview, { entry: getEntry('kebab') }))
+    assert.match(preview, /role="dialog" aria-labelledby="entry-preview-title"/)
+    assert.match(preview, /“good kebab” with doogh to drink\./)
+    assert.doesNotMatch(preview, /\[\[|\{\{|class="citation"|class="mention"/)
+
+    resetJournal()
+    const recap = () => renderToStaticMarkup(createElement(ChapterRecap, { chapters: [chapters[0]] }))
+    assert.equal(recap(), '', 'nothing found, no recap')
+    collect(['borscht'])
+    assert.match(recap(), /You found 1 thing in this chapter.*One you haven’t opened yet:.*Borscht/)
+    markRead('borscht')
+    assert.match(recap(), /You’ve opened every one\./)
+    collect(journalEntries.map(({ id }) => id))
+    assert.match(renderToStaticMarkup(createElement(ChapterRecap, { chapters, journey: true })), /You found 81 things along the way/)
+    resetJournal()
   } finally {
     await server.close()
   }

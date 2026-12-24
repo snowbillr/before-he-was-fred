@@ -45,6 +45,7 @@ export default {
   steps: [
     {
       id: 'tehran', kind: 'stop', at: 'tehran', title: 'Tehran', date: 'Dec 19, 1939', time: '1939-12-19T15:00', timeApprox: true,
+      feature: { entry: 'german-jewish-refuge', hook: 'How open was Iran to German Jews in the 1930s?' },
       paragraphs: [
         'Fritz Riesenfeld was 27, a dentist from Berlin and a German Jew who had {{german-jewish-refuge|found refuge in Tehran}}. In December 1939 he set out for New York, going ahead of his parents, who stayed behind hoping to make the crossing themselves before long.[[p01-s05]] The route ran overland through Iran and Turkey in the dead of winter, and every delay would put at risk what he later called their “timely entry into America.”[[p16-s16]]',
       ],
@@ -187,6 +188,7 @@ export default {
     {
       id: 'mianeh-to-tabriz', kind: 'leg', title: 'Mianeh → Tabriz', date: 'Dec 20, 1939', time: '1939-12-20T13:30', timeApprox: true, detail: 'afternoon',
       path: ['mianeh', 'tabriz'], transport: { label: 'Hired car with chauffeur', modes: ['car'] },
+      feature: { entry: 'april-1939-plane-crashes', hook: 'What happened to the two planes, and who was aboard?' },
       paragraphs: [
         'Fritz and Strauss both sprang up when they spotted their {{buses|luggage bus}} outside a lone teahouse, 100 km short of Tabriz by Fritz’s account. The bus had already been on the road four days.[[p02-s10]][[p02-s11]] On every rough stretch Strauss had teased Fritz about whether any of his postage stamps would survive. Seeing the bus was a relief.[[p02-s12]]',
         'The car wound up a high mountain in a seemingly endless series of switchbacks, into the clouds. The chauffeur pointed out where he said {{april-1939-plane-crashes|two Turkish planes had crashed}} after the Crown Prince’s wedding.[[p02-s13]]',

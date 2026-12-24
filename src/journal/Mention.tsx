@@ -4,7 +4,7 @@ import { getEntry } from './index'
 import type { BadgeIcon } from './model'
 import { useCollected } from './progress'
 
-/** Opens the journal at an entry: a card's border-slip stamp or an inline mention. */
+/** Shows an entry: its preview beside a card's mention, or the journal open at it. */
 export type OpenEntry = (entryId: string, trigger: HTMLElement) => void
 
 /**
@@ -16,7 +16,8 @@ const FIELD_NOTE_GLYPH: BadgeIcon = { paths: 'M6 3h9l4 4v14H6z M15 3v4h4 M9 11h7
 /**
  * An inline `{{entry-id|text}}` mention, in the "Accent + icon" style: the words in bold accent,
  * followed by the entry's badge at full text size (a Field Note gets the shared note glyph). Until
- * the reader has collected the entry the words are plain ink and the badge is grey. With `onOpen` it opens the journal at the entry;
+ * the reader has collected the entry the words are plain ink and the badge is grey. With `onOpen` it is a link:
+ * on a card it shows the entry's preview, inside the journal it turns to the entry;
  * without one (or for an entry not yet found, inside the journal) it is plain text.
  *
  * It is a `role="button"` span rather than a `<button>`: buttons are always atomic boxes, so a
@@ -50,7 +51,7 @@ export function Mention({ entryId, text, onOpen, hideUncollected = false }: {
   }
   return (
     <span role="button" tabIndex={0} className="mention" data-collected={collected} aria-haspopup="dialog"
-      title={`Open ${entry.title} in your journal`} onClick={open}
+      title={hideUncollected ? `Open ${entry.title} in your journal` : `Preview ${entry.title} from your journal`} onClick={open}
       onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') open(event) }}>
       {content}
     </span>

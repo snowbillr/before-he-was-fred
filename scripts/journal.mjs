@@ -151,6 +151,8 @@ export function validateJournal(chapters, entries, sections, citations) {
   const referenced = new Set()
   const bannered = new Set()
   const stamps = new Map()
+  const featured = new Set()
+  const byId = new Map(entries.map((entry) => [entry?.id, entry]))
   for (const entry of entries) {
     if (layouts.get(entry?.section) === 'stamps') stamps.set(entry.id, entry)
   }
@@ -170,7 +172,16 @@ export function validateJournal(chapters, entries, sections, citations) {
       }
       // Mentions and border stamps make a card collect an entry (the same rule the site uses).
       const refs = { paragraphs: step.paragraphs, context: step.context, borderEvent: typeof step.borderEvent?.stamp === 'string' ? step.borderEvent : undefined }
-      for (const id of stepReferences(refs)) referenced.add(id)
+      const linked = stepReferences(refs)
+      for (const id of linked) referenced.add(id)
+      if (step.feature !== undefined) {
+        const { entry: id, hook } = step.feature ?? {}
+        check(byId.has(id) && linked.includes(id), path, `feature.entry ${JSON.stringify(id)} must be an entry the card mentions`)
+        check(byId.get(id)?.figure !== undefined, path, 'a featured entry needs a figure for its picture')
+        check(!featured.has(id), path, `${id} is already featured on another card`)
+        check(filled(hook) && !/\[\[|\{\{/.test(hook), path, 'feature.hook must be plain text')
+        featured.add(id)
+      }
       if (refs.borderEvent) bannered.add(refs.borderEvent.stamp)
     }
   }

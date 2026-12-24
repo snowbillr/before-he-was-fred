@@ -1,7 +1,7 @@
 import { startTransition, useCallback, useReducer, useRef, useState } from 'react'
 import { track } from '../analytics'
 import { overlayReducer } from './overlay'
-import type { JournalView, LetterView, OverlayAction } from './overlay'
+import type { JournalVia, JournalView, LetterView, OverlayAction } from './overlay'
 
 /**
  * The page's single overlay: its state and the trigger to return focus to. Hand-offs run as
@@ -30,7 +30,7 @@ export function useOverlay() {
     dispatch,
     restoreFocus,
     openLetter: (view: LetterView, from: HTMLElement) => open({ type: 'open-letter', view }, from),
-    openJournal: (view: JournalView, from: HTMLElement) => open({ type: 'open-journal', view }, from),
+    openJournal: (view: JournalView, via: JournalVia, from: HTMLElement) => open({ type: 'open-journal', view, via }, from),
   }
 }
 
@@ -45,6 +45,6 @@ function trackOpen(action: OverlayAction) {
       from: action.returnTo ? 'journal' : 'story',
     })
   } else if (action.type === 'open-journal') {
-    track('journal_opened', { section: action.view.section, entry: action.view.entryId })
+    track('journal_opened', { via: action.via, section: action.view.section, entry: action.view.entryId })
   }
 }

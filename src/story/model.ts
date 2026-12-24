@@ -79,6 +79,11 @@ interface BaseStep {
   additionalFigures?: StepFigure[]
   context?: { title: string; paragraphs: string[]; sources?: { label: string; url: string }[] }
   borderEvent?: BorderEvent
+  /**
+   * One journal entry this card puts forward, as a picture strip below its text. `entry` must be
+   * mentioned on the same card and have a figure; `hook` is a plain line that makes a reader curious.
+   */
+  feature?: { entry: string; hook: string }
   water?: WaterPalette
   steady?: boolean
 }

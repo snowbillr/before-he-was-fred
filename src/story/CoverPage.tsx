@@ -20,7 +20,7 @@ export function CoverPage({ chapters }: { chapters: Chapter[] }) {
       <CoverMap />
       {/* Same place and type as the chapter top bar's Journal button. */}
       <div className="topbar cover-topbar">
-        <JournalButton onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, trigger)} />
+        <JournalButton onOpen={(trigger) => overlay.openJournal({ section: 'notes' }, 'button', trigger)} />
       </div>
       <header className="cover-header">
         <p className="cover-dateline">1939–1940</p>

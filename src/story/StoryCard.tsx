@@ -1,4 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
+import { getEntry } from '../journal'
+import { EntryThumb } from '../journal/EntryThumb'
 import { Stamp } from '../journal/Stamp'
 import { useCollected } from '../journal/progress'
 import { ExternalLink } from './ExternalLink'
@@ -17,7 +19,7 @@ const borderEventLabels: Record<BorderEvent['kind'], string> = {
   arrival: 'International arrival',
 }
 
-export function StoryCard({ step, chapter, active, stamp, finale = false, openLetter, openEntry }: {
+export function StoryCard({ step, chapter, active, stamp, finale = false, openLetter, openEntry, previewEntry, openFeature }: {
   step: Step
   chapter: Chapter
   active: boolean
@@ -26,8 +28,12 @@ export function StoryCard({ step, chapter, active, stamp, finale = false, openLe
   /** The journey's last card: it rises centred over the dimmed map, with Fritz's portrait on top. */
   finale?: boolean
   openLetter: OpenCitation
-  /** Opens the journal at an entry: the border slip's stamp and inline `{{id|text}}` mentions. */
+  /** Opens the journal at the border slip's stamp. */
   openEntry: OpenEntry
+  /** Shows an inline `{{id|text}}` mention's preview beside it. */
+  previewEntry: OpenEntry
+  /** Opens the journal at the card's featured entry. */
+  openFeature: OpenEntry
 }) {
   const approximate = (step.kind === 'stop' ? [step.at] : [...new Set(step.path)])
     .map((id) => chapter.waypoints[id]).filter((waypoint) => waypoint.approximate)
@@ -43,7 +49,7 @@ export function StoryCard({ step, chapter, active, stamp, finale = false, openLe
       <div className="narrative">
         {step.paragraphs.map((paragraph, index) => (
           <Fragment key={index}>
-            <Paragraph text={paragraph} openLetter={openLetter} openEntry={openEntry} />
+            <Paragraph text={paragraph} openLetter={openLetter} openEntry={previewEntry} />
             {step.additionalFigures?.filter(({ afterParagraph }) => afterParagraph === index + 1)
               .map((figure) => <FigureView key={figure.source} figure={figure} />)}
           </Fragment>
@@ -51,10 +57,11 @@ export function StoryCard({ step, chapter, active, stamp, finale = false, openLe
       </div>
       {step.figure && <FigureView figure={step.figure} />}
       {step.additionalFigures?.filter(({ afterParagraph }) => afterParagraph === undefined).map((figure) => <FigureView key={figure.source} figure={figure} />)}
+      {step.feature && <FeatureStrip feature={step.feature} openEntry={openFeature} />}
       {step.context && (
         <aside className="context">
           <h3>{step.context.title}</h3>
-          {step.context.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} openEntry={openEntry} />)}
+          {step.context.paragraphs.map((paragraph, index) => <Paragraph key={index} text={paragraph} openLetter={openLetter} openEntry={previewEntry} />)}
           {step.context.sources && step.context.sources.length > 0 && (
             <p className="context-sources">Sources: {step.context.sources.map(({ label, url }, index) => (
               <span key={url}>{index > 0 && ' · '}<ExternalLink href={url}>{label}</ExternalLink></span>
@@ -64,6 +71,22 @@ export function StoryCard({ step, chapter, active, stamp, finale = false, openLe
       )}
       {approximate.length > 0 && <p className="approximate">Approximate {approximate.length === 1 ? 'location' : 'locations'}: {approximate.map(({ label }) => label).join(', ')}.</p>}
     </article>
+  )
+}
+
+/** The journal entry a card puts forward: its picture, a line to raise the question it answers, and the way in. */
+function FeatureStrip({ feature, openEntry }: { feature: NonNullable<Step['feature']>; openEntry: OpenEntry }) {
+  const entry = getEntry(feature.entry)
+  if (!entry) return null
+  return (
+    <button type="button" className="feature-strip" aria-haspopup="dialog" onClick={(event) => openEntry(entry.id, event.currentTarget)}>
+      <EntryThumb entry={entry} />
+      <span className="feature-strip-body">
+        <span className="feature-strip-label">From your journal</span>
+        <span className="feature-strip-hook">{feature.hook}</span>
+        <span className="feature-strip-title">{entry.title}<span aria-hidden="true">{'\u00a0'}→</span></span>
+      </span>
+    </button>
   )
 }
 
