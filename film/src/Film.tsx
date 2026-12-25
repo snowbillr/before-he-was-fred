@@ -66,7 +66,7 @@ export function Film({ scene, recordings }: { scene: Scene; recordings: Recordin
           {line.voice !== 'narrator' && <Words line={line} />}
         </Sequence>
       ))}
-      <Audio name="wind" loop loopVolumeCurveBehavior="extend" src={staticFile('sound/wind.mp3')} volume={(f) => 0.5 * wind(f / FPS) * duck(f / FPS, 0.5)} />
+      <Audio name="wind" loop loopVolumeCurveBehavior="extend" src={staticFile('sound/wind.mp3')} volume={(f) => 0.5 * wind(f / FPS) * duck(f / FPS, 0.28)} />
       {scene.music.map((cue) => {
         const from = start(cue.from), length = start(cue.until) + cue.fadeOut - from
         return (

@@ -167,7 +167,7 @@ export const tahirPass: Scene = {
   music: [
     // The bleak theme; then its storm, placed so that it breaks off (at 5:00 in the recording) as 'the-end' ends.
     { file: 'schubert-d959-andantino.mp3', from: 'opening', until: 'lost-trace', offset: 0, gain: 0.95, fadeIn: 1.5, fadeOut: 4 },
-    { file: 'schubert-d959-andantino.mp3', from: 'lost-trace', until: 'missing', offset: 263.5, gain: 0.42, fadeIn: 5, fadeOut: 1.5 },
+    { file: 'schubert-d959-andantino.mp3', from: 'lost-trace', until: 'missing', offset: 263.5, gain: 0.34, fadeIn: 5, fadeOut: 1.5 },
     // Only wind while Strauss is missing. The theme comes back on the way down.
     { file: 'schubert-d959-andantino.mp3', from: 'turn-back', until: 'dawn', offset: 362, gain: 0.85, fadeIn: 4, fadeOut: 3 },
     { file: 'schubert-d664-andante.mp3', from: 'dawn', until: 'end', offset: 0, gain: 0.75, fadeIn: 1.5, fadeOut: 6.3 },

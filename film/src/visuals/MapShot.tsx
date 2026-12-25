@@ -53,14 +53,13 @@ export function MapShot({ from, to, until, portrait: showPortrait, t, seconds }:
   const projection = geoOrthographic().rotate([-center[0], -center[1]]).scale(scale)
     .translate([WIDTH * (showPortrait ? 0.6 : 0.5), HEIGHT * 0.47]).precision(0.3).clipExtent([[-60, -60], [WIDTH + 60, HEIGHT + 60]])
   const path = geoPath(projection)
-  const shape = path(land) ?? ''
   const relief = useRelief()
   const canvas = useRef<HTMLCanvasElement>(null)
   useLayoutEffect(() => {
     if (!relief) return
     const w = WIDTH / 4, h = HEIGHT / 4
-    const context = canvas.current!.getContext('2d')!
-    const image = context.createImageData(w, h)
+    const small = new OffscreenCanvas(w, h)
+    const image = new ImageData(w, h)
     const { west, north, east } = regions.detail
     const ppd = relief.width / (east - west)
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -79,7 +78,37 @@ export function MapShot({ from, to, until, portrait: showPortrait, t, seconds }:
       image.data[i] = image.data[i + 1] = image.data[i + 2] = v
       image.data[i + 3] = 255
     }
-    context.putImageData(image, 0, 0)
+    small.getContext('2d')!.putImageData(image, 0, 0)
+
+    // On a canvas: as SVG, stroking every coastline this often takes a second a frame.
+    const context = canvas.current!.getContext('2d')!
+    const trace = (shape: Parameters<typeof path>[0]) => new Path2D(path(shape) ?? '')
+    const stroke = (line: Path2D, style: string, width: number, alpha = 1) => {
+      Object.assign(context, { strokeStyle: style, lineWidth: width, globalAlpha: alpha })
+      context.stroke(line)
+      context.globalAlpha = 1
+    }
+    context.fillStyle = color.sea
+    context.fillRect(0, 0, WIDTH, HEIGHT)
+    context.lineJoin = 'bevel'
+    stroke(trace(graticule), '#e0d6c4', 1)
+    const shape = trace(land)
+    for (const ring of [14, 9, 4]) { stroke(shape, color.ripple, ring * 2, 0.35); stroke(shape, color.sea, ring * 2 - 2) }
+    stroke(shape, '#a8977a', 3)
+    context.fillStyle = color.land
+    context.fill(shape)
+    context.fillStyle = '#c9d3d4'
+    context.fill(trace(lakes))
+    stroke(trace(rivers), color.river, 1.6, 0.7)
+    context.save()
+    context.clip(shape)
+    context.globalCompositeOperation = 'soft-light'
+    context.imageSmoothingQuality = 'high'
+    context.drawImage(small, 0, 0, WIDTH, HEIGHT)
+    context.restore()
+    context.setLineDash([8, 5])
+    stroke(trace(borders), '#a8977a', 1.8)
+    context.setLineDash([])
   })
   const line = useMemo(() => routeUntil(until), [until])
   const route = path({ type: 'LineString', coordinates: line }) ?? ''
@@ -87,17 +116,8 @@ export function MapShot({ from, to, until, portrait: showPortrait, t, seconds }:
   const drawn = showPortrait ? ramp(seconds, 5, 9.6) : 1
   return (
     <AbsoluteFill style={{ background: color.sea }}>
+      <canvas ref={canvas} width={WIDTH} height={HEIGHT} style={{ position: 'absolute' }} />
       <svg width={WIDTH} height={HEIGHT} style={{ position: 'absolute' }}>
-        <defs><clipPath id="land"><path d={shape} /></clipPath></defs>
-        <path d={path(graticule) ?? ''} fill="none" stroke="#e0d6c4" />
-        {[14, 9, 4].map((w) => <g key={w}><path d={shape} fill="none" stroke={color.ripple} strokeOpacity={0.35} strokeWidth={w * 2} /><path d={shape} fill="none" stroke={color.sea} strokeWidth={w * 2 - 2} /></g>)}
-        <path d={shape} fill={color.land} stroke="#a8977a" strokeWidth="1.5" />
-        <path d={path(lakes) ?? ''} fill="#c9d3d4" />
-        <path d={path(rivers) ?? ''} fill="none" stroke={color.river} strokeOpacity="0.7" strokeWidth="1.6" />
-      </svg>
-      <canvas ref={canvas} width={WIDTH / 4} height={HEIGHT / 4} style={{ position: 'absolute', width: WIDTH, height: HEIGHT, mixBlendMode: 'soft-light', clipPath: 'url(#land)' }} />
-      <svg width={WIDTH} height={HEIGHT} style={{ position: 'absolute' }}>
-        <path d={path(borders) ?? ''} fill="none" stroke="#a8977a" strokeWidth="1.8" strokeDasharray="8 5" />
         <path d={route} pathLength={1} fill="none" stroke={color.accent} strokeWidth="6" strokeLinejoin="round" strokeLinecap="round" strokeDasharray={`${drawn} 2`} />
         {drawn === 1 && <circle cx={end[0]} cy={end[1]} r={13 + 10 * ((seconds * 0.7) % 1)} fill="none" stroke={color.accent} strokeWidth="3" opacity={1 - ((seconds * 0.7) % 1)} />}
         {places.map(({ name, at, from: low, until: high = 1e9, dx = 18, dy = 8 }) => {

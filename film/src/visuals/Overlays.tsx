@@ -9,7 +9,7 @@ export function Tag({ seconds, children, left = 90, top = 76, dark = false }: { 
 
 /** Fritz's words, on a strip of paper, while he says them. Only he is ever quoted on screen this way. */
 export function Quote({ text, german, page, seconds, length }: { text: string; german: boolean; page?: string; seconds: number; length: number }) {
-  const shown = ramp(seconds, -0.1, 0.35) * (1 - ramp(seconds, length + 0.25, length + 0.6))
+  const shown = ramp(seconds, -0.1, 0.35) * (1 - ramp(seconds, length, length + 0.3))
   // About two even lines for a long quotation, one for a short one.
   const width = text.length > 48 ? Math.max(780, (text.length + 12) / 2 * 24 + 190) : 1360
   return shown > 0 && (
