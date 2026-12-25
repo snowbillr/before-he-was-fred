@@ -1,0 +1,25 @@
+{
+  "name": "before-he-was-fred-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "check": "node scripts/check-script.mjs && tsc --noEmit",
+    "voice": "scripts/voice.sh",
+    "stills": "node scripts/stills.mjs",
+    "render": "scripts/render.sh"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "d3-geo": "3.1.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "topojson-client": "3.1.0"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "3.1.1",
+    "@types/react": "19.3.4",
+    "typescript": "6.0.3"
+  }
+}
