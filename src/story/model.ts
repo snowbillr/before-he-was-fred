@@ -93,7 +93,7 @@ export interface Chapter {
   title: string
   date: string
   /**
-   * A line of Fritz's own, set in the typewriter face on the intro card: his exact words in quotation marks
+   * A line of Fritz's own, set in italics on the intro card: his exact words in quotation marks
    * (a leading or trailing … marks a cut sentence), then the citation: `[[p01-s08]]`.
    */
   quote: string
