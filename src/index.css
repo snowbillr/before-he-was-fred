@@ -529,9 +529,12 @@ html:has(.cover) { scrollbar-gutter: auto; }
 h1, h2, h3 { font-family: var(--font-typewriter); }
 .intro h1 { font-size: clamp(40px, 4.4vw, 64px); line-height: 1.05; font-weight: 700; }
 .intro-date { color: var(--color-ink-2); font-size: 15px; margin: 13px 0 20px; }
-.intro-quote { --strip-scale: .4375px; margin-bottom: 22px; font: 20px/1.5 var(--font-typewriter); }
+/* A red bar runs beside the letter strips and their translation, so they read as one quote. */
+.intro-quote { --strip-scale: .4375px; margin-bottom: 22px; padding: 2px 0 2px 20px; border-left: 3px solid var(--color-accent); font: italic 24px/1.35 var(--font-story); }
+/* Keeps the page reference from wrapping onto a line of its own. */
+.intro-quote p { text-wrap: pretty; }
 /* The quote as Fritz typed it: paper strips cut from the letter scan, pasted a little crooked. */
-.quote-strips { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 9px; margin-bottom: 16px; }
+.quote-strips { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 9px; margin-bottom: 14px; }
 .quote-strips img {
   width: calc(var(--strip-width) * var(--strip-scale));
   max-width: 100%;
@@ -1206,7 +1209,7 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
   .topbar { padding-inline: 12px; font-size: 10px; letter-spacing: .12em; }
   .topbar nav { gap: 8px; }
   .story-card { padding: 23px; }
-  .intro-quote { --strip-scale: .375px; font-size: 18px; }
+  .intro-quote { --strip-scale: .35px; padding-left: 14px; font-size: 20px; }
   .quote-strips { gap: 6px 7px; }
   /* Phones: a smaller stamp, set low on the right so the words keep their width. */
   .border-event-link { align-items: flex-end; }
@@ -1288,7 +1291,7 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
   .intro-card { max-width: calc(55vw - 40px); padding: 22px; }
   .intro h1 { font-size: 30px; }
   .intro-date { margin: 8px 0 12px; }
-  .intro-quote { --strip-scale: .33px; margin-bottom: 12px; font-size: 16px; }
+  .intro-quote { --strip-scale: .33px; margin-bottom: 12px; padding-left: 14px; font-size: 18px; }
   .quote-strips { gap: 5px 6px; margin-bottom: 10px; }
   .intro-dek { font-size: 15px; line-height: 1.5; margin-bottom: 14px; }
   .intro-letter { margin: -4px 0 12px; font-size: 14px; }
