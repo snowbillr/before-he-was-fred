@@ -26,18 +26,20 @@ const history = [
 export function EngBlogIndex({ articles }: { articles: ArticleEntry[] }) {
   return (
     <main className="eng-index">
-      <header className="eng-index-intro">
-        <h1>How this site works</h1>
-        <p>
-          In December 1939, Fritz Riesenfeld left Tehran for New York. He described the journey in a long typed
-          letter to his parents, begun on the road on Christmas Day and taken up again in Brooklyn that February.
-        </p>
-        <p>
-          This site tells the story through that letter, beside a map that follows your reading. These articles
-          explain how parts of it work, for programmers who are new to maps and image processing.
-        </p>
-        <a className="eng-index-story" href={coverHref}>Read Fritz’s story <span aria-hidden="true">→</span></a>
-      </header>
+      <div>
+        <header className="eng-index-intro">
+          <h1>How this site works</h1>
+          <p>
+            In December 1939, Fritz Riesenfeld left Tehran for New York. He described the journey in a long typed
+            letter to his parents, begun on the road on Christmas Day and taken up again in Brooklyn that February.
+          </p>
+          <p>
+            This site tells the story through that letter, beside a map that follows your reading. These articles
+            explain how parts of it work, for programmers who are new to maps and image processing.
+          </p>
+          <a className="eng-index-story" href={coverHref}>Read Fritz’s story <span aria-hidden="true">→</span></a>
+        </header>
+      </div>
       <ul className="eng-index-articles">
         {articles.map(({ slug, title, dek, image }) => (
           <li key={slug}>

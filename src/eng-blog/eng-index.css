@@ -54,11 +54,11 @@
 
 @media (min-width: 62rem) {
   .eng-index { grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 72px clamp(48px, 6vw, 88px); width: min(100% - 72px, 76rem); }
-  .eng-index-intro { align-self: start; }
   .eng-index-history { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
   .eng-index-history dl { margin-top: 6px; }
 }
-/* Only where the whole introduction fits on the screen. */
+/* Only where the whole introduction fits on the screen. It sticks inside its wrapper, which ends with
+   the articles; as a grid item itself, it would slide on over the history below. */
 @media (min-width: 62rem) and (min-height: 44rem) {
   .eng-index-intro { position: sticky; top: 40px; }
 }
