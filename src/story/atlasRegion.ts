@@ -15,8 +15,8 @@ type Point = GeoJSON.Position
 const MAX_SPAN = 25
 const EDGE_STEP = 0.5
 
-/** The longitudes and latitudes a view shows, or undefined when it is wide or shows the globe's edge. */
-export function viewBounds(view: MapView, width: number, height: number): Bounds | undefined {
+/** The longitudes and latitudes a view shows, or undefined when it shows the globe's edge. */
+export function viewExtent(view: MapView, width: number, height: number): Bounds | undefined {
   const invert = orthographicInvert(view)
   const bounds = { west: Infinity, south: Infinity, east: -Infinity, north: -Infinity }
   for (let row = 0; row <= 4; row++) {
@@ -27,7 +27,13 @@ export function viewBounds(view: MapView, width: number, height: number): Bounds
       bounds.south = Math.min(bounds.south, point[1]); bounds.north = Math.max(bounds.north, point[1])
     }
   }
-  if (bounds.east - bounds.west > MAX_SPAN || bounds.north - bounds.south > MAX_SPAN) return undefined
+  return bounds
+}
+
+/** A close view's extent, or undefined when the view is too wide for a cut-out. */
+export function viewBounds(view: MapView, width: number, height: number): Bounds | undefined {
+  const bounds = viewExtent(view, width, height)
+  if (!bounds || bounds.east - bounds.west > MAX_SPAN || bounds.north - bounds.south > MAX_SPAN) return undefined
   return bounds
 }
 
@@ -58,7 +64,27 @@ function clipSide(ring: Point[], axis: 0 | 1, limit: number, sign: 1 | -1) {
   return out
 }
 
-function clipRing(ring: Point[], bounds: Bounds): Point[] {
+/**
+ * The ring with no jump where it crosses the 180th meridian, on the bounds' side of the world.
+ * The atlas writes eastern Siberia as 179, 180, -180, -179; clipped as plain numbers, that
+ * jump would become a band of land right round the globe.
+ */
+function unwrap(ring: Point[], bounds: Bounds): Point[] {
+  if (!ring.some(([x], i) => i > 0 && Math.abs(x - ring[i - 1][0]) > 180)) return ring
+  let turn = 0
+  let west = Infinity, east = -Infinity
+  const out = ring.map(([x, y], i): Point => {
+    if (i > 0) turn -= Math.round((x - ring[i - 1][0]) / 360) * 360
+    west = Math.min(west, x + turn)
+    east = Math.max(east, x + turn)
+    return [x + turn, y]
+  })
+  const shift = Math.round(((bounds.west + bounds.east) - (west + east)) / 720) * 360
+  return shift ? out.map(([x, y]) => [x + shift, y]) : out
+}
+
+function clipRing(whole: Point[], bounds: Bounds): Point[] {
+  const ring = unwrap(whole, bounds)
   let west = Infinity, south = Infinity, east = -Infinity, north = -Infinity
   for (const [x, y] of ring) {
     if (x < west) west = x

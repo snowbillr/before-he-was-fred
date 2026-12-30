@@ -1,0 +1,45 @@
+/* The story's map, which normally fills the window behind the page, held inside the demo. */
+.mapcam-globe { position: relative; isolation: isolate; height: clamp(280px, 52vw, 560px); }
+.mapcam-globe .map { position: absolute; inset: 0; z-index: 0; width: auto; height: auto; border: 0; box-shadow: none; }
+/* In the story these keep moving; here they settle. */
+.mapcam-globe .route-active { animation-iteration-count: 5; }
+.mapcam-globe .map-pulse { animation: none; opacity: 0; }
+.mapcam-cross { position: absolute; z-index: 1; top: -11px; left: -11px; width: 22px; height: 22px; pointer-events: none;
+  background: linear-gradient(var(--color-ink), var(--color-ink)) center / 100% 1.5px no-repeat, linear-gradient(var(--color-ink), var(--color-ink)) center / 1.5px 100% no-repeat; }
+.mapcam-card { position: absolute; z-index: 1; top: 50%; left: 40px; display: grid; gap: 14px; width: min(38%, 400px); padding: 28px 30px 34px; translate: 0 -50%; border: 1px solid var(--color-line); background: color-mix(in srgb, var(--color-paper) 88%, transparent); }
+.mapcam-card p { margin-bottom: 8px; font: 400 1.5rem/1.2 var(--font-typewriter); }
+.mapcam-card i { height: 9px; border-radius: 2px; background: var(--color-line); }
+.mapcam-card i:last-child { width: 60%; }
+.mapcam-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; flex-basis: 100%; }
+.mapcam-steps button:disabled { opacity: .45; }
+
+/* Holds a demo's place before it is near the screen. */
+.mapcam-near { min-height: 480px; }
+.eng-page > .mapcam-near { grid-column: 1 / -1; justify-self: center; width: min(100% - 32px, var(--wide)); margin-block: 2.6em; }
+
+.mapcam-pair { display: flex; flex-wrap: wrap; }
+.mapcam-pair svg { display: block; }
+.mapcam-turnable { cursor: grab; touch-action: pan-y; user-select: none; }
+.mapcam-turnable:active { cursor: grabbing; }
+.mapcam-sea { fill: var(--color-map-sea); }
+.mapcam-land { fill: var(--color-map-land); stroke: var(--color-map-border); stroke-width: .6; }
+.mapcam-grid { fill: none; stroke: var(--color-map-border); stroke-width: .5; opacity: .6; }
+.mapcam-line { fill: none; stroke-width: 2.6; }
+path.mapcam-great { stroke: var(--color-accent); }
+path.mapcam-flat { stroke: var(--color-ink); stroke-dasharray: 7 5; }
+.mapcam-traveller { stroke: var(--color-paper); stroke-width: 2; }
+circle.mapcam-great { fill: var(--color-accent); }
+circle.mapcam-flat { fill: var(--color-ink); }
+.mapcam-city { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.4; }
+.mapcam-name { fill: var(--color-ink); stroke: var(--color-paper); stroke-width: 3; paint-order: stroke; font: 13px var(--font-typewriter); }
+.mapcam-key { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 10px 18px; border-top: 1px solid var(--color-line); }
+.mapcam-key span { display: inline-flex; align-items: center; gap: 8px; }
+
+.mapcam-panes { display: flex; justify-content: space-between; background: var(--color-map-border); }
+.mapcam-pane { background: var(--color-paper); }
+.mapcam-pane canvas { display: block; }
+.mapcam-pane p { padding: 8px 12px; }
+.mapcam-pane-title { font: 400 1rem/1.3 var(--font-typewriter); }
+.mapcam-pane-span { font-variant-numeric: tabular-nums; }
+.mapcam-note { flex: 1 1 15rem; }
+.mapcam-outside canvas { display: block; }

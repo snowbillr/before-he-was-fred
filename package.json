@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node --test scripts/story.test.mjs",
+    "test": "node --test scripts/*.test.mjs scripts/eng-blog/*.test.mjs",
     "validate": "node scripts/validate-chapters.mjs",
     "validate:chapters": "node scripts/validate-chapters.mjs",
     "preview": "vite preview"

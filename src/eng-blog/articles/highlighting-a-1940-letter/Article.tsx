@@ -1,0 +1,97 @@
+import { ExternalLink } from '../../../story/ExternalLink'
+import { chapterHref } from '../../../story/model'
+import { Scan } from '../../../story/Scan'
+import { Code } from '../../parts'
+import { Barcode } from './Barcode'
+import { InOrder } from './InOrder'
+import { PageSteps } from './PageSteps'
+import { pages } from './pages'
+import './letter-article.css'
+
+const inkCode = `
+g = np.asarray(im, dtype=np.float32)
+bg = np.asarray(im.filter(ImageFilter.BoxBlur(10)), dtype=np.float32)
+ink = np.clip(bg - g, 0, 50)
+`
+
+const scoreCode = `
+xc = A + B * (C + 0.5)
+half = 0.32 * B
+lo = np.clip(np.round(xc - half).astype(int), 0, L)
+hi = np.clip(np.round(xc + half).astype(int) + 1, 0, L)
+val = (cs[hi] - cs[lo]) / np.maximum(hi - lo, 1)
+return (val * tw).sum(-1) / max(1, (np.abs(tw) > 0).sum())
+`
+
+const storedCode = `
+"rowAnchors": [
+  [0, 23.5, 124.4, 8.09, -0.1435],
+  [1, 52.8, 137.4, 8.204, -0.1445],
+  [2, 53.0, 150.0, 8.228, -0.1234],
+`
+
+const opening = pages[12].page.sentences.filter(({ id }) => id === 'p12-s37')
+
+export default function Article() {
+  return (
+    <>
+      <p>This site tells the story of a journey using a letter typed in 1940. Each claim in <a href={chapterHref(4)}>a chapter</a> carries a citation, and opening one shows the photographed page with the cited words marked in yellow, so you can check us against the paper.</p>
+      <figure className="eng-picture letter-opening">
+        <Scan page={pages[12].page} scan={pages[12].scan} sentences={opening} full={false} />
+        <figcaption>Page 12, with one sentence marked: “{opening[0].en}”</figcaption>
+      </figure>
+      <p>To draw that yellow shape, we need to know where the sentence is on the photo, in pixels. There are 18 photographed pages with 759 sentences on them. Each photo is only 750 pixels wide and 1,000 tall, taken at a slight angle, of paper that is creased, stained and no longer flat.</p>
+      <p>Page 12 shows the trouble. Its first line climbs about 11 pixels from left to right. Its last line falls about 28. The rows are only 13 or 14 pixels apart, so a level box drawn over the bottom of the page would start on one line and end two lines away.</p>
+
+      <h2>We already know what it says</h2>
+      <p>The usual tool for text in a picture is optical character recognition, or OCR: software that looks at shapes and decides which letters they are. We tried one, Tesseract. On these small photos it found only about half the typed lines.</p>
+      <p>The first plan after that was to measure each page by hand: one left margin, one line height, one character width and one tilt. A single tilt can’t describe page 12, though, where the tilt changes on the way down.</p>
+      <p>But the letter had already been transcribed, line by line, exactly as typed. Nothing has to read the page. We only have to find where text we know is sitting, which is a much smaller question.</p>
+      <p>The typewriter helps too. It moves the paper by the same amount for every key, so an “i” takes as much room as an “m”. If we know where a line starts and how wide one character is, we can work out where its 40th character is by multiplying. So the job comes down to finding the rows, deciding which line of text each one is, and finding each line’s left edge and character width.</p>
+      <p>A Python script does this once for each page and saves the result. The demo goes through it on two real pages, and the sections after it explain each step.</p>
+      <PageSteps />
+
+      <h2>Leaving only the ink</h2>
+      <p>We can’t simply call every dark pixel ink. A shadow in one corner can be darker than a faint letter in another. What makes a letter stand out is being darker than the paper right beside it.</p>
+      <p>So the script makes a blurred copy of the photo, in which each pixel becomes the average of a 21-pixel square around it. Letters are thin, so they nearly vanish in the average. Stains and shadows are broad, so they stay. Subtracting the photo from its blurred copy cancels everything the two have in common and leaves the typing.</p>
+      <p>The wooden table around the page has a grain that would count as ink too, so the script ignores everything as dark as the table. That costs us something: the deepest shadows at the bottom of pages 12 and 20 are just as dark, and some of the typing in them is ignored as well. The later steps have to manage with the rest.</p>
+      <Code file="scripts/calibrate-letter.py">{inkCode}</Code>
+
+      <h2>Following rows that aren’t straight</h2>
+      <p>On a perfectly level page, finding the rows would be easy. Add up the ink along each horizontal line of pixels: the total is high through a row of typing and low in the space between rows. On a tilted page this fails, because a horizontal line runs through typing, then a space, then the next row, and the totals blur together.</p>
+      <p>Over a short distance, though, a tilted row is nearly level. The script cuts the page into strips 24 pixels wide, about three characters, each overlapping the next by half. Inside one strip the totals have a clear peak at each row.</p>
+      <p>Then it links the peaks. From each peak it looks in the next strip for one at about the same height, continuing in the direction the last few were heading. It allows a miss of less than 3 pixels, far less than the space between rows, so a link follows its own row up, down or around a bend. Edges and folds in the paper make links too, but their ink is unbroken where typing is broken up by letters and spaces, so they can be told apart and dropped.</p>
+      <p>A faint row may have only a few good peaks. The script fits one smooth, gently bending surface to all the peaks on the page, so a faint row can borrow its shape from its neighbors.</p>
+
+      <h2>Which row is which line?</h2>
+      <p>Now we have rows on the photo and lines in the transcription. The obvious way to pair them is to count: first row, first line; second row, second line. But if one faint row is missed, every row after it gets the wrong text.</p>
+      <p>The order is still reliable, because rows never swap places. So the script looks for the best pairing that keeps the order and is allowed to leave out a row or a line. It gives each possible pairing a cost. Leaving something out costs a little. So does a gap between rows that doesn’t suit the lines given to them, or a row that starts or stops where its line shouldn’t. The cheapest pairing wins.</p>
+      <InOrder />
+      <p>There are far too many possible pairings to try one at a time. The way around that is to build up from the top. To find the cheapest way to pair the first ten rows, you only need the cheapest ways to pair fewer rows, plus one more step, and you have already worked those out. Saving the answers to small problems to build bigger ones is called dynamic programming.</p>
+
+      <h2>Reading a line like a barcode</h2>
+      <p>We know which text is on each row, but not where on the row it starts. Look only at letters and spaces, and forget which letters they are. A typed line becomes a row of bars and gaps, one bar per word, and few lines have quite the same pattern.</p>
+      <p>The script lays this pattern over the row’s ink and gives it a score. Ink under a letter raises the score, and ink under a space lowers it. Then it slides the pattern sideways and stretches it a little, scoring each position, and keeps the best.</p>
+      <Barcode />
+      <p>The score at the true position stands well above the rest because all the words have to line up at once. The two sliders also correct different mistakes. A wrong left edge moves the whole line by the same amount, while a wrong character width does little at the start and adds up along the line: an error of a tenth of a pixel is 7 pixels by the 70th character, nearly a whole letter.</p>
+      <Code file="scripts/calibrate-letter.py">{scoreCode}</Code>
+      <p>In the code, <code>A</code> and <code>B</code> are the left edges and character widths to try, <code>val</code> is the average ink in each character’s space, and <code>tw</code> is the pattern. The demo uses the same scoring, on the same ink. It leaves out one thing: the script also prefers a left edge and width close to those of the lines around it, which steadies short lines that have few gaps to match.</p>
+
+      <h2>Five numbers a line</h2>
+      <p>What the site keeps for each line is its number, its left edge, its height on the page, its character width, and how far it rises or falls per character.</p>
+      <Code file="src/letter/pages/page-12.json">{storedCode}</Code>
+      <p>Each sentence is stored as a starting line and column and an ending line and column. When you open a citation, the browser multiplies columns by character width and draws one slanted box for each line the sentence touches. No highlight is saved as a picture or a list of corners, so correcting a line’s five numbers corrects every sentence on it.</p>
+
+      <h2>Checking for a mistake that looks right</h2>
+      <p>The easiest check is to measure whether each row’s stored center runs through the middle of some ink. On the pages the script fitted, the typical distance is about half a pixel. That sounds convincing, but it misses the worst mistake. A highlight one line too high also runs through the middle of some ink. It’s just the wrong ink.</p>
+      <p>We tried it. We moved the stored rows of five pages (1, 3, 12, 14 and 20) by exactly one line and ran the check again. The typical distance stayed at about half a pixel on every one.</p>
+      <p>So the checker also looks at places that should be blank: the indent at the start of a paragraph, and the space after a short last line. If the rows are off by one, some of those places have typing in them. This test raised an alarm on all five shifted pages. It can only work where a page has blanks, and on page 20, where nearly every line runs to the edge of the photo, it caught a single line. That’s why the last check is still a person looking at every highlight drawn over its page.</p>
+
+      <h2>What the script couldn’t do</h2>
+      <p>Page 20’s bottom corner curls. When we run the script there without help, the last six lines land about a row too high. Eleven rows on that page were therefore placed by hand, by reading each one’s center line off the photo. The script still finds their left edges and character widths. One row on page 9 has the same kind of hint, because it tilts less than the rows around it.</p>
+      <p>Page 8 had been measured by hand before the script existed. Running the script on it is a good lesson: the typical distance to the ink improves, from 1.5 pixels to 0.5, and the rows are all about one line too high. The script had taken a stain above the first line for typing. The blank test didn’t catch it, and the checker flagged only the row on the stain. We kept the hand measurements.</p>
+      <p>Some flaws remain. On page 16, two rows run into each other at a crease and their highlights overlap. Each highlight is straight, so where the paper bows it can be 2 or 3 pixels off at the ends of a line. And where the transcription has a gap nobody could read in the middle of a line, we can’t count characters past it, so the whole line is marked.</p>
+      <p>The full script is <ExternalLink href="https://github.com/snowbillr/before-he-was-fred/blob/main/scripts/calibrate-letter.py">on GitHub</ExternalLink>, and so is <ExternalLink href="https://github.com/snowbillr/before-he-was-fred/blob/main/scripts/check-letter-calibration.py">the checker</ExternalLink>.</p>
+    </>
+  )
+}
