@@ -109,6 +109,23 @@ export interface Strip {
   peaks: Peak[]
 }
 
+/** Smooths the ink added up at each height and finds where it peaks, or null where there is no ink. */
+export function profilePeaks(sums: Float64Array, onPaper: (y: number) => boolean = () => true) {
+  const smoothed = smooth(sums, 1.6)
+  const counted = [...smoothed].filter((_, y) => onPaper(y))
+  const strongest = Math.max(...smoothed)
+  if (strongest <= 0) return null
+  const full = (counted.length && percentile(counted, 0.97)) || strongest
+  const peaks: { y: number; strength: number }[] = []
+  for (let y = 1; y < sums.length - 1; y++) {
+    const [above, here, below] = [smoothed[y - 1], smoothed[y], smoothed[y + 1]]
+    if (!(here > above && here >= below && here > 0.22 * full)) continue
+    const bend = above - 2 * here + below
+    peaks.push({ y: y + (bend ? 0.5 * (above - below) / bend : 0), strength: here / full })
+  }
+  return { full, profile: smoothed.map((value) => value / full), peaks }
+}
+
 /** Cuts the page into overlapping vertical strips and finds the heights where each one's ink peaks. */
 export function findStrips({ width, height, ink, paper }: InkMap): Strip[] {
   let first = width, last = 0
@@ -120,19 +137,9 @@ export function findStrips({ width, height, ink, paper }: InkMap): Strip[] {
   for (let x = first; x < last - STRIP_WIDTH; x += STRIP_STEP) {
     const sums = new Float64Array(height)
     for (let y = 0; y < height; y++) for (let i = 0; i < STRIP_WIDTH; i++) sums[y] += ink[y * width + x + i]
-    const smoothed = smooth(sums, 1.6)
-    const onPaper = [...smoothed].filter((_, y) => paper[y * width + x + STRIP_WIDTH / 2])
-    const strongest = Math.max(...smoothed)
-    if (strongest <= 0) continue
-    const full = onPaper.length ? percentile(onPaper, 0.97) : strongest
-    const peaks: Peak[] = []
-    for (let y = 1; y < height - 1; y++) {
-      const [above, here, below] = [smoothed[y - 1], smoothed[y], smoothed[y + 1]]
-      if (!(here > above && here >= below && here > 0.22 * full)) continue
-      const bend = above - 2 * here + below
-      peaks.push({ x: x + STRIP_WIDTH / 2, y: y + (bend ? 0.5 * (above - below) / bend : 0), strength: here / full })
-    }
-    strips.push({ x, profile: smoothed.map((value) => value / full), peaks })
+    const found = profilePeaks(sums, (y) => Boolean(paper[y * width + x + STRIP_WIDTH / 2]))
+    if (!found) continue
+    strips.push({ x, profile: found.profile, peaks: found.peaks.map((peak) => ({ x: x + STRIP_WIDTH / 2, ...peak })) })
   }
   return strips
 }

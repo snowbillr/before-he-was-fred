@@ -1,20 +1,13 @@
 import { useState } from 'react'
 import { sentenceHighlights } from '../../../story/letterGeometry'
+import { useReducedMotion } from '../../../story/preferences'
 import { Choices, Demo, Readout, Slider } from '../../parts'
 import { reliableText, STRIP_WIDTH } from './calibrate'
 import type { Peak, Strip } from './calibrate'
 import { pages, storedRow, useAnalysis, useNear } from './pages'
 import type { ScannedPage } from './pages'
-
-const steps = [
-  { value: 'photo', label: '1. Photo' },
-  { value: 'ink', label: '2. Ink' },
-  { value: 'peaks', label: '3. Peaks' },
-  { value: 'links', label: '4. Links' },
-  { value: 'rows', label: '5. Rows' },
-  { value: 'sentences', label: '6. Sentences' },
-] as const
-type Step = (typeof steps)[number]['value']
+import { DEMO_ID, goTo, sectionId, stepNumber, steps } from './steps'
+import type { Step } from './steps'
 
 const views = {
   whole: { x: 0, y: 0, width: 750, height: 1000 },
@@ -28,9 +21,9 @@ const handPlaced = (page: ScannedPage, line: number) => page === pages[20] && li
 /** A track shorter than this is noise to the calibration script. */
 const SHORTEST_TRACK = 5
 
-export function PageSteps() {
+export function PageSteps({ step, onStep }: { step: Step; onStep: (step: Step) => void }) {
   const [ref, near] = useNear<HTMLDivElement>()
-  const [step, setStep] = useState<Step>('peaks')
+  const reducedMotion = useReducedMotion()
   const [number, setNumber] = useState<'12' | '20'>('12')
   const [zoom, setZoom] = useState<'whole' | 'close'>('close')
   const [stripAt, setStripAt] = useState(0.35)
@@ -45,6 +38,8 @@ export function PageSteps() {
   const strip = strips.at(stripIndex)
   const tracks = analysis?.tracks.filter((track) => track.length >= SHORTEST_TRACK) ?? []
   const sentence = sentences[chosen[number]]
+  const at = stepNumber(step)
+  const next = steps.at(at)
   const choose = (index: number) => setChosen({ ...chosen, [number]: (index + sentences.length) % sentences.length })
 
   const notes: Record<Step, React.ReactNode> = {
@@ -58,10 +53,11 @@ export function PageSteps() {
       <p>Peaks joined to their neighbors in the next strips. The links tilt and bend with the typing. Where a link breaks, another usually picks the row up further along.</p>
       {analysis && <Readout items={[[`Links of ${SHORTEST_TRACK} peaks or more`, String(tracks.length)], ['Typed lines', String(page.page.lines.length)]]} />}
     </>,
-    rows: <>
-      <p>The page’s stored calibration, as the site ships it: one straight line per typed row, from its left edge for as many characters as the line has. This step is not computed here.</p>
+    lines: <>
+      <p>Each row paired with a line of the transcription, whose number is at its left. The rows are straightened, one slanted line each. This step and the next show what the script stored for the page.</p>
       {number === '20' && <p className="letter-hand">The 11 blue rows were placed by hand, where the corner curls.</p>}
     </>,
+    letters: <p>A box for every typed letter, placed by its line’s left edge and character width. A character’s column in the transcription is now a place on the photo.</p>,
     sentences: <>
       <div className="letter-nav">
         <button type="button" className="eng-button" aria-label="Previous sentence" onClick={() => choose(chosen[number] - 1)}>←</button>
@@ -78,7 +74,7 @@ export function PageSteps() {
   return (
     <Demo
       title="From photo to highlighted sentence"
-      caption={<>Go through the six steps, then try the other page. Seen whole, page 12’s top rows climb to the right and its bottom rows fall. In step 3, move the strip and watch its peaks stay on the typing. In step 6, choose any sentence on the page. Steps 2 to 4 run in your browser; step 5 is stored, and step 6 is computed from it.</>}
+      caption={<>Go through the seven steps, then try the other page. Seen whole, page 12’s top rows climb to the right and its bottom rows fall. In step 3, move the strip and watch its peaks stay on the typing. In step 7, choose any sentence on the page. Steps 2 to 4 run in your browser; steps 5 and 6 are stored, and step 7 is computed from them.</>}
       controls={<>
         <Choices label="Page" value={number} onChange={setNumber} options={[{ value: '12', label: 'Page 12' }, { value: '20', label: 'Page 20' }]} />
         <Choices label="View" value={zoom} onChange={setZoom} options={[{ value: 'close', label: 'Close up' }, { value: 'whole', label: 'Whole page' }]} />
@@ -87,21 +83,30 @@ export function PageSteps() {
       </>}
     >
       <div ref={ref} className="letter-steps">
-        <Choices label="Step" value={step} options={steps} onChange={setStep} />
+        <h4 id={DEMO_ID} tabIndex={-1} className="sr-only">The steps</h4>
+        <Choices label="Step" value={step} options={steps.map(({ value, label }, i) => ({ value, label: `${i + 1}. ${label}` }))} onChange={onStep} />
         <div className="letter-steps-body">
-          <svg className="letter-page" viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} role="img" aria-label={`Page ${number} of the letter: ${steps.find(({ value }) => value === step)!.label.slice(3).toLowerCase()}`}>
-            <image href={step === 'photo' || step === 'rows' || step === 'sentences' || !analysis ? page.scan : analysis.inkImage} width={750} height={1000} />
+          <svg className="letter-page" viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} role="img" aria-label={`Page ${number} of the letter: ${steps[at - 1].label.toLowerCase()}`}>
+            <image href={analysis && ['ink', 'peaks', 'links'].includes(step) ? analysis.inkImage : page.scan} width={750} height={1000} />
             {step === 'peaks' && analysis && <PeaksLayer strips={analysis.strips} strip={strip} view={view} />}
             {step === 'links' && tracks.toSorted((a, b) => a[0].y - b[0].y).map((track, i) => (
               <path key={i} className={i % 2 ? 'letter-line letter-line-other' : 'letter-line'} d={linePath(track)} />
             ))}
-            {step === 'rows' && page.page.lines.map((text, line) => {
+            {step === 'letters' && page.page.lines.map((text, line) => <path key={line} className="letter-box" d={boxesPath(page, line, reliableText(text))} />)}
+            {step === 'lines' && page.page.lines.map((text, line) => {
               const typed = reliableText(text)
               if (!typed) return null
               const { left, y, pitch, slope } = storedRow(page, line)
               const from = pitch * (typed.length - typed.trimStart().length)
               const to = pitch * typed.length
-              return <path key={line} className={handPlaced(page, line) ? 'letter-line letter-line-other' : 'letter-line'} d={`M${left + from},${y + slope * from}L${left + to},${y + slope * to}`} />
+              // Close up, the line's own start may be out of view; its number waits at the edge.
+              const numberAt = Math.max(left + from - 2, view.x + 14)
+              return (
+                <g key={line}>
+                  <path className={handPlaced(page, line) ? 'letter-line letter-line-other' : 'letter-line'} d={`M${left + from},${y + slope * from}L${left + to},${y + slope * to}`} />
+                  {left + to > numberAt && <text className="letter-line-number" x={numberAt} y={y + slope * (numberAt - left) + 3.5}>{line + 1}</text>}
+                </g>
+              )
             })}
             {step === 'sentences' && sentences.map((entry, index) => sentenceHighlights(page.page, entry).map(({ points }) => (
               <polygon key={points} className={index === chosen[number] ? 'scan-highlight' : 'letter-choice'} points={points} onClick={() => choose(index)} />
@@ -109,12 +114,26 @@ export function PageSteps() {
           </svg>
           <div className="letter-note">
             {failed ? <p>This photo couldn’t be read, so steps 2 to 4 can’t be shown.</p> : notes[step]}
+            <div className="letter-note-actions">
+              {next && <button type="button" className="eng-button" onClick={() => onStep(next.value)}>Next: {next.label.toLowerCase()} →</button>}
+              {step !== 'photo' && <button type="button" className="letter-jump" onClick={() => goTo(sectionId(step), reducedMotion)}>How step {at} works ↓</button>}
+            </div>
             {!failed && !analysis && <p className="letter-working">Working out the ink…</p>}
           </div>
         </div>
       </div>
     </Demo>
   )
+}
+
+/** A box round each typed letter of a line. */
+function boxesPath(page: ScannedPage, line: number, text: string) {
+  const { left, y, pitch, slope } = storedRow(page, line)
+  return [...text].map((character, column) => {
+    if (character === ' ') return ''
+    const [from, to] = [column * pitch + 0.5, (column + 1) * pitch - 0.5]
+    return `M${left + from},${y + slope * from - 5.5}L${left + to},${y + slope * to - 5.5}v11L${left + from},${y + slope * from + 5.5}Z`
+  }).join('')
 }
 
 function linePath(points: Peak[]) {

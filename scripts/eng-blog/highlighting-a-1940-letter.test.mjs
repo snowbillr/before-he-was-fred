@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { findStrips, inkMap, linePattern, linkPeaks, matchScore, pairInOrder, reliableText, runningTotal } from '../../src/eng-blog/articles/highlighting-a-1940-letter/calibrate.ts'
+import { findStrips, inkMap, linePattern, linkPeaks, matchScore, pairInOrder, profilePeaks, reliableText, runningTotal } from '../../src/eng-blog/articles/highlighting-a-1940-letter/calibrate.ts'
 
 // The expected values are the Python calibration's own; highlighting-a-1940-letter/make-reference.py wrote them.
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
@@ -22,6 +22,12 @@ test('the ink map, row peaks and links match the Python calibration', () => {
     assert.ok(Math.abs(y - peaks[i][1]) < 1e-3 && Math.abs(strength - peaks[i][2]) < 1e-3, `peak ${i}`)
   })
   assert.deepEqual(linkPeaks(strips).map((track) => track.length), trackLengths)
+})
+
+test('a sheet with three lines of ink has a peak at the middle of each, and a blank one has none', () => {
+  const sums = Float64Array.from({ length: 120 }, (_, y) => [30, 60, 90].some((middle) => Math.abs(y - middle) <= 5) ? 900 : 0)
+  assert.deepEqual(profilePeaks(sums).peaks.map(({ y }) => Math.round(y)), [30, 60, 90])
+  assert.equal(profilePeaks(new Float64Array(120)), null)
 })
 
 test('the barcode score matches the Python calibration', () => {
