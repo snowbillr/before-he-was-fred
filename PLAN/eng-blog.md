@@ -1,6 +1,6 @@
 # Engineering blog: brief
 
-A small technical blog on the site itself, about the interesting techniques in it. Three articles and an index:
+A small technical blog on the site itself, about the interesting techniques in it. Four articles and an index:
 
 | Address | Folder in `src/eng-blog/articles/` |
 |---|---|
@@ -8,6 +8,7 @@ A small technical blog on the site itself, about the interesting techniques in i
 | `#/engineering-blog/highlighting-a-1940-letter` | `highlighting-a-1940-letter/` |
 | `#/engineering-blog/a-map-you-move-by-reading` | `a-map-you-move-by-reading/` |
 | `#/engineering-blog/shading-mountains-in-the-browser` | `shading-mountains-in-the-browser/` |
+| `#/engineering-blog/design-choices-along-the-way` | `design-choices-along-the-way/` |
 
 ## Reader
 A curious programmer who has never worked with maps or image processing. The site's owner is one: he asked what a great circle is. Introduce each concept in plain words and a picture before using its name, and build up from the problem. Never assume cartography, and never talk down.
@@ -33,3 +34,6 @@ Each article is written on its own branch. Stay inside your own files, listed in
 
 ## The journal's history on the index
 `src/eng-blog/JournalHistory.tsx` shows five stages of the journal. Its pictures were taken by building the commit that merged each pull request (#18, #34, #47, #90, #107) and opening the same kind of view.
+
+## The earlier versions in the design article
+The before-and-after pictures in `design-choices-along-the-way/` were taken the same way, from the commits that merged #4, #31, #32, #55, #59, #71, #93, #103, #106 and #112, and from the commit just before #31. The letter pictures all open page 8, sentence 28, from Chapter 3. Pictures labelled as prototypes come from mock-ups that were never in this repo.
