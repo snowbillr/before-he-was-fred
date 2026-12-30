@@ -31,8 +31,8 @@ export default function Article() {
         collection of map data, as one ready-made picture of the whole world.
       </p>
       <p>
-        That picture was also coloured, with green lowlands and tan highlands, and we wanted to keep the map’s own paper
-        colours. So a script divided the brightness of each pixel by the average brightness around it. A green plain and a
+        That picture was also colored, with green lowlands and tan highlands, and we wanted to keep the map’s own paper
+        colors. So a script divided the brightness of each pixel by the average brightness around it. A green plain and a
         tan plain both come out at 1, because each matches its surroundings. A slope in shadow comes out below 1 and a sunlit
         one above. Only the light and shadow remain.
       </p>
@@ -51,13 +51,13 @@ export default function Article() {
       <p>
         A sharper picture of the shading would have run out too, only later. We went back a step to the data such pictures
         are made from: how high the ground is at each point. The <ExternalLink href="https://registry.opendata.aws/terrain-tiles/">Terrain
-        Tiles</ExternalLink> dataset gives this away for the whole world, as ordinary image files with an odd use of colour.
+        Tiles</ExternalLink> dataset gives this away for the whole world, as ordinary image files with an odd use of color.
       </p>
       <p>
         An image stores three numbers from 0 to 255 for each pixel, for red, green and blue. Here the three together spell out
-        a height. Red counts steps of 256 metres, green single metres, and blue 256ths of a metre, all starting from 32,768
-        metres below the sea so that nothing is negative. Opened in an image viewer, the file is purple and green noise. Read
-        as numbers, it is the land, with a measurement about every 230 metres on the ground at the level of detail we use.
+        a height. Red counts steps of 256 meters, green single meters, and blue 256ths of a meter, all starting from 32,768
+        meters below the sea so that nothing is negative. Opened in an image viewer, the file is purple and green noise. Read
+        as numbers, it is the land, with a measurement about every 230 meters on the ground at the level of detail we use.
       </p>
 
       <h2>From heights to light</h2>
@@ -84,7 +84,7 @@ return np.clip(np.round(128 + total * 165), 20, 235).astype(np.uint8)
       <p>
         The last two lines subtract the light that flat ground would get, then add 128, the middle of the range from 0 to
         255. So flat ground is always 128, wherever the sun is, and so is the sea. That will matter when the shading
-        meets the map’s colours.
+        meets the map’s colors.
       </p>
       <SunDemo />
       <p>
@@ -110,9 +110,9 @@ return np.clip(np.round(128 + total * 165), 20, 235).astype(np.uint8)
         test fails and names it.
       </p>
       <p>
-        Neighbouring tiles must meet without a visible line, and two margins take care of that. Smoothing a pixel needs the
+        Neighboring tiles must meet without a visible line, and two margins take care of that. Smoothing a pixel needs the
         pixels around it, so the script works on an area 40 pixels larger on every side, then cuts most of that away. It
-        leaves one extra pixel all round, because the browser blends neighbouring pixels when it enlarges a tile, and at the
+        leaves one extra pixel all round, because the browser blends neighboring pixels when it enlarges a tile, and at the
         edge it needs one from next door.
       </p>
 
@@ -177,10 +177,10 @@ pixels[pixel] = shade(lonL + (lonR - lonL) * fx, latL + (latR - latL) * fx, pixe
 
       <h2>Light on paper</h2>
       <p>
-        So far the canvas holds grey shading. The browser blends it with the map’s colours below, using a CSS setting
-        called <code>soft-light</code>. It darkens the paper where the shading is darker than middle grey, lightens it where
+        So far the canvas holds gray shading. The browser blends it with the map’s colors below, using a CSS setting
+        called <code>soft-light</code>. It darkens the paper where the shading is darker than middle gray, lightens it where
         the shading is lighter, and leaves it alone in the middle. This is why flat ground had to be 128. The plains and the
-        sea keep their colour, and the mountains are shades of the same tan.
+        sea keep their color, and the mountains are shades of the same tan.
       </p>
       <p>
         One last cut keeps the shading on land. The coastline is drawn separately, as a crisp outline, and the shading’s own

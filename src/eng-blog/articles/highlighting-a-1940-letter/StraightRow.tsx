@@ -1,7 +1,7 @@
 import { storedRow } from './pages'
 import type { ScannedPage } from './pages'
 
-/** A piece of one typed row cut from a page's picture and levelled, for use inside an SVG: a photo pixel is one unit. */
+/** A piece of one typed row cut from a page's picture and leveled, for use inside an SVG: a photo pixel is one unit. */
 export function StraightRow({ page, line, image, from, width, top, height }: {
   page: ScannedPage
   line: number

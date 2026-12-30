@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Choices, Demo, Readout, Slider } from '../../parts'
-import { HEIGHT, LAYERS, NORTH, SITE_SUN, WEST, WIDTH, crop, heights, shading, smoothedSlopes, sourceColours, unpack } from './shading'
+import { HEIGHT, LAYERS, NORTH, SITE_SUN, WEST, WIDTH, crop, heights, shading, smoothedSlopes, sourceColors, unpack } from './shading'
 import elevationUrl from './tahir-elevation.bin?url'
 import { useNear } from './useNear'
 
@@ -12,7 +12,7 @@ async function load() {
   const padded = heights(values)
   const ground = crop(padded)
   return {
-    source: sourceColours(values), ground, slopes: smoothedSlopes(padded),
+    source: sourceColors(values), ground, slopes: smoothedSlopes(padded),
     low: ground.reduce((a, b) => Math.min(a, b)), high: ground.reduce((a, b) => Math.max(a, b)),
   }
 }
@@ -111,7 +111,7 @@ export function SunDemo() {
         <Readout items={[
           ['Lowest point', elevation ? `${Math.round(elevation.low).toLocaleString('en-US')} m` : '…'],
           ['Highest point', elevation ? `${Math.round(elevation.high).toLocaleString('en-US')} m` : '…'],
-          ['The lowest as a colour', elevation ? rgb(elevation.low) : '…'],
+          ['The lowest as a color', elevation ? rgb(elevation.low) : '…'],
         ]} />
       </>}>
       <div ref={stage} className="shading-stage shading-sun" data-look={look}

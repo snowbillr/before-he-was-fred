@@ -83,11 +83,11 @@ const projection = geoOrthographic()
       <GreatCircleDemo />
       <p>
         The great circle is about 7,080 km and the flat map’s line about 7,440 km. (Neither is the ship’s route, which went by way of Gibraltar.) The globe’s
-        centre always moves along a great circle, using d3’s <code>geoInterpolate</code>, which gives the point any fraction of the way along.
+        center always moves along a great circle, using d3’s <code>geoInterpolate</code>, which gives the point any fraction of the way along.
       </p>
       <p>
         For most of this story you could never tell. Half of the map’s moves are 50 km or less, and on a hop like that, averaging the longitudes and latitudes instead would
-        put the halfway point about 40 metres away. Outside Chapter 6 the longest move is 565 km, where the difference is under 6 km. On the Atlantic it reaches 220 km. We use the great
+        put the halfway point about 40 meters away. Outside Chapter 6 the longest move is 565 km, where the difference is under 6 km. On the Atlantic it reaches 220 km. We use the great
         circle everywhere, since it costs only one function call.
       </p>
 
@@ -132,7 +132,7 @@ return {
       <h2>Keeping later stops off the map</h2>
       <p>
         A map can give away a story. This one used to draw a faint line of the entire journey and a white pin on every stop to come, so a reader in eastern Turkey
-        could see the route run on toward Europe. Now the faint line covers only earlier chapters, and a pin appears when the story reaches it or is travelling to it.
+        could see the route run on toward Europe. Now the faint line covers only earlier chapters, and a pin appears when the story reaches it or is traveling to it.
         The one exception is the view behind a chapter’s title, which shows that chapter’s route.
       </p>
       <p>
@@ -155,7 +155,7 @@ return {
         Cutting left a problem that the great circle explains. The top and bottom of the piece run along lines of latitude. If you give d3 only the two corners, it
         joins them the shortest way, along a great circle, and that bows north just as the string did. Around Erzurum the piece is about 13.5 degrees wide, and the middle of its lower edge
         would bulge inward by about 20 km, or more than 110 pixels. A strip of land would be missing if the view came near that edge, which reusing the piece allows. So the cut adds a point
-        every half degree, and the bow between neighbours shrinks to about 30 metres. The sides need no extra points, because lines of longitude are great circles already.
+        every half degree, and the bow between neighbors shrinks to about 30 meters. The sides need no extra points, because lines of longitude are great circles already.
       </p>
       <p>
         To see what the cut-out is worth, we built the site with it and without it, and counted how often the map redrew itself during seven flights through Chapter 4. This was in Chromium
@@ -171,7 +171,7 @@ return {
       </p>
       <p>
         One effect was cheap from the start. The fine lines that follow the coast, like those on an engraved chart, are not separate shapes. They are
-        the outline of the land, worked out once per frame and reused with wide strokes. A 22-pixel stroke in the line’s colour with a 20.8-pixel stroke in the sea’s colour
+        the outline of the land, worked out once per frame and reused with wide strokes. A 22-pixel stroke in the line’s color with a 20.8-pixel stroke in the sea’s color
         on top leaves a thin line on each side, and the land covers the inner one. Three pairs make three rings:
       </p>
       <Code file="src/story/Globe.tsx">{`

@@ -7,7 +7,7 @@ const meta: ArticleMeta = {
   dek: 'How a file of heights becomes the mountains under the story’s map: turned into light, cut into tiles, and drawn one pixel at a time.',
   image: {
     src: picture,
-    alt: 'The mountains around the Tahir Pass in four strips: the downloaded colours, the heights in grey, the shading, and the finished map.',
+    alt: 'The mountains around the Tahir Pass in four strips: the downloaded colors, the heights in gray, the shading, and the finished map.',
     width: 1200,
     height: 750,
   },

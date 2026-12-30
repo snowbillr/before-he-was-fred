@@ -22,7 +22,7 @@ const views = {
   20: { x: 400, y: 680, width: 340, height: 300 },
 }
 
-/** Rows of page 20 whose centre lines were read off the photo by hand (HINTS in calibrate-letter.py). */
+/** Rows of page 20 whose center lines were read off the photo by hand (HINTS in calibrate-letter.py). */
 const handPlaced = (page: ScannedPage, line: number) => page === pages[20] && line >= 46
 
 /** A track shorter than this is noise to the calibration script. */
@@ -55,7 +55,7 @@ export function PageSteps() {
       {strip && <Readout items={[['Peaks in this strip', String(strip.peaks.length)], ['Peaks on the page', analysis!.strips.reduce((sum, { peaks }) => sum + peaks.length, 0).toLocaleString('en')]]} />}
     </>,
     links: <>
-      <p>Peaks joined to their neighbours in the next strips. The links tilt and bend with the typing. Where a link breaks, another usually picks the row up further along.</p>
+      <p>Peaks joined to their neighbors in the next strips. The links tilt and bend with the typing. Where a link breaks, another usually picks the row up further along.</p>
       {analysis && <Readout items={[[`Links of ${SHORTEST_TRACK} peaks or more`, String(tracks.length)], ['Typed lines', String(page.page.lines.length)]]} />}
     </>,
     rows: <>

@@ -19,17 +19,17 @@ export function MapStage({ view, width, height, blended = true, label, draw, chi
   view: MapView
   width: number
   height: number
-  /** Whether the canvas is the relief, to be blended with the colours below it. */
+  /** Whether the canvas is the relief, to be blended with the colors below it. */
   blended?: boolean
   label: string
-  /** Must be memoised: the canvas is redrawn whenever it changes. */
+  /** Must be memoized: the canvas is redrawn whenever it changes. */
   draw: (canvas: HTMLCanvasElement, land: string) => void
   children?: ReactNode
 }) {
   const atlas = useAtlas()
   const canvas = useRef<HTMLCanvasElement>(null)
   const landId = `shading-land-${useId().replace(/[^\w-]/g, '')}`
-  // Like the story's map, close views draw from a cut-out of the atlas. The demos keep their centre,
+  // Like the story's map, close views draw from a cut-out of the atlas. The demos keep their center,
   // so one cut-out serves every zoom between two powers of two.
   const span = 2 ** Math.ceil(Math.log2(width / pixelsPerDegree(view)))
   const [lon, lat] = view.center

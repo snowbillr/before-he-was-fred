@@ -14,11 +14,11 @@ const greatCircle: GeoJSON.LineString = { type: 'LineString', coordinates: Array
 const straight: GeoJSON.LineString = { type: 'LineString', coordinates: flatLine }
 const distance = (value: number) => `${Math.round(value).toLocaleString('en-US')} km (${Math.round(value * 0.621371).toLocaleString('en-US')} mi)`
 
-/** The land, both lines, both cities and the two travellers, in whichever projection. */
+/** The land, both lines, both cities and the two travelers, in whichever projection. */
 function Lines({ projection, land, t, facing }: { projection: GeoProjection; land?: GeoJSON.GeoJSON; t: number; facing?: Coordinate }) {
   const draw = geoPath(projection)
   const dot = (point: Coordinate) => facing && geoDistance(facing, point) > Math.PI / 2 ? null : projection(point)
-  const travellers = [['mapcam-flat', dot(alongFlatLine(t))], ['mapcam-great', dot(alongGreatCircle(t))]] as const
+  const travelers = [['mapcam-flat', dot(alongFlatLine(t))], ['mapcam-great', dot(alongGreatCircle(t))]] as const
   return (
     <>
       <path className="mapcam-grid" d={draw(graticule) ?? ''} />
@@ -34,7 +34,7 @@ function Lines({ projection, land, t, facing }: { projection: GeoProjection; lan
           </g>
         )
       })}
-      {travellers.map(([name, point]) => point && <circle key={name} className={`mapcam-traveller ${name}`} cx={point[0]} cy={point[1]} r="7" />)}
+      {travelers.map(([name, point]) => point && <circle key={name} className={`mapcam-traveler ${name}`} cx={point[0]} cy={point[1]} r="7" />)}
     </>
   )
 }

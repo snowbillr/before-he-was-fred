@@ -69,7 +69,7 @@ export function heights(values: Uint32Array): Float32Array {
 }
 
 /** The source's own colours on the picture's grid: each pixel's nearest source pixel. */
-export function sourceColours(values: Uint32Array): Uint8ClampedArray<ArrayBuffer> {
+export function sourceColors(values: Uint32Array): Uint8ClampedArray<ArrayBuffer> {
   const out = new Uint8ClampedArray(WIDTH * HEIGHT * 4)
   eachSourcePoint((i, x, y) => {
     const column = i % columns - PAD
