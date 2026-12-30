@@ -25,16 +25,8 @@ const shuffled = prints
   }))
 type Print = (typeof shuffled)[number]
 
-/**
- * PROTOTYPE: two ways to bring in the pictures that don't fit on the screen, to be compared.
- * `table` sets new prints down over old ones; `fade` (`?collage=fade` in the address, before the #)
- * swaps prints in place. Keep one and drop the switch.
- */
-type Style = 'table' | 'fade'
-const style: Style = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('collage') === 'fade' ? 'fade' : 'table'
-
 /** Milliseconds between new prints, and before the first one, once the opening prints are down. */
-const SWAP_EVERY = { table: 1300, fade: 1000 }[style]
+const SWAP_EVERY = 1300
 const FIRST_SWAP = 3400
 
 /**
@@ -121,7 +113,7 @@ function FinaleCollage({ arrived, visible, open }: { arrived: boolean; visible: 
     return () => observer.disconnect()
   }, [stacked])
   return (
-    <div ref={box} className="finale-collage" data-visible={visible} data-arrived={arrived} data-open={open} data-style={style} aria-hidden="true"
+    <div ref={box} className="finale-collage" data-visible={visible} data-arrived={arrived} data-open={open} aria-hidden="true"
       style={grid && { '--columns': grid.columns, '--rows': grid.rows } as CSSProperties}>
       {grid && <Prints key={`${grid.columns}x${grid.rows}`} grid={grid} visible={visible} />}
     </div>
@@ -146,7 +138,7 @@ function slotsInView({ columns, rows }: Grid) {
   })
 }
 
-/** The prints, and the turn-taking that brings every picture into view: longest unseen comes next. */
+/** The prints, and the turn-taking that brings every picture into view: the longest unseen is set down next, over an old one. */
 function Prints({ grid, visible }: { grid: Grid; visible: boolean }) {
   const reduced = useReducedMotion()
   const [laid, setLaid] = useState<Laid[]>(() => shuffled.slice(0, grid.columns * grid.rows)
@@ -183,7 +175,7 @@ function Prints({ grid, visible }: { grid: Grid; visible: boolean }) {
           latest.current = [
             ...latest.current.filter(({ state, since }) => state !== 'leaving' || since > now - 2).map((item): Laid => {
               if (!replaced.has(item.slot) || item.state === 'leaving') return item
-              return style === 'table' && item.state === 'top' ? { ...item, state: 'under' } : { ...item, state: 'leaving', since: now }
+              return item.state === 'top' ? { ...item, state: 'under' } : { ...item, state: 'leaving', since: now }
             }),
             { id: id(old.slot), print: next, slot: old.slot, state: 'top', since: now },
             ...(behind ? [{ id: id(behind.slot), print: old.print, slot: behind.slot, state: 'top' as const, since: now }] : []),

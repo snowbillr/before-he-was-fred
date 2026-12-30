@@ -1094,8 +1094,8 @@ body:has(.finale-veil[data-visible=true]) .journey-colon { display: none; }
 .finale-portrait figcaption { margin-top: 10px; color: var(--color-ink-2); font-size: 13px; line-height: 1.35; text-align: center; rotate: 1.5deg; }
 .finale-portrait small { display: block; margin-top: 4px; font: 10px/1.35 var(--font-typewriter); text-transform: uppercase; }
 .finale-portrait a { text-decoration: underline; }
-/* Feedback #65: a muted scrapbook of the site's pictures fades in behind the Fred card, over the veil
-   and the map, and new prints keep taking the place of old ones. It mounts one card early so its small
+/* Feedback #65: a muted scrapbook of the site's pictures lies behind the Fred card, over the veil and
+   the map: a loose pile of overlapping prints, with new ones set down over old ones. It mounts one card early so its small
    prints are loaded, and starts once it shows. The group fades as a whole: each print is opaque, so
    one lying on another hides it. */
 .finale-collage {
@@ -1116,22 +1116,18 @@ body:has(.finale-veil[data-visible=true]) .journey-colon { display: none; }
 /* Under the collage the veil turns to solid paper, so no map label or marker shows through. */
 body:has(.finale-collage[data-arrived=true]) .finale-veil { background: var(--color-paper); }
 .collage-print {
-  width: 91%;
+  width: 112%;
   aspect-ratio: 4 / 3;
   padding: 5px;
   background: var(--color-paper);
   box-shadow: 0 6px 14px #493b2630, 0 1px 2px #493b2622;
-  animation: print-in 1200ms ease both paused;
+  animation: print-down 750ms cubic-bezier(.2, .75, .3, 1) both paused;
 }
-.collage-print.tall { width: 71%; aspect-ratio: 3 / 4; }
+.collage-print.tall { width: 86%; aspect-ratio: 3 / 4; }
 .collage-print img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.55) saturate(.7) contrast(.9); transition: filter 1200ms ease; }
-/* On the table the prints are larger, so they overlap like a loose pile. */
-.finale-collage[data-style=table] .collage-print { width: 112%; animation: print-down 750ms cubic-bezier(.2, .75, .3, 1) both paused; }
-.finale-collage[data-style=table] .collage-print.tall { width: 86%; }
 .finale-collage .collage-print[data-state=leaving] { animation: print-out 1200ms ease both paused; }
 .finale-collage .collage-print { animation-delay: var(--delay, 0ms); }
 .finale-collage[data-visible=true] .collage-print { animation-play-state: running; }
-@keyframes print-in { from { opacity: 0; } }
 @keyframes print-out { to { opacity: 0; } }
 @keyframes print-down {
   from { opacity: 0; transform: translateY(-14%) rotate(7deg) scale(1.3); box-shadow: 0 34px 44px #493b2640, 0 8px 12px #493b2622; }
