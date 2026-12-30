@@ -225,9 +225,9 @@ export default function Journal({ view, navigate, openLetter }: {
       </nav>
       <div className="journal-spread" ref={spread}>
         <section className="journal-page journal-left" ref={left} aria-labelledby="overlay-title">
-          {/* Phones only: the way back from a reading page to the contents. */}
+          {/* Phones only: the way back from a reading page to the contents, named for the section. */}
           <button type="button" className="journal-back" onClick={toContents}>
-            ← {contentsName}
+            ← {section.title}
           </button>
           {selected ? (
             <EntryBody key={selected.id} entry={selected} openLetter={citeFromEntry}
