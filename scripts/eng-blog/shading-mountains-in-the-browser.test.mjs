@@ -33,6 +33,16 @@ test('the sun demo shades the Tahir Pass exactly as build-terrain.py does', asyn
   assert.ok(shading(layers, { azimuth: 90, altitude: 20 }, 0).every((shade) => shade === 128), 'flat ground is 128 under any sun')
 })
 
+test('a source pixel’s red, green and blue add up to its height, as the article explains', async () => {
+  const { SOURCE_CROP, channels, metres, sourcePixel, unpack } = await load(`${folder}/shading.ts`)
+  const values = unpack(gunzipSync(readFileSync(new URL(`../..${folder}/tahir-elevation.bin`, import.meta.url))))
+  const { x, y } = sourcePixel(42.43, 39.86)
+  const value = values[y * SOURCE_CROP.width + x]
+  const [red, green, blue] = channels(value)
+  assert.equal(red * 256 + green + blue / 256 - 32768, metres(value))
+  assert.ok(metres(value) > 2000 && metres(value) < 2700, `the pass at ${metres(value)} m`)
+})
+
 test('positions between exact ones stay as close as the article says', async () => {
   const [{ paintPositions }, { frameMap, stepPoints }, { chapters }, { forward }] = await Promise.all([
     load('/src/story/relief.ts'), load('/src/story/mapGeometry.ts'), load('/src/chapters/index.ts'), load(`${folder}/stage.ts`),

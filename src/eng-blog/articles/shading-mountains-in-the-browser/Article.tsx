@@ -6,6 +6,7 @@ import { GridDemo } from './GridDemo'
 import './shading.css'
 import { SunDemo } from './SunDemo'
 import tiles from './tiles.webp'
+import { TileDemo } from './TileDemo'
 import { ZoomDemo } from './ZoomDemo'
 
 const pull = (number: number) => `https://github.com/snowbillr/before-he-was-fred/pull/${number}`
@@ -56,9 +57,10 @@ export default function Article() {
       <p>
         An image stores three numbers from 0 to 255 for each pixel, for red, green and blue. Here the three together spell out
         a height. Red counts steps of 256 meters, green single meters, and blue 256ths of a meter, all starting from 32,768
-        meters below the sea so that nothing is negative. Opened in an image viewer, the file is purple and green noise. Read
-        as numbers, it is the land, with a measurement about every 230 meters on the ground at the level of detail we use.
+        meters below the sea so that nothing is negative. Opened in an image viewer, such a file is a swirl of purple and green.
+        Read as numbers, it is the land, with a measurement about every 230 meters on the ground at the size we use.
       </p>
+      <TileDemo />
 
       <h2>From heights to light</h2>
       <p>
@@ -123,9 +125,16 @@ return np.clip(np.round(128 + total * 165), 20, 235).astype(np.uint8)
         five degrees or less use only the tiles. In between, one fades into the other as the map zooms.
       </p>
       <p>
+        3D engines call this level of detail, or LOD: keep several versions of a thing, and draw the simplest one that still
+        looks right at the size it has on screen. A game might swap a distant mountain for a rougher model, and fade between
+        the two so the change doesn’t show. An engine often chooses for each object, because some are near and some are far. We
+        look straight down from a great height, so one choice does for the whole map.
+      </p>
+      <p>
         A tile can also be too detailed. If several of its pixels land on one screen pixel and we pick just one of them,
         the choice changes with every small movement and the map sparkles. So the browser makes a half-size and a
-        quarter-size copy of each tile when it arrives, and draws from the one whose pixels are closest to the screen’s:
+        quarter-size copy of each tile when it arrives, and draws from the one whose pixels are closest to the screen’s. This is
+        level of detail again, for a picture instead of a shape, and graphics programmers call the smaller copies mipmaps:
       </p>
       <Code file="src/story/terrain.ts">{`
 export function tileLevel(view: MapView, resolution: number) {
