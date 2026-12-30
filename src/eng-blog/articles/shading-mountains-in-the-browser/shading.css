@@ -1,0 +1,31 @@
+/* The demos of "Shading mountains in the browser". The map's own layers keep the story's classes. */
+.shading-stage { position: relative; aspect-ratio: 1 / .56; }
+.shading-stage[style] { aspect-ratio: auto; }
+.shading-sun { aspect-ratio: 5 / 3; isolation: isolate; background: var(--color-map-land); }
+.shading-sun > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shading-sun[data-look="source"] > canvas { image-rendering: pixelated; }
+.shading-pin { position: absolute; width: 0; height: 0; }
+.shading-pin span { position: absolute; left: 11px; top: 0; transform: translateY(-50%); padding: 4px 6px 2px; border-radius: 3px; background: rgb(253 251 247 / .88); font: 13px/1 var(--font-typewriter); white-space: nowrap; }
+.shading-pin::before { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border: 1px solid var(--color-paper); border-radius: 50%; background: var(--color-accent); }
+.shading-dial { position: absolute; right: 10px; bottom: 10px; width: clamp(68px, 9%, 84px); }
+.shading-dial-face { fill: var(--color-paper); fill-opacity: .92; }
+.shading-dial-ring { fill: none; stroke: var(--color-map-border); }
+.shading-dial line { stroke: var(--color-accent-2); stroke-width: 1.5; }
+.shading-dial-sun { fill: var(--color-accent-2); }
+.shading-dial text { font: 10px var(--font-typewriter); fill: var(--color-ink-2); }
+.shading-wait { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; color: var(--color-ink-2); text-align: center; }
+.shading-sliders { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 28px; flex: 1 1 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
+.shading-sliders:disabled > * { opacity: .45; }
+.shading-sliders button:disabled { opacity: .45; }
+
+.shading-map { position: relative; isolation: isolate; background: var(--color-map-sea); }
+.shading-map svg { position: absolute; inset: 0; display: block; }
+.shading-raster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.shading-tile path { fill: none; stroke: var(--color-accent); stroke-width: 1.4; opacity: .75; }
+.shading-tile-missing path { stroke-dasharray: 5 5; opacity: .45; }
+.shading-tile .map-label { fill: var(--color-accent); font-size: 13px; }
+.shading-exact { fill: none; stroke: var(--color-ink-2); stroke-width: 1; }
+.shading-dots { fill: none; stroke: var(--color-ink); stroke-width: 3; stroke-linecap: round; }
+.shading-worst { fill: none; stroke: var(--color-accent); stroke-width: 2.5; }
+.shading-coast { fill: none; stroke: var(--color-muted); stroke-width: .8; opacity: .8; }
+.shading-credits { color: var(--color-muted); font-size: 1rem; line-height: 1.5; }

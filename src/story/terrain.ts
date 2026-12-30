@@ -24,6 +24,15 @@ function fade(value: number, from: number, to: number) {
  */
 export const fineReliefWeight = (view: MapView, width: number) => 1 - fade(width / pixelsPerDegree(view), 5, 9)
 
+/**
+ * Which size of a fine tile to draw from: 0 is full (300 pixels per degree), 1 half, 2 a quarter.
+ * It is the one with a source pixel for each canvas pixel, or nearly.
+ */
+export function tileLevel(view: MapView, resolution: number) {
+  const detailRatio = 300 / (pixelsPerDegree(view) * resolution)
+  return detailRatio < 1.5 ? 0 : detailRatio < 3 ? 1 : 2
+}
+
 export function tileKey(lon: number, lat: number) {
   const west = Math.floor(lon / TILE_DEGREES) * TILE_DEGREES
   const south = Math.floor(lat / TILE_DEGREES) * TILE_DEGREES

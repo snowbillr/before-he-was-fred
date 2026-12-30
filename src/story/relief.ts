@@ -4,7 +4,7 @@ import detailUrl from '../assets/map/relief-detail.jpg'
 import wideUrl from '../assets/map/relief-wide.jpg'
 import { orthographicInvert } from './mapGeometry'
 import type { MapView } from './mapGeometry'
-import { TILE_DEGREES, fineReliefWeight, pixelsPerDegree, tileCorner, tileKey } from './terrain'
+import { TILE_DEGREES, fineReliefWeight, tileCorner, tileKey, tileLevel } from './terrain'
 
 /**
  * Hillshading for the chapter maps, from Natural Earth's 1:50m shaded relief (public domain;
@@ -115,7 +115,7 @@ function fineReliefStore() {
   }
   return function useTiles(keys: string[]) {
     useEffect(() => keys.forEach(request), [keys])
-    return useSyncExternalStore(subscribe, () => tiles)
+    return useSyncExternalStore(subscribe, () => tiles, () => tiles)
   }
 }
 
@@ -169,14 +169,76 @@ function covers(texture: Texture, lon: number, lat: number) {
 const GRID = 8
 
 /**
+ * Fills a `w` x `h` canvas's pixels with the colour `shade` gives for the longitude and latitude
+ * under each one's centre, leaving those off the globe clear. `resolution` is canvas pixels per CSS
+ * pixel. The inverse projection is exact on a grid every `cell` pixels and interpolated in between,
+ * except around the edge of the globe and the 180th meridian, where every pixel is exact. Returns
+ * how many exact positions that took.
+ */
+export function paintPositions(pixels: Uint32Array, view: MapView, w: number, h: number, resolution: number, cell: number,
+  shade: (lon: number, lat: number, pixel: number) => number) {
+  const inverse = orthographicInvert(view)
+  /** Longitude and latitude under a canvas pixel centre, or NaN off the globe. */
+  const invert = (col: number, row: number, out: Float64Array, at: number) => {
+    const point = inverse((col + 0.5) / resolution, (row + 0.5) / resolution)
+    out[at] = point ? point[0] : NaN
+    out[at + 1] = point ? point[1] : NaN
+  }
+  const columns = Math.ceil(w / cell) + 1
+  const rows = Math.ceil(h / cell) + 1
+  const grid = new Float64Array(columns * rows * 2)
+  for (let gy = 0; gy < rows; gy++) {
+    for (let gx = 0; gx < columns; gx++) invert(gx * cell, gy * cell, grid, (gy * columns + gx) * 2)
+  }
+  const point = new Float64Array(2)
+  const step = 1 / cell
+  let exact = columns * rows
+  for (let gy = 0; gy < rows - 1; gy++) {
+    for (let gx = 0; gx < columns - 1; gx++) {
+      const a = (gy * columns + gx) * 2
+      const b = a + 2
+      const c = a + columns * 2
+      const d = c + 2
+      const lonA = grid[a], lonB = grid[b], lonC = grid[c], lonD = grid[d]
+      const smooth = lonA === lonA && lonB === lonB && lonC === lonC && lonD === lonD &&
+        Math.max(lonA, lonB, lonC, lonD) - Math.min(lonA, lonB, lonC, lonD) < 90
+      const x0 = gx * cell
+      const y0 = gy * cell
+      const x1 = Math.min(w, x0 + cell)
+      const y1 = Math.min(h, y0 + cell)
+      for (let row = y0; row < y1; row++) {
+        const fy = (row - y0) * step
+        const lonL = lonA + (lonC - lonA) * fy
+        const lonR = lonB + (lonD - lonB) * fy
+        const latL = grid[a + 1] + (grid[c + 1] - grid[a + 1]) * fy
+        const latR = grid[b + 1] + (grid[d + 1] - grid[b + 1]) * fy
+        for (let col = x0; col < x1; col++) {
+          if (smooth) {
+            const fx = (col - x0) * step
+            const pixel = row * w + col
+            pixels[pixel] = shade(lonL + (lonR - lonL) * fx, latL + (latR - latL) * fx, pixel)
+          } else {
+            invert(col, row, point, 0)
+            exact++
+            const pixel = row * w + col
+            pixels[pixel] = point[0] === point[0] ? shade(point[0], point[1], pixel) : 0
+          }
+        }
+      }
+    }
+  }
+  return exact
+}
+
+/**
  * Draws the relief for an orthographic view, matching d3's
  * `geoOrthographic().rotate([-center[0], -center[1]]).scale(scale).translate(offset)`.
  * `resolution` is canvas pixels per CSS pixel; the canvas is stretched to the map by CSS.
- * The inverse projection is exact on a grid every GRID pixels and interpolated in between,
- * which is invisible at this softness and keeps a frame of the fly-to animation cheap.
+ * Positions between the points of a grid every `cell` pixels are interpolated, which is invisible
+ * at this softness and keeps a frame of the fly-to animation cheap.
  */
 export function drawRelief(canvas: HTMLCanvasElement, relief: Relief, fine: ReadonlyMap<string, FineTile>, view: MapView,
-  width: number, height: number, resolution: number, land: string) {
+  width: number, height: number, resolution: number, land: string, cell = GRID) {
   const w = Math.max(1, Math.round(width * resolution))
   const h = Math.max(1, Math.round(height * resolution))
   if (canvas.width !== w) canvas.width = w
@@ -185,18 +247,9 @@ export function drawRelief(canvas: HTMLCanvasElement, relief: Relief, fine: Read
   if (!context) return
   const image = context.createImageData(w, h)
   const pixels = new Uint32Array(image.data.buffer)
-  const inverse = orthographicInvert(view)
-  /** Longitude and latitude under a canvas pixel centre, or NaN off the globe. */
-  const invert = (col: number, row: number, out: Float64Array, at: number) => {
-    const point = inverse((col + 0.5) / resolution, (row + 0.5) / resolution)
-    out[at] = point ? point[0] : NaN
-    out[at + 1] = point ? point[1] : NaN
-  }
   const [detail, wide] = relief
   const fineWeight = fineReliefWeight(view, width)
-  // The size of tile with a source pixel for each canvas pixel, or nearly.
-  const detailRatio = 300 / (pixelsPerDegree(view) * resolution)
-  const level = detailRatio < 1.5 ? 0 : detailRatio < 3 ? 1 : 2
+  const level = tileLevel(view, resolution)
   // Neighbouring pixels are nearly always in the same tile, so look it up only on leaving one.
   let tile: Texture | undefined
   let tileWest = NaN
@@ -219,44 +272,7 @@ export function drawRelief(canvas: HTMLCanvasElement, relief: Relief, fine: Read
     return (255 << 24) | (v << 16) | (v << 8) | v
   }
 
-  const columns = Math.ceil(w / GRID) + 1
-  const rows = Math.ceil(h / GRID) + 1
-  const grid = new Float64Array(columns * rows * 2)
-  for (let gy = 0; gy < rows; gy++) {
-    for (let gx = 0; gx < columns; gx++) invert(gx * GRID, gy * GRID, grid, (gy * columns + gx) * 2)
-  }
-  const point = new Float64Array(2)
-  for (let gy = 0; gy < rows - 1; gy++) {
-    for (let gx = 0; gx < columns - 1; gx++) {
-      const a = (gy * columns + gx) * 2
-      const b = a + 2
-      const c = a + columns * 2
-      const d = c + 2
-      const lonA = grid[a], lonB = grid[b], lonC = grid[c], lonD = grid[d]
-      const smooth = lonA === lonA && lonB === lonB && lonC === lonC && lonD === lonD &&
-        Math.max(lonA, lonB, lonC, lonD) - Math.min(lonA, lonB, lonC, lonD) < 90
-      const x0 = gx * GRID
-      const y0 = gy * GRID
-      const x1 = Math.min(w, x0 + GRID)
-      const y1 = Math.min(h, y0 + GRID)
-      for (let row = y0; row < y1; row++) {
-        const fy = (row - y0) / GRID
-        const lonL = lonA + (lonC - lonA) * fy
-        const lonR = lonB + (lonD - lonB) * fy
-        const latL = grid[a + 1] + (grid[c + 1] - grid[a + 1]) * fy
-        const latR = grid[b + 1] + (grid[d + 1] - grid[b + 1]) * fy
-        for (let col = x0; col < x1; col++) {
-          if (smooth) {
-            const fx = (col - x0) / GRID
-            pixels[row * w + col] = shade(lonL + (lonR - lonL) * fx, latL + (latR - latL) * fx)
-          } else {
-            invert(col, row, point, 0)
-            pixels[row * w + col] = point[0] === point[0] ? shade(point[0], point[1]) : 0
-          }
-        }
-      }
-    }
-  }
+  paintPositions(pixels, view, w, h, resolution, cell, shade)
   context.putImageData(image, 0, 0)
   // Keep it on the land: the raster's coastline is coarser than the vector one.
   context.save()
