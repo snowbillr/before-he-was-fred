@@ -1,6 +1,5 @@
 import { coverHref } from '../story/model'
 import type { ArticleEntry } from './model'
-import { JournalHistory } from './JournalHistory'
 import { articleHref } from './routes'
 import './eng-index.css'
 
@@ -56,7 +55,6 @@ export function EngBlogIndex({ articles }: { articles: ArticleEntry[] }) {
           {history.map(({ date, text }) => <div key={date}><dt>{date}</dt><dd>{text}</dd></div>)}
         </dl>
       </section>
-      <JournalHistory />
     </main>
   )
 }

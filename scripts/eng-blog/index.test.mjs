@@ -27,7 +27,7 @@ test('the eng blog index links to the story', () => {
   assert.ok(render([plain]).includes(`href="${coverHref}"`))
 })
 
-test('the eng blog index’s introduction and histories stay short: 400–600 words', () => {
+test('the eng blog index’s introduction and history stay short: 150–300 words', () => {
   const words = render([]).replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length
-  assert.ok(words >= 400 && words <= 600, `${words} words`)
+  assert.ok(words >= 150 && words <= 300, `${words} words`)
 })

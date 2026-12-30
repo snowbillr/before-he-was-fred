@@ -21,7 +21,7 @@ test('the design article keeps to the brief’s length, and its pictures stay mo
   const words = prose.split(/\s+/).filter(Boolean).length
   assert.ok(words >= 1200 && words <= 1800, `${words} words`)
   const bytes = readdirSync(files).filter((name) => /\.(webp|svg)$/.test(name)).reduce((sum, name) => sum + statSync(new URL(name, files)).size, 0)
-  assert.ok(bytes < 1_700_000, `${bytes} bytes of pictures`)
+  assert.ok(bytes < 2_000_000, `${bytes} bytes of pictures`)
 })
 
 test('every picture in the design article is used, lazy and has its real size', () => {

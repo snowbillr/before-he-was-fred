@@ -1,12 +1,17 @@
 import { ExternalLink } from '../../../story/ExternalLink'
 import { chapterHref } from '../../../story/model'
-import { articleHref, engBlogHref } from '../../routes'
+import { articleHref } from '../../routes'
 import { Versions } from './Versions'
 import envelope from './icon-envelope.svg'
 import face from './icon-face.webp'
 import initials from './icon-initials.svg'
 import stamp from './icon-stamp.svg'
 import typewriter from './icon-typewriter.svg'
+import journalEvidence from './journal-1-evidence.webp'
+import journalFieldNotes from './journal-2-field-notes.webp'
+import journalBooklet from './journal-3-booklet.webp'
+import journalLeatherBook from './journal-4-leather-book.webp'
+import journalPreview from './journal-5-preview.webp'
 import letterDialog from './letter-dialog.webp'
 import letterDialogPhone from './letter-dialog-phone.webp'
 import letterPanel from './letter-panel.webp'
@@ -48,6 +53,24 @@ const letters = [
   { id: 'scroll', label: 'One long scroll', src: letterScroll, phone: letterScrollPhone,
     note: 'On the site since December 19. The whole letter, opened at the cited sentence.',
     alt: 'A window headed “Fritz’s letter, page 8 of 20” with a row of page numbers, a photo of the page, and beside it the sentences one after another, German above English, with the cited ones marked' },
+]
+
+const journals = [
+  { id: 'sidebar', label: 'Sidebar', src: journalEvidence,
+    note: 'December 6. The letter’s side panel gets a second use: explaining which of two trucks was where on the night of the blizzard. A button on the card reads “Evidence: The two trucks”.',
+    alt: 'A white panel headed “Evidence: The two trucks” covers the right of the dimmed map, with a box of text for each truck' },
+  { id: 'notes', label: 'Field Notes', src: journalFieldNotes,
+    note: 'December 13–14. “Evidence” becomes “Field Notes”, and by the end of the day there are 16 of them.',
+    alt: 'The side panel, now headed “Field Notes: Food & Drink Along the Road”, filled from top to bottom with paragraphs' },
+  { id: 'booklet', label: 'Booklet', src: journalBooklet,
+    note: 'December 14–15. The panel becomes a journal that fills up as you read, with badges, border stamps and small dots for what’s new.',
+    alt: 'An open booklet with a dark red edge: an introduction to Food & Drink on the left, a grid of boxed food badges on the right, and section ribbons down the side' },
+  { id: 'leather', label: 'Leather book', src: journalLeatherBook,
+    note: 'December 20–21. A leather cover, two equal pages and ribbons hanging below.',
+    alt: 'The same Food & Drink pages in a worn leather cover, the badges drawn in thin rings on the paper and the ribbons hanging from the bottom edge' },
+  { id: 'preview', label: 'In the story', src: journalPreview,
+    note: 'December 24. Pointing at a word, or tapping it on a phone, shows a short preview on the card.',
+    alt: 'The Qazvin card beside the map, with a small preview of the Borscht entry open under the word “borscht”' },
 ]
 
 const quotes = [
@@ -114,7 +137,7 @@ export default function Article() {
         <figcaption>The same card before and after December 15. Its 21 links became 6.</figcaption>
       </figure>
       <p>Now neighboring citations become <ExternalLink href={pull(59)}>one link</ExternalLink>, and opening it marks all the sentences together. In the six chapters’ text, 574 links became 282, and no citation was lost.</p>
-      <p>Much of the site was made this way: we built something reasonable, used it, and found out what was wrong. Here are six more choices we changed, with pictures of what came before. The journal changed a great deal too, and <a href={engBlogHref}>has its own history</a>.</p>
+      <p>Much of the site was made this way: we built something reasonable, used it, and found out what was wrong. Here are seven more choices we changed, with pictures of what came before.</p>
 
       <h2>Reading the letter</h2>
       <p>In our planning documents, a citation was a link to the page’s data file on GitHub. On the site it had to open the letter itself, photo and translation together.</p>
@@ -129,6 +152,14 @@ export default function Article() {
       <p>Making it land on the right sentence took one more fix. The window opens with a small animation, growing from 98.5% of its size. We measured where to scroll while it was still growing, so the cited sentence could stop a pixel short and the one above it lit up instead. The jump now allows for the animation.</p>
       <p>We did lose something. In a window 1,200 pixels wide, the old close-up drew the scan at 70% of its size. The scroll fits the whole page in, at 51%. You can see where a sentence sits on the page, but the typing is hard to read there, and nothing enlarges it.</p>
       <p>Two smaller problems remain. Someone using a keyboard can scroll the letter or jump between pages, but can’t step from sentence to sentence. We left that out to avoid hundreds of stops for the Tab key. And on a phone, jumping to the note about the lost pages 18 and 19 can show “Page 20 of 20” at the top, because the note is so short that page 20 is already on the reading line.</p>
+
+      <h2>From a sidebar to a journal</h2>
+      <p>The story’s side notes took five shapes in under three weeks. They began in the same side panel as the letter, as a single explanation of the two trucks in the blizzard. A week later there were 16. Some tried to cover the whole journey, and the note on food was one long page with a button on 37 different cards.</p>
+      <Versions title="Five shapes for the side notes" versions={journals} start={0} size={{ width: 1360, height: 850 }}
+        caption="The site after each of five changes. The second, third and fourth all show Food & Drink, so compare how the same notes are laid out." />
+      <p>So the panel <ExternalLink href={pull(47)}>became a journal</ExternalLink>. The food note was split into 36 badges, each collected when you reach the card that mentions it, and border crossings left stamps. Within a day, a “Reset journal” button and a pop-up for every find were gone again.</p>
+      <p>The booklet still looked like web boxes on cream paper. Four rounds of prototypes led to the <ExternalLink href={pull(90)}>leather book</ExternalLink>. The buttons left the cards, and words in the story became the links.</p>
+      <p>Few readers opened it, though. So <ExternalLink href={pull(107)}>the entries now come to them</ExternalLink>, as previews on the cards, and each chapter but the last ends with a few you haven’t opened.</p>
 
       <h2>Quotes that looked like the text around them</h2>
       <p>On December 23 each chapter’s opening card gained <ExternalLink href={pull(103)}>a line from the letter</ExternalLink>, in large italics. It looked too much like the summary below it.</p>

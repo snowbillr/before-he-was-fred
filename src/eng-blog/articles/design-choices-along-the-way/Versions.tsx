@@ -33,7 +33,7 @@ export function Versions({ title, caption, versions, start = 0, size, phoneSize 
         <p className="choices-note" aria-live="polite">{shown.note}</p>
       </>
     }>
-      <div className={`choices-versions${phoneSize ? '' : ' choices-card'}`}>
+      <div className={`choices-versions${size.width > size.height ? '' : ' choices-card'}`}>
         {versions.map(({ id, src, phone, alt }) => (
           <picture key={id} className={id === shown.id ? undefined : 'choices-hidden'}>
             {phone && phoneSize && <source media="(max-width: 40rem)" srcSet={phone} {...phoneSize} />}
