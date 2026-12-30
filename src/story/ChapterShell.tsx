@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent } from 'react'
 import { track } from '../analytics'
+import { engBlogHref } from '../eng-blog/routes'
 import { cardJournal, getEntry, journalIndex } from '../journal'
 import { ChapterRecap } from '../journal/ChapterRecap'
 import { EntryPreview } from '../journal/EntryPreview'
@@ -235,6 +236,7 @@ export function ChapterShell({ chapter, chapters, target, hash }: {
               <a href={chapterHref(chapterEnd.restartChapter.id)} onClick={(event) => followLink(event, -1)}>Restart the Journey ↺</a>
               <button type="button" className="finale-letter" aria-haspopup="dialog"
                 onClick={(event) => overlay.openLetter(letterStart, event.currentTarget)}>Read the Full Letter</button>
+              <a className="making-link" href={engBlogHref}>How this site was made <span aria-hidden="true">→</span></a>
             </div>
           ) : (
             <a href={chapterHref(chapter.id)} onClick={(event) => followLink(event, -1)}>Return to the chapter start ↑</a>

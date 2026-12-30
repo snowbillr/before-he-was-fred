@@ -219,6 +219,10 @@ html:has(.cover) { scrollbar-gutter: auto; }
 .cover-portrait figcaption { margin-top: 8px; font-size: .875rem; line-height: 1.3; }
 .cover-portrait small { display: block; margin-top: 6px; font: 10px/1.35 var(--font-typewriter); }
 .cover-portrait a { text-decoration: underline; }
+/* The way to the engineering blog, on the cover and after the finale: kept quieter than the story's own links. */
+.making-link { color: var(--color-ink-2); font: .875rem/1.25 var(--font-typewriter); text-decoration: underline; text-underline-offset: 3px; }
+.making-link:hover { color: var(--color-accent); }
+.cover-making { justify-self: center; margin-bottom: 20px; padding: 10px; }
 /* Tablets, and desktop windows too tall and narrow for the side-by-side cover below. */
 @media (min-width: 43em) and (min-height: 40em) and (not ((min-width: 1000px) and (min-height: 36em) and (min-aspect-ratio: 5/4))) {
   .cover {
@@ -275,6 +279,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
   .cover-subtitle { margin-top: 6px; }
   .cover-dek { max-width: 60ch; margin-top: 6px; font-size: 1rem; }
   .cover-portrait { grid-area: 2 / 2; width: clamp(10rem, 24vw, 13rem); margin: 0; padding: 10px; }
+  .cover-making { grid-area: 3 / 1; justify-self: start; margin: 8px 0 0; padding-inline: 0; }
   .cover-portrait figcaption { font-size: .8125rem; }
 }
 /* Desktops and landscape tablets: the map fills the cover, with the portrait beside the title.
@@ -284,7 +289,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
     grid-template: 48svh auto / minmax(0, 1fr) auto;
     align-items: center;
     column-gap: min(5vw, 4rem);
-    padding: 0 max(6vw, 50% - 40rem) 5svh max(5vw, 50% - 40rem);
+    padding: 0 max(6vw, 50% - 40rem) max(5svh, 44px) max(5vw, 50% - 40rem);
   }
   .cover::before {
     position: absolute;
@@ -320,6 +325,7 @@ html:has(.cover) { scrollbar-gutter: auto; }
   .cover-carousel-image img { position: absolute; inset: 0; }
   .cover-figure figcaption { font-size: clamp(.8125rem, 1.65vh, .875rem); }
   .cover-portrait { grid-area: 2 / 2; width: clamp(12rem, min(22vw, 36svh), 18rem); margin: 0; rotate: 3deg; }
+  .cover-making { position: absolute; bottom: 4px; left: max(5vw, 50% - 40rem); margin: 0; padding-inline: 0; }
   .cover-portrait figcaption { font-size: clamp(.8125rem, 1.65vh, .875rem); }
 }
 
@@ -688,6 +694,16 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
   padding: 14px 18px;
   backdrop-filter: blur(4px);
 }
+.finale-actions .making-link {
+  padding: 9px 14px;
+  background: rgb(253 251 247 / .94);
+  color: var(--color-ink);
+  font-size: .9375rem;
+}
+/* On a line of its own, under the buttons. */
+.finale-actions::before { order: 1; flex-basis: 100%; content: ''; margin-top: -14px; }
+.finale-actions .making-link { order: 2; }
+.finale-actions .making-link:hover { color: var(--color-accent); }
 .chapter-end .finale-letter:hover { background: var(--color-card); text-decoration: underline; }
 .missing-chapter { max-width: 40rem; margin: 10vh auto; padding: 24px; }
 .missing-chapter h1 { font-size: 2rem; }

@@ -1035,7 +1035,7 @@ test('the cover keeps the title and print together on ultrawide screens and cent
   const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
   const wide = css.split('@media (min-width: 1000px) and (min-height: 36em) and (min-aspect-ratio: 5/4) {')[1]
 
-  assert.match(wide, /^\s*\.cover \{[^}]*padding: 0 max\(6vw, 50% - 40rem\) 5svh max\(5vw, 50% - 40rem\);/)
+  assert.match(wide, /^\s*\.cover \{[^}]*padding: 0 max\(6vw, 50% - 40rem\) max\(5svh, 44px\) max\(5vw, 50% - 40rem\);/)
   assert.match(css, /\n\.cover-portrait \{[^}]*margin: 0 auto /)
 })
 
