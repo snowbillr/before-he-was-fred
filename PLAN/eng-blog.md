@@ -4,10 +4,10 @@ A small technical blog on the site itself, about the interesting techniques in i
 
 | Address | Folder in `src/eng-blog/articles/` |
 |---|---|
-| `#/eng-blog` | (`src/eng-blog/EngBlogIndex.tsx`) |
-| `#/eng-blog/highlighting-a-1940-letter` | `highlighting-a-1940-letter/` |
-| `#/eng-blog/a-map-you-move-by-reading` | `a-map-you-move-by-reading/` |
-| `#/eng-blog/shading-mountains-in-the-browser` | `shading-mountains-in-the-browser/` |
+| `#/engineering-blog` | (`src/eng-blog/EngBlogIndex.tsx`) |
+| `#/engineering-blog/highlighting-a-1940-letter` | `highlighting-a-1940-letter/` |
+| `#/engineering-blog/a-map-you-move-by-reading` | `a-map-you-move-by-reading/` |
+| `#/engineering-blog/shading-mountains-in-the-browser` | `shading-mountains-in-the-browser/` |
 
 ## Reader
 A curious programmer who has never worked with maps or image processing. The site's owner is one: he asked what a great circle is. Introduce each concept in plain words and a picture before using its name, and build up from the problem. Never assume cartography, and never talk down.
