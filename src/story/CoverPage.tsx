@@ -1,4 +1,5 @@
 import { useLayoutEffect } from 'react'
+import { engBlogHref } from '../eng-blog/routes'
 import { JournalButton } from '../journal/JournalButton'
 import { CoverMap } from './CoverMap'
 import { FritzPortrait } from './FritzPortrait'
@@ -34,6 +35,7 @@ export function CoverPage({ chapters }: { chapters: Chapter[] }) {
         </div>
       </header>
       <FritzPortrait className="cover-portrait" />
+      <a className="making-link cover-making" href={engBlogHref}>How this site was made <span aria-hidden="true">→</span></a>
       <OverlayHost state={overlay} closeLabel="Close" />
     </main>
   )
