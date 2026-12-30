@@ -20,14 +20,14 @@ const pictured = { slug: 'pictured', order: 2, title: 'A pictured article', dek:
 test('the eng blog index shows each article’s title, dek and picture, and copes without one', () => {
   const html = render([plain, pictured])
   for (const { title, dek } of [plain, pictured]) assert.ok(html.includes(title) && html.includes(dek))
-  assert.deepEqual(html.match(/<img [^>]*>/g), ['<img src="/p.webp" alt="A mountain" width="1200" height="750"/>'])
+  assert.deepEqual(html.match(/<ul class="eng-index-articles">.*?<\/ul>/s)[0].match(/<img [^>]*>/g), ['<img src="/p.webp" alt="A mountain" width="1200" height="750"/>'])
 })
 
 test('the eng blog index links to the story', () => {
   assert.ok(render([plain]).includes(`href="${coverHref}"`))
 })
 
-test('the eng blog index’s introduction and history run to 200–350 words', () => {
+test('the eng blog index’s introduction and histories stay short: 400–600 words', () => {
   const words = render([]).replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length
-  assert.ok(words >= 200 && words <= 350, `${words} words`)
+  assert.ok(words >= 400 && words <= 600, `${words} words`)
 })

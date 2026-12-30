@@ -1,5 +1,6 @@
 import { coverHref } from '../story/model'
 import type { ArticleEntry } from './model'
+import { JournalHistory } from './JournalHistory'
 import { articleHref } from './routes'
 import './eng-index.css'
 
@@ -19,7 +20,7 @@ const history = [
   },
   {
     date: 'December',
-    text: 'The letter’s scans are measured so that a citation can highlight its sentence on every page. The map gains rivers and shaded mountains, then finer terrain for close views. Side notes grow into a journal that readers fill as they go, later redrawn as a leather-bound book.',
+    text: 'The letter’s scans are measured so that a citation can highlight its sentence on every page. The map gains rivers and shaded mountains, then finer terrain for close views. Side notes grow into a journal that readers fill as they go.',
   },
 ]
 
@@ -55,6 +56,7 @@ export function EngBlogIndex({ articles }: { articles: ArticleEntry[] }) {
           {history.map(({ date, text }) => <div key={date}><dt>{date}</dt><dd>{text}</dd></div>)}
         </dl>
       </section>
+      <JournalHistory />
     </main>
   )
 }

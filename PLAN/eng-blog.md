@@ -30,3 +30,6 @@ A curious programmer who has never worked with maps or image processing. The sit
 
 ## Working in parallel
 Each article is written on its own branch. Stay inside your own files, listed in your task, and put tests in `scripts/eng-blog/<slug>.test.mjs`. If a shared file needs a change, keep it tiny and say so when you report.
+
+## The journal's history on the index
+`src/eng-blog/JournalHistory.tsx` shows five stages of the journal. Its pictures were taken by building the commit that merged each pull request (#18, #34, #47, #90, #107) and opening the same kind of view.
