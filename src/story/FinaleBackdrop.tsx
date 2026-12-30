@@ -45,18 +45,22 @@ export function FinaleBackdrop({ finaleIndex, active }: { finaleIndex: number; a
   const stacked = useStackedLayout()
   const near = active >= finaleIndex - 1
   const pause = usePause(near && stacked)
-  const visible = active === finaleIndex || (near && stacked && pause.reached)
+  const arrived = active === finaleIndex
   return (
     <>
-      <div className="finale-veil" data-visible={visible} aria-hidden="true" />
-      {near && <FinaleCollage visible={visible} open={stacked && pause.open} />}
+      <div className="finale-veil" data-visible={arrived} aria-hidden="true" />
+      {near && <FinaleCollage arrived={arrived} visible={arrived || (stacked && pause.reached)} open={stacked && pause.open} />}
     </>
   )
 }
 
+/** The soft upper edge of the pictures as they follow the card before; matches the mask in the CSS. */
+const SOFT_EDGE = 60
+
 /**
  * Stacked layouts leave a stretch of the page empty above the Fred card, for the pictures alone.
- * `reached`: that stretch fills the lower half of the screen. `open`: the card is still low on it.
+ * They follow right under the card before it: `--reveal` is where they start on the screen.
+ * `reached`: that stretch has come into view. `open`: the Fred card is still low on the screen.
  */
 function usePause(watch: boolean) {
   const [pause, setPause] = useState({ reached: false, open: false })
@@ -68,7 +72,13 @@ function usePause(watch: boolean) {
       const section = document.querySelector('.finale-section')
       const card = section?.querySelector('.story-card')
       if (!section || !card) return
-      const reached = section.getBoundingClientRect().top < window.innerHeight * 0.5
+      const { top } = section.getBoundingClientRect()
+      const pinned = document.querySelector('.map')?.getBoundingClientRect().bottom ?? 0
+      // The soft edge slides up behind the card before, and is gone once it gets to the pinned map.
+      const travel = Math.min(1, Math.max(0, (window.innerHeight - top) / (window.innerHeight - pinned)))
+      const reveal = top <= pinned ? -SOFT_EDGE : top - SOFT_EDGE * travel
+      document.querySelector<HTMLElement>('.finale-collage')?.style.setProperty('--reveal', `${Math.round(reveal)}px`)
+      const reached = top < window.innerHeight
       const open = card.getBoundingClientRect().top > window.innerHeight * 0.45
       setPause((now) => now.reached === reached && now.open === open ? now : { reached, open })
     }
@@ -96,7 +106,7 @@ function fitGrid(width: number, height: number, stacked: boolean): Grid {
   return { columns, rows: Math.max(1, Math.round(height / ((width / columns) * ratio))) }
 }
 
-function FinaleCollage({ visible, open }: { visible: boolean; open: boolean }) {
+function FinaleCollage({ arrived, visible, open }: { arrived: boolean; visible: boolean; open: boolean }) {
   const stacked = useStackedLayout()
   const box = useRef<HTMLDivElement>(null)
   const [grid, setGrid] = useState<Grid>()
@@ -111,7 +121,7 @@ function FinaleCollage({ visible, open }: { visible: boolean; open: boolean }) {
     return () => observer.disconnect()
   }, [stacked])
   return (
-    <div ref={box} className="finale-collage" data-visible={visible} data-open={open} data-style={style} aria-hidden="true"
+    <div ref={box} className="finale-collage" data-visible={visible} data-arrived={arrived} data-open={open} data-style={style} aria-hidden="true"
       style={grid && { '--columns': grid.columns, '--rows': grid.rows } as CSSProperties}>
       {grid && <Prints key={`${grid.columns}x${grid.rows}`} grid={grid} visible={visible} />}
     </div>
@@ -121,15 +131,17 @@ function FinaleCollage({ visible, open }: { visible: boolean; open: boolean }) {
 /** A print on the page. `top` prints are the ones in view; an `under` print has one lying on it. */
 type Laid = { id: number; print: Print; slot: number; state: 'top' | 'under' | 'leaving'; since: number; opening?: boolean }
 
-/** The slots (row by row) whose middle is on the screen and not behind the Fred card. */
+/** The slots (row by row) whose middle is on the screen and not behind a card or the map. */
 function slotsInView({ columns, rows }: Grid) {
   const box = document.querySelector('.finale-collage')?.getBoundingClientRect()
   const card = document.querySelector('.finale-section .story-card')?.getBoundingClientRect()
   if (!box) return []
+  const before = document.querySelector<HTMLElement>('.finale-collage')?.dataset.arrived === 'true'
+    ? 0 : document.querySelector('.finale-section')?.getBoundingClientRect().top ?? 0
   return Array.from({ length: columns * rows }, (_, slot) => slot).filter((slot) => {
     const x = box.left + ((slot % columns) + 0.5) * (box.width / columns)
     const y = box.top + (Math.floor(slot / columns) + 0.5) * (box.height / rows)
-    if (x < 0 || x > window.innerWidth || y < 0 || y > window.innerHeight) return false
+    if (x < 0 || x > window.innerWidth || y < before || y > window.innerHeight) return false
     return !card || x < card.left || x > card.right || y < card.top || y > card.bottom
   })
 }
@@ -195,8 +207,8 @@ function Prints({ grid, visible }: { grid: Grid; visible: boolean }) {
         gridArea: `${Math.floor(slot / grid.columns) + 1} / ${(slot % grid.columns) + 1}`,
         rotate: `${print.rotate}deg`,
         translate: `${print.shiftX}% ${print.shiftY}%`,
-        animationDelay: opening && state === 'top' ? `${print.delay}ms` : undefined,
-      }}>
+        '--delay': opening && state === 'top' ? `${print.delay}ms` : '0ms',
+      } as CSSProperties}>
       <img src={print.src} alt="" decoding="async" fetchPriority="low" />
     </span>
   ))

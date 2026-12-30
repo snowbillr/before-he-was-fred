@@ -1114,7 +1114,7 @@ body:has(.finale-veil[data-visible=true]) .journey-colon { display: none; }
 }
 .finale-collage[data-visible=true] { opacity: .62; }
 /* Under the collage the veil turns to solid paper, so no map label or marker shows through. */
-body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--color-paper); }
+body:has(.finale-collage[data-arrived=true]) .finale-veil { background: var(--color-paper); }
 .collage-print {
   width: 91%;
   aspect-ratio: 4 / 3;
@@ -1129,6 +1129,7 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
 .finale-collage[data-style=table] .collage-print { width: 112%; animation: print-down 750ms cubic-bezier(.2, .75, .3, 1) both paused; }
 .finale-collage[data-style=table] .collage-print.tall { width: 86%; }
 .finale-collage .collage-print[data-state=leaving] { animation: print-out 1200ms ease both paused; }
+.finale-collage .collage-print { animation-delay: var(--delay, 0ms); }
 .finale-collage[data-visible=true] .collage-print { animation-play-state: running; }
 @keyframes print-in { from { opacity: 0; } }
 @keyframes print-out { to { opacity: 0; } }
@@ -1141,18 +1142,21 @@ body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--co
 }
 @media (width < 1024px) and ((height > 30em) or (orientation: portrait)) {
   /* The collage takes the whole screen behind the card, so the pinned map steps aside. */
-  .finale-collage { z-index: 9; inset: 0 0 auto; height: 100lvh; mask-image: none; }
+  /* Until the Fred card's section arrives, the pictures show only below the card before it. */
+  .finale-collage { z-index: 9; inset: 0 0 auto; height: 100lvh; mask-image: linear-gradient(transparent var(--reveal, -60px), #000 calc(var(--reveal, -60px) + 60px)); }
+  /* Here the reader scrolls straight into the pictures, so the first ones land sooner. */
+  .finale-collage .collage-print { animation-delay: calc(var(--delay, 0ms) * .3); }
   /* A pause before the Fred card: most of a screen with only the pictures, clearer until the card rises over them. */
   .finale-section .story-card { margin-top: 58svh; }
   .finale-collage[data-visible=true][data-open=true] { opacity: 1; }
   .finale-collage[data-open=true] img { filter: sepia(.25) saturate(.9); }
-  body:has(.finale-collage[data-visible=true]) .topbar { background: rgb(253 251 247 / .9); }
+  body:has(.finale-collage[data-arrived=true]) .topbar { background: rgb(253 251 247 / .9); }
   .map { transition: background-color 900ms ease, opacity 1200ms ease, visibility 0s; }
   .finale-veil { transition: opacity 1200ms ease, visibility 0s; }
   /* With the map gone, the cards before Fred would show above it, under the header: fade them out. */
   .step-section:not(.finale-section) .story-card { transition: opacity 600ms ease; }
-  body:has(.finale-collage[data-visible=true]) .step-section:not(.finale-section) .story-card { opacity: 0; }
-  body:has(.finale-collage[data-visible=true]) :is(.map, .finale-veil) { opacity: 0; visibility: hidden; transition: opacity 1200ms ease, visibility 0s 1200ms; }
+  body:has(.finale-collage[data-arrived=true]) .step-section:not(.finale-section) .story-card { opacity: 0; }
+  body:has(.finale-collage[data-arrived=true]) :is(.map, .finale-veil) { opacity: 0; visibility: hidden; transition: opacity 1200ms ease, visibility 0s 1200ms; }
 }
 /* Side-by-side layout (desktops and sideways phones): the card waits unseen until the reader reaches
    it, then rises into place. Stacked layouts keep it in view as it scrolls up under the map; there it lifts once active. */
