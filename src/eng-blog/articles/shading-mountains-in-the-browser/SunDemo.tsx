@@ -1,14 +1,10 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Choices, Demo, Readout, Slider } from '../../parts'
-import { HEIGHT, LAYERS, NORTH, SITE_SUN, WEST, WIDTH, crop, heights, shading, smoothedSlopes, sourceColors, unpack } from './shading'
-import elevationUrl from './tahir-elevation.bin?url'
+import { useSource } from './elevation'
+import { HEIGHT, LAYERS, NORTH, SITE_SUN, WEST, WIDTH, crop, heights, shading, smoothedSlopes, sourceColors } from './shading'
 import { useNear } from './useNear'
 
-async function load() {
-  const response = await fetch(elevationUrl)
-  if (!response.ok || !response.body) throw new Error(`Could not load the elevation: ${response.status}`)
-  const planes = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-  const values = unpack(new Uint8Array(planes))
+function prepare(values: Uint32Array) {
   const padded = heights(values)
   const ground = crop(padded)
   return {
@@ -17,7 +13,6 @@ async function load() {
   }
 }
 
-type Elevation = Awaited<ReturnType<typeof load>>
 type Look = 'source' | 'heights' | 'shading' | 'map'
 
 const looks = [
@@ -49,22 +44,12 @@ function SunDial({ azimuth, altitude }: typeof SITE_SUN) {
 export function SunDemo() {
   const [stage, near] = useNear<HTMLDivElement>()
   const canvas = useRef<HTMLCanvasElement>(null)
-  const [elevation, setElevation] = useState<Elevation>()
-  const [failed, setFailed] = useState(false)
+  const { source, failed } = useSource(near)
+  const elevation = useMemo(() => source && prepare(source), [source])
   const [look, setLook] = useState<Look>('shading')
   const [azimuth, setAzimuth] = useState(SITE_SUN.azimuth)
   const [altitude, setAltitude] = useState(SITE_SUN.altitude)
   const [boost, setBoost] = useState(1)
-
-  useEffect(() => {
-    if (!near) return
-    let mounted = true
-    load().then((value) => { if (mounted) setElevation(value) }).catch((error: Error) => {
-      console.warn(error.message)
-      if (mounted) setFailed(true)
-    })
-    return () => { mounted = false }
-  }, [near])
 
   const lit = look === 'shading' || look === 'map'
   const shades = useMemo(() => elevation && lit ? shading(elevation.slopes, { azimuth, altitude }, boost) : undefined,
@@ -111,7 +96,6 @@ export function SunDemo() {
         <Readout items={[
           ['Lowest point', elevation ? `${Math.round(elevation.low).toLocaleString('en-US')} m` : '…'],
           ['Highest point', elevation ? `${Math.round(elevation.high).toLocaleString('en-US')} m` : '…'],
-          ['The lowest as a color', elevation ? rgb(elevation.low) : '…'],
         ]} />
       </>}>
       <div ref={stage} className="shading-stage shading-sun" data-look={look}
@@ -124,10 +108,4 @@ export function SunDemo() {
       </div>
     </Demo>
   )
-}
-
-/** A height as the source stores it: red, green and blue, in steps of 256 m, 1 m and 1/256 m. */
-function rgb(height: number) {
-  const value = Math.round((height + 32768) * 256)
-  return `red ${value >> 16}, green ${value >> 8 & 255}, blue ${value & 255}`
 }

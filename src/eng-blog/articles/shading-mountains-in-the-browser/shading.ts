@@ -14,10 +14,19 @@ export const WEST = 41.84
 export const NORTH = 40.22
 
 /** The crop in tahir-elevation.bin, in the pixels of the whole world at zoom 9; see build-elevation.py. */
-const SOURCE_CROP = { left: 80747, top: 49488, width: 482, height: 398 }
+export const SOURCE_CROP = { left: 80747, top: 49488, width: 482, height: 398 }
 const WORLD = 512 * 256
 
 const radians = Math.PI / 180
+
+/** Where a place falls in the crop, in source pixels. */
+export function sourcePixel(lon: number, lat: number) {
+  const mercator = Math.asinh(Math.tan(lat * radians)) / Math.PI
+  return { x: Math.floor((lon + 180) / 360 * WORLD - SOURCE_CROP.left), y: Math.floor((1 - mercator) / 2 * WORLD - SOURCE_CROP.top) }
+}
+
+/** A source pixel's red, green and blue: steps of 256 m, 1 m and 1/256 m. */
+export const channels = (value: number) => [value >> 16, value >> 8 & 255, value & 255] as const
 
 /** Undoes build-elevation.py's packing: one 24-bit number per source pixel, 256 x (metres + 32768). */
 export function unpack(planes: Uint8Array): Uint32Array<ArrayBuffer> {
@@ -76,7 +85,7 @@ export function sourceColors(values: Uint32Array): Uint8ClampedArray<ArrayBuffer
     const row = Math.floor(i / columns) - PAD
     if (column < 0 || column >= WIDTH || row < 0 || row >= HEIGHT) return
     const value = values[Math.round(y) * SOURCE_CROP.width + Math.round(x)]
-    out.set([value >> 16, value >> 8 & 255, value & 255, 255], (row * WIDTH + column) * 4)
+    out.set([...channels(value), 255], (row * WIDTH + column) * 4)
   })
   return out
 }
