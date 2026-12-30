@@ -26,10 +26,8 @@ function Pane({ title, view, width, height }: { title: string; view: MapView; wi
   const bounds = viewBounds(view, width, height)
   let current = bounds && cut
   if (bounds && !(cut && contains(cut, bounds))) {
-    const next = around(bounds)
-    // Eastern Siberia's outline crosses the 180th meridian north of here, which cutOut can't cut.
-    current = next.north < 64 ? next : undefined
-    if (current !== cut) setCut(current)
+    current = around(bounds)
+    setCut(current)
   }
   const near = useMemo(() => atlas && current && {
     land: cutOut(atlas.land, current), borders: cutOut(atlas.borders, current), rivers: cutOut(atlas.rivers, current),

@@ -64,7 +64,27 @@ function clipSide(ring: Point[], axis: 0 | 1, limit: number, sign: 1 | -1) {
   return out
 }
 
-function clipRing(ring: Point[], bounds: Bounds): Point[] {
+/**
+ * The ring with no jump where it crosses the 180th meridian, on the bounds' side of the world.
+ * The atlas writes eastern Siberia as 179, 180, -180, -179; clipped as plain numbers, that
+ * jump would become a band of land right round the globe.
+ */
+function unwrap(ring: Point[], bounds: Bounds): Point[] {
+  if (!ring.some(([x], i) => i > 0 && Math.abs(x - ring[i - 1][0]) > 180)) return ring
+  let turn = 0
+  let west = Infinity, east = -Infinity
+  const out = ring.map(([x, y], i): Point => {
+    if (i > 0) turn -= Math.round((x - ring[i - 1][0]) / 360) * 360
+    west = Math.min(west, x + turn)
+    east = Math.max(east, x + turn)
+    return [x + turn, y]
+  })
+  const shift = Math.round(((bounds.west + bounds.east) - (west + east)) / 720) * 360
+  return shift ? out.map(([x, y]) => [x + shift, y]) : out
+}
+
+function clipRing(whole: Point[], bounds: Bounds): Point[] {
+  const ring = unwrap(whole, bounds)
   let west = Infinity, south = Infinity, east = -Infinity, north = -Infinity
   for (const [x, y] of ring) {
     if (x < west) west = x

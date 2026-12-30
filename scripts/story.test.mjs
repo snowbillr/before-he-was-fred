@@ -2078,6 +2078,19 @@ test('close-up maps drawn from a cut-out of the atlas match the whole atlas', as
   assert.ok(compared > 50, `only ${compared} close-up views`)
 })
 
+test('a cut-out that reaches the Arctic does not turn land across the 180th meridian into a band round the world', () => {
+  const world = JSON.parse(readFileSync(createRequire(import.meta.url).resolve('world-atlas/countries-50m.json'), 'utf8'))
+  const land = feature(world, world.objects.land)
+  for (const [center, north] of [[[-5, 45], 72], [[-40, 45], 75], [[30, 50], 80]]) {
+    const bounds = { west: center[0] - 40, east: center[0] + 40, south: 10, north }
+    const [width, height] = [900, 1200]
+    const draw = geoPath(geoOrthographic().rotate([-center[0], -center[1]]).scale(2600)
+      .translate([width / 2, height / 2]).clipAngle(90).clipExtent([[0, 0], [width, height]]))
+    const whole = draw.area(land)
+    assert.ok(Math.abs(draw.area(cutOut(land, bounds)) - whole) < width * height * 0.001, `cut-out north to ${north} around ${center}`)
+  }
+})
+
 test('every link that leaves the site opens in a new tab; site navigation stays in the same tab', () => {
   const files = readdirSync(new URL('../src', import.meta.url), { recursive: true }).filter((file) => file.endsWith('.tsx'))
   for (const file of files) {
