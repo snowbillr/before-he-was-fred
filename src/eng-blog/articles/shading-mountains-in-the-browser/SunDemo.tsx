@@ -32,14 +32,14 @@ const wind = (azimuth: number) => winds[Math.round(azimuth / 45) % 8]
 
 /** Where the light comes from, seen from above: the nearer the middle, the higher the sun. */
 function SunDial({ azimuth, altitude }: typeof SITE_SUN) {
-  const reach = 24 * Math.cos(altitude * Math.PI / 180)
+  const reach = 20 * Math.cos(altitude * Math.PI / 180)
   const x = reach * Math.sin(azimuth * Math.PI / 180)
   const y = -reach * Math.cos(azimuth * Math.PI / 180)
   return (
     <svg className="shading-dial" viewBox="-36 -36 72 72" aria-hidden="true">
       <circle className="shading-dial-face" r="34" />
-      <circle className="shading-dial-ring" r="24" />
-      <text y="-26.5" textAnchor="middle">N</text>
+      <circle className="shading-dial-ring" r="20" />
+      <text y="-22.5" textAnchor="middle">N</text>
       <line x1={x} y1={y} x2="0" y2="0" />
       <circle className="shading-dial-sun" cx={x} cy={y} r="5.5" />
     </svg>

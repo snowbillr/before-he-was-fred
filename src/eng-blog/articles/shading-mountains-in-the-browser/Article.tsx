@@ -104,8 +104,8 @@ return np.clip(np.round(128 + total * 165), 20, 235).astype(np.uint8)
         alt="A map from Portugal to Iran with a grid of tiles over the parts the story passes through."
         caption="131 of the 140 tiles. The other nine are around New York." />
       <p>
-        There are only 140, and together they take up 1.1 MB. They exist where the story zooms in, and nowhere else.
-        A test keeps that true. It goes through every card, works out what its map would show on twelve sizes of screen, from
+        There are only 140, and together they take up 1.1 MB. They cover only the places where the story zooms in.
+        A test makes sure none is missing. It goes through every card, works out what its map would show on twelve sizes of screen, from
         a small phone to a very wide monitor, and lists the tiles needed. If somebody moves a stop and a tile is missing, the
         test fails and names it.
       </p>
