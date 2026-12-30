@@ -1094,52 +1094,59 @@ body:has(.finale-veil[data-visible=true]) .journey-colon { display: none; }
 .finale-portrait figcaption { margin-top: 10px; color: var(--color-ink-2); font-size: 13px; line-height: 1.35; text-align: center; rotate: 1.5deg; }
 .finale-portrait small { display: block; margin-top: 4px; font: 10px/1.35 var(--font-typewriter); text-transform: uppercase; }
 .finale-portrait a { text-decoration: underline; }
-/* Feedback #65: a muted scrapbook of every picture on the site fades in behind the Fred card, over
-   the veil and the map, in rows that drift left and right by turns. It mounts one card early so its
-   small prints are loaded, and moves only once it shows. */
+/* Feedback #65: a muted scrapbook of the site's pictures fades in behind the Fred card, over the veil
+   and the map, and new prints keep taking the place of old ones. It mounts one card early so its small
+   prints are loaded, and starts once it shows. The group fades as a whole: each print is opaque, so
+   one lying on another hides it. */
 .finale-collage {
   position: fixed;
   z-index: 6;
-  inset: 0;
-  --row-height: calc(100lvh / var(--rows));
+  inset: -4vh -4vw auto;
+  height: 108lvh;
+  display: grid;
+  grid-template: repeat(var(--rows, 1), minmax(0, 1fr)) / repeat(var(--columns, 1), minmax(0, 1fr));
+  place-items: center;
   overflow: hidden;
   pointer-events: none;
   mask-image: radial-gradient(ellipse 48% 52% at 50% 50%, rgb(0 0 0 / .35), #000 85%);
+  opacity: 0;
+  transition: opacity 1200ms ease;
 }
+.finale-collage[data-visible=true] { opacity: .62; }
 /* Under the collage the veil turns to solid paper, so no map label or marker shows through. */
 body:has(.finale-collage[data-visible=true]) .finale-veil { background: var(--color-paper); }
-.collage-track {
-  display: flex;
-  align-items: center;
-  width: max-content;
-  height: var(--row-height);
-  animation: collage-drift linear infinite paused;
-}
-.collage-track:nth-child(even) { animation-direction: reverse; }
-.finale-collage[data-visible=true] .collage-track { animation-play-state: running; }
-@keyframes collage-drift { to { transform: translateX(-50%); } }
 .collage-print {
-  flex: none;
-  height: calc(var(--row-height) * .8);
+  width: 91%;
   aspect-ratio: 4 / 3;
-  /* A margin, not a flex gap: each print carries its own space, so half the track is exactly one set. */
-  margin-right: calc(var(--row-height) * .12);
   padding: 5px;
   background: var(--color-paper);
   box-shadow: 0 6px 14px #493b2630, 0 1px 2px #493b2622;
-  opacity: 0;
-  transition: opacity 1400ms ease;
+  animation: print-in 1200ms ease both paused;
 }
-.collage-print.tall { height: calc(var(--row-height) * .94); aspect-ratio: 3 / 4; }
-.collage-print img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.55) saturate(.7) contrast(.9); }
-.finale-collage[data-visible=true] .collage-print { opacity: .62; }
+.collage-print.tall { width: 71%; aspect-ratio: 3 / 4; }
+.collage-print img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.55) saturate(.7) contrast(.9); transition: filter 1200ms ease; }
+/* On the table the prints are larger, so they overlap like a loose pile. */
+.finale-collage[data-style=table] .collage-print { width: 112%; animation: print-down 750ms cubic-bezier(.2, .75, .3, 1) both paused; }
+.finale-collage[data-style=table] .collage-print.tall { width: 86%; }
+.finale-collage .collage-print[data-state=leaving] { animation: print-out 1200ms ease both paused; }
+.finale-collage[data-visible=true] .collage-print { animation-play-state: running; }
+@keyframes print-in { from { opacity: 0; } }
+@keyframes print-out { to { opacity: 0; } }
+@keyframes print-down {
+  from { opacity: 0; transform: translateY(-14%) rotate(7deg) scale(1.3); box-shadow: 0 34px 44px #493b2640, 0 8px 12px #493b2622; }
+  45% { opacity: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .collage-print { transition: none; }
-  .collage-track { animation: none; }
+  .finale-collage .collage-print { animation: none !important; }
 }
 @media (width < 1024px) and ((height > 30em) or (orientation: portrait)) {
   /* The collage takes the whole screen behind the card, so the pinned map steps aside. */
-  .finale-collage { z-index: 9; }
+  .finale-collage { z-index: 9; inset: 0 0 auto; height: 100lvh; mask-image: none; }
+  /* A pause before the Fred card: most of a screen with only the pictures, clearer until the card rises over them. */
+  .finale-section .story-card { margin-top: 58svh; }
+  .finale-collage[data-visible=true][data-open=true] { opacity: 1; }
+  .finale-collage[data-open=true] img { filter: sepia(.25) saturate(.9); }
+  body:has(.finale-collage[data-visible=true]) .topbar { background: rgb(253 251 247 / .9); }
   .map { transition: background-color 900ms ease, opacity 1200ms ease, visibility 0s; }
   .finale-veil { transition: opacity 1200ms ease, visibility 0s; }
   /* With the map gone, the cards before Fred would show above it, under the header: fade them out. */
