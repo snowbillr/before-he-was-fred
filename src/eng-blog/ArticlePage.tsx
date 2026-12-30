@@ -1,4 +1,5 @@
 import { createElement, Suspense } from 'react'
+import { coverHref } from '../story/model'
 import { articleBodies, articles } from './articles'
 import type { ArticleEntry } from './model'
 import { articleHref, engBlogHref } from './routes'
@@ -16,8 +17,13 @@ export function ArticlePage({ article }: { article: ArticleEntry }) {
         {createElement(articleBodies.get(article.slug)!)}
       </Suspense>
       <footer className="eng-article-footer">
-        {next && <a href={articleHref(next.slug)}>Next: {next.title} <span aria-hidden="true">→</span></a>}
-        <a href={engBlogHref}>All articles</a>
+        {next && (
+          <p className="eng-next">
+            Next: <a href={articleHref(next.slug)}>{next.title} <span aria-hidden="true">→</span></a>
+          </p>
+        )}
+        <p><a href={engBlogHref}>All articles</a></p>
+        <p><a href={coverHref}>Read Fritz’s story</a></p>
       </footer>
     </main>
   )
