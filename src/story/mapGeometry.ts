@@ -1,4 +1,4 @@
-import { geoCentroid, geoDistance, geoOrthographic } from 'd3-geo'
+import { geoCentroid, geoDistance, geoInterpolate, geoOrthographic } from 'd3-geo'
 import type { Chapter, Coordinate, Step, Waypoint } from './model'
 
 export function stepPoints(chapter: Chapter, step: Step) {
@@ -17,6 +17,35 @@ export interface MapView {
   center: Coordinate
   scale: number
   offset: Coordinate
+}
+
+/** How long the map takes to fly from one view to the next, in milliseconds. */
+export const FLIGHT_MS = 1100
+
+/** Slow to leave, quick in the middle, slow to arrive: `t` and the result both run from 0 to 1. */
+export function easeInOut(t: number) {
+  return t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2
+}
+
+/**
+ * The views between two views, by the share of the flight's time that has passed (0 to 1). The
+ * centre follows the great circle and the scale changes by an equal ratio at each step. The last
+ * view is the target itself, so callers can tell the flight has landed.
+ */
+export function flight(from: MapView, target: MapView) {
+  const interpolate = geoInterpolate(from.center, target.center)
+  return (t: number): MapView => {
+    if (t >= 1) return target
+    const tEased = easeInOut(t)
+    return {
+      center: interpolate(tEased),
+      scale: from.scale * (target.scale / from.scale) ** tEased,
+      offset: [
+        from.offset[0] + (target.offset[0] - from.offset[0]) * tEased,
+        from.offset[1] + (target.offset[1] - from.offset[1]) * tEased,
+      ],
+    }
+  }
 }
 
 /**

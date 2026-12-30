@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo'
+import { geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
 import { around, contains, cutOut, viewBounds } from './atlasRegion'
 import type { Bounds } from './atlasRegion'
 import { journeyBefore } from './journey'
-import { frameMap, layoutMapPlaces, stepPoints } from './mapGeometry'
+import { FLIGHT_MS, flight, frameMap, layoutMapPlaces, stepPoints } from './mapGeometry'
 import type { MapView } from './mapGeometry'
 import type { Chapter, Coordinate, Transport } from './model'
 import { useStackedLayout } from './preferences'
@@ -26,22 +26,12 @@ function useAnimatedView(target: MapView, reduced: boolean) {
       setView(target)
       return
     }
-    const interpolate = geoInterpolate(from.center, target.center)
+    const viewAt = flight(from, target)
     const start = performance.now()
     let frame = 0
     const update = (now: number) => {
-      const t = Math.min(1, (now - start) / 1100)
-      const tEased = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2
-      const next: MapView = {
-        center: interpolate(tEased),
-        scale: from.scale * (target.scale / from.scale) ** tEased,
-        offset: [
-          from.offset[0] + (target.offset[0] - from.offset[0]) * tEased,
-          from.offset[1] + (target.offset[1] - from.offset[1]) * tEased,
-        ],
-      }
-      // The last frame is the target itself, so callers can tell the flight has landed.
-      current.current = t < 1 ? next : target
+      const t = Math.min(1, (now - start) / FLIGHT_MS)
+      current.current = viewAt(t)
       setView(current.current)
       if (t < 1) frame = requestAnimationFrame(update)
     }
@@ -128,7 +118,13 @@ function useLayers(atlas: Atlas | undefined, view: MapView, width: number, heigh
   return useMemo(() => atlas && layers(atlas, current), [atlas, current])
 }
 
-export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: number; reduced: boolean }) {
+export function Globe({ chapter, active, reduced, onView }: {
+  chapter: Chapter
+  active: number
+  reduced: boolean
+  /** Told of every view the map draws, with the map's width. */
+  onView?: (view: MapView, width: number) => void
+}) {
   const map = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
   const atlas = useAtlas()
@@ -161,6 +157,7 @@ export function Globe({ chapter, active, reduced }: { chapter: Chapter; active: 
     .flatMap((view) => tilesInView(view, width, height)), [active, chapter, frame, height, target, width])
   const fine = useFineRelief(tiles)
   const view = useAnimatedView(target, reduced || steady)
+  useEffect(() => { if (width > 0) onView?.(view, width) }, [onView, view, width])
   const shown = useLayers(atlas, view, width, height)
   const projection = geoOrthographic().rotate([-view.center[0], -view.center[1]])
     .scale(view.scale).translate(view.offset).clipAngle(90).clipExtent([[-12, -12], [width + 12, height + 12]])

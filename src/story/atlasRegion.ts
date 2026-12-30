@@ -15,8 +15,8 @@ type Point = GeoJSON.Position
 const MAX_SPAN = 25
 const EDGE_STEP = 0.5
 
-/** The longitudes and latitudes a view shows, or undefined when it is wide or shows the globe's edge. */
-export function viewBounds(view: MapView, width: number, height: number): Bounds | undefined {
+/** The longitudes and latitudes a view shows, or undefined when it shows the globe's edge. */
+export function viewExtent(view: MapView, width: number, height: number): Bounds | undefined {
   const invert = orthographicInvert(view)
   const bounds = { west: Infinity, south: Infinity, east: -Infinity, north: -Infinity }
   for (let row = 0; row <= 4; row++) {
@@ -27,7 +27,13 @@ export function viewBounds(view: MapView, width: number, height: number): Bounds
       bounds.south = Math.min(bounds.south, point[1]); bounds.north = Math.max(bounds.north, point[1])
     }
   }
-  if (bounds.east - bounds.west > MAX_SPAN || bounds.north - bounds.south > MAX_SPAN) return undefined
+  return bounds
+}
+
+/** A close view's extent, or undefined when the view is too wide for a cut-out. */
+export function viewBounds(view: MapView, width: number, height: number): Bounds | undefined {
+  const bounds = viewExtent(view, width, height)
+  if (!bounds || bounds.east - bounds.west > MAX_SPAN || bounds.north - bounds.south > MAX_SPAN) return undefined
   return bounds
 }
 
