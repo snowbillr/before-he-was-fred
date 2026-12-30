@@ -33,6 +33,8 @@ export type AnalyticsEvent =
   | 'letter_opened'
   /** A letter page stayed the current page long enough to have been read, not just scrolled past. */
   | 'letter_page_viewed'
+  /** A reader first used a demo in an engineering blog `article`, once per visit to it; `demo` is the demo's title. */
+  | 'blog_demo_used'
 
 type Properties = Record<string, string | number | boolean | undefined>
 

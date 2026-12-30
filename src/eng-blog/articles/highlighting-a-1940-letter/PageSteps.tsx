@@ -109,14 +109,14 @@ export function PageSteps({ step, onStep }: { step: Step; onStep: (step: Step) =
               )
             })}
             {step === 'sentences' && sentences.map((entry, index) => sentenceHighlights(page.page, entry).map(({ points }) => (
-              <polygon key={points} className={index === chosen[number] ? 'scan-highlight' : 'letter-choice'} points={points} onClick={() => choose(index)} />
+              <polygon key={points} className={index === chosen[number] ? 'scan-highlight' : 'letter-choice'} points={points} data-demo-surface onClick={() => choose(index)} />
             )))}
           </svg>
           <div className="letter-note">
             {failed ? <p>This photo couldn’t be read, so steps 2 to 4 can’t be shown.</p> : notes[step]}
             <div className="letter-note-actions">
               {next && <button type="button" className="eng-button" onClick={() => onStep(next.value)}>Next: {next.label.toLowerCase()} →</button>}
-              {step !== 'photo' && <button type="button" className="letter-jump" onClick={() => goTo(sectionId(step), reducedMotion)}>How step {at} works ↓</button>}
+              {step !== 'photo' && <button type="button" className="letter-jump" data-demo-ignore onClick={() => goTo(sectionId(step), reducedMotion)}>How step {at} works ↓</button>}
             </div>
             {!failed && !analysis && <p className="letter-working">Working out the ink…</p>}
           </div>

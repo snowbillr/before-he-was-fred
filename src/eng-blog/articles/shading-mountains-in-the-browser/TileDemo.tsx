@@ -71,8 +71,8 @@ export function TileDemo() {
         </div>
       </>}>
       <div ref={stage} className="shading-pair">
-        <div onClick={pick}><canvas ref={raw} width={SIZE} height={SIZE} role="img" aria-label="The source’s pixels as colors: swirling stripes of purple and green" />{source && mark}</div>
-        <div onClick={pick}><canvas ref={gray} width={SIZE} height={SIZE} role="img" aria-label="The same pixels as heights: pale mountain ranges and dark valleys" />{source && mark}</div>
+        <div data-demo-surface onClick={pick}><canvas ref={raw} width={SIZE} height={SIZE} role="img" aria-label="The source’s pixels as colors: swirling stripes of purple and green" />{source && mark}</div>
+        <div data-demo-surface onClick={pick}><canvas ref={gray} width={SIZE} height={SIZE} role="img" aria-label="The same pixels as heights: pale mountain ranges and dark valleys" />{source && mark}</div>
         {!source && <p className="shading-wait">{failed ? 'The elevation data could not be loaded.' : 'Loading the elevation…'}</p>}
       </div>
     </Demo>

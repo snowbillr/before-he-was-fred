@@ -151,7 +151,6 @@ export default function Article() {
       <p>For a few hours, citations still opened the old close-up, with a “Keep reading” button that led to the scroll. That left two ways to read one letter. Later the same day <ExternalLink href={pull(71)}>citations opened the scroll too</ExternalLink>, at the cited sentence, and the close-up was removed.</p>
       <p>Making it land on the right sentence took one more fix. The window opens with a small animation, growing from 98.5% of its size. We measured where to scroll while it was still growing, so the cited sentence could stop a pixel short and the one above it lit up instead. The jump now allows for the animation.</p>
       <p>We did lose something. In a window 1,200 pixels wide, the old close-up drew the scan at 70% of its size. The scroll fits the whole page in, at 51%. You can see where a sentence sits on the page, but the typing is hard to read there, and nothing enlarges it.</p>
-      <p>Two smaller problems remain. Someone using a keyboard can scroll the letter or jump between pages, but can’t step from sentence to sentence. We left that out to avoid hundreds of stops for the Tab key. And on a phone, jumping to the note about the lost pages 18 and 19 can show “Page 20 of 20” at the top, because the note is so short that page 20 is already on the reading line.</p>
 
       <h2>From a sidebar to a journal</h2>
       <p>The story’s side notes took five shapes in under three weeks. They began in the same side panel as the letter, as a single explanation of the two trucks in the blizzard. A week later there were 16. Some tried to cover the whole journey, and the note on food was one long page with a button on 37 different cards.</p>
@@ -177,7 +176,6 @@ export default function Article() {
         caption="Prototypes made with the Karaköse card from Chapter 3. Compare “Before” with “Heavier”, then try the others and see how much they interrupt the sentences." />
       <p>The paper tabs were the clearest, and we tried them in five sizes. But this card has eight references, and eight tabs take over the text. One button a paragraph is calmer, but you can no longer tell which sentence the page supports.</p>
       <p>So we <ExternalLink href={pull(110)}>kept the size and position</ExternalLink>, and added a thin stroke around each letter to give it real weight. The area that responds to a finger also grew, from 17 pixels tall to 30.</p>
-      <p>We’d still question this one. It is the smallest change of the set, and “p. 7” still doesn’t say what it opens.</p>
 
       <h2>Frost on the screen</h2>
       <p>The first design gave the winter part of the journey some weather. On many of the winter cards, a pale blue frost crept in from the edges of the screen. At the Iranian border and in New York there was a cream-colored haze instead, and the photo started out blurred and cleared as you reached it.</p>
