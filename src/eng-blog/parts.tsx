@@ -1,8 +1,14 @@
-import { useId } from 'react'
-import type { ReactNode } from 'react'
+import { useId, useRef } from 'react'
+import type { ReactNode, SyntheticEvent } from 'react'
+import { track } from '../analytics'
 import { ExternalLink } from '../story/ExternalLink'
+import { parseEngBlogHash } from './routes'
 
-/** A working demo in an article, wider than the text, with a caption saying what to try. */
+/**
+ * A working demo in an article, wider than the text, with a caption saying what to try. Its first
+ * use is sent to analytics: any button or input counts, and so does anything pressed or dragged
+ * that is marked `data-demo-surface`. Buttons that only move the reader are marked `data-demo-ignore`.
+ */
 export function Demo({ title, caption, controls, children }: {
   title: string
   caption: ReactNode
@@ -10,8 +16,19 @@ export function Demo({ title, caption, controls, children }: {
   children: ReactNode
 }) {
   const id = useId()
+  const used = useRef(false)
+  const use = () => {
+    if (used.current) return
+    used.current = true
+    track('blog_demo_used', { article: parseEngBlogHash(window.location.hash)?.slug, demo: title })
+  }
+  const useIf = (selector: string) => (event: SyntheticEvent) => {
+    if ((event.target as Element).closest(selector)) use()
+  }
   return (
-    <figure className="eng-demo" aria-labelledby={id}>
+    // On a surface, a finger that only scrolls the page past it ends in pointercancel, not pointerup.
+    <figure className="eng-demo" aria-labelledby={id} onChange={use}
+      onClick={useIf('button:not([data-demo-ignore])')} onPointerUp={useIf('[data-demo-surface]')}>
       <h3 id={id} className="eng-demo-title">{title}</h3>
       <div className="eng-demo-stage">{children}</div>
       {controls && <div className="eng-demo-controls">{controls}</div>}

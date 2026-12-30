@@ -142,7 +142,7 @@ export function PeakLab() {
       <div ref={ref} className="letter-lab" style={{ aspectRatio: `${WIDTH + CURVE} / ${HEIGHT}` }}>
         <canvas ref={canvasRef} width={WIDTH * 3} height={HEIGHT * 3} className={tool === 'draw' ? 'letter-lab-draw' : undefined}
           style={{ width: `${WIDTH / (WIDTH + CURVE) * 100}%` }} role="img" aria-label={tool === 'type' ? `A sheet of paper reading: ${typed}` : 'A sheet of paper to draw on'}
-          onPointerDown={startStroke} onPointerMove={moveStroke} />
+          data-demo-surface={tool === 'draw' || undefined} onPointerDown={startStroke} onPointerMove={moveStroke} />
         <svg viewBox={`0 0 ${WIDTH + CURVE} ${HEIGHT}`} role="img" aria-label={`The ink at each height, with ${found?.peaks.length ?? 0} peaks`}>
           {across === 'strip' && <rect className="letter-strip" x={left / MEASURED} y={0} width={width / MEASURED} height={HEIGHT} />}
           {tool === 'draw' && !strokes.length && <text className="letter-lab-hint" x={WIDTH / 2} y={HEIGHT / 2}>Draw here</text>}

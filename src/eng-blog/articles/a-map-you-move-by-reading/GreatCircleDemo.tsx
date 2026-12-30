@@ -93,7 +93,7 @@ function GreatCircle() {
       </>}>
       <div ref={box} className="mapcam-pair">
         {width > 0 && <>
-          <svg className="mapcam-turnable" width={globeWidth} height={height} role="img" aria-label="A globe with both lines from Naples to New York"
+          <svg className="mapcam-turnable" data-demo-surface width={globeWidth} height={height} role="img" aria-label="A globe with both lines from Naples to New York"
             onPointerDown={down} onPointerMove={move} onPointerUp={release} onPointerCancel={release}>
             <path className="mapcam-sea" d={geoPath(globe)({ type: 'Sphere' }) ?? ''} />
             <Lines projection={globe} land={land} t={t} facing={facing} />
