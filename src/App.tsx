@@ -1,10 +1,14 @@
-import { useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useState, useSyncExternalStore } from 'react'
 import { chapters } from './chapters'
+import { parseEngBlogHash } from './eng-blog/routes'
 import { ChapterShell } from './story/ChapterShell'
 import { CoverPage } from './story/CoverPage'
 import { chapterHref, coverHref, isCoverHash, parseChapterHash } from './story/model'
 import { launchHash, resumePlace } from './story/readerPlace'
 import { ResumePrompt } from './story/ResumePrompt'
+
+// In its own chunk: readers of the story never load it.
+const EngBlog = lazy(() => import('./eng-blog/EngBlog'))
 
 function subscribe(listener: () => void) {
   window.addEventListener('hashchange', listener)
@@ -17,7 +21,9 @@ function readHash() {
 
 export default function App() {
   const hash = useSyncExternalStore(subscribe, readHash)
+  const blog = parseEngBlogHash(hash)
   const [resumeDismissed, setResumeDismissed] = useState(false)
+  if (blog) return <Suspense fallback={null}><EngBlog slug={blog.slug} /></Suspense>
   // Offered on the page the site opened at; following any link there counts as declining it.
   const offer = resumePlace && !resumeDismissed && hash === launchHash
     ? <ResumePrompt place={resumePlace} chapters={chapters} onCover={isCoverHash(hash)} onDismiss={() => setResumeDismissed(true)} />

@@ -2083,7 +2083,7 @@ test('every link that leaves the site opens in a new tab; site navigation stays 
   for (const file of files) {
     const source = readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8')
     for (const [anchor] of source.matchAll(/<a\b[^>]*>/g)) {
-      if (/href=\{(chapterHref|coverHref)\b/.test(anchor)) {
+      if (/href=\{(chapterHref|coverHref|articleHref|engBlogHref)\b/.test(anchor)) {
         assert.doesNotMatch(anchor, /target=/, `${file}: internal link ${anchor}`)
       } else {
         assert.match(anchor, /target="_blank" rel="noopener noreferrer"/, `${file}: external link ${anchor}`)

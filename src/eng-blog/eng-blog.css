@@ -1,0 +1,63 @@
+/* The engineering blog's shared look. An article's own styles go in its folder. */
+.eng-blog { min-height: 100svh; padding-bottom: 96px; overflow-x: clip; }
+.eng-topbar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px;
+  padding: 14px clamp(16px, 4vw, 36px);
+  border-bottom: 1px solid var(--color-line);
+  font: 14px/1.6 var(--font-typewriter);
+}
+.eng-topbar a[aria-current] { color: var(--color-accent); }
+
+.eng-page { --text: 42rem; --wide: 62rem; display: grid; grid-template-columns: minmax(16px, 1fr) minmax(0, var(--text)) minmax(16px, 1fr); }
+.eng-page > * { grid-column: 2; min-width: 0; }
+.eng-page h1 { margin-top: clamp(36px, 7vw, 80px); font: 400 clamp(32px, 5.4vw, 52px)/1.1 var(--font-typewriter); text-wrap: balance; }
+.eng-page p a, .eng-page li p a, .eng-article-footer a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+.eng-article { font-size: 1.1875rem; line-height: 1.65; }
+.eng-article > * + * { margin-top: 1.15em; }
+.eng-article h2 { margin-top: 2.2em; font: 400 1.6rem/1.25 var(--font-typewriter); text-wrap: balance; }
+.eng-article > h2 + * { margin-top: .7em; }
+.eng-article > ul, .eng-article > ol { padding-left: 1.4em; }
+.eng-article > ul { list-style: disc; }
+.eng-article > ol { list-style: decimal; }
+.eng-article > :is(ul, ol) > li + li { margin-top: .4em; }
+.eng-article :not(pre) > code { font: .84em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.eng-dek { margin-top: 18px; color: var(--color-ink-2); font-size: 1.375rem; line-height: 1.45; text-wrap: pretty; }
+.eng-loading { color: var(--color-muted); }
+.eng-article-footer { display: grid; gap: 12px; margin-top: 4em; padding-top: 24px; border-top: 1px solid var(--color-line); }
+
+/* Demos and pictures reach past the text, to --wide. */
+.eng-page > :is(.eng-demo, .eng-picture) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100% - 32px, var(--wide));
+  margin-block: 2.6em;
+}
+.eng-demo { border: 1px solid var(--color-map-border); border-radius: 4px; background: var(--color-card); font-size: 1rem; line-height: 1.5; }
+.eng-demo-title { padding: 14px 18px 12px; font: 400 1.0625rem/1.35 var(--font-typewriter); }
+.eng-demo-stage { position: relative; overflow: hidden; border-block: 1px solid var(--color-map-border); background: var(--color-paper); }
+.eng-demo-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 28px; padding: 16px 18px 4px; }
+.eng-demo figcaption { padding: 12px 18px 16px; }
+.eng-demo figcaption, .eng-picture figcaption { color: var(--color-ink-2); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.eng-picture img { display: block; width: 100%; height: auto; }
+.eng-picture figcaption { margin-top: 10px; }
+
+.eng-slider { display: grid; grid-template-columns: 1fr auto; flex: 1 1 15rem; gap: 2px 12px; }
+.eng-slider output { font-variant-numeric: tabular-nums; }
+.eng-slider input { grid-column: 1 / -1; width: 100%; height: 32px; accent-color: var(--color-accent); }
+.eng-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.eng-choices button, .eng-button {
+  min-height: 40px; padding: 6px 14px;
+  border: 1px solid var(--color-map-border); border-radius: 3px;
+  background: var(--color-paper); color: var(--color-ink);
+  font: 1rem/1.3 var(--font-story);
+}
+.eng-choices button:hover, .eng-button:hover { border-color: var(--color-ink-2); }
+.eng-choices button[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-paper); }
+.eng-readout { display: flex; flex-wrap: wrap; gap: 6px 28px; flex-basis: 100%; }
+.eng-readout dt { color: var(--color-muted); font-size: .9375rem; }
+.eng-readout dd { font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+
+.eng-code pre { overflow-x: auto; padding: 16px 18px; border-radius: 4px; background: var(--color-card); font: .875rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
+.eng-code figcaption { margin-top: 6px; font-size: .9375rem; }
+.eng-code figcaption a { color: var(--color-muted); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
