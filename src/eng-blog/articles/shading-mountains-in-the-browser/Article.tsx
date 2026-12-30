@@ -196,6 +196,34 @@ pixels[pixel] = shade(lonL + (lonR - lonL) * fx, latL + (latR - latL) * fx, pixe
         idea of the coast is blurrier. We use the outline as a cutter and erase any shading outside it.
       </p>
 
+      <h2>Why not use a map library?</h2>
+      <p>
+        Hillshading, tiles, level of detail and mipmaps are all established techniques, and there are libraries that package
+        them. The usual choice for a site like this would be something
+        like <ExternalLink href="https://maplibre.org/maplibre-gl-js/docs/">MapLibre</ExternalLink>, a free library that draws
+        maps on the graphics card. It can
+        show <ExternalLink href="https://maplibre.org/maplibre-gl-js/docs/examples/add-a-hillshade-layer/">hillshading</ExternalLink>,
+        it can show the Earth as a globe, and it reads the same purple and green files we started from. It works out the
+        light in the reader’s browser, so there would be no shading to prepare in advance.
+      </p>
+      <p>
+        We built a small renderer of our own instead. Looking up shades, choosing tiles and fading between them takes about 350 lines of
+        code, with no map library beyond the one we use for geometry. It draws one thing, the relief, on a
+        canvas that sits inside the map we already had, between the land and the route. MapLibre is made to draw the whole map, so the
+        coastlines, the route and its labels would have to be rebuilt as MapLibre layers.
+      </p>
+      <p>
+        Doing it ourselves also let us make choices for this one story: two strengths of shading mixed together, a sun that
+        never moves, and tiles for only the places Fritz went. The price is that the reader’s processor does work a
+        graphics card would do faster. That’s why the renderer needs the shortcut of every eighth pixel and the lower resolution during
+        flights. It also can’t do what we didn’t build, such as tilting the view or letting you wander off the route
+        and still find sharp mountains.
+      </p>
+      <p>
+        For a map that people explore freely, we’d start with the library. This map only goes where the story does, and that
+        is what keeps a renderer this small practical.
+      </p>
+
       <h2>What still isn’t great</h2>
       <p>
         The closest map in the story is <a href={chapterHref(3, 'tahir-whiteout')}>the whiteout below the Tahir crest</a>. It
