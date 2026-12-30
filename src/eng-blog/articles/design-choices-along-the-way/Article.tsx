@@ -153,7 +153,7 @@ export default function Article() {
       <Versions title="The Tahir Pass, with and without frost" versions={passes} start={0}
         size={{ width: 1300, height: 834 }} phoneSize={{ width: 640, height: 1385 }}
         caption="The same card on either side of the change. As you switch, watch the edges of the screen, where text runs under the frost." />
-      <p>Both effects <ExternalLink href={pull(31)}>came off on December 13</ExternalLink>, along with the setting that controlled them. We didn’t write down why. The pictures do show a cost: the frost lay over the text as well as the map, and faded whatever was near the edge.</p>
+      <p>Both effects <ExternalLink href={pull(31)}>came off on December 13</ExternalLink>, along with the setting that controlled them. They just looked bad. The frost also lay over the text as well as the map, and faded whatever was near the edge.</p>
 
       <h2>How much of a phone the map gets</h2>
       <p>On a wide screen the map sits beside the cards. On a phone it is pinned to the top and the cards scroll below it, so every row of pixels the map takes is lost to the story.</p>
@@ -180,8 +180,8 @@ export default function Article() {
         </ul>
         <figcaption>Each icon at 64, 32 and 16 pixels. Compare the smallest ones, which are the size of a browser tab’s.</figcaption>
       </figure>
-      <p>We <ExternalLink href={pull(67)}>chose the stamp</ExternalLink>, which matches the passport stamps in the journal, although its worn edge was the least clear of the four when small. Two days later <ExternalLink href={pull(100)}>Fritz’s face replaced it</ExternalLink>, cropped from the photo on his 1940 Declaration of Intention.</p>
-      <p>The face is harder still to make out at 16 pixels. We raised the contrast and cropped closely, stopping at the collar so that his chin isn’t cut off. In a row of tabs, his dark hair is most of what you see. On a phone’s home screen, where the icon is far larger, you can see who it is.</p>
+      <p>We <ExternalLink href={pull(67)}>chose the stamp</ExternalLink>, which matches the passport stamps in the journal, although its worn edge was the least clear of the four when small. Two days later <ExternalLink href={pull(100)}>Fritz’s face replaced it</ExternalLink>, cropped from the photo on his 1940 Declaration of Intention. It was far more interesting, and more personal.</p>
+      <p>It is also harder still to make out at 16 pixels. We raised the contrast and cropped closely, stopping at the collar so that his chin isn’t cut off. In a row of tabs, his dark hair is most of what you see. On a phone’s home screen, where the icon is far larger, you can see who it is.</p>
     </>
   )
 }
