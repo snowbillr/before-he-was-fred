@@ -1,0 +1,134 @@
+{
+ "schwer": {
+  "seconds": 2.753,
+  "key": "german|Es fällt mir schwer, mich zum Schreiben zu überwinden."
+ },
+ "hard-to-write": {
+  "seconds": 2.679,
+  "key": "fritz|It is hard for me to bring myself to write."
+ },
+ "decade": {
+  "seconds": 4.008,
+  "key": "fritz|How endlessly depressing this decade is starting out for us."
+ },
+ "closed-road": {
+  "seconds": 7.192,
+  "key": "narrator|By New Year’s, the road through eastern Turkey was closed to cars. The only way out was by horse sled, over the Tahir Mountains."
+ },
+ "three-sleds": {
+  "seconds": 7.141,
+  "key": "narrator|Three sleds set out at dawn. Fritz and Strauss were on one. A young Turk, his wife and their four children had joined them with two more."
+ },
+ "drove-on": {
+  "seconds": 1.297,
+  "key": "fritz|So we drove on."
+ },
+ "every-trace": {
+  "seconds": 4.159,
+  "key": "fritz|After a few hundred meters every trace was lost in the deep snow."
+ },
+ "one-man": {
+  "seconds": 2.393,
+  "key": "fritz|One man went ahead to find the path."
+ },
+ "knees": {
+  "seconds": 4.746,
+  "key": "fritz|If he sank into the snow only up to his knees, then we were on the right path."
+ },
+ "sharper": {
+  "seconds": 4.317,
+  "key": "fritz|The higher we came, the sharper the storm became, the snow ever deeper."
+ },
+ "step-by-step": {
+  "seconds": 3.432,
+  "key": "fritz|So for hours we fought our way forward step by step."
+ },
+ "suddenly": {
+  "seconds": 4.226,
+  "key": "fritz|I suddenly lay in the snow. The dreadful storm had blown me over."
+ },
+ "schluss": {
+  "seconds": 0.867,
+  "key": "german|Es war Schluss."
+ },
+ "the-end": {
+  "seconds": 3.52,
+  "key": "fritz|It was the end. We could not see five meters ahead."
+ },
+ "over-an-hour": {
+  "seconds": 3.919,
+  "key": "fritz|Over an hour had passed and I was extremely worried about him."
+ },
+ "neck": {
+  "seconds": 6.545,
+  "key": "fritz|He had sunk in up to his neck, had lost a rubber overshoe in the process, and had to crawl back on his belly."
+ },
+ "revolver": {
+  "seconds": 5.693,
+  "key": "narrator|The children’s father crawled out from under the cover of their sled, drew a revolver, and fired twice into the air."
+ },
+ "bang": {
+  "seconds": 2.082,
+  "key": "fritz|The bang died away in the storm."
+ },
+ "turn-back": {
+  "seconds": 5.09,
+  "key": "narrator|With the last of their strength they turned the children’s sled around. The other two stayed on the mountain."
+ },
+ "first-house": {
+  "seconds": 2.862,
+  "key": "fritz|The first house we reached was the gendarmerie."
+ },
+ "helpful": {
+  "seconds": 4.176,
+  "key": "fritz|The gendarmes were very helpful, made coffee and tea, and brought bread."
+ },
+ "five-nights": {
+  "seconds": 2.15,
+  "key": "narrator|They waited five nights to try again."
+ },
+ "listened": {
+  "seconds": 5.581,
+  "key": "fritz|I listened constantly for noises from outside. A rising wind would have meant our ruin."
+ },
+ "stars": {
+  "seconds": 3.937,
+  "key": "fritz|At half past four I was outside, and watched the stars fade."
+ },
+ "thrilling": {
+  "seconds": 5.615,
+  "key": "fritz|The same mountains that had beaten us back so cruelly were now a thrilling experience for us."
+ },
+ "gerettet": {
+  "seconds": 0.952,
+  "key": "german|Wir sind gerettet!"
+ },
+ "saved": {
+  "seconds": 4.858,
+  "key": "fritz|We are saved! Thanks be to Allah and his colleagues from the other religions!"
+ },
+ "who": {
+  "seconds": 9.377,
+  "key": "narrator|Fritz Riesenfeld was a dentist from Berlin, twenty-seven years old. In December nineteen thirty-nine, he left Tehran for New York, with a fellow refugee named Strauss."
+ },
+ "search": {
+  "seconds": 4.762,
+  "key": "narrator|Strauss and one of the drivers went ahead to look for a way through. The driver came back."
+ },
+ "strauss-missing": {
+  "seconds": 1.636,
+  "key": "fritz|Strauss remained missing."
+ },
+ "came-back": {
+  "seconds": 3.228,
+  "key": "fritz|Finally Strauss came back, completely out of breath."
+ },
+ "telephone": {
+  "seconds": 7.183,
+  "key": "narrator|By ten o’clock they had reached Türkali, below the high mountains. The driver telephoned ahead to Tahir, and was told the road was clear."
+ },
+ "six-km": {
+  "seconds": 3.261,
+  "key": "fritz|The six kilometers to Türkali stretched endlessly."
+ }
+}
