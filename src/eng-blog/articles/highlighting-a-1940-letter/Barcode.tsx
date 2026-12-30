@@ -84,6 +84,8 @@ export function Barcode() {
     setChoice(next)
     set(startFit(next))
   }
+  const matched = Boolean(ready && fit.left === ready.best.left && fit.pitch === ready.best.pitch)
+  /** Goes through every left edge, as the script does, then settles on the best fit it found. */
   function findBest() {
     if (!ready) return
     const { best } = ready
@@ -91,9 +93,12 @@ export function Barcode() {
     if (reducedMotion) return setFit(best)
     const start = performance.now()
     const slide = (now: number) => {
-      const t = Math.min(1, Math.max(0, (now - start) / 900))
+      const swept = Math.max(0, (now - start) / 1500)
+      const t = Math.min(1, Math.max(0, swept - 1) * 2)
       const eased = 1 - (1 - t) ** 3
-      setFit(t < 1 ? { left: fit.left + (best.left - fit.left) * eased, pitch: fit.pitch + (best.pitch - fit.pitch) * eased } : best)
+      const last = lefts[lefts.length - 1]
+      if (swept < 1) setFit({ left: lefts[0] + (last - lefts[0]) * swept, pitch: fit.pitch })
+      else setFit(t < 1 ? { left: last + (best.left - last) * eased, pitch: fit.pitch + (best.pitch - fit.pitch) * eased } : best)
       if (t < 1) frame.current = requestAnimationFrame(slide)
     }
     frame.current = requestAnimationFrame(slide)
@@ -108,10 +113,9 @@ export function Barcode() {
   return (
     <Demo
       title="Matching a line like a barcode"
-      caption={<>Each yellow bar is a column where the transcription has a letter; the gaps between them are its spaces. Slide the pattern until the words of ink sit under their bars, or let the button try every slider position. A space with typing in it turns red. Notice how much taller the curve’s main peak is than the others, and that the short line’s is less distinct. In the curled corner, much of the ink is masked by shadow, and what’s left is still enough.</>}
+      caption={<>Each yellow bar is a column where the transcription has a letter; the gaps between them are its spaces. The pattern starts in the wrong place. Press the button to sweep it across the line and settle where it fits best, or find the spot yourself with the sliders. A space with typing in it turns red. Notice how much taller the curve’s main peak is than the others, and that the short line’s is less distinct. In the curled corner, much of the ink is masked by shadow, and what’s left is still enough.</>}
       controls={<>
         <Choices label="Line" value={choice} onChange={choose} options={(Object.keys(choices) as LineChoice[]).map((value) => ({ value, label: choices[value].label }))} />
-        <button type="button" className="eng-button" onClick={findBest} disabled={!ready}>Find the best fit</button>
         <Slider label="Left edge" value={fit.left} min={lefts[0]} max={lefts[lefts.length - 1]} step={LEFT_STEP} format={(value) => `${value.toFixed(1)} px`} onChange={(left) => set({ ...fit, left })} />
         <Slider label="Character width" value={fit.pitch} min={pitches[0]} max={pitches[pitches.length - 1]} step={PITCH_STEP} format={(value) => `${value.toFixed(2)} px`} onChange={(pitch) => set({ ...fit, pitch })} />
         <Readout items={[
@@ -123,6 +127,10 @@ export function Barcode() {
       </>}
     >
       <div ref={ref} className="letter-barcode">
+        <div className="letter-fit">
+          <button type="button" className={matched ? 'eng-button' : 'letter-fit-button'} onClick={() => matched ? set(startFit(choice)) : findBest()} disabled={!ready}>{matched ? 'Move it off again' : 'Find the best fit'}</button>
+          <p aria-live="polite">{matched ? 'The highest score of any position on the sliders.' : 'The bars don’t line up with the words yet.'}</p>
+        </div>
         <div ref={stageRef}>
           {failed ? <p>This photo couldn’t be read, so there is no ink to match.</p> : stageWidth > 0 && Array.from({ length: pieces }, (_, piece) => {
             const x = from + piece * pieceWidth

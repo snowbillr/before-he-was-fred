@@ -53,3 +53,40 @@
   .letter-order-row { grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .letter-order-row p { grid-column: auto; }
 }
+
+/* The sections that explain the demo's steps carry the step's number. */
+.letter-step { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 6px 24px; padding-top: 1.5em; border-top: 1px solid var(--color-map-border); }
+.eng-article > .letter-step { margin-top: 3em; }
+.eng-article > .letter-step + * { margin-top: .7em; }
+.eng-article .letter-step h2 { margin-top: 0; scroll-margin-top: 40px; }
+.letter-step h2:focus-visible { outline: none; }
+.letter-step-tag { display: block; margin-bottom: 4px; color: var(--color-accent); font-size: 1.0625rem; }
+.letter-jump { padding-block: 8px; color: var(--color-accent); font: 1rem/1.4 var(--font-story); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+#letter-steps { scroll-margin-top: 80px; }
+.letter-note-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.letter-line-number { fill: var(--color-paper); stroke: var(--color-accent); stroke-width: 4; stroke-linejoin: round; paint-order: stroke; font: 9px var(--font-typewriter); text-anchor: end; }
+.letter-box { fill: var(--color-highlight); fill-opacity: .55; stroke: var(--color-accent); stroke-width: .5; mix-blend-mode: multiply; }
+
+.letter-spacing { display: grid; gap: 14px; padding: 18px; }
+.letter-spacing svg { display: block; width: 100%; }
+.letter-spacing-pick { fill: var(--color-highlight); mix-blend-mode: multiply; }
+.letter-spacing-measure { fill: none; stroke: var(--color-accent); stroke-width: 1.4; }
+.letter-spacing-edge { stroke: var(--color-accent); stroke-width: .25; }
+
+.letter-lab { position: relative; }
+.letter-lab canvas { position: absolute; inset: 0 auto 0 0; height: 100%; }
+/* Only while drawing does a finger on the sheet draw instead of scrolling the page. */
+.letter-lab-draw { cursor: crosshair; touch-action: none; }
+.letter-lab svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.letter-lab-side { fill: var(--color-card); }
+.letter-lab-row { fill: var(--color-accent); opacity: .45; }
+.letter-lab-total { stroke: var(--color-accent); stroke-width: 2.5; }
+.letter-lab-peak { fill: var(--color-accent); stroke: var(--color-paper); stroke-width: 1.2; }
+.letter-lab-hint { fill: var(--color-muted); font: 18px var(--font-story); text-anchor: middle; }
+.letter-lab-text { display: grid; flex: 1 1 100%; gap: 4px; }
+.letter-lab-text textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--color-map-border); border-radius: 3px; background: var(--color-paper); color: var(--color-ink); font: 1.0625rem/1.5 var(--font-typewriter); resize: vertical; }
+
+.letter-fit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; min-height: 52px; margin-bottom: 14px; }
+.letter-fit-button { min-height: 52px; padding: 12px 24px 9px; border-radius: 4px; background: var(--color-accent); color: var(--color-paper); font: 1.1875rem/1.3 var(--font-typewriter); }
+.letter-fit-button:hover { background: color-mix(in srgb, var(--color-accent) 86%, black); }
+.letter-fit-button:disabled { opacity: .5; }
