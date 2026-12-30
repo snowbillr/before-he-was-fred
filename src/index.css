@@ -704,6 +704,8 @@ h1, h2, h3 { font-family: var(--font-typewriter); }
 .finale-actions::before { order: 1; flex-basis: 100%; content: ''; margin-top: -14px; }
 .finale-actions .making-link { order: 2; }
 .finale-actions .making-link:hover { color: var(--color-accent); }
+/* Tall enough for a finger. */
+@media (pointer: coarse) { .cover-making, .finale-actions .making-link { padding-block: 14px; } }
 .chapter-end .finale-letter:hover { background: var(--color-card); text-decoration: underline; }
 .missing-chapter { max-width: 40rem; margin: 10vh auto; padding: 24px; }
 .missing-chapter h1 { font-size: 2rem; }
